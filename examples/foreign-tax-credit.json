@@ -7,6 +7,11 @@
     "ftc_general_income": 20000,
     "ftc_general_gross_foreign": 20000,
     "ftc_general_taxes": 5000,
-    "ftc_gross_income_all": 100000
+    "ftc_gross_income_all": 100000,
+    "federal_withholding": {
+      "value": 11000,
+      "source": "document",
+      "ref": "W-2 box 2"
+    }
   }
 }

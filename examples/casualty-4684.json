@@ -4,7 +4,12 @@
     "filing_status": "mfj",
     "wages": 140000,
     "salt_real_estate_taxes": 9000,
-    "mortgage_interest_form_1098": 12000
+    "mortgage_interest_form_1098": 12000,
+    "federal_withholding": {
+      "value": 13000,
+      "source": "document",
+      "ref": "W-2 box 2"
+    }
   },
   "casualties": [
     {

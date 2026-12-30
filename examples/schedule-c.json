@@ -6,6 +6,11 @@
     "filing_status": "single",
     "wages": 40000,
     "ss_wages": 40000,
-    "schedule_c_net_profit": 30000
+    "schedule_c_net_profit": 30000,
+    "federal_withholding": {
+      "value": 10000,
+      "source": "document",
+      "ref": "W-2 box 2"
+    }
   }
 }

@@ -2631,6 +2631,12 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (examples resolve completely):** a check of every README example found five owing their whole tax
+  with no withholding (so the estimated tax penalty guard fired) and the foreign tax credit example asked for the
+  passive category's line 3d with no passive income. Form 1116 line 3f no longer asks line 3d for a category with no
+  income, taxes or carryover (fed.ind.form_1116 1.6.2), the five examples have W-2 withholding, and
+  tests/test_examples.py resolves all 13 `irontax resolve` examples with nothing missing, refused or guarded.
+  Gate: 2,278 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
 - **2026-12-30 (wholly grantor type trust, 13.18 part 28):** Form 1041 with the entity information only.
   Gate: 2,264 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
 - **2026-12-30 (Schedule P (540NR) with stated adjustments, 14.4 part 16):** the nonresident AMT and Part III

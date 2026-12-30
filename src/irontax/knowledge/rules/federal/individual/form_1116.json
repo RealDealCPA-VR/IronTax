@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.6.1",
+    "version": "1.6.2",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -546,13 +546,14 @@
       },
       {
         "name": "ftc_passive_line3f",
-        "expr": "0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_passive_gross_foreign / ftc_gross_income_all, 4))",
+        "expr": "0 if ftc_passive_income == 0 and ftc_passive_taxes == 0 and ftc_passive_carryover == 0 else (0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_passive_gross_foreign / ftc_gross_income_all, 4)))",
         "line": "Form 1116 line 3f (rounded to four decimal places, not more than 1)",
         "authority": [
           "i1116-2024",
           "i1116-2025",
           "i1116-2026"
-        ]
+        ],
+        "note": "No passive category income, taxes or carryover: no Form 1116 for the category, so line 3d is not asked."
       },
       {
         "name": "ftc_passive_line6",
@@ -1195,13 +1196,14 @@
       },
       {
         "name": "ftc_general_line3f",
-        "expr": "0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_general_gross_foreign / ftc_gross_income_all, 4))",
+        "expr": "0 if ftc_general_income == 0 and ftc_general_taxes == 0 and ftc_general_carryover == 0 else (0 if ftc_gross_income_all <= 0 else min(1, round_to(ftc_general_gross_foreign / ftc_gross_income_all, 4)))",
         "line": "Form 1116 line 3f (rounded to four decimal places, not more than 1)",
         "authority": [
           "i1116-2024",
           "i1116-2025",
           "i1116-2026"
-        ]
+        ],
+        "note": "No general category income, taxes or carryover: no Form 1116 for the category, so line 3d is not asked."
       },
       {
         "name": "ftc_general_line6",

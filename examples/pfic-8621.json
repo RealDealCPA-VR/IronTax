@@ -2,7 +2,12 @@
   "tax_year": 2025,
   "facts": {
     "filing_status": "single",
-    "wages": 90000
+    "wages": 90000,
+    "federal_withholding": {
+      "value": 13000,
+      "source": "document",
+      "ref": "W-2 box 2"
+    }
   },
   "pfics": [
     {
