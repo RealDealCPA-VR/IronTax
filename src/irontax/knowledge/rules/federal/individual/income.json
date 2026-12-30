@@ -747,7 +747,7 @@
   },
   {
     "id": "fed.ind.earned_income",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
@@ -773,7 +773,7 @@
     "steps": [
       {
         "name": "line3",
-        "expr": "wages + dc_wages_added + adoption_wages_added + nontaxable_combat_pay + schedule_c_net_profit + farm_profit + k1_se_earnings",
+        "expr": "wages + dc_wages_added + adoption_wages_added + nontaxable_combat_pay + schedule_c_net_profit + farm_profit - se_crp_payments + k1_se_earnings",
         "line": "Earned Income Worksheet, line 3"
       },
       {

@@ -675,7 +675,8 @@
       "6. Could you be a qualifying child of another person for 2025?",
       "25 but under age 65 at the end of 2025?",
       "2025 Earned Income Credit (EIC) Table",
-      "If the amount you are looking up from the worksheet is at least $19,100 but less than $19,104, and you have no qualifying children who have valid SSNs, your credit is $0."
+      "If the amount you are looking up from the worksheet is at least $19,100 but less than $19,104, and you have no qualifying children who have valid SSNs, your credit is $0.",
+      "1a. Enter the amount from Schedule SE, Part I, line 3."
     ],
     "verification": "verified",
     "notes": "The PDF drops the 'fi' ligature in some lines ('married ling jointly'), so those quotes stop before the broken word."

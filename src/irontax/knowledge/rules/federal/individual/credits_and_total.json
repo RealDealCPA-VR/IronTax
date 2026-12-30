@@ -2030,7 +2030,7 @@
   },
   {
     "id": "fed.ind.earned_income_credit",
-    "version": "1.7.0",
+    "version": "1.7.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income credit (Form 1040 line 27; EIC Worksheets A and B)",
@@ -2065,7 +2065,7 @@
       "Form 8862 if an EIC for a year after 1996 was reduced or disallowed",
       "Paid preparers: Form 8867 due diligence for the EIC"
     ],
-    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C net profit less the Schedule SE line 13 deduction. Clergy, church employee, statutory employee, farm and Medicaid waiver amounts are not modeled. Investment income is Pub. 596 Worksheet 1 line 14 (with Worksheet 2 for a child's Alaska Permanent Fund dividend on Form 8814); its royalty, rental, passive activity and Form 4797 lines are asked only when eic_worksheet1_items is true. The EIC Table method is checked cell by cell against the 2024, 2025 and 2026 tables in benchmarks.",
+    "notes": "Earned income follows Worksheet B: Form 1040 line 1z, plus nontaxable combat pay only if elected, plus Schedule C and Schedule F net profit (less Schedule SE line 1b CRP payments, as Worksheet B line 1a is Schedule SE line 3) less the Schedule SE line 13 deduction. Church employee income is in line 1z and counted once (line 1b of Worksheet B adds Schedule SE line 5a back after Step 5 subtracts it). Clergy, statutory employee and Medicaid waiver amounts are not modeled. Investment income is Pub. 596 Worksheet 1 line 14 (with Worksheet 2 for a child's Alaska Permanent Fund dividend on Form 8814); its royalty, rental, passive activity and Form 4797 lines are asked only when eic_worksheet1_items is true. The EIC Table method is checked cell by cell against the 2024, 2025 and 2026 tables in benchmarks.",
     "inputs": {
       "eic_qualifying_children": {
         "type": "count",
@@ -2441,7 +2441,7 @@
       },
       {
         "name": "eic_earned_income",
-        "expr": "wages + dc_wages_added + adoption_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit + farm_profit + k1_se_earnings - se_tax_deduction",
+        "expr": "wages + dc_wages_added + adoption_wages_added + (nontaxable_combat_pay if eic_include_combat_pay else 0) + schedule_c_net_profit + farm_profit - se_crp_payments + k1_se_earnings - se_tax_deduction",
         "line": "EIC Worksheet B, line 4b (Step 5 earned income + Schedule SE line 3 - line 13)",
         "authority": [
           "i1040gi-2024-eic",

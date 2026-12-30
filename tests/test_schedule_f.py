@@ -77,3 +77,11 @@ def test_church_employee_income_on_schedule_se_line_5a(kb):
     # Line 5b under $100 is 0: 100 x 92.35% = 92.35.
     _, v = run(kb, wages=100, ss_wages=0, church_employee_income=100)
     assert v["se_tax"] == 0
+
+
+def test_crp_payments_on_line_1b_are_not_earned_income(kb):
+    # EIC Worksheet B line 1a is Schedule SE line 3, after line 1b. 2025: farm 20,000 less CRP 5,000 = 15,000; line 4a
+    # 13,852.50; 1,717.71 + 401.72 = 2,119.43; line 13 1,059.72. Earned income 15,000 - 1,059.72 = 13,940.28.
+    wp, v = run(kb, schedule_f_net_profit=20000, schedule_f_material_participation=True, se_crp_payments=5000)
+    assert v["se_tax"] == Decimal("2119.43")
+    assert v["eic_earned_income"] == Decimal("13940.28")
