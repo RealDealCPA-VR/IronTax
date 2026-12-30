@@ -45,3 +45,21 @@ def test_a_missing_fact_comes_back_as_a_question():
         "name": "irontax_resolve", "arguments": {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 1},
                                                  "partnership_k1s": [{**K1, "credits_from_passive_activity": None}]}}})
     assert r["result"]["isError"] and "credits_from_passive_activity" in r["result"]["content"][0]["text"]
+
+
+def test_rest_resolve_takes_the_whole_case():
+    # The same K-1 case through POST /api/resolve.
+    import threading
+    import urllib.request
+    from irontax import rest
+    srv = rest.make_server("127.0.0.1", 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        body = json.dumps({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+                           "partnership_k1s": [K1]}).encode()
+        req = urllib.request.Request(f"http://127.0.0.1:{srv.server_address[1]}/api/resolve", data=body,
+                                     headers={"Content-Type": "application/json"})
+        values = json.load(urllib.request.urlopen(req, timeout=120))["calculation"]["values"]
+        assert values["taxable_income"] == 64250 and values["general_business_credit"] == 3980
+    finally:
+        srv.shutdown()

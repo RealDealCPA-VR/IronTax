@@ -6,8 +6,9 @@ page elsewhere cannot reach it through DNS rebinding. No authentication: it is a
   GET  /                      the GUI
   GET  /api/health | /api/capabilities | /api/facts | /api/rules | /api/rules/<id> | /api/authorities/<id>
   POST /api/calculate  {tax_year, facts, targets, include_trace?}
-  POST /api/resolve    {tax_year, facts, question?, format?: "json"|"markdown"}
-  POST /api/plan       {tax_year, facts, objective?, max_actions?}
+  POST /api/resolve    the whole case (as a case file: tax_year, facts, question?, partnership_k1s?, rentals?, ...),
+                       format?: "json"|"markdown"
+  POST /api/plan       {tax_year, facts, objective?, max_actions?, as_of?, calendar?}
 """
 from __future__ import annotations
 
@@ -60,12 +61,13 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
             return 200, d
         if path == "/api/resolve":
             from .pipeline import resolve
-            wp = resolve({"tax_year": body["tax_year"], "facts": body["facts"],
-                          "question": body.get("question", "")}, kb)
+            case = {k: v for k, v in body.items() if k != "format"}
+            case.setdefault("question", "")
+            wp = resolve(case, kb)
             return 200, ({"markdown": wp.to_markdown()} if body.get("format") == "markdown" else wp.to_dict())
         if path == "/api/plan":
             from .planner import plan
-            return 200, plan({"tax_year": body["tax_year"], "facts": body["facts"]}, kb,
+            return 200, plan({k: body[k] for k in ("tax_year", "facts", "as_of", "calendar") if k in body}, kb,
                              objective=body.get("objective", "minimize_total_tax"),
                              max_actions=int(body.get("max_actions", 2))).to_dict()
         return 404, {"error": "not found"}
