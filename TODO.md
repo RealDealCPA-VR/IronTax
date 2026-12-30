@@ -980,6 +980,13 @@ Global acceptance rules (apply to every task):
   K-1 bond credits together with a stated Schedule 3 line 6k credit. Hand-worked tests (code AQ 1,000 against line 11
   13,675; code AU 1,000 against 126, 874 carried forward; a CREB limit of 13,675 x 1,000 / 85,250 = 160.41). Still
   refused by name: codes E, AN, AX, BC and ZZ.
+  Part 78 done 2026-12-30: partnership box 15 and S corporation box 13 code BC, eligible credits from transferors
+  under section 6418: "Report this amount on Form 3800", on the Part III line of the credit the statement identifies
+  (transferred_credit_bc_form_3800_line: 1a-1zz other credits, 4a-4z specified credits). The partner applies sections
+  38 and 469 (Instructions for Form 3800), so whether the credit is a passive activity credit is asked
+  (transferred_credit_bc_passive); a passive one goes to Form 8582-CR line 4a. Tests in tests/test_k1_code_bc.py.
+  Still refused by name: codes E (qualified rehabilitation expenditures, Form 3468), AN (reserved), AX (carbon oxide
+  sequestration credit recapture, Form 8933 Part III) and ZZ (other information).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2514,6 +2521,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code BC, 13.16 part 78):** section 6418 transferee credits from partnership and S corporation
+  K-1s on the stated Form 3800 Part III line, passive ones on Form 8582-CR line 4a.
+  Gate: 2,223 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (Form 8912 from K-1 codes AP-AU, 13.16 part 77):** bond credits on Form 8912 lines 2-12 and Schedule 3
   line 6k, the CREB pass-through limit and the qualified bond carryforward.
   Gate: 2,219 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.

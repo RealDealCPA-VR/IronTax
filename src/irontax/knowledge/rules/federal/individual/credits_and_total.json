@@ -3145,7 +3145,7 @@
   },
   {
     "id": "fed.ind.form_3800_part1",
-    "version": "1.9.1",
+    "version": "1.9.2",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credits available this year (Form 3800 Part I line 6 and Part II line 36)",
@@ -3193,7 +3193,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No current-year general business credits",
-        "description": "Form 3800 Part III line 2, column (e): this year's general business credits other than specified credits that are not subject to the passive activity limit, before any credits sold under section 6418, after any credit-specific limits (with the estate and trust K-1 box 13 codes D, E, L, S and T and the partnership K-1 box 15 and S corporation K-1 box 13 codes whose line the K-1 instructions name in Part III lines 1a-1zz, and box 15 (box 13) codes F and G on the line 1 the partnership's or corporation's statement identifies, filled from the K-1s)"
+        "description": "Form 3800 Part III line 2, column (e): this year's general business credits other than specified credits that are not subject to the passive activity limit, before any credits sold under section 6418, after any credit-specific limits (with the estate and trust K-1 box 13 codes D, E, L, S and T and the partnership K-1 box 15 and S corporation K-1 box 13 codes whose line the K-1 instructions name in Part III lines 1a-1zz, and box 15 (box 13) codes F, G and BC on the line 1 the partnership's or corporation's statement identifies, filled from the K-1s)"
       },
       "gbc_passive_allowed": {
         "type": "money",
@@ -3205,7 +3205,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No current-year specified credits",
-        "description": "Form 3800 Part III line 5, column (e): this year's specified credits not subject to the passive activity limit, before any credits sold under section 6418 (with the estate and trust K-1 box 13 codes C and H and the partnership K-1 box 15 and S corporation K-1 box 13 codes whose line the K-1 instructions name in Part III line 4, and box 15 (box 13) codes F and G on the line 4 their statement identifies, filled from the K-1s)"
+        "description": "Form 3800 Part III line 5, column (e): this year's specified credits not subject to the passive activity limit, before any credits sold under section 6418 (with the estate and trust K-1 box 13 codes C and H and the partnership K-1 box 15 and S corporation K-1 box 13 codes whose line the K-1 instructions name in Part III line 4, and box 15 (box 13) codes F, G and BC on the line 4 their statement identifies, filled from the K-1s)"
       },
       "gbc_specified_passive_allowed": {
         "type": "money",

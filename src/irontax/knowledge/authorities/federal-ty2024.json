@@ -2929,7 +2929,8 @@
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.",
       "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
       "Code F. Other rental real estate credits. The partnership will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
-      "Code G. Other rental credits. The partnership will identify the type of credit and any other information you need to figure these rental credits."
+      "Code G. Other rental credits. The partnership will identify the type of credit and any other information you need to figure these rental credits.",
+      "Code BC. Eligible credits from transferor(s) under section 6418. Report this amount on Form 3800. See the instructions for Form 3800, Parts III and V, for additional information."
     ],
     "verification": "verified"
   },
@@ -3209,7 +3210,8 @@
       "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, line 31.",
       "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2.",
       "Code F. Other rental real estate credits. The corporation will identify the type of credit and any other information you need to figure these credits from rental real estate activities (other than the low-income housing credit and qualified rehabilitation expenditures).",
-      "Code G. Other rental credits. The corporation will identify the type of credit and any other information you need to figure these rental credits."
+      "Code G. Other rental credits. The corporation will identify the type of credit and any other information you need to figure these rental credits.",
+      "Code BC. Eligible credits from transferor(s) under section 6418. On a statement attached to Schedule K-1, the corporation will identify the type of transferred credits and any other information you need to file your tax returns. Report this amount on Form 3800."
     ],
     "verification": "verified"
   },
@@ -5891,7 +5893,8 @@
       "Column (j), Net EPE amount. The net EPE amount is the smaller of column (h) or column (g) minus column (i). If you have no tax liability figured in Part II, enter the amount from column (h) as the net EPE amount",
       "Use Part I, line 5, only when you amend your 2024 return to carry back unused credits from 2025. Enter the non-passive amount that is reported from line 6 of Part IV, column (f).",
       "Use Part II, line 35, only when you amend your 2024 tax return to carry back unused credits from 2025. Enter the carryback amount that is reported in Part IV, line 5, column (f).",
-      "Therefore, the order in which the credits are used in any tax year is: • Carryforwards to that year, the earliest ones first; • The general business credit earned in that year; and • The carryback to that year."
+      "Therefore, the order in which the credits are used in any tax year is: • Carryforwards to that year, the earliest ones first; • The general business credit earned in that year; and • The carryback to that year.",
+      "This subtraction result may include credit amounts that, for you, are subject to the passive activity rules of section 469, and therefore only applicable to tax on your passive activities."
     ],
     "verification": "verified"
   },

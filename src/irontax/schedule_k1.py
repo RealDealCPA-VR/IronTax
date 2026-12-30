@@ -231,7 +231,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap", "box15aq", "box15ar",
-         "box15as", "box15at", "box15au", "contributions",
+         "box15as", "box15at", "box15au", "box15bc", "contributions",
          "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -242,13 +242,19 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
-         "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution")
+         "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution",
+         "transferred_credit_bc_passive")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
-         "creb_taxable_income")
+         "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 # Box 15 codes F (other rental real estate credits) and G (other rental credits): "The partnership will identify the
 # type of credit", so its Form 3800 Part III line is stated: lines 1a-1zz, or 4a-4z ("4 Specified credits").
-RENTAL_CREDIT_LINE = {"box15f": "rental_credit_f_form_3800_line", "box15g": "rental_credit_g_form_3800_line"}
+# Box 15 code BC, eligible credits from transferors under section 6418: "Report this amount on Form 3800", the line of
+# the credit the statement identifies; the partner applies sections 38 and 469 (Instructions for Form 3800), so
+# whether it is a passive activity credit is asked (transferred_credit_bc_passive) and a passive one goes to Form
+# 8582-CR line 4a.
+RENTAL_CREDIT_LINE = {"box15f": "rental_credit_f_form_3800_line", "box15g": "rental_credit_g_form_3800_line",
+                      "box15bc": "transferred_credit_bc_form_3800_line"}
 # Box 15 codes AP-AU, bond credits: "Report this amount on Form 8912" (rule fed.ind.form_8912). The partnership already
 # reports the credit as interest income in box 5 (Instructions for Form 1065, line 5). A CREB credit (code AP) is
 # limited per interest, so each one keeps its interest's taxable income (creb_taxable_income); a QZAB (code AS) is kept
@@ -821,7 +827,7 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
     1990 (line 2, Part III) they are refused by name, as is the empowerment zone credit (code L). Codes AP-AU, bond
     credits, go on Form 8912 (BOND_CREDITS; code AP with its interest's taxable income, creb_taxable_income)."""
     amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap",
-                                 *BOND_CREDITS) if a[b]}
+                                 *BOND_CREDITS, "box15bc") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
@@ -838,7 +844,7 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
                              f"not figured ({TODO})")
         f[f"f8912_creb{free[0]}_credit"] = a["box15ap"]
         f[f"f8912_creb{free[0]}_taxable_income"] = _d(k1["creb_taxable_income"])
-    passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", *BOND_CREDITS}) and _flag(
+    passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", "box15bc", *BOND_CREDITS}) and _flag(
         k1, "credits_from_passive_activity", what)
     if passive:
         if set(amounts) & {"box15a", "box15b", "box15c", "box15d"} and _flag(k1, "low_income_housing_before_1990", what):
@@ -880,11 +886,15 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
             continue
         stated = str(k1.get(key, "")).strip().lower()
         if not re.fullmatch(r"1[a-z]{1,2}|4[a-z]", stated):
-            raise ValueError(f"{what}: {box} (S corporation box 13 code {box[-1].upper()}): give {key}, the Form "
+            raise ValueError(f"{what}: {box} (S corporation box 13 code {box[5:].upper()}): give {key}, the Form "
                              f"3800 Part III line of the credit the statement identifies (1a-1zz, or 4a-4z for a "
                              f"specified credit); a credit not on Form 3800 Part III is not supported ({TODO})")
         fact = "gbc_specified_current" if stated.startswith("4") else "gbc_current_nonpassive"
-        if passive:
+        if box == "box15bc":
+            if _flag(k1, "transferred_credit_bc_passive", what):
+                fact = {"gbc_current_nonpassive": "f8582cr_line4a_other",
+                        "gbc_specified_current": "f8582cr_line4a_specified"}[fact]
+        elif passive:
             # Form 8582-CR: code F is rental real estate (line 1a with active participation, else line 4a); code G,
             # other rental credits, is line 4a.
             rre = box == "box15f" and _flag(k1, "active_participation", what)

@@ -117,6 +117,7 @@ MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
 BOOLS = ("material_participation", "trading_business", "active_participation", "all_at_risk", "officer_services",
+         "transferred_credit_bc_passive",
          "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
@@ -125,7 +126,7 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
-         "creb_taxable_income")
+         "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
 LOAN_KEYS = ("balance_begin", "debt_basis_begin", "advances", "repayment", "formal_note", "held_over_one_year")
 # Form 7203 Part III lines for the loss classes (the boxes that feed them use Schedule K-1 (Form 1120-S) numbers).
@@ -142,7 +143,7 @@ AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13a
 # Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
 SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h", "box15ac", "box15f",
                                                     "box15g", "box15ap", "box15aq", "box15ar", "box15as", "box15at",
-                                                    "box15au")}
+                                                    "box15au", "box15bc")}
 MONEY = MONEY + tuple(SCORP_CREDITS)
 AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).
