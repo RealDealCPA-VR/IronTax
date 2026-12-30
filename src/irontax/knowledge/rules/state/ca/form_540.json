@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.15.0",
+    "version": "2.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -588,7 +588,7 @@
         "type": "bool",
         "default": false,
         "assumption": "Net income tax was paid to at most two other states",
-        "description": "Net income tax was paid to more than two other states"
+        "description": "Net income tax was paid to more than two other states (give how many in ca_s_states, up to six, and each further state in ca_other_state_3 and ca_s3_line3 and the like)"
       },
       "ca_other_state_2": {
         "type": "enum",
@@ -663,6 +663,302 @@
       "ca_s2_limited_tax_qualifies": {
         "type": "bool",
         "description": "For a second state of DC, New Hampshire, Tennessee or Virginia: its tax on line 7 is one General Information C allows (as ca_s_limited_tax_qualifies)"
+      },
+      "ca_other_state_3": {
+        "type": "enum",
+        "values": [
+          "AL",
+          "AR",
+          "AS",
+          "CO",
+          "CT",
+          "DE",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NJ",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "UT",
+          "VI",
+          "VT",
+          "WI",
+          "WV",
+          "DC",
+          "NH",
+          "TN",
+          "VA",
+          "AZ",
+          "GU",
+          "OR",
+          "other"
+        ],
+        "description": "The third Schedule S: the postal abbreviation of the third state or U.S. possession (General Information C), or 'other'"
+      },
+      "ca_s3_line3": {
+        "type": "money",
+        "description": "The third Schedule S, Part I line 1 column (b): double-taxed income taxable by California with a source in the third state"
+      },
+      "ca_s3_line7": {
+        "type": "money",
+        "description": "The third Schedule S, line 7: the third state's income tax liability, net of all its credits"
+      },
+      "ca_s3_line8": {
+        "type": "money",
+        "description": "The third Schedule S, Part I line 1 column (c): double-taxed income taxable by the third state"
+      },
+      "ca_s3_line9": {
+        "type": "money",
+        "description": "The third Schedule S, line 9: the items of adjusted gross income taxed by the third state"
+      },
+      "ca_s3_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For a third state of DC, New Hampshire, Tennessee or Virginia: its tax on line 7 is one General Information C allows (as ca_s_limited_tax_qualifies)"
+      },
+      "ca_other_state_4": {
+        "type": "enum",
+        "values": [
+          "AL",
+          "AR",
+          "AS",
+          "CO",
+          "CT",
+          "DE",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NJ",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "UT",
+          "VI",
+          "VT",
+          "WI",
+          "WV",
+          "DC",
+          "NH",
+          "TN",
+          "VA",
+          "AZ",
+          "GU",
+          "OR",
+          "other"
+        ],
+        "description": "The fourth Schedule S: the postal abbreviation of the fourth state or U.S. possession (General Information C), or 'other'"
+      },
+      "ca_s4_line3": {
+        "type": "money",
+        "description": "The fourth Schedule S, Part I line 1 column (b): double-taxed income taxable by California with a source in the fourth state"
+      },
+      "ca_s4_line7": {
+        "type": "money",
+        "description": "The fourth Schedule S, line 7: the fourth state's income tax liability, net of all its credits"
+      },
+      "ca_s4_line8": {
+        "type": "money",
+        "description": "The fourth Schedule S, Part I line 1 column (c): double-taxed income taxable by the fourth state"
+      },
+      "ca_s4_line9": {
+        "type": "money",
+        "description": "The fourth Schedule S, line 9: the items of adjusted gross income taxed by the fourth state"
+      },
+      "ca_s4_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For a fourth state of DC, New Hampshire, Tennessee or Virginia: its tax on line 7 is one General Information C allows (as ca_s_limited_tax_qualifies)"
+      },
+      "ca_other_state_5": {
+        "type": "enum",
+        "values": [
+          "AL",
+          "AR",
+          "AS",
+          "CO",
+          "CT",
+          "DE",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NJ",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "UT",
+          "VI",
+          "VT",
+          "WI",
+          "WV",
+          "DC",
+          "NH",
+          "TN",
+          "VA",
+          "AZ",
+          "GU",
+          "OR",
+          "other"
+        ],
+        "description": "The fifth Schedule S: the postal abbreviation of the fifth state or U.S. possession (General Information C), or 'other'"
+      },
+      "ca_s5_line3": {
+        "type": "money",
+        "description": "The fifth Schedule S, Part I line 1 column (b): double-taxed income taxable by California with a source in the fifth state"
+      },
+      "ca_s5_line7": {
+        "type": "money",
+        "description": "The fifth Schedule S, line 7: the fifth state's income tax liability, net of all its credits"
+      },
+      "ca_s5_line8": {
+        "type": "money",
+        "description": "The fifth Schedule S, Part I line 1 column (c): double-taxed income taxable by the fifth state"
+      },
+      "ca_s5_line9": {
+        "type": "money",
+        "description": "The fifth Schedule S, line 9: the items of adjusted gross income taxed by the fifth state"
+      },
+      "ca_s5_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For a fifth state of DC, New Hampshire, Tennessee or Virginia: its tax on line 7 is one General Information C allows (as ca_s_limited_tax_qualifies)"
+      },
+      "ca_other_state_6": {
+        "type": "enum",
+        "values": [
+          "AL",
+          "AR",
+          "AS",
+          "CO",
+          "CT",
+          "DE",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NJ",
+          "NM",
+          "NY",
+          "OH",
+          "OK",
+          "PA",
+          "PR",
+          "RI",
+          "SC",
+          "UT",
+          "VI",
+          "VT",
+          "WI",
+          "WV",
+          "DC",
+          "NH",
+          "TN",
+          "VA",
+          "AZ",
+          "GU",
+          "OR",
+          "other"
+        ],
+        "description": "The sixth Schedule S: the postal abbreviation of the sixth state or U.S. possession (General Information C), or 'other'"
+      },
+      "ca_s6_line3": {
+        "type": "money",
+        "description": "The sixth Schedule S, Part I line 1 column (b): double-taxed income taxable by California with a source in the sixth state"
+      },
+      "ca_s6_line7": {
+        "type": "money",
+        "description": "The sixth Schedule S, line 7: the sixth state's income tax liability, net of all its credits"
+      },
+      "ca_s6_line8": {
+        "type": "money",
+        "description": "The sixth Schedule S, Part I line 1 column (c): double-taxed income taxable by the sixth state"
+      },
+      "ca_s6_line9": {
+        "type": "money",
+        "description": "The sixth Schedule S, line 9: the items of adjusted gross income taxed by the sixth state"
+      },
+      "ca_s6_limited_tax_qualifies": {
+        "type": "bool",
+        "description": "For a sixth state of DC, New Hampshire, Tennessee or Virginia: its tax on line 7 is one General Information C allows (as ca_s_limited_tax_qualifies)"
       },
       "ca_s_line3": {
         "type": "money",
@@ -906,6 +1202,10 @@
       "ca_pro_forma_federal": {
         "type": "bool",
         "description": "For a registered domestic partner: the case's federal facts are the federal pro forma Form 1040 the Form 540 line 13 instructions direct (with the California filing status and, for a joint California return, both RDPs' amounts), so IronTax's federal figures are that pro forma return, not the return filed with the IRS. Asked only for an RDP"
+      },
+      "ca_s_states": {
+        "type": "count",
+        "description": "The number of other states whose net income tax gives a credit, a separate Schedule S for each (3 to 6). Asked only when ca_s_more_than_two_states"
       }
     },
     "params": {
@@ -7519,13 +7819,37 @@
       {
         "name": "ca_s2_line12",
         "line": "Schedule S line 12, the second state (a separate Schedule S)",
-        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state else (unsupported('Schedule S for more than two states is not figured (TODO 14.3)') if ca_s_more_than_two_states else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_2 == 'other' or (ca_other_state_2 not in ca_ostc['states'] and ca_other_state_2 not in ca_ostc['limited']) else (unsupported('the second Schedule S names the same state as the first: one Schedule S per state') if ca_other_state_2 == ca_other_state else (0 if ca_other_state_2 in ca_ostc['limited'] and not ca_s2_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s2_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s2_line7 * (min(1, round_to(ca_s2_line8 / ca_s2_line9, 4)) if ca_s2_line9 > 0 else 0)))))))",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state else ((unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_2 == 'other' or (ca_other_state_2 not in ca_ostc['states'] and ca_other_state_2 not in ca_ostc['limited']) else (unsupported('the second Schedule S names the same state as the first: one Schedule S per state') if ca_other_state_2 == ca_other_state else (0 if ca_other_state_2 in ca_ostc['limited'] and not ca_s2_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s2_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s2_line7 * (min(1, round_to(ca_s2_line8 / ca_s2_line9, 4)) if ca_s2_line9 > 0 else 0)))))))",
         "note": "Figured on its own, with the same line 2 and line 4 as the first state."
+      },
+      {
+        "name": "ca_s3_line12",
+        "line": "Schedule S line 12, the third state (a separate Schedule S)",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state or not ca_s_more_than_two_states else (unsupported('ca_s_states is the number of other states with a Schedule S: 3 to 6; more than six is not figured (TODO 14.3)') if ca_s_states < 3 or ca_s_states > 6 else (0 if ca_s_states < 3 else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_3 == 'other' or (ca_other_state_3 not in ca_ostc['states'] and ca_other_state_3 not in ca_ostc['limited']) else (unsupported('the third Schedule S names the same state as an earlier one: one Schedule S per state') if ca_other_state_3 in (ca_other_state, ca_other_state_2) else (0 if ca_other_state_3 in ca_ostc['limited'] and not ca_s3_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s3_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s3_line7 * (min(1, round_to(ca_s3_line8 / ca_s3_line9, 4)) if ca_s3_line9 > 0 else 0))))))))",
+        "note": "Figured on its own, with the same line 2 and line 4 as the first state (Schedule S instructions, Credit from more than one state)."
+      },
+      {
+        "name": "ca_s4_line12",
+        "line": "Schedule S line 12, the fourth state (a separate Schedule S)",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state or not ca_s_more_than_two_states else ((0 if ca_s_states < 4 else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_4 == 'other' or (ca_other_state_4 not in ca_ostc['states'] and ca_other_state_4 not in ca_ostc['limited']) else (unsupported('the fourth Schedule S names the same state as an earlier one: one Schedule S per state') if ca_other_state_4 in (ca_other_state, ca_other_state_2, ca_other_state_3) else (0 if ca_other_state_4 in ca_ostc['limited'] and not ca_s4_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s4_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s4_line7 * (min(1, round_to(ca_s4_line8 / ca_s4_line9, 4)) if ca_s4_line9 > 0 else 0))))))))",
+        "note": "Figured on its own, with the same line 2 and line 4 as the first state (Schedule S instructions, Credit from more than one state)."
+      },
+      {
+        "name": "ca_s5_line12",
+        "line": "Schedule S line 12, the fifth state (a separate Schedule S)",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state or not ca_s_more_than_two_states else ((0 if ca_s_states < 5 else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_5 == 'other' or (ca_other_state_5 not in ca_ostc['states'] and ca_other_state_5 not in ca_ostc['limited']) else (unsupported('the fifth Schedule S names the same state as an earlier one: one Schedule S per state') if ca_other_state_5 in (ca_other_state, ca_other_state_2, ca_other_state_3, ca_other_state_4) else (0 if ca_other_state_5 in ca_ostc['limited'] and not ca_s5_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s5_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s5_line7 * (min(1, round_to(ca_s5_line8 / ca_s5_line9, 4)) if ca_s5_line9 > 0 else 0))))))))",
+        "note": "Figured on its own, with the same line 2 and line 4 as the first state (Schedule S instructions, Credit from more than one state)."
+      },
+      {
+        "name": "ca_s6_line12",
+        "line": "Schedule S line 12, the sixth state (a separate Schedule S)",
+        "expr": "0 if ca_other_state == 'none' or not ca_s_more_than_one_state or not ca_s_more_than_two_states else ((0 if ca_s_states < 6 else (unsupported('California allows the other state tax credit to residents only for the states in Schedule S General Information C; a group nonresident return is not figured (TODO 14.3)') if ca_other_state_6 == 'other' or (ca_other_state_6 not in ca_ostc['states'] and ca_other_state_6 not in ca_ostc['limited']) else (unsupported('the sixth Schedule S names the same state as an earlier one: one Schedule S per state') if ca_other_state_6 in (ca_other_state, ca_other_state_2, ca_other_state_3, ca_other_state_4, ca_other_state_5) else (0 if ca_other_state_6 in ca_ostc['limited'] and not ca_s6_limited_tax_qualifies else min(round_cents(ca_s_line2 * (min(1, round_to(ca_s6_line3 / ca_line17, 4)) if ca_line17 > 0 else 0)), round_cents(ca_s6_line7 * (min(1, round_to(ca_s6_line8 / ca_s6_line9, 4)) if ca_s6_line9 > 0 else 0))))))))",
+        "note": "Figured on its own, with the same line 2 and line 4 as the first state (Schedule S instructions, Credit from more than one state)."
       },
       {
         "name": "ca_s_line12",
         "line": "Schedule S line 12, the total of each state's Schedule S (Form 540 line 43-45, credit code 187)",
-        "expr": "0 if ca_other_state == 'none' else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else ca_s1_line12 + ca_s2_line12)",
+        "expr": "0 if ca_other_state == 'none' else (unsupported('the order of the stated special credits and the other state tax credit is not figured (TODO 14.3)') if ca_nonrefundable_credits > 0 else ca_s1_line12 + ca_s2_line12 + ca_s3_line12 + ca_s4_line12 + ca_s5_line12 + ca_s6_line12)",
         "note": "The Schedule S instructions: figure each state's credit on its own Schedule S and add the line 12 amounts."
       },
       {
@@ -8379,6 +8703,10 @@
       "ca_line46",
       "ca_s1_line12",
       "ca_s2_line12",
+      "ca_s3_line12",
+      "ca_s4_line12",
+      "ca_s5_line12",
+      "ca_s6_line12",
       "ca_s_line12",
       "ca_line47",
       "ca_line75",

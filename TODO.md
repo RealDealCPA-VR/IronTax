@@ -1954,6 +1954,11 @@ Global acceptance rules (apply to every task):
   one state); more than two states and a second Schedule S for the same state are refused by name. Still open:
   part-year residents, more than two states, group nonresident returns, business apportionment and Schedule CA
   (540NR) sourcing.
+  Part 8 done 2026-12-29: a resident's Schedule S for up to six states (ca.ind.form_540 2.16.0): with
+  ca_s_more_than_two_states, ca_s_states (3 to 6) says how many, and each further state is figured on its own
+  Schedule S like the second (the same line 2 and line 4), the line 12 amounts added ("Add the credits from each
+  state's Schedule S, line 12"). Refused by name: more than six states and a state named twice. Still open:
+  part-year residents, group nonresident returns, business apportionment and Schedule CA (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -2232,6 +2237,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (Schedule S for up to six states, 14.3 part 8):** a separate Schedule S for each state.
+  Gate: 2,109 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 8839 Part III, 13.27 part 13):** employer-provided adoption benefits on line 1f.
   Gate: 2,107 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (partnership box 13 code N, 13.16 part 65):** educational assistance on Schedule E line 28.

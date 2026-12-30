@@ -412,7 +412,10 @@ def test_schedule_s_none_asks_nothing():
 
 @pytest.mark.parametrize("extra, words", [
     ({"ca_other_state": "other"}, "General Information C"),
-    ({"ca_s_more_than_one_state": True, "ca_s_more_than_two_states": True}, "more than two states"),
+    ({"ca_s_more_than_one_state": True, "ca_s_more_than_two_states": True, "ca_s_states": 7}, "more than six"),
+    ({"ca_s_more_than_one_state": True, "ca_other_state_2": "PA", "ca_s2_line3": 1, "ca_s2_line7": 1, "ca_s2_line8": 1,
+      "ca_s2_line9": 1, "ca_s_more_than_two_states": True, "ca_s_states": 3, "ca_other_state_3": "PA", "ca_s3_line3": 1,
+      "ca_s3_line7": 1, "ca_s3_line8": 1, "ca_s3_line9": 1}, "same state as an earlier one"),
     ({"ca_s_more_than_one_state": True, "ca_other_state_2": "NY", "ca_s2_line3": 1, "ca_s2_line7": 1, "ca_s2_line8": 1,
       "ca_s2_line9": 1}, "same state"),
     ({"ca_nonrefundable_credits": 50}, "order of the stated special credits"),
@@ -616,6 +619,24 @@ def test_schedule_s_for_two_states_adds_each_line_12():
     assert (v["ca_s1_line12"], v["ca_s2_line12"], v["ca_s_line12"]) == (Decimal("1109.83"), 614, Decimal("1723.83"))
     wp, _, _ = _run(2025, **SCHS)
     assert "ca_other_state_2" not in wp.calculation["missing_facts"]
+
+
+def test_schedule_s_for_four_states():
+    # TODO 14.3: a separate Schedule S for each state, the line 12 amounts added (2025). New York 1,109.83 and
+    # Pennsylvania 614 as above; New Jersey on 10,000 taxed 500: line 6 5,549.14 x .0667 = 370.13, line 11 500, so
+    # 370.13; Massachusetts on 5,000 taxed 100: line 6 5,549.14 x .0333 = 184.79, line 11 100, so 100. Total 2,193.96.
+    four = {**SCHS, "ca_s_more_than_one_state": True, "ca_other_state_2": "PA", "ca_s2_line3": 20000, "ca_s2_line7": 614,
+            "ca_s2_line8": 20000, "ca_s2_line9": 20000, "ca_s_more_than_two_states": True, "ca_s_states": 4,
+            "ca_other_state_3": "NJ", "ca_s3_line3": 10000, "ca_s3_line7": 500, "ca_s3_line8": 10000, "ca_s3_line9": 10000,
+            "ca_other_state_4": "MA", "ca_s4_line3": 5000, "ca_s4_line7": 100, "ca_s4_line8": 5000, "ca_s4_line9": 5000}
+    wp, v, _ = _run(2025, **four)
+    assert (v["ca_s3_line12"], v["ca_s4_line12"], v["ca_s5_line12"]) == (Decimal("370.13"), 100, 0)
+    assert v["ca_s_line12"] == Decimal("2193.96")
+    assert "ca_other_state_5" not in wp.calculation["missing_facts"]
+    # Two states asks nothing about a third.
+    wp, _, _ = _run(2025, **{k: v for k, v in four.items() if k[:7] not in ("ca_s3_l", "ca_s4_l") and k not in (
+        "ca_other_state_3", "ca_other_state_4", "ca_s_states", "ca_s_more_than_two_states")})
+    assert not {"ca_s_states", "ca_other_state_3"} & set(wp.calculation["missing_facts"])
 
 
 REG = {**{k: v for k, v in FTB5805.items() if k not in ("ca_5805_short_method", "ca_5805_payments_on_time")},
