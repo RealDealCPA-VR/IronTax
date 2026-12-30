@@ -622,10 +622,31 @@ def test_schedule_s_540nr_for_two_states():
     assert v["ca_nr_line63"] == Decimal("1048.81")
     for extra, words in [({"ca_s2_part_year_period": "resident"}, "General Information C"),
                          ({"ca_other_state_2": "NY"}, "same state"),
-                         ({"ca_s_more_than_two_states": True}, "more than two states"),
+                         ({"ca_s_more_than_two_states": True, "ca_s_states": 7}, "more than six"),
                          ({"ca_nr_nonresident_all_year": True, "ca_other_state": "OR"}, "only for a part-year resident")]:
         _, _, abstained = _nr(2025, **{**part, **extra})
         assert words in abstained["ca_nr_s_line12"], extra
+
+
+def test_schedule_s_540nr_for_three_states():
+    # The two states above (972) and a third Schedule S, Massachusetts for the resident part (General Information C),
+    # with the same line 2 (2,020.81): line 5 5,000 / 40,000 = .1250, line 6 252.60; line 10 5,000 / 50,000 = .1000,
+    # line 11 300 x .1000 = 30. Total 1,002.
+    part = {**AZ, "ca_nr_nonresident_all_year": False, "ca_other_state": "NY", "ca_s_part_year_period": "resident",
+            "ca_s_more_than_one_state": True, "ca_other_state_2": "AZ", "ca_s2_part_year_period": "nonresident",
+            "ca_s2_line3": 10000, "ca_s2_line7": 1000, "ca_s2_line8": 10000, "ca_s2_line9": 100000,
+            "ca_s_more_than_two_states": True, "ca_s_states": 3, "ca_other_state_3": "MA",
+            "ca_s3_part_year_period": "resident", "ca_s3_line3": 5000, "ca_s3_line7": 300, "ca_s3_line8": 5000,
+            "ca_s3_line9": 50000}
+    _, v, _ = _nr(2025, **part)
+    assert v["ca_nr_s_line12"] == Decimal("1002")
+    for extra, words in [({"ca_other_state_3": "AZ"}, "same state"),
+                         ({"ca_s3_part_year_period": "nonresident"}, "General Information D"),
+                         ({"ca_other_state_3": "other"}, "General Information C")]:
+        _, _, abstained = _nr(2025, **{**part, **extra})
+        assert words in abstained["ca_nr_s_line12"], extra
+    wp, _, _ = _nr(2025, **{k: x for k, x in part.items() if k != "ca_s3_part_year_period"})
+    assert "ca_s3_part_year_period" in wp.calculation["missing_facts"]
 
 
 def test_schedule_s_for_a_resident_refuses_a_general_information_d_state():

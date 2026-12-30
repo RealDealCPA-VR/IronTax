@@ -2243,6 +2243,12 @@ Global acceptance rules (apply to every task):
   test (872 + 100 = 972). Refused by name: a second state for a nonresident all year (one state of residence), the
   same state twice and more than two states on Form 540NR. Still open: group nonresident returns, business
   apportionment and Schedule CA (540NR) sourcing.
+  Part 11 done 2026-12-30: Form 540NR Schedules S for up to six states for a part-year resident (ca.ind.form_540nr
+  2.13.0), as Form 540 does: ca_s_states (3 to 6) with ca_other_state_3 to _6, each with its own part-year period
+  (ca_s3_part_year_period to ca_s6_part_year_period) checked against General Information C or D, the same line 2
+  and line 4, and the line 12 amounts added. Hand-worked test (972 + 30 = 1,002). Refused by name: more than six
+  states and a state named twice. Still open: group nonresident returns, business apportionment and Schedule CA
+  (540NR) sourcing.
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -2521,6 +2527,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 540NR Schedule S for up to six states, 14.3 part 11):** a part-year resident's credits for
+  taxes paid to three to six other states.
+  Gate: 2,224 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
 - **2026-12-30 (K-1 code BC, 13.16 part 78):** section 6418 transferee credits from partnership and S corporation
   K-1s on the stated Form 3800 Part III line, passive ones on Form 8582-CR line 4a.
   Gate: 2,223 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,142 authorities, 659 snapshots.
