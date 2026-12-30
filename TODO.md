@@ -102,8 +102,8 @@ Global acceptance rules (apply to every task):
   Schedule SE (Instructions for Schedule SE, 2024-2026, stored), with the spouse's parts of Schedule C and box 14 code
   A and the spouse's own line 8a wages; the tax and the deduction add both schedules, and Form 8959 line 8 combines
   both lines 6. A deduction taken from one person's Schedule SE (Form 7206, the self-employed plan worksheet,
-  SIMPLE compensation) is refused by name with two. Still not modeled: farm income and the optional methods (Part
-  II), church employee income and Forms 4137/8919 wages (church employee income and CRP payments: 13.31 part 2).
+  SIMPLE compensation) is refused by name with two. Still not modeled: Forms 4137/8919 wages (farm income: 13.31
+  part 1; church employee income and CRP payments: part 2; the optional methods: part 3).
 - [x] 4.3 Deduction for one-half of SE tax; AGI
 - [x] 4.4 Standard deduction incl. aged/blind additions, dependent limitation, MFS-spouse-itemizes exception
 - [x] 4.5 Itemized deductions accepted as a documented total (Schedule A itself is not computed — see 12.3)
@@ -1841,6 +1841,19 @@ Global acceptance rules (apply to every task):
   Gap closed 2026-12-29: CRP payments on Schedule SE line 1b stayed in earned income; EIC Worksheet B line 1a is
   Schedule SE line 3 ("1a. Enter the amount from Schedule SE, Part I, line 3."), so they now come out of the earned
   income of the EIC, Schedule 8812, Form 2441, IRA compensation and the California EITC.
+  Corrected 2026-12-30: FTB 3514 Worksheet 3 takes farm income from federal Schedule 1 line 6 ("Farm income or
+  (loss). Enter the amount from federal Schedule 1 (Form 1040), line 6."), and the Standard Deduction Worksheet for
+  Dependents counts Schedule 1 line 6 too, so CRP payments stay in the California EITC and in the dependent standard
+  deduction (new output dependent_earned_income, also used for California's dependent figures).
+  Part 3 done 2026-12-30: Schedule SE Part II, the optional methods, 2024-2026 (fed.ind.se_tax 1.6.0). The farm
+  optional method skips lines 1a-1b and enters two-thirds of gross farm income, up to line 14, on line 15; the
+  nonfarm optional method skips line 2 and enters two-thirds of gross nonfarm income, up to line 16, on line 17;
+  lines 4b-4c follow. Each method's conditions (gross and net limits, 72.189%, 2 of 3 prior years, five uses, line 17
+  not less than the actual nonfarm net earnings) are checked and an ineligible election is refused by name. Earned
+  income follows: EIC Worksheet B and Form 2441 use Schedule SE lines 3 and 4b; the Schedule 8812 Earned Income
+  Worksheet line 2e is the smaller of the farm profit and line 15. Refused by name with an optional method: two
+  Schedules SE, partnership box 14 code A earnings, IRA compensation, Form 7206 and the self-employed plan worksheet.
+  Still open: Schedule J and Form 2210-F.
 
 ## Phase 14 — State and local
 
@@ -2259,6 +2272,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule SE optional methods, 13.31 part 3):** Part II, with earned income; CRP payments kept in
+  the California EITC and the dependent standard deduction.
+  Gate: 2,127 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.
 - **2026-12-29 (CRP payments out of earned income, gap under 13.31):** EIC Worksheet B line 1a is Schedule SE line 3.
   Gate: 2,120 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 200 rules, 1,073 authorities, 632 snapshots.
 - **2026-12-29 (Schedule SE lines 1b and 5a, 13.31 part 2):** CRP payments and church employee income.

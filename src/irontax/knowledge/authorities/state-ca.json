@@ -568,7 +568,8 @@
       "No qualifying children, is the amount on line 3 less than $4,525? 1 qualifying child, is the amount on line 3 less than $6,794? 2 or more qualifying children, is the amount on line 3 less than $9,537?",
       "Compare the amounts on line 5 and line 2, enter the smaller amount on line 6.",
       "To qualify for the FYTC, you must meet all of the following: You have been allowed the California EITC on this form. You are at least 18 years old and younger than 26 years old as of the last day of the taxable year.",
-      "Your qualifying child is younger than six years old as of the last day of the taxable year."
+      "Your qualifying child is younger than six years old as of the last day of the taxable year.",
+      "Farm income or (loss). Enter the amount from federal Schedule 1 (Form 1040), line 6."
     ],
     "notes": "The EITC Table (639 rows of $50, $1-$50 to $31,901-$31,950) is carried whole in the ca_eitc parameter; tests/test_ca_540.py checks every cell against this source.",
     "verification": "verified"
@@ -613,7 +614,8 @@
       "No qualifying children, is the amount on line 3 less than $4,661? 1 qualifying child, is the amount on line 3 less than $6,998? 2 or more qualifying children, is the amount on line 3 less than $9,823?",
       "Compare the amounts on line 5 and line 2, enter the smaller amount on line 6.",
       "To qualify for the FYTC, you must meet all of the following: You have been allowed the California EITC on this form. You are at least 18 years old and younger than 26 years old as of the last day of the taxable year.",
-      "Your qualifying child is younger than six years old as of the last day of the taxable year."
+      "Your qualifying child is younger than six years old as of the last day of the taxable year.",
+      "Farm income or (loss). Enter the amount from federal Schedule 1 (Form 1040), line 6."
     ],
     "notes": "The EITC Table (658 rows of $50, $1-$50 to $32,851-$32,900) is carried whole in the ca_eitc parameter; tests/test_ca_540.py checks every cell against this source.",
     "verification": "verified"

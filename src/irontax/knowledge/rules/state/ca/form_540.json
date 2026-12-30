@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.17.1",
+    "version": "2.17.2",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -7521,7 +7521,7 @@
       {
         "name": "ca_dependent_standard",
         "line": "California Standard Deduction Worksheet for Dependents line 5",
-        "expr": "min(max(earned_income + ca_dependent_addition, ca_dependent_minimum), ca_standard_deduction)",
+        "expr": "min(max(dependent_earned_income + ca_dependent_addition, ca_dependent_minimum), ca_standard_deduction)",
         "note": "Line 1 is line 2 of the federal Standard Deduction Worksheet for Dependents: earned income plus $450."
       },
       {
@@ -7547,7 +7547,7 @@
       {
         "name": "ca_3800_line1",
         "line": "Form FTB 3800 line 1",
-        "expr": "max(0, ca_line17 - earned_income)",
+        "expr": "max(0, ca_line17 - dependent_earned_income)",
         "note": "The line 1 worksheet: California AGI less earned income (with no earned income, the unearned income in California AGI)."
       },
       {
@@ -7746,7 +7746,7 @@
       {
         "name": "ca_p_line22",
         "line": "Schedule P (540) line 22",
-        "expr": "(min(max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])), earned_income + ca_amt['child_minimum']) if can_be_claimed_as_dependent and ca_p_amti > earned_income + ca_amt['child_minimum'] and ca_amt_certain_child else max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])))",
+        "expr": "(min(max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])), dependent_earned_income + ca_amt['child_minimum']) if can_be_claimed_as_dependent and ca_p_amti > dependent_earned_income + ca_amt['child_minimum'] and ca_amt_certain_child else max(0, ca_amt['exemption'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))] - round_cents(max(0, ca_p_amti - ca_amt['phaseout'][('joint' if ca_joint else ('mfs' if filing_status == 'mfs' else 'single'))]) * ca_amt['phaseout_rate'])))",
         "note": "Exemption Worksheet lines 1-10: 25% of AMTI over the phase-out amount comes off; certain children under 24 are limited to earned income plus the minimum. Asked only of a dependent whose AMTI is over that limit."
       },
       {
@@ -7882,7 +7882,7 @@
       {
         "name": "ca_3514_line19",
         "line": "Form FTB 3514 line 19",
-        "expr": "wages + dc_wages_added + schedule_c_net_profit + farm_profit - se_crp_payments + k1_se_earnings - se_tax_deduction + ca_eitc_earned_income_adjustment"
+        "expr": "wages + dc_wages_added + schedule_c_net_profit + farm_profit + k1_se_earnings - se_tax_deduction + ca_eitc_earned_income_adjustment"
       },
       {
         "name": "ca_3514_line4",

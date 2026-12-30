@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.standard_deduction",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Standard deduction incl. aged/blind additions and the dependent limitation",
@@ -162,7 +162,7 @@
       },
       {
         "name": "dependent_limit",
-        "expr": "max(dependent_minimum, earned_income + dependent_addition)",
+        "expr": "max(dependent_minimum, dependent_earned_income + dependent_addition)",
         "authority": [
           "rp-2023-34-3.15",
           "rp-2024-40-3.15",

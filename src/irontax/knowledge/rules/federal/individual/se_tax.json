@@ -1,6 +1,6 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
@@ -28,7 +28,7 @@
     "Schedule 2 (Form 1040), line 4",
     "Schedule 1 (Form 1040), line 15"
   ],
-  "notes": "Optional methods (Part II) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line. Both spouses self-employed on a joint return: a separate Schedule SE for each (spouse_schedule_c_net_profit and spouse_k1_se_earnings are the spouse's parts of the totals, spouse_ss_wages the spouse's line 8a); the self-employment tax and the deduction add the two schedules' lines 12 and 13. Schedule F line 34 is line 1a (farm_profit); with two Schedules SE, spouse_schedule_f_net_profit is the spouse's part. Line 1b (CRP payments while receiving social security benefits) and lines 5a-5b (church employee income) are figured; with two Schedules SE they are refused by name.",
+  "notes": "Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line. Both spouses self-employed on a joint return: a separate Schedule SE for each (spouse_schedule_c_net_profit and spouse_k1_se_earnings are the spouse's parts of the totals, spouse_ss_wages the spouse's line 8a); the self-employment tax and the deduction add the two schedules' lines 12 and 13. Schedule F line 34 is line 1a (farm_profit); with two Schedules SE, spouse_schedule_f_net_profit is the spouse's part. Line 1b (CRP payments while receiving social security benefits) and lines 5a-5b (church employee income) are figured; with two Schedules SE they are refused by name. Part II, the optional methods (2024-2026): the farm optional method skips lines 1a-1b and enters two-thirds of gross farm income, up to line 14, on line 15; the nonfarm optional method skips line 2 and enters two-thirds of gross nonfarm income, up to line 16, on line 17, and is refused when that is less than the actual nonfarm net earnings. Each method's conditions are checked and an ineligible election is refused by name. Lines 4b and 4c follow. The optional methods are refused with two Schedules SE and with partnership box 14 code A earnings.",
   "inputs": {
     "k1_se_earnings": {
       "type": "money",
@@ -75,6 +75,34 @@
       "default": 0,
       "assumption": "No church employee income (Form W-2 wages from a church that elected out of social security and Medicare taxes)",
       "description": "Schedule SE line 5a: church employee income from Form W-2 (also in wages)"
+    },
+    "se_farm_optional_method": {
+      "type": "bool",
+      "default": false,
+      "assumption": "The Schedule SE farm optional method is not elected",
+      "description": "Schedule SE Part II: you elect the farm optional method (line 15; lines 1a and 1b are then skipped)"
+    },
+    "se_nonfarm_optional_method": {
+      "type": "bool",
+      "default": false,
+      "assumption": "The Schedule SE nonfarm optional method is not elected",
+      "description": "Schedule SE Part II: you elect the nonfarm optional method (line 17; line 2 is then skipped)"
+    },
+    "se_gross_farm_income": {
+      "type": "money",
+      "description": "Gross farm income for the Schedule SE farm optional method: Schedule F line 9 (and K-1 (Form 1065) box 14 code B). Asked only when the farm optional method is elected"
+    },
+    "se_gross_nonfarm_income": {
+      "type": "money",
+      "description": "Gross nonfarm income for the Schedule SE nonfarm optional method: Schedule C line 7 (and K-1 (Form 1065) box 14 code C). Asked only when the nonfarm optional method is elected"
+    },
+    "se_regularly_self_employed": {
+      "type": "bool",
+      "description": "You had net earnings from self-employment of at least $400 in 2 of the 3 years before this one (Schedule SE nonfarm optional method). Asked only when the nonfarm optional method is elected"
+    },
+    "se_nonfarm_optional_prior_years": {
+      "type": "count",
+      "description": "The number of earlier years in which you used the Schedule SE nonfarm optional method (it may be used no more than five times). Asked only when the nonfarm optional method is elected"
     }
   },
   "params": {
@@ -88,6 +116,42 @@
         "2024": 168600,
         "2025": 176100,
         "2026": 184500
+      }
+    },
+    "se_optional_max": {
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ],
+      "by_year": {
+        "2024": 6920,
+        "2025": 7240,
+        "2026": 7560
+      }
+    },
+    "se_farm_optional_gross_limit": {
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ],
+      "by_year": {
+        "2024": 10380,
+        "2025": 10860,
+        "2026": 11340
+      }
+    },
+    "se_optional_net_limit": {
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ],
+      "by_year": {
+        "2024": 7493,
+        "2025": 7840,
+        "2026": 8186
       }
     }
   },
@@ -103,8 +167,38 @@
       ]
     },
     {
+      "name": "se_optional_elected",
+      "expr": "se_farm_optional_method or se_nonfarm_optional_method",
+      "line": "Schedule SE, Part II"
+    },
+    {
+      "name": "se_optional_ok",
+      "expr": "(unsupported('The Schedule SE optional methods with two Schedules SE (both spouses self-employed) are not figured') if se_two_schedules else (unsupported('The Schedule SE optional methods with partnership self-employment earnings (Schedule K-1 (Form 1065) box 14 code A) are not figured: they need the farm and nonfarm split and the gross income of box 14 codes B and C') if k1_se_earnings != 0 else True)) if se_optional_elected else True",
+      "line": "Schedule SE, Part II"
+    },
+    {
+      "name": "se_line15",
+      "expr": "((min(round_cents(max(0, se_gross_farm_income) * 2 / 3), se_optional_max) if se_gross_farm_income <= se_farm_optional_gross_limit or farm_profit - se_crp_payments < se_optional_net_limit else unsupported('The farm optional method may be used only if gross farm income was not more than the Schedule SE Part II limit or net farm profits were less than its limit')) if se_optional_ok else 0) if se_farm_optional_method else 0",
+      "line": "Schedule SE, line 15"
+    },
+    {
+      "name": "se_line16",
+      "expr": "se_optional_max - se_line15",
+      "line": "Schedule SE, line 16"
+    },
+    {
+      "name": "se_line17_figure",
+      "expr": "((min(round_cents(max(0, se_gross_nonfarm_income) * 2 / 3), se_line16) if schedule_c_net_profit < se_optional_net_limit and schedule_c_net_profit < se_gross_nonfarm_income * 0.72189 and se_regularly_self_employed and se_nonfarm_optional_prior_years < 5 else unsupported('The nonfarm optional method may be used only if net nonfarm profits were less than the Schedule SE Part II limit and less than 72.189% of gross nonfarm income, you had net earnings from self-employment of at least $400 in 2 of the prior 3 years, and you used the method fewer than five times before')) if se_optional_ok else 0) if se_nonfarm_optional_method else 0",
+      "line": "Schedule SE, line 17"
+    },
+    {
+      "name": "se_line17",
+      "expr": "se_line17_figure if not se_nonfarm_optional_method or se_line17_figure >= (round_cents(schedule_c_net_profit * 0.9235) if schedule_c_net_profit > 0 else 0) else unsupported('The nonfarm optional method can\\'t report less than your actual net earnings from nonfarm self-employment (Schedule SE line 17 would be less), so it can\\'t be used here')",
+      "line": "Schedule SE, line 17"
+    },
+    {
       "name": "line3",
-      "expr": "(farm_profit - se_crp_payments + schedule_c_net_profit + k1_se_earnings) if not se_two_schedules else (unsupported('Schedule SE line 1b (CRP payments) or line 5a (church employee income) with two Schedules SE is not figured') if se_crp_payments > 0 or church_employee_income > 0 else farm_profit - spouse_schedule_f_net_profit + schedule_c_net_profit - spouse_schedule_c_net_profit + k1_se_earnings - spouse_k1_se_earnings)",
+      "expr": "((0 if se_farm_optional_method else farm_profit - se_crp_payments) + (0 if se_nonfarm_optional_method else schedule_c_net_profit + k1_se_earnings)) if not se_two_schedules else (unsupported('Schedule SE line 1b (CRP payments) or line 5a (church employee income) with two Schedules SE is not figured') if se_crp_payments > 0 or church_employee_income > 0 else farm_profit - spouse_schedule_f_net_profit + schedule_c_net_profit - spouse_schedule_c_net_profit + k1_se_earnings - spouse_k1_se_earnings)",
       "line": "Schedule SE, lines 1a-3 (line 1b, CRP payments, subtracted) (Schedule F line 34, Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A; with two Schedules SE, the taxpayer's)",
       "authority": [
         "f1040sse-2024-k1",
@@ -121,8 +215,18 @@
       "line": "Schedule SE, line 4a"
     },
     {
+      "name": "line4b",
+      "expr": "se_line15 + se_line17",
+      "line": "Schedule SE, line 4b"
+    },
+    {
+      "name": "line4c",
+      "expr": "line4a + line4b",
+      "line": "Schedule SE, line 4c"
+    },
+    {
       "name": "line6",
-      "expr": "(line4a if line4a >= 400 else 0) + (round_cents(church_employee_income * 0.9235) if round_cents(church_employee_income * 0.9235) >= 100 else 0)",
+      "expr": "(line4c if line4c >= 400 else 0) + (round_cents(church_employee_income * 0.9235) if round_cents(church_employee_income * 0.9235) >= 100 else 0)",
       "line": "Schedule SE lines 4c-6 (line 4c, 0 when under $400; line 5b, church employee income times 92.35%, 0 when under $100)",
       "note": "Below $400 no self-employment tax is owed",
       "authority": [
@@ -275,7 +379,7 @@
     },
     {
       "name": "schedule_se_line4",
-      "expr": "unsupported('With two Schedules SE (both spouses self-employed), the plan compensation of each spouse from that spouse\\'s own Schedule SE is not figured') if se_two_schedules else line4a",
+      "expr": "(unsupported('With a Schedule SE optional method, the self-employed retirement plan compensation is not figured') if se_optional_elected else (unsupported('With two Schedules SE (both spouses self-employed), the plan compensation of each spouse from that spouse\\'s own Schedule SE is not figured') if se_two_schedules else line4a))",
       "line": "Schedule SE line 4a",
       "authority": [
         "f1040sse-2024",
@@ -285,13 +389,18 @@
     },
     {
       "name": "se_tax_deduction_one_schedule",
-      "expr": "unsupported('With two Schedules SE (both spouses self-employed), a deduction figured from one person\\'s Schedule SE line 13 (Form 7206, the self-employed retirement plan worksheet) is not figured') if se_two_schedules else se_tax_deduction",
+      "expr": "unsupported('With a Schedule SE optional method, Form 7206 (which then uses Schedule SE line 4b) and the self-employed retirement plan worksheet are not figured') if se_optional_elected else (unsupported('With two Schedules SE (both spouses self-employed), a deduction figured from one person\\'s Schedule SE line 13 (Form 7206, the self-employed retirement plan worksheet) is not figured') if se_two_schedules else se_tax_deduction)",
       "line": "Schedule SE line 13 of the one Schedule SE",
       "authority": [
         "f1040sse-2024",
         "f1040sse-2025",
         "f1040sse-2026"
       ]
+    },
+    {
+      "name": "se_line3_plus_line4b",
+      "expr": "line3 + (sp_line3 if se_two_schedules else 0) + line4b",
+      "line": "Schedule SE, lines 3 and 4b (all Schedules SE)"
     }
   ],
   "outputs": [
@@ -300,6 +409,9 @@
     "net_earnings_from_se",
     "schedule_se_line4",
     "se_tax_deduction_one_schedule",
-    "se_two_schedules"
+    "se_two_schedules",
+    "se_line3_plus_line4b",
+    "se_line15",
+    "se_optional_elected"
   ]
 }
