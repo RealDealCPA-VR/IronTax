@@ -2729,7 +2729,13 @@
       "On Schedule 1 (Form 1040), line 17, you may be allowed to deduct such amounts, even if you don’t itemize deductions. If you do itemize deductions, enter on Schedule A (Form 1040), line 1, any amounts not deducted on Schedule 1 (Form 1040), line 17.",
       "Use this amount to deduct your educational assistance benefits on a separate line of Schedule E (Form 1040), line 28, up to the $5,250 limitation.",
       "If your benefits exceed $5,250, you may be able to use the excess amount on Form 8863 to figure the education credits.",
-      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Part II, line 13a."
+      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Part II, line 13a.",
+      "Code P. Unused investment credit from the qualifying advanced coal project credit or qualifying gasification project credit allocated from cooperatives. Report this amount on Form 3468, Part II, line 6.",
+      "Code Q. Unused investment credit from the qualifying advanced energy project credit allocated from cooperatives. Report this amount on Form 3468, Part III, line 2.",
+      "Code R. Unused investment credit from the advanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
+      "Code S. Unused investment credit from the clean electricity investment credit allocated from cooperatives. Report this amount on Form 3468, Part V, Section C, line 10.",
+      "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.",
+      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
     ],
     "verification": "verified"
   },
@@ -3001,7 +3007,13 @@
       "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible.",
       "Code G. Section 951(a)(1)(B) inclusions. The corporation will provide your share of its section 951(a)(1) (B) inclusions. Report this amount on your Form 1040, Form 1040-SR, or relevant income tax return.",
       "Code L. Deductions—portfolio income (other). Generally, you should report these amounts on Schedule A (Form 1040), line 16.",
-      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Additional Credits and Payments, line 13a."
+      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Additional Credits and Payments, line 13a.",
+      "Code P. Unused investment credit from the qualifying advanced coal project credit or qualifying gasification project credit allocated from cooperatives. Report this amount on Form 3468, Part II, line 6.",
+      "Code Q. Unused investment credit from the qualifying advanced energy project credit allocated from cooperatives. Report this amount on Form 3468, Part III, line 2.",
+      "Code R. Unused investment credit from the advanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
+      "Code S. Unused investment credit from clean electricity credit allocated from cooperatives. Report this amount on Form 3468, Part V, line 10.",
+      "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, line 31.",
+      "Code U. Unused investment credit from the rehabilitation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
     ],
     "verification": "verified"
   },
@@ -7454,6 +7466,27 @@
       "You file your return and pay the tax due by March 2, 2026.",
       "If you didn’t file a return for 2024 or if your 2024 tax year was less than 12 months, don’t complete line 10. Instead, enter the amount from line 7 on line 11.",
       "Complete Form 2210-F through line 15 without regard to the waiver. Enter the amount you want waived in parentheses on the dotted line to the left of line 16. Subtract this amount from the total penalty you figured without regard to the waiver, and enter the result on line 16."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f3468-2025",
+    "citation": "Form 3468 (2025), Parts II-VII",
+    "title": "Investment credit: each Part's total, including the unused investment credit from cooperatives, to Form 3800 Part III (2025)",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f3468-2025",
+    "locator": "Part II line 7, Parts III-IV line 3, Part V line 11, Part VI line 32, Part VII line 3",
+    "url": "https://www.irs.gov/pub/irs-prior/f3468--2025.pdf",
+    "excerpts": [
+      "Report this amount on Form 3800, Part III, line 1a",
+      "Report this amount on Form 3800, Part III, line 1d",
+      "Report this amount on Form 3800, Part III, line 1o",
+      "Report this amount on Form 3800, Part III, line 1v",
+      "Report this amount on Form 3800, Part III, line 4a",
+      "Report this amount on Form 3800, Part III, line 4k",
+      "Enter the applicable unused investment credit from cooperatives."
     ],
     "verification": "verified"
   }

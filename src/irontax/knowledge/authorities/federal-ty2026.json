@@ -2697,7 +2697,13 @@
       "On Schedule 1 (Form 1040), line 17, you may be allowed to deduct such amounts, even if you don’t itemize deductions. If you do itemize deductions, enter on Schedule A (Form 1040), line 1, any amounts not deducted on Schedule 1 (Form 1040), line 17.",
       "Use this amount to deduct your educational assistance benefits on a separate line of Schedule E (Form 1040), line 28, up to the $5,250 limitation.",
       "If your benefits exceed $5,250, you may be able to use the excess amount on Form 8863 to figure the education credits.",
-      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Part II, line 13a."
+      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Part II, line 13a.",
+      "Code P. Unused investment credit from the qualify­ ing advanced coal project credit or qualifying gas­ ification project credit allocated from cooperatives. Report this amount on Form 3468, Part II, line 6.",
+      "Code Q. Unused investment credit from the qualify­ ing advanced energy project credit allocated from cooperatives. Report this amount on Form 3468, Part III, line 2.",
+      "Code R. Unused investment credit from the ad­ vanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
+      "Code S. Unused investment credit from the clean electricity investment credit allocated from coop­ eratives. Report this amount on Form 3468, Part V, Section C, line 10.",
+      "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, Section N, line 31.",
+      "Code U. Unused investment credit from the rehabili­ tation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -2972,7 +2978,13 @@
       "If the proceeds were used in an investment activity, report the interest on Form 4952. If the proceeds are used for personal purposes, the interest is generally not deductible.",
       "Code G. Section 951(a)(1)(B) inclusions. The corporation will provide your share of its section 951(a)(1) (B) inclusions. Report this amount on your Form 1040, Form 1040-SR, or relevant income tax return.",
       "Code L. Deductions—portfolio income (other). Generally, you should report these amounts on Schedule A (Form 1040), line 17.",
-      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Additional Credits and Payments, line 13a."
+      "Code H. Undistributed capital gains credit. Code H represents taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040), Additional Credits and Payments, line 13a.",
+      "Code P. Unused investment credit from the qualify­ ing advanced coal project credit or qualifying gas­ ification project credit allocated from cooperatives. Report this amount on Form 3468, Part II, line 6.",
+      "Code Q. Unused investment credit from the qualify­ ing advanced energy project credit allocated from cooperatives. Report this amount on Form 3468, Part III, line 2.",
+      "Code R. Unused investment credit from the ad­ vanced manufacturing investment credit allocated from cooperatives. Report this amount on Form 3468, Part IV, line 2.",
+      "Code S. Unused investment credit from clean elec­ tricity credit allocated from cooperatives. Report this amount on Form 3468, Part V, line 10.",
+      "Code T. Unused investment credit from the energy credit allocated from cooperatives. Report this amount on Form 3468, Part VI, line 31.",
+      "Code U. Unused investment credit from the rehabili­ tation credit allocated from cooperatives. Report this amount on Form 3468, Part VII, line 2."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -7163,6 +7175,27 @@
       "2025 Tax Rate Schedules—Line 16 tax on the amount on line 15. However, if you filed Form 2555 for 2025, you must first complete the 2025 Foreign Earned Income Tax Worksheet and then use the 2025 Schedule D Tax Worksheet to figure the tax on the amount on line 3 of the Foreign Earned Income Tax Worksheet. When completing the Schedule D Tax Worksheet, you must allocate 1/3 of the amount on Schedule J, line 2b, (and 1/3 of the amount on line 2c, if any) to 2025. If for 2025 you had a capital loss that resulted in a capital loss carryover to 2026, don’t reduce the elected farm income allocated to 2025 by any part of the carryover. Schedule X—Use if your 2025 filing status was Single. Schedule Y-2—Use if your 2025 filing status was Married filing separately. If Schedule J, line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— If Schedule J , line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— $0 11,925 ........... 10% $0 $0 $11,925 ........... 10% $0 11,925 48,475 $1,192.50 + 12% 11,925 11,925 48,475 $1,192.50 + 12% 11,925 48,475 103,350 5,578.50 + 22% 48,475 48,475 103,350 5,578.50 + 22% 48,475 103,350 197,300 17,651.00 + 24% 103,350 103,350 197,300 17,651.00 + 24% 103,350 197,300 250,525 40,199.00 + 32% 197,300 197,300 250,525 40,199.00 + 32% 197,300 250,525 626,350 57,231.00 + 35% 250,525 250,525 375,800 57,231.00 + 35% 250,525 626,350 ............. 188,769.75 + 37% 626,350 375,800 .......... 101,077.25 + 37% 375,800 Schedule Y-1—Use if your 2025 filing status was Married Schedule Z—Use if your 2025 filing status was Head of household. filing jointly or Qualifying surviving spouse. If Schedule J, line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— If Schedule J , line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— $0 $23,850 ........... 10% $0 $0 $17,000 ........... 10% $0 23,850 96,950 $2,385.00 + 12% 23,850 17,000 64,850 $1,700.00 + 12% 17,000 96,950 206,700 11,157.00 + 22% 96,950 64,850 103,350 7,442.00 + 22% 64,850 206,700 394,600 35,302.00 + 24% 206,700 103,350 197,300 15,912.00 + 24% 103,350 394,600 501,050 80,398.00 + 32% 394,600 197,300 250,500 38,460.00 + 32% 197,300 501,050 751,600 114,462.00 + 35% 501,050 250,500 626,350 55,484.00 + 35% 250,500 751,600 ............ 202,154.50 + 37% 751,600 626,350 ........... 187,031.50 + 37% 626,350 12",
       "Line 4 Figure the tax on the amount on line 3 using:",
       "or Qualified Dividends and Capital Gain Tax Worksheet from the 2026 Instructions for Form 1040"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f3468-2026",
+    "citation": "Form 3468 (2026), Parts II-VII",
+    "title": "Investment credit: each Part's total, including the unused investment credit from cooperatives, to Form 3800 Part III (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f3468-2026",
+    "locator": "Part II line 7, Parts III-IV line 3, Part V line 11, Part VI line 32, Part VII line 3",
+    "url": "https://www.irs.gov/pub/irs-pdf/f3468.pdf",
+    "excerpts": [
+      "Report this amount on Form 3800, Part III, line 1a",
+      "Report this amount on Form 3800, Part III, line 1d",
+      "Report this amount on Form 3800, Part III, line 1o",
+      "Report this amount on Form 3800, Part III, line 1v",
+      "Report this amount on Form 3800, Part III, line 4a",
+      "Report this amount on Form 3800, Part III, line 4k",
+      "Enter the applicable unused investment credit from cooperatives."
     ],
     "verification": "verified"
   }

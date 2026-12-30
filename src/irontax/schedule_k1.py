@@ -266,7 +266,12 @@ QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb")
 # in Form 3800, Part III"; the same letters and lines as S corporation box 13): line 4 holds the specified credits
 # (Part III line 5), lines 1a-1zz the others (line 2). Code I is line 4c (2026: 4z); code M is line 4i when you and the
 # partnership are eligible small businesses, else 1c; code L is Form 8844 line 3 (Form 3800 Part III line 3). V 1b, W 1gg, X 1q, Y 1g, Z 1h, AA 1t, AB 1f, AD 1i, AE 1j, AF 1dd, AG 1ee, AH 1k, AI 1m, AJ 4g, AK 1bb, AL 1n, AM 1p, AO 1s, AV 1w, AW 1x, AY 1y, AZ 1aa, BA 4h, BB 4j.
-CREDITS = {"box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive", "box15c": "gbc_specified_current",
+# Codes P-U, unused investment credits allocated from cooperatives, go on the Form 3468 line that each Part adds into
+# its total for Form 3800 Part III: P (Part II line 6) 1a, Q (Part III line 2) 1d, R (Part IV line 2) 1o, S (Part V
+# line 10) 1v, T (Part VI line 31) 4a and U (Part VII line 2) 4k, a specified credit.
+CREDITS = {"box15p": "gbc_current_nonpassive", "box15q": "gbc_current_nonpassive", "box15r": "gbc_current_nonpassive",
+           "box15s": "gbc_current_nonpassive", "box15t": "gbc_specified_current", "box15u": "gbc_specified_current",
+           "box15a": "gbc_current_nonpassive", "box15b": "gbc_current_nonpassive", "box15c": "gbc_specified_current",
            "box15d": "gbc_specified_current", "box15i": "gbc_specified_current", "box15j": "gbc_specified_current",
            "box15k": "gbc_current_nonpassive", "box15n": "gbc_specified_current", "box15l": "ez_passthrough",
            "box15aj": "gbc_specified_current", "box15ba": "gbc_specified_current", "box15bb": "gbc_specified_current",
