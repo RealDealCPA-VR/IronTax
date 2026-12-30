@@ -7390,7 +7390,18 @@
       "Enter the amount from your 2026 Schedule J, line 15",
       "Figure the tax on the amount on line 3. Use the 2025 Tax Rate Schedules",
       "Figure the tax on the amount on line 2c. Use the 2025 Tax Rate Schedules",
-      "Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on your 2026 Schedule J, line 16"
+      "Subtract line 5 from line 4. Enter the result. If zero or less, enter -0-. Also include this amount on your 2026 Schedule J, line 16",
+      "subtract the amount from your 2026 Schedule J, line 7, from line 6 of your 2023 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 3 of your 2023 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 2 of your 2023 Qualified Dividends and Capital Gain Tax Worksheet",
+      "subtract the amount from your 2026 Schedule J, line 11, from line 6 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 3 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 2 of your 2024 Qualified Dividends and Capital Gain Tax Worksheet",
+      "subtract the amount from your 2026 Schedule J, line 15, from line 6 of your 2025 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 3 of your 2025 Qualified Dividends and Capital Gain Tax Worksheet",
+      "Reduce (but not below zero) the amount you would otherwise enter on line 2 of your 2025 Qualified Dividends and Capital Gain Tax Worksheet",
+      "If the result is more than zero, that amount is your capital gain excess.",
+      "by any of your capital gain excess not used in (1) above."
     ],
     "verification": "verified"
   }

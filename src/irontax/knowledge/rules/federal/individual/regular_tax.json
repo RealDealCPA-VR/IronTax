@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -2207,8 +2207,168 @@
         ]
       },
       {
+        "name": "sjfe_cg_excess",
+        "expr": "max(0, qd_line4 - sj_line3_for_line4)",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: capital gain excess: QD/CG worksheet line 4 less Schedule J line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe_ncg",
+        "expr": "max(0, qd_line3 - sjfe_cg_excess)",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 3 reduced by the capital gain excess",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe_qd",
+        "expr": "max(0, qualified_dividends_line3a - max(0, sjfe_cg_excess - qd_line3))",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 2 reduced by the excess not used on line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l4",
+        "expr": "sjfe_qd + sjfe_ncg",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 4 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l5",
+        "expr": "max(0, sjfe_line3 - sjfe4_l4)",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 5 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l7",
+        "expr": "min(sjfe_line3, qd_zero_rate_max[table_status])",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 7 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l9",
+        "expr": "sjfe4_l7 - min(sjfe4_l5, sjfe4_l7)",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 9 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l10",
+        "expr": "min(sjfe_line3, sjfe4_l4)",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 10 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l17",
+        "expr": "min(sjfe4_l10 - sjfe4_l9, max(0, min(sjfe_line3, qd_fifteen_rate_max[table_status]) - (sjfe4_l5 + sjfe4_l9)))",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 17 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
+        "name": "sjfe4_l25",
+        "expr": "min(round_cents(sjfe4_l17 * 0.15) + round_cents((sjfe4_l10 - (sjfe4_l9 + sjfe4_l17)) * 0.20) + (0 if sjfe4_l5 <= 0 else (tax_table(sjfe4_l5, rate_schedule[table_status]) if sjfe4_l5 < 100000 else round_cents(bracket_tax(sjfe4_l5, rate_schedule[table_status])))), (0 if sjfe_line3 <= 0 else (tax_table(sjfe_line3, rate_schedule[table_status]) if sjfe_line3 < 100000 else round_cents(bracket_tax(sjfe_line3, rate_schedule[table_status])))))",
+        "line": "Schedule J line 4, Foreign Earned Income Tax Worksheet line 4: QD/CG worksheet line 25 on Foreign Earned Income Tax Worksheet line 3",
+        "authority": [
+          "i1040gi-2024-feitw",
+          "i1040gi-2025-feitw",
+          "i1040gi-2026-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "i1040sj-2024-base-feitw",
+          "i1040sj-2025-base-feitw",
+          "i1040sj-2026-base-feitw"
+        ]
+      },
+      {
         "name": "sjfe_line6",
-        "expr": "0 if sj_line3_for_line4 <= 0 else max(0, (0 if sjfe_line3 <= 0 else (tax_table(sjfe_line3, rate_schedule[table_status]) if sjfe_line3 < 100000 else round_cents(bracket_tax(sjfe_line3, rate_schedule[table_status])))) - fe_line5)",
+        "expr": "0 if sj_line3_for_line4 <= 0 else max(0, (sjfe4_l25 if uses_preferential_rates else (0 if sjfe_line3 <= 0 else (tax_table(sjfe_line3, rate_schedule[table_status]) if sjfe_line3 < 100000 else round_cents(bracket_tax(sjfe_line3, rate_schedule[table_status]))))) - fe_line5)",
         "line": "Schedule J line 4: Foreign Earned Income Tax Worksheet lines 4-6",
         "authority": [
           "i1040gi-2024-feitw",
@@ -2216,7 +2376,10 @@
           "i1040gi-2026-feitw",
           "i1040sj-2024-base-feitw",
           "i1040sj-2025-base-feitw",
-          "i1040sj-2026-base-feitw"
+          "i1040sj-2026-base-feitw",
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg"
         ]
       },
       {

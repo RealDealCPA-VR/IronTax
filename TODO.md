@@ -2045,6 +2045,14 @@ Global acceptance rules (apply to every task):
   12 4,800 and line 23 9,001.50. Refused by name: either worksheet with qualified dividends or capital gain in the
   same year (its line 4 through the Qualified Dividends and Capital Gain Tax Worksheet and the capital gain excess).
   Still refused: line 2b, Form 8615 with Schedule J, and base years that needed the Schedule D Tax Worksheet.
+  Part 12 done 2026-12-30: the Foreign Earned Income Tax Worksheet with qualified dividends or capital gain under
+  Schedule J (fed.ind.regular_tax 1.18.0, fed.ind.schedule_j 1.5.0). Its line 4 is a Qualified Dividends and Capital
+  Gain Tax Worksheet on worksheet line 3 after the footnote's capital gain excess, measured against the worksheet's
+  line 1 ("subtract the amount from your 2025 Schedule J, line 7, from line 6 of your 2022 Qualified Dividends and
+  Capital Gain Tax Worksheet"), reduces its line 3 and then line 2: for this year Schedule J line 3 (sjfe_cg_excess,
+  sjfe4_l4-l25), for a base year Schedule J line 7, 11 or 15 (sjbN_cg_excess, sjbN_l1). Hand-worked tests: excess 750,
+  line 4 1,387.50, line 23 5,549; base-year excess 10,000, line 12 3,000, line 23 7,201.50. Still refused: line 2b,
+  Form 8615 with Schedule J, and base years that needed the Schedule D Tax Worksheet.
 
 ## Phase 14 — State and local
 
@@ -2477,6 +2485,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J, Foreign Earned Income with dividends, 13.32 part 12):** the capital gain excess.
+  Gate: 2,206 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.
 - **2026-12-30 (Schedule J with the Foreign Earned Income Tax Worksheet, 13.32 part 11):** this year and base years.
   Gate: 2,206 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.
 - **2026-12-30 (Form 1062 with Schedule J, 13.32 part 10):** line 9 refigures Schedule J on line 8.

@@ -64,7 +64,6 @@ def test_schedule_j_married_uses_base_year_rates(kb):
     (dict(sj_elected_farm_income=80000), "can't be more than line 1"),
     (dict(sj_elected_farm_income=30000, sj_elected_net_capital_gain=5000), "net capital gain"),
     (dict(sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True), "Schedule D Tax Worksheet"),
-    (dict(sj_elected_farm_income=30000, sj_base_years_form_2555=True, sj_base_years_preferential=True), "Form 2555"),
 ])
 def test_schedule_j_refusals(kb, extra, words):
     wp, _ = run(kb, wages=90000, **BASE, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
@@ -175,6 +174,34 @@ def test_schedule_j_base_year_with_form_2555(kb):
     assert v["sj_line23"] == Decimal("9001.5")
 
 
-def test_schedule_j_foreign_earned_income_with_dividends_is_refused(kb):
-    wp, _ = run(kb, **FE, ordinary_dividends=5000, qualified_dividends=5000)
-    assert any("Foreign Earned Income Tax Worksheet and qualified dividends" in str(u) for u in wp.unsupported)
+def test_schedule_j_foreign_earned_income_with_dividends_and_a_capital_gain_excess(kb):
+    # As the Foreign Earned Income test with 10,000 of qualified dividends and 35,000 of elected farm income: AGI 60,000,
+    # taxable income 44,250, line 3 9,250. The worksheet footnote's capital gain excess, measured against line 1 (here
+    # Schedule J line 3, as the base-year worksheets subtract "your 2025 Schedule J, line 7"): 10,000 - 9,250 = 750, so
+    # the QD/CG worksheet's line 2 is 9,250 (line 3 is 0). Worksheet line 3 = 9,250 + 130,000 = 139,250; QD/CG line 5
+    # 130,000, line 9 0, line 17 9,250 (1,387.50), line 22 24,047; line 25 = min(25,434.50, 26,267) = 25,434.50; line 6 =
+    # 25,434.50 - 24,047 = 1,387.50 = line 4.
+    # Line 6 11,666.67: line 8 (2022, 31,666.67) 3,594.50; line 12 (2023, 26,666.67) 2,980.00; line 16 (2024, 21,666.67)
+    # 2,368.00. Line 17 = 1,387.50 + 8,942.50 = 10,330; line 23 = 10,330 - 4,781 = 5,549.
+    # Without Schedule J (no excess: 10,000 < 44,250): line 3 174,250, QD/CG line 17 10,000 (1,500) + 32,267 = 33,767;
+    # line 6 = 33,767 - 24,047 = 9,720.
+    wp, v = run(kb, **{**FE, "sj_elected_farm_income": 35000}, ordinary_dividends=10000, qualified_dividends=10000)
+    assert v["taxable_income"] == Decimal("44250") and v["sjfe_cg_excess"] == Decimal("750")
+    assert (v["sj_line4"], v["sj_line17"], v["sj_line23"]) == (Decimal("1387.5"), Decimal("10330"), Decimal("5549"))
+    assert v["regular_tax"] == Decimal("9720")
+
+
+def test_schedule_j_base_year_with_form_2555_and_qualified_dividends(kb):
+    # The Form 2555 base-year case with 30,000 of 2023 qualified dividends (the other base years 0): line 11 20,000; the
+    # 2023 worksheet's line 6 (30,000) less Schedule J line 11 is a 10,000 capital gain excess, so its line 2 is 20,000.
+    # Foreign Earned Income Tax Worksheet line 3 120,000 on the 2023 QD/CG worksheet: line 7 100,000, line 9 44,625,
+    # line 11 0, line 12 20,000, line 19 = min(20,000, 120,000 - 100,000) = 20,000 (3,000), line 24 (2023 Schedule X on
+    # 100,000) 17,400; line 27 = min(20,400, 22,200) = 20,400. Line 6 = 20,400 - 17,400 = 3,000 = line 12.
+    # Line 17 = 4,620 + 2,794.50 + 3,000 + 1,568 = 11,982.50; line 23 7,201.50.
+    wp, v = run(kb, **FE, sj_base_years_form_2555=True, sj_base1_form_2555_excluded=0,
+                sj_base2_form_2555_excluded=100000, sj_base3_form_2555_excluded=0, sj_base_years_preferential=True,
+                sj_base1_qualified_dividends=0, sj_base1_capital_gain=0, sj_base2_qualified_dividends=30000,
+                sj_base2_capital_gain=0, sj_base3_qualified_dividends=0, sj_base3_capital_gain=0)
+    assert (v["sjb2_cg_excess"], v["sjb2_l19"]) == (Decimal("10000"), Decimal("20000"))
+    assert (v["sj_line8"], v["sj_line12"], v["sj_line16"]) == (Decimal("2794.5"), Decimal("3000"), Decimal("1568"))
+    assert v["sj_line23"] == Decimal("7201.5")
