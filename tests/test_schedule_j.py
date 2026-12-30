@@ -63,7 +63,8 @@ def test_schedule_j_married_uses_base_year_rates(kb):
 @pytest.mark.parametrize("extra, words", [
     (dict(sj_elected_farm_income=80000), "can't be more than line 1"),
     (dict(sj_elected_farm_income=30000, sj_elected_net_capital_gain=5000), "net capital gain"),
-    (dict(sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True), "Schedule D Tax Worksheet"),
+    (dict(sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True, sj_base_years_form_2555=True),
+     "both Form 2555 and the Schedule D Tax Worksheet"),
 ])
 def test_schedule_j_refusals(kb, extra, words):
     wp, _ = run(kb, wages=90000, **BASE, sj_base1_taxable_income=20000, sj_base2_taxable_income=15000,
@@ -205,3 +206,45 @@ def test_schedule_j_base_year_with_form_2555_and_qualified_dividends(kb):
     assert (v["sjb2_cg_excess"], v["sjb2_l19"]) == (Decimal("10000"), Decimal("20000"))
     assert (v["sj_line8"], v["sj_line12"], v["sj_line16"]) == (Decimal("2794.5"), Decimal("3000"), Decimal("1568"))
     assert v["sj_line23"] == Decimal("7201.5")
+
+
+SDTW = dict(wages=90000, **BASE, sj_elected_farm_income=30000, sj_base_years_schedule_d_worksheet=True,
+            sj_base1_taxable_income=20000, sj_base2_taxable_income=15000, sj_base3_taxable_income=290000,
+            sj_base1_tax=2195, sj_base2_tax=1583, sj_base3_tax=60000,
+            sj_base1_qualified_dividends=0, sj_base1_capital_gain=0, sj_base1_schedule_d_line18=0,
+            sj_base1_schedule_d_line19=0, sj_base2_qualified_dividends=5000, sj_base2_capital_gain=0,
+            sj_base2_schedule_d_line18=0, sj_base2_schedule_d_line19=0, sj_base3_qualified_dividends=0,
+            sj_base3_capital_gain=60000, sj_base3_schedule_d_line18=5000, sj_base3_schedule_d_line19=20000)
+
+
+def test_schedule_j_base_years_with_the_schedule_d_tax_worksheet(kb):
+    # As test_schedule_j_single (line 4 5,075, line 6 10,000), each base year on its own Schedule D Tax Worksheet (the
+    # stored 2022-2024 Instructions for Schedule D), with the base year's Tax Rate Schedules on lines 44 and 46.
+    # Line 8 (2022, line 1 30,000, no gains): line 10 0, line 14 30,000, line 16 = min(30,000, 41,675) = 30,000 = line 1,
+    # so lines 23-43 are skipped; line 21 = max(30,000, min(30,000, 170,050)) = 30,000; line 44 (2022 Schedule X)
+    # 3,394.50 = line 46; line 47 3,394.50 (as without the worksheet).
+    # Line 12 (2023, line 1 25,000, qualified dividends 5,000): line 6 5,000, line 10 5,000, line 13 5,000, line 14
+    # 20,000, line 16 25,000 (= line 1), line 17 20,000, line 22 5,000 at 0%; line 21 = max(20,000, 20,000) = 20,000;
+    # line 44 (2023 Schedule X) 1,100 + 12% x 9,000 = 2,180; line 46 2,780; line 47 2,180.
+    # Line 16 (2024, line 1 300,000; Schedule D smaller of lines 15/16 60,000, line 18 5,000, line 19 20,000): line 9
+    # 60,000, line 10 60,000, line 11 25,000, line 12 25,000, line 13 35,000, line 14 265,000, line 16 47,025, line 17
+    # 47,025, line 18 240,000, line 19 191,950, line 20 191,950, line 21 240,000, line 22 0; line 23 35,000, line 25
+    # 35,000, line 27 300,000, line 28 240,000, line 29 60,000, line 30 35,000 (5,250.00), line 32 35,000, line 33 0;
+    # line 35 = min(60,000, 20,000) = 20,000, line 36 300,000, line 38 0, line 39 20,000 (5,000.00); line 41 295,000,
+    # line 42 5,000 (1,400.00); line 44 (2024 Schedule X on 240,000) 39,110.50 + 32% x 48,050 = 54,486.50; line 45
+    # 66,136.50; line 46 (300,000) 55,678.50 + 35% x 56,275 = 75,374.75; line 47 66,136.50.
+    # Line 17 = 5,075 + 3,394.50 + 2,180 + 66,136.50 = 76,786; line 22 2,195 + 1,583 + 60,000 = 63,778; line 23 13,008.
+    wp, v = run(kb, **SDTW)
+    assert [v[k] for k in ("sj_line4", "sj_line8", "sj_line12", "sj_line16", "sj_line17")] == \
+        [Decimal("5075"), Decimal("3394.5"), Decimal("2180"), Decimal("66136.5"), Decimal("76786")]
+    assert [v[k] for k in ("sdb3_l21", "sdb3_l30", "sdb3_l39", "sdb3_l42", "sdb3_l44", "sdb3_l46")] == \
+        [Decimal("240000"), Decimal("35000"), Decimal("20000"), Decimal("5000"), Decimal("54486.5"), Decimal("75374.75")]
+    assert v["sj_line23"] == Decimal("13008")
+    assert not any("Schedule J" in str(u) for u in wp.unsupported)
+
+
+def test_schedule_j_base_year_schedule_d_amounts_are_asked(kb):
+    facts = {k: x for k, x in SDTW.items() if not k.endswith(("_line18", "_line19"))}
+    wp, _ = run(kb, **facts)
+    asked = set(wp.calculation["missing_facts"])
+    assert {"sj_base1_schedule_d_line18", "sj_base2_schedule_d_line19", "sj_base3_schedule_d_line18"} <= asked

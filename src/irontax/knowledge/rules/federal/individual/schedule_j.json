@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_j",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule J (Form 1040): income averaging for individuals with income from farming or fishing",
@@ -16,12 +16,15 @@
       "f1040sj-2026",
       "i1040sj-2024",
       "i1040sj-2025",
-      "i1040sj-2026"
+      "i1040sj-2026",
+      "i1040sj-2024-base-sdtw",
+      "i1040sj-2025-base-sdtw",
+      "i1040sj-2026-base-sdtw"
     ],
     "forms": [
       "Schedule J (Form 1040)"
     ],
-    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by Form 8615, base years that used the Schedule D Tax Worksheet, (Form 1062 line 9 refigures Schedule J on its line 8, fed.ind.form_1062). The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*), and the Schedule D Tax Worksheet when the return does (steps sjsd_l14-l47); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them. A base year with qualified dividends or capital gain (sj_base_years_preferential) figures line 8, 12 or 16 with the instructions' base-year Qualified Dividends and Capital Gain Tax Worksheet (lines 1-27, that year's 0% and 15% limits and Tax Rate Schedules; steps sjb1_-sjb3_), from the stated base-year qualified dividends, capital gain and Form 4952 line 4g. Line 4 with this year's Foreign Earned Income Tax Worksheet puts Schedule J line 3 on its line 1 (fed.ind.regular_tax sjfe_line3-6, as the instructions' base-year worksheets put Schedule J line 7, 11 or 15 there); with qualified dividends or capital gain its line 4 is a Qualified Dividends and Capital Gain Tax Worksheet on worksheet line 3, after the capital gain excess (QD/CG line 4 less Schedule J line 3) reduces line 3 and then line 2 (sjfe_cg_excess, sjfe4_). A base year with Form 2555 (sj_base_years_form_2555) uses the base-year Foreign Earned Income Tax Worksheet with that year's Tax Rate Schedules (steps sjfe1_l6-sjfe3_l6). A base year with both Form 2555 and qualified dividends or capital gain puts worksheet line 3 on the base-year QD/CG worksheet's line 1 and reduces its lines 3 and 2 by the capital gain excess (its line 6 less Schedule J line 7, 11 or 15).",
+    "notes": "An election (schedule_j_elected). Lines 1-23 with the base-year taxable incomes and taxes stated as the lines say (lines 5, 9, 13 and 19-21, including the instructions' Taxable Income Worksheets for a base year at zero or less). Lines 8, 12 and 16 use the base years' Tax Rate Schedules printed in the instructions, for the filing status of each base year. Line 4 uses the Tax Table or Tax Computation Worksheet. Line 23 replaces the regular tax on Form 1040 line 16 (fed.ind.form_1040_line_16); Form 6251 line 10 uses the tax figured without Schedule J. Refused by name: elected farm income over taxable income or below zero, net capital gain in it (lines 2b-2c, the Schedule D Tax Worksheet for each year), this year's tax by Form 8615, a base year with both Form 2555 and the Schedule D Tax Worksheet (the capital gain excess goes on the base year's Unrecaptured Section 1250 Gain Worksheet), (Form 1062 line 9 refigures Schedule J on its line 8, fed.ind.form_1062). The 2025 instructions print the 2023 married-filing-jointly base at $190,750 as 32,528.00; the brackets and rates give 32,580.00, as the 2024 and 2026 instructions print, and the rates are what is applied. Line 4 uses the Qualified Dividends and Capital Gain Tax Worksheet when the return does, with Schedule J line 3 on its line 1 (fed.ind.regular_tax, steps sjqd_*), and the Schedule D Tax Worksheet when the return does (steps sjsd_l14-l47); the elected farm income then has no net capital gain (line 2b is refused), so the dividends and gains stay as the return reports them. A base year with qualified dividends or capital gain (sj_base_years_preferential) figures line 8, 12 or 16 with the instructions' base-year Qualified Dividends and Capital Gain Tax Worksheet (lines 1-27, that year's 0% and 15% limits and Tax Rate Schedules; steps sjb1_-sjb3_), from the stated base-year qualified dividends, capital gain and Form 4952 line 4g. Line 4 with this year's Foreign Earned Income Tax Worksheet puts Schedule J line 3 on its line 1 (fed.ind.regular_tax sjfe_line3-6, as the instructions' base-year worksheets put Schedule J line 7, 11 or 15 there); with qualified dividends or capital gain its line 4 is a Qualified Dividends and Capital Gain Tax Worksheet on worksheet line 3, after the capital gain excess (QD/CG line 4 less Schedule J line 3) reduces line 3 and then line 2 (sjfe_cg_excess, sjfe4_). A base year with Form 2555 (sj_base_years_form_2555) uses the base-year Foreign Earned Income Tax Worksheet with that year's Tax Rate Schedules (steps sjfe1_l6-sjfe3_l6). A base year with both Form 2555 and qualified dividends or capital gain puts worksheet line 3 on the base-year QD/CG worksheet's line 1 and reduces its lines 3 and 2 by the capital gain excess (its line 6 less Schedule J line 7, 11 or 15). With sj_base_years_schedule_d_worksheet each base year's tax on line 8, 12 or 16 is that year's Schedule D Tax Worksheet (steps sdbN_l6-l47) on Schedule J line 7, 11 or 15, with the base year's line 15, 19 and 26 amounts (stored 2021-2025 Instructions for Schedule D) and its Tax Rate Schedules for the two 'Figure the tax' lines; the Schedule J instructions name those lines differently by base year ('lines 34 and 36', 'lines 42 and 44', 'lines 44 and 46'), but in each base year's worksheet they are lines 44 and 46. A base year that needed only the Qualified Dividends and Capital Gain Tax Worksheet gives the same tax on the Schedule D Tax Worksheet when lines 18 and 19 are zero and there are no Form 4952 amounts.",
     "params": {
       "sj_base1_rates": {
         "authority": [
@@ -1152,7 +1155,10 @@
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
         ],
         "by_year": {
           "2024": {
@@ -1174,13 +1180,16 @@
             "hoh": 59750
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the first base year's 0% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the first base year's 0% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
       },
       "sj_base1_fifteen_rate_max": {
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
         ],
         "by_year": {
           "2024": {
@@ -1202,13 +1211,16 @@
             "hoh": 523050
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the first base year's 15% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the first base year's 15% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
       },
       "sj_base2_zero_rate_max": {
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
         ],
         "by_year": {
           "2024": {
@@ -1230,13 +1242,16 @@
             "hoh": 63000
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the second base year's 0% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the second base year's 0% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
       },
       "sj_base2_fifteen_rate_max": {
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
         ],
         "by_year": {
           "2024": {
@@ -1258,13 +1273,16 @@
             "hoh": 551350
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the second base year's 15% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the second base year's 15% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
       },
       "sj_base3_zero_rate_max": {
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
         ],
         "by_year": {
           "2024": {
@@ -1286,13 +1304,16 @@
             "hoh": 64750
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the third base year's 0% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 8 (the third base year's 0% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
       },
       "sj_base3_fifteen_rate_max": {
         "authority": [
           "i1040sj-2024-base-qdcg",
           "i1040sj-2025-base-qdcg",
-          "i1040sj-2026-base-qdcg"
+          "i1040sj-2026-base-qdcg",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
         ],
         "by_year": {
           "2024": {
@@ -1314,7 +1335,91 @@
             "hoh": 566700
           }
         },
-        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the third base year's 15% limit), by that year's filing status"
+        "description": "Base-year Qualified Dividends and Capital Gain Tax Worksheet line 15 (the third base year's 15% limit), by that year's filing status (also the base year's Schedule D Tax Worksheet lines 15 and 26)"
+      },
+      "sj_base1_sdtw_line19": {
+        "authority": [
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 164925,
+            "mfs": 164925,
+            "mfj": 329850,
+            "hoh": 164900
+          },
+          "2025": {
+            "single": 170050,
+            "mfs": 170050,
+            "mfj": 340100,
+            "hoh": 170050
+          },
+          "2026": {
+            "single": 182100,
+            "mfs": 182100,
+            "mfj": 364200,
+            "hoh": 182100
+          }
+        },
+        "description": "Base-year Schedule D Tax Worksheet line 19: the top of the 24% bracket in the first base year (qualifying surviving spouse uses married filing jointly)"
+      },
+      "sj_base2_sdtw_line19": {
+        "authority": [
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 170050,
+            "mfs": 170050,
+            "mfj": 340100,
+            "hoh": 170050
+          },
+          "2025": {
+            "single": 182100,
+            "mfs": 182100,
+            "mfj": 364200,
+            "hoh": 182100
+          },
+          "2026": {
+            "single": 191950,
+            "mfs": 191950,
+            "mfj": 383900,
+            "hoh": 191950
+          }
+        },
+        "description": "Base-year Schedule D Tax Worksheet line 19: the top of the 24% bracket in the second base year (qualifying surviving spouse uses married filing jointly)"
+      },
+      "sj_base3_sdtw_line19": {
+        "authority": [
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "single": 182100,
+            "mfs": 182100,
+            "mfj": 364200,
+            "hoh": 182100
+          },
+          "2025": {
+            "single": 191950,
+            "mfs": 191950,
+            "mfj": 383900,
+            "hoh": 191950
+          },
+          "2026": {
+            "single": 197300,
+            "mfs": 197300,
+            "mfj": 394600,
+            "hoh": 197300
+          }
+        },
+        "description": "Base-year Schedule D Tax Worksheet line 19: the top of the 24% bracket in the third base year (qualifying surviving spouse uses married filing jointly)"
       }
     },
     "inputs": {
@@ -1401,7 +1506,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No Schedule J base year needs the Schedule D Tax Worksheet (28% rate gain or unrecaptured section 1250 gain)",
-        "description": "A Schedule J base year's tax on line 8, 12 or 16 needs that year's Schedule D Tax Worksheet (refused by name)"
+        "description": "A Schedule J base year's tax on line 8, 12 or 16 needs that year's Schedule D Tax Worksheet (28% rate gain, unrecaptured section 1250 gain or a Form 4952 line 4e amount): each base year is then figured on its own Schedule D Tax Worksheet, with that year's Tax Rate Schedules on lines 44 and 46 (refused with a base-year Form 2555)"
       },
       "sj_base_years_form_2555": {
         "type": "bool",
@@ -1411,11 +1516,11 @@
       },
       "sj_base1_qualified_dividends": {
         "type": "money",
-        "description": "Base-year worksheet line 2: qualified dividends on the first base year's Form 1040 line 3a. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 2: qualified dividends on the first base year's Form 1040 line 3a. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base1_capital_gain": {
         "type": "money",
-        "description": "Base-year worksheet line 3: for the first base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 3: for the first base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base1_form_4952_line4g": {
         "type": "money",
@@ -1425,11 +1530,11 @@
       },
       "sj_base2_qualified_dividends": {
         "type": "money",
-        "description": "Base-year worksheet line 2: qualified dividends on the second base year's Form 1040 line 3a. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 2: qualified dividends on the second base year's Form 1040 line 3a. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base2_capital_gain": {
         "type": "money",
-        "description": "Base-year worksheet line 3: for the second base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 3: for the second base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base2_form_4952_line4g": {
         "type": "money",
@@ -1439,11 +1544,11 @@
       },
       "sj_base3_qualified_dividends": {
         "type": "money",
-        "description": "Base-year worksheet line 2: qualified dividends on the third base year's Form 1040 line 3a. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 2: qualified dividends on the third base year's Form 1040 line 3a. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base3_capital_gain": {
         "type": "money",
-        "description": "Base-year worksheet line 3: for the third base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential"
+        "description": "Base-year worksheet line 3: for the third base year, the smaller of Schedule D line 15 or 16 (not below zero), or without Schedule D, Form 1040 line 7. Asked when sj_base_years_preferential or sj_base_years_schedule_d_worksheet (the Schedule D Tax Worksheet's line 2 or line 7)"
       },
       "sj_base3_form_4952_line4g": {
         "type": "money",
@@ -1462,12 +1567,54 @@
       "sj_base3_form_2555_excluded": {
         "type": "money",
         "description": "Base-year Foreign Earned Income Tax Worksheet line 2c for the third base year: that year's Form 2555 lines 45 and 50 less the itemized deductions or exclusions not claimable because related to excluded income (enter 0 for a base year without Form 2555). Asked when sj_base_years_form_2555"
+      },
+      "sj_base1_form_4952_line4e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4e amount in the first base year",
+        "description": "Base-year Schedule D Tax Worksheet line 4: the first base year's Form 4952 line 4e"
+      },
+      "sj_base1_schedule_d_line18": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the first base year's Schedule D line 18 (28% rate gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
+      },
+      "sj_base1_schedule_d_line19": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the first base year's Schedule D line 19 (unrecaptured section 1250 gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
+      },
+      "sj_base2_form_4952_line4e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4e amount in the second base year",
+        "description": "Base-year Schedule D Tax Worksheet line 4: the second base year's Form 4952 line 4e"
+      },
+      "sj_base2_schedule_d_line18": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the second base year's Schedule D line 18 (28% rate gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
+      },
+      "sj_base2_schedule_d_line19": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the second base year's Schedule D line 19 (unrecaptured section 1250 gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
+      },
+      "sj_base3_form_4952_line4e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4e amount in the third base year",
+        "description": "Base-year Schedule D Tax Worksheet line 4: the third base year's Form 4952 line 4e"
+      },
+      "sj_base3_schedule_d_line18": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the third base year's Schedule D line 18 (28% rate gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
+      },
+      "sj_base3_schedule_d_line19": {
+        "type": "money",
+        "description": "Base-year Schedule D Tax Worksheet: the third base year's Schedule D line 19 (unrecaptured section 1250 gain; enter 0 if none). Asked when sj_base_years_schedule_d_worksheet"
       }
     },
     "steps": [
       {
         "name": "sj_ok",
-        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet', 'Schedule D Tax Worksheet', 'Foreign Earned Income Tax Worksheet'] else (unsupported('Schedule J base years that used the Schedule D Tax Worksheet are not figured') if sj_base_years_schedule_d_worksheet else True)))",
+        "expr": "unsupported('Schedule J line 2a (elected farm income) can\\'t be more than line 1 (taxable income) or less than zero') if sj_elected_farm_income > taxable_income or sj_elected_farm_income < 0 else (unsupported('Schedule J with net capital gain in the elected farm income (lines 2b-2c, which need the Schedule D Tax Worksheet for each year) is not figured') if sj_elected_net_capital_gain > 0 else (unsupported('Schedule J line 4 with Form 8615 is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet', 'Schedule D Tax Worksheet', 'Foreign Earned Income Tax Worksheet'] else (unsupported('Schedule J base years with both Form 2555 and the Schedule D Tax Worksheet (the capital gain excess goes on line 16 of the base year\\'s Unrecaptured Section 1250 Gain Worksheet) are not figured') if sj_base_years_schedule_d_worksheet and sj_base_years_form_2555 else True)))",
         "line": "Schedule J, lines 2a-2c",
         "authority": [
           "i1040sj-2024",
@@ -1648,8 +1795,710 @@
         ]
       },
       {
+        "name": "sdb1_l6",
+        "expr": "max(0, sj_base1_qualified_dividends - max(0, sj_base1_form_4952_line4g - sj_base1_form_4952_line4e))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 6 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l9",
+        "expr": "max(0, max(0, sj_base1_capital_gain) - min(sj_base1_form_4952_line4g, sj_base1_form_4952_line4e))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 9 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l10",
+        "expr": "sdb1_l6 + sdb1_l9",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 10 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l13",
+        "expr": "sdb1_l10 - min(sdb1_l9, max(0, sj_base1_schedule_d_line18) + max(0, sj_base1_schedule_d_line19))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 13 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l14",
+        "expr": "max(0, sj_line7 - sdb1_l13)",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 14 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l16",
+        "expr": "min(sj_line7, sj_base1_zero_rate_max[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)])",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 16 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l17",
+        "expr": "min(sdb1_l14, sdb1_l16)",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 17 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l21",
+        "expr": "max(max(0, sj_line7 - sdb1_l10), min(sdb1_l14, min(sj_line7, sj_base1_sdtw_line19[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)])))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 21 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l22",
+        "expr": "sdb1_l16 - sdb1_l17",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 22 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l23",
+        "expr": "min(sj_line7, sdb1_l13)",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 23 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l30",
+        "expr": "0 if sj_line7 == sdb1_l16 else min(max(0, sdb1_l23 - sdb1_l22), max(0, min(sj_line7, sj_base1_fifteen_rate_max[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)]) - (sdb1_l21 + sdb1_l22)))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 30 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l32",
+        "expr": "sdb1_l22 + sdb1_l30",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 32 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l33",
+        "expr": "0 if sj_line7 == sdb1_l16 or sj_line7 == sdb1_l32 else sdb1_l23 - sdb1_l32",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 33 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l39",
+        "expr": "0 if sj_line7 == sdb1_l16 or sj_line7 == sdb1_l32 or sj_base1_schedule_d_line19 <= 0 else max(0, min(sdb1_l9, sj_base1_schedule_d_line19) - max(0, sdb1_l10 + sdb1_l21 - sj_line7))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 35-39 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l42",
+        "expr": "0 if sj_line7 == sdb1_l16 or sj_line7 == sdb1_l32 or sj_base1_schedule_d_line18 <= 0 else sj_line7 - (sdb1_l21 + sdb1_l22 + sdb1_l30 + sdb1_l33 + sdb1_l39)",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 41-42 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l44",
+        "expr": "(0 if sdb1_l21 <= 0 else round_cents(bracket_tax(sdb1_l21, sj_base1_rates[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)])))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 44 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l46",
+        "expr": "(0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates[('mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status)])))",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 46 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb1_l47",
+        "expr": "min(round_cents(sdb1_l30 * 0.15) + round_cents(sdb1_l33 * 0.20) + round_cents(sdb1_l39 * 0.25) + round_cents(sdb1_l42 * 0.28) + sdb1_l44, sdb1_l46)",
+        "line": "Schedule J line 8: the base year's Schedule D Tax Worksheet line 45-47 on Schedule J line 7",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2021",
+          "i1040sd-2025-base-sdtw-2022",
+          "i1040sd-2026-base-sdtw-2023"
+        ]
+      },
+      {
+        "name": "sdb2_l6",
+        "expr": "max(0, sj_base2_qualified_dividends - max(0, sj_base2_form_4952_line4g - sj_base2_form_4952_line4e))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 6 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l9",
+        "expr": "max(0, max(0, sj_base2_capital_gain) - min(sj_base2_form_4952_line4g, sj_base2_form_4952_line4e))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 9 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l10",
+        "expr": "sdb2_l6 + sdb2_l9",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 10 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l13",
+        "expr": "sdb2_l10 - min(sdb2_l9, max(0, sj_base2_schedule_d_line18) + max(0, sj_base2_schedule_d_line19))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 13 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l14",
+        "expr": "max(0, sj_line11 - sdb2_l13)",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 14 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l16",
+        "expr": "min(sj_line11, sj_base2_zero_rate_max[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)])",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 16 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l17",
+        "expr": "min(sdb2_l14, sdb2_l16)",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 17 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l21",
+        "expr": "max(max(0, sj_line11 - sdb2_l10), min(sdb2_l14, min(sj_line11, sj_base2_sdtw_line19[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)])))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 21 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l22",
+        "expr": "sdb2_l16 - sdb2_l17",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 22 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l23",
+        "expr": "min(sj_line11, sdb2_l13)",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 23 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l30",
+        "expr": "0 if sj_line11 == sdb2_l16 else min(max(0, sdb2_l23 - sdb2_l22), max(0, min(sj_line11, sj_base2_fifteen_rate_max[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)]) - (sdb2_l21 + sdb2_l22)))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 30 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l32",
+        "expr": "sdb2_l22 + sdb2_l30",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 32 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l33",
+        "expr": "0 if sj_line11 == sdb2_l16 or sj_line11 == sdb2_l32 else sdb2_l23 - sdb2_l32",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 33 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l39",
+        "expr": "0 if sj_line11 == sdb2_l16 or sj_line11 == sdb2_l32 or sj_base2_schedule_d_line19 <= 0 else max(0, min(sdb2_l9, sj_base2_schedule_d_line19) - max(0, sdb2_l10 + sdb2_l21 - sj_line11))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 35-39 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l42",
+        "expr": "0 if sj_line11 == sdb2_l16 or sj_line11 == sdb2_l32 or sj_base2_schedule_d_line18 <= 0 else sj_line11 - (sdb2_l21 + sdb2_l22 + sdb2_l30 + sdb2_l33 + sdb2_l39)",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 41-42 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l44",
+        "expr": "(0 if sdb2_l21 <= 0 else round_cents(bracket_tax(sdb2_l21, sj_base2_rates[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)])))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 44 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l46",
+        "expr": "(0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates[('mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status)])))",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 46 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb2_l47",
+        "expr": "min(round_cents(sdb2_l30 * 0.15) + round_cents(sdb2_l33 * 0.20) + round_cents(sdb2_l39 * 0.25) + round_cents(sdb2_l42 * 0.28) + sdb2_l44, sdb2_l46)",
+        "line": "Schedule J line 12: the base year's Schedule D Tax Worksheet line 45-47 on Schedule J line 11",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2022",
+          "i1040sd-2025-base-sdtw-2023",
+          "i1040sd-2026-base-sdtw-2024"
+        ]
+      },
+      {
+        "name": "sdb3_l6",
+        "expr": "max(0, sj_base3_qualified_dividends - max(0, sj_base3_form_4952_line4g - sj_base3_form_4952_line4e))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 6 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l9",
+        "expr": "max(0, max(0, sj_base3_capital_gain) - min(sj_base3_form_4952_line4g, sj_base3_form_4952_line4e))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 9 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l10",
+        "expr": "sdb3_l6 + sdb3_l9",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 10 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l13",
+        "expr": "sdb3_l10 - min(sdb3_l9, max(0, sj_base3_schedule_d_line18) + max(0, sj_base3_schedule_d_line19))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 13 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l14",
+        "expr": "max(0, sj_line15 - sdb3_l13)",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 14 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l16",
+        "expr": "min(sj_line15, sj_base3_zero_rate_max[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)])",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 16 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l17",
+        "expr": "min(sdb3_l14, sdb3_l16)",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 17 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l21",
+        "expr": "max(max(0, sj_line15 - sdb3_l10), min(sdb3_l14, min(sj_line15, sj_base3_sdtw_line19[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)])))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 21 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l22",
+        "expr": "sdb3_l16 - sdb3_l17",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 22 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l23",
+        "expr": "min(sj_line15, sdb3_l13)",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 23 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l30",
+        "expr": "0 if sj_line15 == sdb3_l16 else min(max(0, sdb3_l23 - sdb3_l22), max(0, min(sj_line15, sj_base3_fifteen_rate_max[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)]) - (sdb3_l21 + sdb3_l22)))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 30 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l32",
+        "expr": "sdb3_l22 + sdb3_l30",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 32 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l33",
+        "expr": "0 if sj_line15 == sdb3_l16 or sj_line15 == sdb3_l32 else sdb3_l23 - sdb3_l32",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 33 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l39",
+        "expr": "0 if sj_line15 == sdb3_l16 or sj_line15 == sdb3_l32 or sj_base3_schedule_d_line19 <= 0 else max(0, min(sdb3_l9, sj_base3_schedule_d_line19) - max(0, sdb3_l10 + sdb3_l21 - sj_line15))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 35-39 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l42",
+        "expr": "0 if sj_line15 == sdb3_l16 or sj_line15 == sdb3_l32 or sj_base3_schedule_d_line18 <= 0 else sj_line15 - (sdb3_l21 + sdb3_l22 + sdb3_l30 + sdb3_l33 + sdb3_l39)",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 41-42 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l44",
+        "expr": "(0 if sdb3_l21 <= 0 else round_cents(bracket_tax(sdb3_l21, sj_base3_rates[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)])))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 44 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l46",
+        "expr": "(0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates[('mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status)])))",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 46 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
+        "name": "sdb3_l47",
+        "expr": "min(round_cents(sdb3_l30 * 0.15) + round_cents(sdb3_l33 * 0.20) + round_cents(sdb3_l39 * 0.25) + round_cents(sdb3_l42 * 0.28) + sdb3_l44, sdb3_l46)",
+        "line": "Schedule J line 16: the base year's Schedule D Tax Worksheet line 45-47 on Schedule J line 15",
+        "authority": [
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw",
+          "i1040sd-2024-base-sdtw-2023",
+          "i1040sd-2025-base-sdtw-2024",
+          "i1040sd-2026-base-sdtw-2025"
+        ]
+      },
+      {
         "name": "sj_line8",
-        "expr": "(sjfe1_l6 if sj_base_years_form_2555 else ((sjb1_l27 if sj_line7 > 0 else 0) if sj_base_years_preferential else (0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates['mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status])))))",
+        "expr": "(sjfe1_l6 if sj_base_years_form_2555 else ((sdb1_l47 if sj_line7 > 0 else 0) if sj_base_years_schedule_d_worksheet else ((sjb1_l27 if sj_line7 > 0 else 0) if sj_base_years_preferential else (0 if sj_line7 <= 0 else round_cents(bracket_tax(sj_line7, sj_base1_rates['mfj' if sj_base1_filing_status == 'qss' else sj_base1_filing_status]))))))",
         "line": "Schedule J, line 8",
         "authority": [
           "i1040sj-2024",
@@ -1660,7 +2509,10 @@
           "i1040sj-2026-base-qdcg",
           "i1040sj-2024-base-feitw",
           "i1040sj-2025-base-feitw",
-          "i1040sj-2026-base-feitw"
+          "i1040sj-2026-base-feitw",
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw"
         ]
       },
       {
@@ -1781,7 +2633,7 @@
       },
       {
         "name": "sj_line12",
-        "expr": "(sjfe2_l6 if sj_base_years_form_2555 else ((sjb2_l27 if sj_line11 > 0 else 0) if sj_base_years_preferential else (0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates['mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status])))))",
+        "expr": "(sjfe2_l6 if sj_base_years_form_2555 else ((sdb2_l47 if sj_line11 > 0 else 0) if sj_base_years_schedule_d_worksheet else ((sjb2_l27 if sj_line11 > 0 else 0) if sj_base_years_preferential else (0 if sj_line11 <= 0 else round_cents(bracket_tax(sj_line11, sj_base2_rates['mfj' if sj_base2_filing_status == 'qss' else sj_base2_filing_status]))))))",
         "line": "Schedule J, line 12",
         "authority": [
           "i1040sj-2024",
@@ -1792,7 +2644,10 @@
           "i1040sj-2026-base-qdcg",
           "i1040sj-2024-base-feitw",
           "i1040sj-2025-base-feitw",
-          "i1040sj-2026-base-feitw"
+          "i1040sj-2026-base-feitw",
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw"
         ]
       },
       {
@@ -1913,7 +2768,7 @@
       },
       {
         "name": "sj_line16",
-        "expr": "(sjfe3_l6 if sj_base_years_form_2555 else ((sjb3_l27 if sj_line15 > 0 else 0) if sj_base_years_preferential else (0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates['mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status])))))",
+        "expr": "(sjfe3_l6 if sj_base_years_form_2555 else ((sdb3_l47 if sj_line15 > 0 else 0) if sj_base_years_schedule_d_worksheet else ((sjb3_l27 if sj_line15 > 0 else 0) if sj_base_years_preferential else (0 if sj_line15 <= 0 else round_cents(bracket_tax(sj_line15, sj_base3_rates['mfj' if sj_base3_filing_status == 'qss' else sj_base3_filing_status]))))))",
         "line": "Schedule J, line 16",
         "authority": [
           "i1040sj-2024",
@@ -1924,7 +2779,10 @@
           "i1040sj-2026-base-qdcg",
           "i1040sj-2024-base-feitw",
           "i1040sj-2025-base-feitw",
-          "i1040sj-2026-base-feitw"
+          "i1040sj-2026-base-feitw",
+          "i1040sj-2024-base-sdtw",
+          "i1040sj-2025-base-sdtw",
+          "i1040sj-2026-base-sdtw"
         ]
       },
       {

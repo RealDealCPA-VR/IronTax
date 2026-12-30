@@ -2053,6 +2053,14 @@ Global acceptance rules (apply to every task):
   sjfe4_l4-l25), for a base year Schedule J line 7, 11 or 15 (sjbN_cg_excess, sjbN_l1). Hand-worked tests: excess 750,
   line 4 1,387.50, line 23 5,549; base-year excess 10,000, line 12 3,000, line 23 7,201.50. Still refused: line 2b,
   Form 8615 with Schedule J, and base years that needed the Schedule D Tax Worksheet.
+  Part 13 done 2026-12-30: base years that needed the Schedule D Tax Worksheet (fed.ind.schedule_j 1.6.0). Each base
+  year's tax on line 8, 12 or 16 is that year's own worksheet (steps sdbN_l6-l47) on Schedule J line 7, 11 or 15, with
+  the line 15, 19 and 26 amounts from the 2021-2025 Instructions for Schedule D (2021-2023 newly stored) and the base
+  year's Tax Rate Schedules on the two "Figure the tax" lines, as the Schedule J instructions direct (they number those
+  lines 34/36, 42/44 or 44/46 by base year; in each worksheet they are 44 and 46). Hand-worked test: 2024 line 16
+  66,136.50 (30,000 of 28% and unrecaptured section 1250 gain at 25% and 28%), line 23 13,008. Refused by name: a base
+  year with both Form 2555 and the Schedule D Tax Worksheet (the capital gain excess goes on its Unrecaptured Section
+  1250 Gain Worksheet). Still refused: line 2b and Form 8615 with Schedule J.
 
 ## Phase 14 — State and local
 
@@ -2485,6 +2493,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule J base years on the Schedule D Tax Worksheet, 13.32 part 13):** 2021-2023 Schedule D
+  instructions stored; 12 authority records.
+  Gate: 2,209 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,121 authorities, 657 snapshots.
 - **2026-12-30 (example check):** all 16 examples resolve; `irontax resolve` on a payroll case (employees by quarter)
   now says to run `irontax payroll` instead of asking for a filing status (tests/test_mcp_cases.py).
   Gate: 2,207 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,109 authorities, 654 snapshots.

@@ -7404,5 +7404,95 @@
       "by any of your capital gain excess not used in (1) above."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040sd-2026-base-sdtw-2023",
+    "citation": "2023 Instructions for Schedule D (Form 1040), Schedule D Tax Worksheet",
+    "title": "Schedule J base year 2023: the 2023 Schedule D Tax Worksheet's line 15, 19 and 26 amounts, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sd-2023",
+    "locator": "Schedule D Tax Worksheet, lines 1-47",
+    "excerpts": [
+      "15. Enter: • $44,625 if single or married filing separately; • $89,250 if married filing jointly or qualifying surviving spouse; or • $59,750 if head of household",
+      "19. Enter the smaller of line 1 or: • $182,100 if single or married filing separately; • $364,200 if married filing jointly or qualifying surviving spouse; or • $182,100 if head of household",
+      "26. Enter: • $492,300 if single; • $276,900 if married filing separately; • $553,850 if married filing jointly or qualifying surviving spouse; or • $523,050 if head of household",
+      "Enter the amount from Form 4952, line 4e",
+      "Add lines 18 and 19 of Schedule D",
+      "Enter the smaller of line 9 above or Schedule D, line 19",
+      "Add lines 21, 22, 30, 33, and 39",
+      "44. Figure the tax on the amount on line 21",
+      "46. Figure the tax on the amount on line 1"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sd-2026-base-sdtw-2024",
+    "citation": "2024 Instructions for Schedule D (Form 1040), Schedule D Tax Worksheet",
+    "title": "Schedule J base year 2024: the 2024 Schedule D Tax Worksheet's line 15, 19 and 26 amounts, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sd-2024",
+    "locator": "Schedule D Tax Worksheet, lines 1-47",
+    "excerpts": [
+      "15. Enter: • $47,025 if single or married filing separately; • $94,050 if married filing jointly or qualifying surviving spouse; or • $63,000 if head of household",
+      "19. Enter the smaller of line 1 or: • $191,950 if single or married filing separately; • $383,900 if married filing jointly or qualifying surviving spouse; or • $191,950 if head of household",
+      "26. Enter: • $518,900 if single; • $291,850 if married filing separately; • $583,750 if married filing jointly or qualifying surviving spouse; or • $551,350 if head of household",
+      "Enter the amount from Form 4952, line 4e",
+      "Add lines 18 and 19 of Schedule D",
+      "Enter the smaller of line 9 above or Schedule D, line 19",
+      "Add lines 21, 22, 30, 33, and 39",
+      "44. Figure the tax on the amount on line 21",
+      "46. Figure the tax on the amount on line 1"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sd-2026-base-sdtw-2025",
+    "citation": "2025 Instructions for Schedule D (Form 1040), Schedule D Tax Worksheet",
+    "title": "Schedule J base year 2025: the 2025 Schedule D Tax Worksheet's line 15, 19 and 26 amounts, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sd-2025",
+    "locator": "Schedule D Tax Worksheet, lines 1-47",
+    "excerpts": [
+      "15. Enter: • $48,350 if single or married filing",
+      "separately; • $96,700 if married filing jointly or qualifying surviving spouse; or • $64,750 if head of household",
+      "19. Enter the smaller of line 1 or: • $197,300 if single or married filing separately;",
+      "• $394,600 if married filing jointly or qualifying surviving spouse; or • $197,300 if head of household",
+      "26. Enter: • $533,400 if single;",
+      "• $300,000 if married filing separately; • $600,050 if married filing jointly or qualifying surviving spouse; or • $566,700 if head of household",
+      "Enter the amount from Form 4952, line 4e",
+      "Add lines 18 and 19 of Schedule D",
+      "Enter the smaller of line 9 above or Schedule D, line 19",
+      "Add lines 21, 22, 30, 33, and 39",
+      "44. Figure the tax on the amount on line 21",
+      "46. Figure the tax on the amount on line 1"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sj-2026-base-sdtw",
+    "citation": "Instructions for Schedule J (Form 1040) (2026)",
+    "title": "Schedule J: a base year's tax on lines 8, 12 and 16 with that year's Schedule D Tax Worksheet, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sj-2026",
+    "locator": "Lines 8, 12 and 16; Foreign Earned Income Tax Worksheets, capital gain excess modifications",
+    "excerpts": [
+      "The 2023 Schedule D Tax Worksheet in the 2023 Schedule D instructions (but use the 2023 Tax Rate Schedules below when figuring the tax on lines 34 and 36 of the Schedule D Tax Worksheet)",
+      "The 2024 Schedule D Tax Worksheet in the 2024 Schedule D instructions (but use the 2024 Tax Rate Schedules below when figuring the tax on the Schedule D Tax Worksheet, lines 42 and 44)",
+      "The 2025 Schedule D Tax Worksheet in the 2025 Schedule D instructions (but use the 2025 Tax Rate Schedules when figuring the tax on the Schedule D Tax Worksheet, lines 44 and 46)",
+      "If your elected farm income includes net capital gain, you must use the 2023 Schedule D Tax Worksheet",
+      "If your elected farm income includes net capital gain, you must use the 2024 Schedule D Tax Worksheet",
+      "If your elected farm income includes net capital gain, you must use the 2025 Schedule D Tax Worksheet",
+      "(line 10 if you use the Schedule D Tax Worksheet)",
+      "4. Include your capital gain excess as a loss on line 16 of your"
+    ],
+    "verification": "verified"
   }
 ]
