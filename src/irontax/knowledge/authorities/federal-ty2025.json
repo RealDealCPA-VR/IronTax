@@ -3339,7 +3339,8 @@
       "taxable income except in figuring the maximum tax on qualified dividends and capital gains.",
       "Don’t claim a deduction for capital losses in excess of capital gains;",
       "Line 4—Tax on the ESBT Portion of the Trust",
-      "their shares are treated as separate trusts or estates for the sole purpose of determining the DNI allocable to the respective beneficiaries."
+      "their shares are treated as separate trusts or estates for the sole purpose of determining the DNI allocable to the respective beneficiaries.",
+      "If the entire trust is a grantor trust, fill in only the entity information of Form 1041. Don’t show any dollar amounts on the form itself; show dollar amounts only on an attachment to the form."
     ],
     "verification": "verified"
   },

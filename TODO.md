@@ -1235,6 +1235,14 @@ Global acceptance rules (apply to every task):
   than one share. Still open from the heading: grantor trusts and the other special filers, Schedule J, tax-exempt
   income other than interest, the ESBT's S portion with qualified dividends or capital gain, and the AMT foreign tax
   credit.
+  Part 28 done 2026-12-30: a wholly grantor type trust (fid_wholly_grantor_trust; fed.fid.income 1.1.0,
+  fed.fid.taxable_income 1.2.0): Form 1041 carries the entity information only ("Don't show any dollar amounts on the
+  form itself", Instructions for Form 1041, Grantor Type Trusts, 2024-2026), so lines 17, 21, 23 and 24 are zero and
+  amounts given as the trust's are refused by name (they go on the attachment and the grantor's own return). The
+  guard fed.fid.guard.special_entities 1.2.0 now covers a trust only partly grantor type. Tests in
+  tests/test_form_1041_grantor_trust.py. Still open: partly grantor trusts and the other special filers, Schedule J,
+  tax-exempt income other than interest, the ESBT's S portion with qualified dividends or capital gain, and the AMT
+  foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -2433,9 +2441,9 @@ Global acceptance rules (apply to every task):
   the California AMT NOL deduction); line 35 is the itemized deductions less Part I lines 2-5 and 7, with the stated
   lines 4 and 7 (ca_nr_p_itemized_adjustments) taken out; lines 38-45 follow. The stated AMT (ca_nr_amt) and
   ca_nr_credits_limited_by_tmt are gone. Hand-worked test in tests/test_ca_540.py (10,000 of adjustments, 4,000 of
-  them California: line 40 109,152, line 43 4,420.66, Form 540NR line 71 484.66). Still open in 14.4: the other
-  refusals in the parts above (FTB 3803 for more than one child, a California filing status that differs from the
-  federal one for reasons other than registered domestic partnership, the FTB 3870 election and the rest).
+  them California: line 40 109,152, line 43 4,420.66, Form 540NR line 71 484.66). Still open in 14.4: a California
+  filing status that differs from the federal one for reasons other than registered domestic partnership, 2026 (no
+  FTB 2026 booklet stored), and the refusals named in the parts above (the FTB 3870 election and the rest).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2623,6 +2631,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (wholly grantor type trust, 13.18 part 28):** Form 1041 with the entity information only.
+  Gate: 2,264 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
 - **2026-12-30 (Schedule P (540NR) with stated adjustments, 14.4 part 16):** the nonresident AMT and Part III
   credit limit with stated AMT adjustments.
   Gate: 2,261 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,152 authorities, 665 snapshots.
