@@ -1907,6 +1907,10 @@ Global acceptance rules (apply to every task):
   Capital Gain, Schedule D or Foreign Earned Income Tax Worksheet, Form 8615 or Form 1062; the optional methods with
   two Schedules SE, partnership box 14 code A earnings, IRA compensation or the self-employed plan worksheet; a plan
   with both a Schedule C and a Schedule F; and the 2026 Form 2210-F (12.19).
+  Part 6 done 2026-12-30: partnership box 20 code AN with farm_income_averaging true is no longer refused ("Schedule J
+  is not figured", 13.16 part 48): the return elects Schedule J (schedule_j_elected, computed by irontax.pipeline;
+  stated false is a conflict) and the partner's share is part of the stated elected farm income on line 2a
+  (sj_elected_farm_income), which the code's statement serves ("See section 1301").
 
 ## Phase 14 — State and local
 
@@ -2325,6 +2329,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code AN with farm income averaging, 13.32 part 6):** elects Schedule J.
+  Gate: 2,150 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (Form 7206 with an optional method, 13.32 part 5):** Schedule SE line 4b on Form 7206 lines 4-5.
   Gate: 2,150 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (farm issues, 13.32 part 4):** Schedule F triggers the SE, QBI and NOL issues and counts as a business.

@@ -820,6 +820,13 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
                          "(partnership box 14 code B, S corporation box 17 code AN; Schedule E line 42): state "
                          "farmer_or_fisherman_2210f (whether at least "
                          "two-thirds of your gross income is from farming or fishing)")
+    # Partnership box 20 code AN with farm_income_averaging: section 1301 farm income averaging, Schedule J.
+    if prepared.get("farm_income_averaging"):
+        if "schedule_j_elected" not in facts:
+            facts["schedule_j_elected"] = Fact(True, "computed", f"{ref}: box 20 code AN with farm income averaging")
+        elif facts["schedule_j_elected"].value is False:
+            raise ValueError("schedule_j_elected is false but a Schedule K-1 (Form 1065) gives box 20 code AN with "
+                             "farm_income_averaging true (section 1301, Schedule J)")
     # Partnership box 12 and S corporation box 11: the section 179 deduction, on Form 4562 line 6.
     if prepared["section_179"]:
         if year > 2025:

@@ -139,7 +139,8 @@ income and excess business interest income, go on Form 8990 "if you're required 
 gross receipts for section 448(c), serves its small business test: they are accepted as information when
 form_8990_required is false, and refused by name when it is true (Form 8990 is not figured). Code AN (box20an), the
 farming or fishing business's income and deductions, serves section 1301 farm income averaging (Schedule J): it is
-information when farm_income_averaging is false and refused by name when it is true (Schedule J is not figured); code
+information when farm_income_averaging is false; when it is true the return elects Schedule J (schedule_j_elected, rule
+fed.ind.schedule_j) and the partner's share is part of the stated elected farm income (sj_elected_farm_income); code
 AO (box20ao) is information a partner that is a PTP needs for the section 7704(c)(2) test. Code AQ (box20aq),
 conservation reserve program payments: a partner who received social security retirement or disability benefits
 (asked: social_security_benefits_received) subtracts them on Schedule SE line 1b, so they come off k1_se_earnings;
@@ -499,7 +500,7 @@ def new_totals() -> dict:
     """What prepare() and irontax.schedule_k1s.prepare() add up: the facts, the QBI entries and the passive
     activities of every K-1 (partnership and S corporation), so one Form 8582 covers them all."""
     return {"facts": {k: Decimal(0) for k in FACTS}, "qbi": [], "passive": [], "passive_box10": [],
-            "section_179": Decimal(0), "gross_farming": Decimal(0)}
+            "section_179": Decimal(0), "gross_farming": Decimal(0), "farm_income_averaging": False}
 
 
 def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_risk_rule) -> dict:
@@ -782,7 +783,8 @@ def finish(t: dict, rows: list) -> dict:
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
                          f"Form 8582 Part IX (losses on more than one form), which is not supported ({TODO})")
     return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"],
-            "section_179": t["section_179"], "gross_farming": t["gross_farming"]}
+            "section_179": t["section_179"], "gross_farming": t["gross_farming"],
+            "farm_income_averaging": t["farm_income_averaging"]}
 
 
 def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
@@ -871,8 +873,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             if _flag(k1, "social_security_benefits_received", what):
                 t["facts"]["k1_se_earnings"] -= a["box20aq"]
         if a["box20an"] and _flag(k1, "farm_income_averaging", what):
-            raise ValueError(f"{what}: box 20 code AN serves farm income averaging (section 1301, Schedule J), which is "
-                             f"not figured ({TODO})")
+            t["farm_income_averaging"] = True   # the partner's share for Schedule J line 2a (sj_elected_farm_income)
         if (a["box20ae"] or a["box20af"] or a["box20ag"]) and _flag(k1, "form_8990_required", what):
             raise ValueError(f"{what}: box 20 codes AE, AF and AG are for Form 8990 (the business interest expense "
                              f"limit), which is not figured ({TODO})")

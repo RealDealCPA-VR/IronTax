@@ -633,8 +633,13 @@ def test_box_20_information_codes(kb):
     case["partnership_k1s"] = [k1(box1=20000, box20an=30000, box20ao=5, farm_income_averaging=False)]
     v = values(resolve(case, kb))
     assert (v["agi"], v["total_tax"]) == (base["agi"], base["total_tax"])
-    with pytest.raises(ValueError, match="Schedule J"):
-        schedule_k1.prepare([k1(box1=20000, box20an=30000, farm_income_averaging=True)], 2025)
+    # With farm income averaging the return elects Schedule J, and the elected farm income (line 2a) is asked.
+    assert schedule_k1.prepare([k1(box1=20000, box20an=30000, farm_income_averaging=True)], 2025)["farm_income_averaging"]
+    case["partnership_k1s"] = [k1(box1=20000, box20an=30000, farm_income_averaging=True)]
+    wp = resolve(case, kb)
+    assert "sj_elected_farm_income" in wp.calculation["missing_facts"]
+    with pytest.raises(ValueError, match="schedule_j_elected is false"):
+        resolve({**case, "facts": {**case["facts"], "schedule_j_elected": False}}, kb)
     # Codes X (payment obligations), AA (section 704(c) information), AX (CAMT) and AJ (the excess business loss
     # statement, which the Form 461 screen covers): information.
     case["partnership_k1s"] = [k1(box1=20000, box20x=50000, box20aa=4000, box20ax=20000, box20aj=90000)]
