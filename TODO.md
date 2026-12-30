@@ -886,6 +886,11 @@ Global acceptance rules (apply to every task):
   It reduces basis on worksheet line 15p (all other), and what basis allows is deducted from Schedule E nonpassive
   income up to the limit (fed.ind.schedule_e_partnerships 1.14.0). From a passive activity it is refused by name; the
   excess "you may be able to use ... on Form 8863" with the case's students.
+  Part 66 done 2026-12-30: partnership box 15 code H and S corporation box 13 code H, the undistributed capital gains
+  credit ("taxes paid on undistributed capital gains by a RIC or REIT. Report these taxes on Schedule 3 (Form 1040),
+  ... line 13a", 2024-2026): added to other_refundable_credits (Schedule 3 line 15, Form 1040 line 31), with no
+  passive activity question. Still refused by name in box 15 (S corporation box 13): codes E-G, P-U, AC, AN,
+  AP-AU, AX, BC and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2338,6 +2343,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code H, 13.16 part 66):** the undistributed capital gains credit on Schedule 3 line 13a.
+  Gate: 2,152 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (Schedule J with the QDCG worksheet, 13.32 part 7):** line 4 on Schedule J line 3.
   Gate: 2,151 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 644 snapshots.
 - **2026-12-30 (K-1 code AN with farm income averaging, 13.32 part 6):** elects Schedule J.

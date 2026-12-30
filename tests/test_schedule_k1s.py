@@ -433,8 +433,11 @@ def test_box_13_credits_go_to_form_3800_part_iii():
     assert (f["gbc_current_nonpassive"], f["gbc_specified_current"], f["federal_withholding"]) == (460, 1500, 25)
     with pytest.raises(ValueError, match="Form 8582-CR"):
         schedule_k1s.prepare([k1(box1=20000, box13j=1, credits_from_passive_activity=True)], 2025)
-    with pytest.raises(ValueError, match="box13h"):
-        schedule_k1s.prepare([k1(box1=20000, box13h=1)], 2025)
+    # Code H: taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a.
+    f = schedule_k1s.prepare([k1(box1=20000, box13h=75)], 2025)["totals"]["facts"]
+    assert f["other_refundable_credits"] == 75
+    with pytest.raises(ValueError, match="box13e"):
+        schedule_k1s.prepare([k1(box1=20000, box13e=1)], 2025)
 
 
 # TODO 13.16 part 47: box 17 codes AA-AC (Form 8990 information) and AN (farming and fishing income, Schedule E line 42).

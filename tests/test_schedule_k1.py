@@ -588,10 +588,20 @@ def test_box_15_credits_reach_the_return(kb):
     assert (base.get("general_business_credit", 0), v["general_business_credit"]) == (0, 1000)
 
 
+def test_box_15_code_h_on_schedule_3_line_13a(kb):
+    # Code H: "Report these taxes on Schedule 3 (Form 1040), Part II, line 13a" -- a payment (Form 1040 line 31), added
+    # to the stated other refundable credits; not a passive activity credit, so no Form 8582-CR question.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "other_refundable_credits": 40},
+            "partnership_k1s": [k1(box1=20000, box15h=300)]}
+    base = values(resolve({**case, "partnership_k1s": [k1(box1=20000)]}, kb))
+    v = values(resolve(case, kb))
+    assert v["total_payments"] - base["total_payments"] == 300
+
+
 @pytest.mark.parametrize("extra, message", [
     ({"box15c": 100, "credits_from_passive_activity": True}, "Form 8582-CR"),
     ({"box15j": -1, "credits_from_passive_activity": False}, "can't be negative"),
-    ({"box15h": 100}, "box15h is not supported"),
+    ({"box15e": 100}, "box15e is not supported"),
 ])
 def test_box_15_refusals(extra, message):
     with pytest.raises(ValueError, match=message):

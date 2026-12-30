@@ -138,7 +138,7 @@ AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13a
            "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
            **{f"box12{c}": f"box13{c}" for c in "abcdefghi"}}
 # Box 13 credits: the same codes and Form 3800 lines as partnership box 15 (Instructions for Schedule K-1 (Form 1120-S)).
-SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o")}
+SCORP_CREDITS = {"box13" + box[5:]: box for box in (*CREDITS, "box15m", "box15o", "box15h")}
 MONEY = MONEY + tuple(SCORP_CREDITS)
 AS_1065.update(SCORP_CREDITS)
 # Form 7203 line 42, charitable contributions: one class per box 12 code (named as for partnership box 13).

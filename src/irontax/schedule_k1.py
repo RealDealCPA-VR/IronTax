@@ -229,7 +229,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
-         "box15k", "box15m", "box15n", "box15o", "contributions", "liabilities_begin",
+         "box15k", "box15m", "box15n", "box15o", "box15h", "contributions", "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
@@ -480,7 +480,7 @@ FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k
          "f4952_k1_line4a", "f4952_k1_line5", "f6781_k1_line1", "other_income", "section_951a_inclusion",
          "section_951_inclusion", "gambling_winnings", "gambling_losses", "f4684_k1_business_loss",
          "f4684_k1_income_loss", "f4684_k1_gain", "amt_other_adjustments", "gbc_current_nonpassive",
-         "gbc_specified_current", "federal_withholding", "ez_passthrough", "other_taxes", "other_adjustments",
+         "gbc_specified_current", "federal_withholding", "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments",
          "other_itemized_deductions", "f7206_premiums")
 
 
@@ -788,13 +788,15 @@ def finish(t: dict, rows: list) -> dict:
 
 
 def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
-    """Box 15 codes on Form 3800 Part III (CREDITS, and code M), code O (backup withholding) on Form 1040 line 25c. Credits from a passive activity need Form 8582-CR, which is refused by name."""
-    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o") if a[b]}
+    """Box 15 codes on Form 3800 Part III (CREDITS, and code M), code O (backup withholding) on Form 1040 line 25c,
+    code H (taxes paid on undistributed capital gains by a RIC or REIT) on Schedule 3 line 13a. Credits from a
+    passive activity need Form 8582-CR, which is refused by name."""
+    amounts = {b: a[b] for b in (*CREDITS, "box15m", "box15o", "box15h") if a[b]}
     if not amounts:
         return {}
     if any(v < 0 for v in amounts.values()):
         raise ValueError(f"{what}: box 15 credits can't be negative")
-    if set(amounts) - {"box15o"} and _flag(k1, "credits_from_passive_activity", what):
+    if set(amounts) - {"box15o", "box15h"} and _flag(k1, "credits_from_passive_activity", what):
         raise ValueError(f"{what}: credits from a passive activity are limited on Form 8582-CR, which is not figured: "
                          f"state the allowed credit as gbc_passive_allowed or gbc_specified_passive_allowed and leave "
                          f"it off the K-1 ({TODO})")
@@ -804,6 +806,7 @@ def credits(f: dict, k1: dict, a: dict, what: str) -> dict:
         small = _flag(k1, "research_credit_eligible_small_business", what)
         f["gbc_specified_current" if small else "gbc_current_nonpassive"] += a["box15m"]
     f["federal_withholding"] += a["box15o"]
+    f["other_refundable_credits"] += a["box15h"]   # Schedule 3 line 13a (Form 1040 line 31)
     return amounts
 
 
