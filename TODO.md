@@ -98,6 +98,12 @@ Global acceptance rules (apply to every task):
 
 - [x] 4.1 Filing status, gross income from wages, taxable interest, ordinary (non-qualified) dividends, Schedule C net profit, other income
 - [x] 4.2 Self-employment tax (Schedule SE Part I, lines 3–13) incl. SS wage base coordination with W-2 wages
+  Gap closed 2026-12-29: both spouses self-employed on a joint return was refused; now each figures a separate
+  Schedule SE (Instructions for Schedule SE, 2024-2026, stored), with the spouse's parts of Schedule C and box 14 code
+  A and the spouse's own line 8a wages; the tax and the deduction add both schedules, and Form 8959 line 8 combines
+  both lines 6. A deduction taken from one person's Schedule SE (Form 7206, the self-employed plan worksheet,
+  SIMPLE compensation) is refused by name with two. Still not modeled: farm income and the optional methods (Part
+  II), church employee income and Forms 4137/8919 wages.
 - [x] 4.3 Deduction for one-half of SE tax; AGI
 - [x] 4.4 Standard deduction incl. aged/blind additions, dependent limitation, MFS-spouse-itemizes exception
 - [x] 4.5 Itemized deductions accepted as a documented total (Schedule A itself is not computed — see 12.3)
@@ -2237,6 +2243,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-29 (two Schedules SE, gap closed under 4.2):** both spouses self-employed on a joint return.
+  Gate: 2,112 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,067 authorities, 626 snapshots.
 - **2026-12-29 (Schedule S for up to six states, 14.3 part 8):** a separate Schedule S for each state.
   Gate: 2,109 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 199 rules, 1,064 authorities, 623 snapshots.
 - **2026-12-29 (Form 8839 Part III, 13.27 part 13):** employer-provided adoption benefits on line 1f.

@@ -1,34 +1,276 @@
 {
   "id": "fed.ind.se_tax",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "validated",
   "kind": "calculation",
   "title": "Self-employment tax and the deduction for one-half of it (Schedule SE Part I)",
   "jurisdiction": "US",
-  "years": [2024, 2026],
-  "authorities": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026", "irc-1401", "irc-1402", "irc-164-f"],
-  "forms": ["Schedule SE (Form 1040)", "Schedule 2 (Form 1040), line 4", "Schedule 1 (Form 1040), line 15"],
-  "notes": "Farm income (lines 1a-1b), optional methods (Part II), church employee income (line 5) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line.",
+  "years": [
+    2024,
+    2026
+  ],
+  "authorities": [
+    "f1040sse-2024",
+    "f1040sse-2025",
+    "f1040sse-2026",
+    "irc-1401",
+    "irc-1402",
+    "irc-164-f",
+    "i1040sse-2024",
+    "i1040sse-2025",
+    "i1040sse-2026"
+  ],
+  "forms": [
+    "Schedule SE (Form 1040)",
+    "Schedule 2 (Form 1040), line 4",
+    "Schedule 1 (Form 1040), line 15"
+  ],
+  "notes": "Farm income (lines 1a-1b), optional methods (Part II), church employee income (line 5) and Forms 4137/8919 wages (lines 8b-8c) are not modeled. Cents are kept on each line. Both spouses self-employed on a joint return: a separate Schedule SE for each (spouse_schedule_c_net_profit and spouse_k1_se_earnings are the spouse's parts of the totals, spouse_ss_wages the spouse's line 8a); the self-employment tax and the deduction add the two schedules' lines 12 and 13.",
   "inputs": {
-    "k1_se_earnings": {"type": "money", "default": 0, "assumption": "No partnership self-employment earnings (Schedule K-1 (Form 1065) box 14 code A)", "description": "Schedule SE line 2: net earnings (loss) from self-employment from the case's partnership K-1s, box 14 code A"},
-    "ss_wages": {"type": "money", "description": "Social security wages and tips of the self-employed individual: W-2 boxes 3 and 7 (Schedule SE line 8a). Asked only when there are wages and self-employment earnings."},
-    "both_spouses_self_employed": {"type": "bool", "default": false, "assumption": "Only one spouse has self-employment income", "description": "Married filing jointly and both spouses have self-employment income (each needs a separate Schedule SE)"}
+    "k1_se_earnings": {
+      "type": "money",
+      "default": 0,
+      "assumption": "No partnership self-employment earnings (Schedule K-1 (Form 1065) box 14 code A)",
+      "description": "Schedule SE line 2: net earnings (loss) from self-employment from the case's partnership K-1s, box 14 code A"
+    },
+    "ss_wages": {
+      "type": "money",
+      "description": "Social security wages and tips of the self-employed individual (with two Schedules SE, the taxpayer's own): W-2 boxes 3 and 7 (Schedule SE line 8a). Asked only when there are wages and self-employment earnings."
+    },
+    "both_spouses_self_employed": {
+      "type": "bool",
+      "default": false,
+      "assumption": "Only one spouse has self-employment income",
+      "description": "Married filing jointly and both spouses have self-employment income (each needs a separate Schedule SE)"
+    },
+    "spouse_schedule_c_net_profit": {
+      "type": "money",
+      "description": "With both spouses self-employed on a joint return: the spouse's part of schedule_c_net_profit (the Schedule C of the spouse's own business, or the spouse's distributive share), for the spouse's Schedule SE line 2"
+    },
+    "spouse_k1_se_earnings": {
+      "type": "money",
+      "description": "With both spouses self-employed on a joint return: the spouse's part of k1_se_earnings (box 14 code A of the spouse's own K-1s), for the spouse's Schedule SE line 2"
+    },
+    "spouse_ss_wages": {
+      "type": "money",
+      "description": "With both spouses self-employed on a joint return: the spouse's own social security wages and tips (W-2 boxes 3 and 7), the spouse's Schedule SE line 8a. Asked only when there are wages"
+    }
   },
   "params": {
-    "wage_base": {"authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026"], "by_year": {"2024": 168600, "2025": 176100, "2026": 184500}}
+    "wage_base": {
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ],
+      "by_year": {
+        "2024": 168600,
+        "2025": 176100,
+        "2026": 184500
+      }
+    }
   },
   "steps": [
-    {"name": "line3", "expr": "(schedule_c_net_profit + k1_se_earnings) if ((schedule_c_net_profit == 0 and k1_se_earnings == 0) or filing_status != 'mfj' or not both_spouses_self_employed) else unsupported('Two Schedules SE (both spouses self-employed) are not implemented')", "line": "Schedule SE, lines 2-3 (Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A)", "authority": ["f1040sse-2024-k1", "f1040sse-2025-k1", "f1040sse-2026-k1"]},
-    {"name": "line4a", "expr": "round_cents(line3 * 0.9235) if line3 > 0 else line3", "line": "Schedule SE, line 4a"},
-    {"name": "schedule_se_line4", "expr": "line4a", "line": "Schedule SE, line 4a (net earnings before the $400 test)"},
-    {"name": "line6", "expr": "line4a if line4a >= 400 else 0", "line": "Schedule SE, lines 4c and 6", "note": "Below $400 no self-employment tax is owed"},
-    {"name": "line8d", "expr": "ss_wages if wages > 0 else 0", "line": "Schedule SE, lines 8a-8d"},
-    {"name": "line9", "expr": "max(0, wage_base - line8d)", "line": "Schedule SE, line 9"},
-    {"name": "line10", "expr": "round_cents(min(line6, line9) * 0.124)", "line": "Schedule SE, line 10"},
-    {"name": "line11", "expr": "round_cents(line6 * 0.029)", "line": "Schedule SE, line 11"},
-    {"name": "se_tax", "expr": "line10 + line11 if line6 > 0 else 0", "line": "Schedule SE, line 12"},
-    {"name": "se_tax_deduction", "expr": "round_cents(se_tax * 0.50)", "line": "Schedule SE, line 13", "authority": ["f1040sse-2024", "f1040sse-2025", "f1040sse-2026", "irc-164-f"]},
-    {"name": "net_earnings_from_se", "expr": "line6", "line": "Schedule SE, line 6"}
+    {
+      "name": "se_two_schedules",
+      "expr": "filing_status == 'mfj' and both_spouses_self_employed and (schedule_c_net_profit != 0 or k1_se_earnings != 0)",
+      "line": "Both spouses have self-employment income: a separate Schedule SE for each",
+      "authority": [
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
+    },
+    {
+      "name": "line3",
+      "expr": "(schedule_c_net_profit + k1_se_earnings) if not se_two_schedules else (schedule_c_net_profit - spouse_schedule_c_net_profit + k1_se_earnings - spouse_k1_se_earnings)",
+      "line": "Schedule SE, lines 2-3 (Schedule C line 31 and Schedule K-1 (Form 1065) box 14 code A) (with two Schedules SE, the taxpayer's)",
+      "authority": [
+        "f1040sse-2024-k1",
+        "f1040sse-2025-k1",
+        "f1040sse-2026-k1",
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
+    },
+    {
+      "name": "line4a",
+      "expr": "round_cents(line3 * 0.9235) if line3 > 0 else line3",
+      "line": "Schedule SE, line 4a"
+    },
+    {
+      "name": "line6",
+      "expr": "line4a if line4a >= 400 else 0",
+      "line": "Schedule SE, lines 4c and 6",
+      "note": "Below $400 no self-employment tax is owed"
+    },
+    {
+      "name": "line8d",
+      "expr": "ss_wages if wages > 0 else 0",
+      "line": "Schedule SE, lines 8a-8d"
+    },
+    {
+      "name": "line9",
+      "expr": "max(0, wage_base - line8d)",
+      "line": "Schedule SE, line 9"
+    },
+    {
+      "name": "line10",
+      "expr": "round_cents(min(line6, line9) * 0.124)",
+      "line": "Schedule SE, line 10"
+    },
+    {
+      "name": "line11",
+      "expr": "round_cents(line6 * 0.029)",
+      "line": "Schedule SE, line 11"
+    },
+    {
+      "name": "sp_line3",
+      "expr": "spouse_schedule_c_net_profit + spouse_k1_se_earnings",
+      "line": "The spouse's Schedule SE, lines 2-3",
+      "authority": [
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line4a",
+      "expr": "round_cents(sp_line3 * 0.9235) if sp_line3 > 0 else sp_line3",
+      "line": "The spouse's Schedule SE, line 4a",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line6",
+      "expr": "sp_line4a if sp_line4a >= 400 else 0",
+      "line": "The spouse's Schedule SE, line 6",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line8d",
+      "expr": "spouse_ss_wages if wages > 0 else 0",
+      "line": "The spouse's Schedule SE, line 8d",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line10",
+      "expr": "round_cents(min(sp_line6, max(0, wage_base - sp_line8d)) * 0.124)",
+      "line": "The spouse's Schedule SE, lines 9-10",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line11",
+      "expr": "round_cents(sp_line6 * 0.029)",
+      "line": "The spouse's Schedule SE, line 11",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "sp_line12",
+      "expr": "sp_line10 + sp_line11 if sp_line6 > 0 else 0",
+      "line": "The spouse's Schedule SE, line 12",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "own_line12",
+      "expr": "line10 + line11 if line6 > 0 else 0",
+      "line": "Schedule SE line 12 (the taxpayer's)",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "se_tax",
+      "expr": "own_line12 + (sp_line12 if se_two_schedules else 0)",
+      "line": "Schedule SE line 12; Schedule 2 line 4 (both Schedules SE added)",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026",
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
+    },
+    {
+      "name": "se_tax_deduction",
+      "expr": "round_cents(own_line12 * 0.50) + (round_cents(sp_line12 * 0.50) if se_two_schedules else 0)",
+      "line": "Schedule SE line 13; Schedule 1 line 15 (both Schedules SE added)",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026",
+        "i1040sse-2024",
+        "i1040sse-2025",
+        "i1040sse-2026"
+      ]
+    },
+    {
+      "name": "net_earnings_from_se",
+      "expr": "line6 + (sp_line6 if se_two_schedules else 0)",
+      "line": "Schedule SE line 6 (Form 8959 line 8: \"Combine amounts from this line if you have multiple Schedules SE\")",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026",
+        "i8959-2024",
+        "i8959-2025",
+        "i8959-2026"
+      ]
+    },
+    {
+      "name": "schedule_se_line4",
+      "expr": "unsupported('With two Schedules SE (both spouses self-employed), the plan compensation of each spouse from that spouse\\'s own Schedule SE is not figured') if se_two_schedules else line4a",
+      "line": "Schedule SE line 4a",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    },
+    {
+      "name": "se_tax_deduction_one_schedule",
+      "expr": "unsupported('With two Schedules SE (both spouses self-employed), a deduction figured from one person\\'s Schedule SE line 13 (Form 7206, the self-employed retirement plan worksheet) is not figured') if se_two_schedules else se_tax_deduction",
+      "line": "Schedule SE line 13 of the one Schedule SE",
+      "authority": [
+        "f1040sse-2024",
+        "f1040sse-2025",
+        "f1040sse-2026"
+      ]
+    }
   ],
-  "outputs": ["se_tax", "se_tax_deduction", "net_earnings_from_se", "schedule_se_line4"]
+  "outputs": [
+    "se_tax",
+    "se_tax_deduction",
+    "net_earnings_from_se",
+    "schedule_se_line4",
+    "se_tax_deduction_one_schedule",
+    "se_two_schedules"
+  ]
 }

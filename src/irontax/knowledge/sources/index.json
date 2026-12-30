@@ -7564,5 +7564,41 @@
   "text_sha256": "ddd43bbccef0a3c46a85a491ab7440dffee9bceda50c964d25421ebb5b83a3c0",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sse-2024",
+  "title": "Instructions for Schedule SE (Form 1040) (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sse--2024.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "8cc5629c3032491e06b72c968f7dae958e1473d744d7f0a8fd808c71cda7a30b",
+  "original_bytes": 254687,
+  "file": "irs-i1040sse-2024.txt",
+  "text_sha256": "daece10638c2925122f963be79b761af1610a3f1bdb9e00f34432fa96072f455",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sse-2025",
+  "title": "Instructions for Schedule SE (Form 1040) (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i1040sse--2025.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "ea9e3120706f9d5e21ce1c6cbec256b5e2e2bf02c44759773d9236462cf4d800",
+  "original_bytes": 176326,
+  "file": "irs-i1040sse-2025.txt",
+  "text_sha256": "a557f3ecbdcf51873a9a1f0f7e322183b30446090a5151ea3ece5e39d2d5bc65",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
+ },
+ {
+  "id": "irs-i1040sse-2026",
+  "title": "Instructions for Schedule SE (Form 1040) (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i1040sse.pdf",
+  "retrieved": "2026-12-29",
+  "original_sha256": "7054fa6c86d893018f69d15f461430a58a1ee3759e817de660ef6cdfe84dc2c0",
+  "original_bytes": 202900,
+  "file": "irs-i1040sse-2026.txt",
+  "text_sha256": "ea3d53f9c2d92f115e9709416650983655a0bf553f36e24399c1dd12ec9fdbd2",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "IRS"
  }
 ]

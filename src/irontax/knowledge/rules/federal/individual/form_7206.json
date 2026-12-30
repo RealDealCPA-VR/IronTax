@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_7206",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed health insurance deduction (Form 7206) for Schedule 1 line 17",
@@ -96,7 +96,7 @@
       {
         "name": "f7206_line7",
         "line": "Form 7206 line 7",
-        "expr": "round_cents(se_tax_deduction * f7206_line6)",
+        "expr": "round_cents(se_tax_deduction_one_schedule * f7206_line6)",
         "authority": [
           "f7206-2024",
           "f7206-2025",

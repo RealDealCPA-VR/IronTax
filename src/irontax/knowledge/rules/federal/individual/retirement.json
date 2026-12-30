@@ -1187,7 +1187,7 @@
   },
   {
     "id": "fed.ind.self_employed_plan",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Self-employed SEP, SIMPLE and qualified plan deduction (Schedule 1 line 16)",
@@ -1375,7 +1375,7 @@
       },
       {
         "name": "sep_step3",
-        "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction)",
+        "expr": "schedule_c_net_profit - round_dollar(se_tax_deduction_one_schedule)",
         "line": "Deduction Worksheet steps 1-3 (net profit less Schedule 1 line 15)",
         "authority": [
           "p560-2024",

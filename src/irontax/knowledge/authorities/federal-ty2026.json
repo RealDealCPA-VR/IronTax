@@ -1157,7 +1157,8 @@
     "source_id": "irs-i8959-2026",
     "locator": "General Instructions, Withholding",
     "excerpts": [
-      "compensation paid in excess of $200,000 in a calendar"
+      "compensation paid in excess of $200,000 in a calendar",
+      "line if you have multiple Schedules SE."
     ],
     "verification": "verified",
     "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
@@ -7028,6 +7029,22 @@
       "If you have more than one health plan during the year and each plan is established under a different business, you must use a separate Form 7206 to figure each plan’s net earnings limit.",
       "You can’t subtract the self-employed health insurance deduction when figuring net earnings for your self-employment tax from the business under which the insurance plan is established",
       "However, any medical insurance payments not deductible on Schedule 1 (Form 1040), line 17, can be included as medical expenses on Schedule A (Form 1040) if you itemize deductions."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040sse-2026",
+    "citation": "Instructions for Schedule SE (Form 1040) (2026)",
+    "title": "Self-employment tax: who must file Schedule SE, tax year 2026",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040sse-2026",
+    "locator": "General Instructions, Who Must File Schedule SE; Married Couples",
+    "excerpts": [
+      "If both spouses have self-employment income, each must file a separate Schedule SE.",
+      "If both spouses participate, the income and deductions are allocated to the spouses based on their distributive shares.",
+      "Each of you must file a separate Schedule SE and report the partnership income or loss on Schedule E (Form 1040), Part II, for income tax purposes."
     ],
     "verification": "verified"
   }
