@@ -141,7 +141,9 @@
           "rules": [
             "fed.ind.estimated_tax_penalty",
             "fed.ind.form_2210",
-            "fed.ind.form_2210_penalty"
+            "fed.ind.form_2210_penalty",
+            "fed.ind.form_2210f",
+            "fed.ind.form_2210f_penalty"
           ]
         },
         {
@@ -238,7 +240,7 @@
           "todo": "13.30"
         },
         {
-          "form": "Form 2210-F (farmers and fishermen); Form 1040-NR",
+          "form": "Form 1040-NR",
           "note": "no TODO item yet"
         },
         {

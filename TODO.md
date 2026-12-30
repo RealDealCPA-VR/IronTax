@@ -1825,7 +1825,7 @@ Global acceptance rules (apply to every task):
   interest, line 25 recapture, a related party, a varying arithmetic component, a loss in the final payment year and
   payments after the fixed period. Still open: those, the other contingent sales and a property used partly as a
   home.
-- [ ] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
+- [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
   line 1a (Instructions for Schedule F, 2024-2026, stored), and with Schedule C wherever self-employment earnings
@@ -1862,7 +1862,20 @@ Global acceptance rules (apply to every task):
   in the 2024 and 2026 instructions and by the brackets); the rates are applied. Refused by name: net capital gain in
   the elected farm income (lines 2b-2c), this year's or a base year's Qualified Dividends and Capital Gain, Schedule D
   or Foreign Earned Income Tax Worksheet, Form 8615, and Form 1062. Still open: those Schedule J worksheets and Form
-  2210-F (which needs Form 2210, not figured).
+  2210-F.
+  Part 5 done 2026-12-30: Form 2210-F, 2024 and 2025 (fed.ind.form_2210f and fed.ind.form_2210f_penalty), replacing
+  the farmer_or_fisherman_2210f refusal: lines 1-4 and 8 are Form 2210's; the required annual payment is the smaller
+  of 66 2/3% (0.667) of this year's tax and 100% of the prior-year tax (line 7 alone without a 12-month prior-year
+  return), due January 15; no penalty when the return is filed and the tax paid by the March date in the
+  instructions (form_2210f_filed_by_march_1); line 16 = line 13 x line 15 days (90 to April 15 unless stated) / 365
+  x 0.07. 2026: 0 when Form 2210 line 4 or line 7 is under $1,000, otherwise refused by name until the 2026 Form
+  2210-F is published. 13.31 is ticked; what it still refuses by name moves to 13.32.
+- [ ] 13.32 What 13.31 refuses by name: Schedule J with net capital gain in the elected farm income (lines 2b-2c), or
+  with this year's or a base year's Qualified Dividends and Capital Gain, Schedule D or Foreign Earned Income Tax
+  Worksheet, Form 8615 or Form 1062; Schedule F without material participation (Form 8582) or with a loss not all at
+  risk (Form 6198); the self-employed plan worksheet with farm earnings; the Schedule SE optional methods with two
+  Schedules SE, partnership box 14 code A earnings, IRA compensation or Form 7206; a Form 2210-F waiver (box A); and
+  the 2026 Form 2210-F (12.19)
 
 ## Phase 14 — State and local
 
@@ -2281,6 +2294,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 2210-F, 13.31 done):** farmers' and fishers' estimated tax penalty; 13.31 ticked, its named
+  refusals move to 13.32.
+  Gate: 2,137 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 203 rules, 1,083 authorities, 642 snapshots.
 - **2026-12-30 (Schedule J, 13.31 part 4):** income averaging for farming and fishing income.
   Gate: 2,132 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 201 rules, 1,079 authorities, 638 snapshots.
 - **2026-12-30 (Schedule SE optional methods, 13.31 part 3):** Part II, with earned income; CRP payments kept in

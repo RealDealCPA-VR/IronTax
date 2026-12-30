@@ -1,56 +1,336 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"],
-    "forms": ["Form 2210, Part I", "Form 2210, Part III, Section A"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2210-2024",
+      "f2210-2025",
+      "f2210-2026",
+      "i2210-2024",
+      "i2210-2025"
+    ],
+    "forms": [
+      "Form 2210, Part I",
+      "Form 2210, Part III, Section A"
+    ],
     "notes": "The prior-year tax (line 8) is asked only when lines 4 and 7 are both at least $1,000; guard fed.ind.guard.estimated_tax_penalty still reports the open question when the balance is figured without it. Withholding is treated as paid in four equal amounts on the due dates; estimated payments are stated by due date and taken as paid on it. Line 3 takes Form 1040 lines 27-31 refundable credits (other_refundable_credits stands for lines 30-31).",
     "inputs": {
-      "prior_year_tax_2210": {"type": "money", "description": "Form 2210 line 8 base: the prior-year tax as figured in the instructions (prior-year Form 1040 line 22 plus the listed Schedule 2 taxes, less the listed refundable credits; on a joint return now but not then, both spouses' prior-year tax)"},
-      "prior_year_agi_over_150k": {"type": "bool", "description": "The AGI on the prior-year return was more than $150,000 ($75,000 if married filing separately this year): line 8 is 110% of the prior-year tax"},
-      "prior_year_return_12_months": {"type": "bool", "default": true, "assumption": "A prior-year return was filed and covered 12 months", "description": "You filed a prior-year return and it covered 12 months (otherwise line 8 is not used)"},
-      "est_payment_q1": {"type": "money", "description": "Estimated tax paid for the year by the first due date (April 15), including a prior-year overpayment applied"},
-      "est_payment_q2": {"type": "money", "description": "Estimated tax paid after the first and by the second due date (June 15)"},
-      "est_payment_q3": {"type": "money", "description": "Estimated tax paid after the second and by the third due date (September 15)"},
-      "est_payment_q4": {"type": "money", "description": "Estimated tax paid after the third and by the fourth due date (January 15)"}
+      "prior_year_tax_2210": {
+        "type": "money",
+        "description": "Form 2210 line 8 base: the prior-year tax as figured in the instructions (prior-year Form 1040 line 22 plus the listed Schedule 2 taxes, less the listed refundable credits; on a joint return now but not then, both spouses' prior-year tax)"
+      },
+      "prior_year_agi_over_150k": {
+        "type": "bool",
+        "description": "The AGI on the prior-year return was more than $150,000 ($75,000 if married filing separately this year): line 8 is 110% of the prior-year tax"
+      },
+      "prior_year_return_12_months": {
+        "type": "bool",
+        "default": true,
+        "assumption": "A prior-year return was filed and covered 12 months",
+        "description": "You filed a prior-year return and it covered 12 months (otherwise line 8 is not used)"
+      },
+      "est_payment_q1": {
+        "type": "money",
+        "description": "Estimated tax paid for the year by the first due date (April 15), including a prior-year overpayment applied"
+      },
+      "est_payment_q2": {
+        "type": "money",
+        "description": "Estimated tax paid after the first and by the second due date (June 15)"
+      },
+      "est_payment_q3": {
+        "type": "money",
+        "description": "Estimated tax paid after the second and by the third due date (September 15)"
+      },
+      "est_payment_q4": {
+        "type": "money",
+        "description": "Estimated tax paid after the third and by the fourth due date (January 15)"
+      }
     },
-    "params": {
-    },
+    "params": {},
     "steps": [
-      {"name": "f2210_line4", "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0)", "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "i2210-2024-line2", "i2210-2025-line2"]},
-      {"name": "f2210_line6", "expr": "federal_withholding + additional_medicare_withholding", "line": "Line 6 (Form 1040 line 25d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"]},
-      {"name": "f2210_line9", "expr": "min(round_cents(f2210_line4 * 0.90), (round_cents(prior_year_tax_2210 * 1.10) if every(prior_year_agi_over_150k, prior_year_tax_2210 >= 0) else prior_year_tax_2210) if prior_year_return_12_months else round_cents(f2210_line4 * 0.90))", "line": "Lines 5, 8, 9", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"]},
-      {"name": "f2210_may_owe", "expr": "f2210_line4 >= 1000 and f2210_line4 - f2210_line6 >= 1000 and f2210_line9 > f2210_line6", "line": "Lines 4, 7 and 'Is line 9 more than line 6?'", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_req", "expr": "f2210_line9 * 0.25", "line": "Line 10", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_quarters", "expr": "(est_payment_q1 + est_payment_q2 + est_payment_q3 + est_payment_q4 == estimated_payments or unsupported('The four estimated tax installments must add up to the estimated payments stated')) if estimated_payments > 0 else True", "line": "Table 1 (payments by due date)"},
-      {"name": "f2210_l15a", "expr": "(f2210_line6 * 0.25 + (est_payment_q1 if estimated_payments > 0 else 0)) if f2210_quarters else 0", "line": "Lines 11 and 15, column (a)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l17a", "expr": "max(0, f2210_req - f2210_l15a)", "line": "Line 17, column (a)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l18a", "expr": "max(0, f2210_l15a - f2210_req)", "line": "Line 18, column (a)"},
-      {"name": "f2210_l13b", "expr": "f2210_line6 * 0.25 + (est_payment_q2 if estimated_payments > 0 else 0) + f2210_l18a", "line": "Lines 11-13, column (b)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_payb", "expr": "min(f2210_l13b, f2210_l17a)", "line": "Column (b) payments applied to earlier underpayments", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "f2210_l15b", "expr": "max(0, f2210_l13b - f2210_l17a)", "line": "Lines 14-15, column (b)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l16b", "expr": "f2210_l17a - f2210_l13b if f2210_l15b == 0 else 0", "line": "Line 16, column (b)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l17b", "expr": "max(0, f2210_req - f2210_l15b)", "line": "Line 17, column (b)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l18b", "expr": "max(0, f2210_l15b - f2210_req)", "line": "Line 18, column (b)"},
-      {"name": "f2210_l13c", "expr": "f2210_line6 * 0.25 + (est_payment_q3 if estimated_payments > 0 else 0) + f2210_l18b", "line": "Lines 11-13, column (c)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_payc", "expr": "min(f2210_l13c, (f2210_l16b + f2210_l17b))", "line": "Column (c) payments applied to earlier underpayments", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "f2210_l15c", "expr": "max(0, f2210_l13c - (f2210_l16b + f2210_l17b))", "line": "Lines 14-15, column (c)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l16c", "expr": "(f2210_l16b + f2210_l17b) - f2210_l13c if f2210_l15c == 0 else 0", "line": "Line 16, column (c)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l17c", "expr": "max(0, f2210_req - f2210_l15c)", "line": "Line 17, column (c)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l18c", "expr": "max(0, f2210_l15c - f2210_req)", "line": "Line 18, column (c)"},
-      {"name": "f2210_l13d", "expr": "f2210_line6 * 0.25 + (est_payment_q4 if estimated_payments > 0 else 0) + f2210_l18c", "line": "Lines 11-13, column (d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_payd", "expr": "min(f2210_l13d, (f2210_l16c + f2210_l17c))", "line": "Column (d) payments applied to earlier underpayments", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "f2210_l15d", "expr": "max(0, f2210_l13d - (f2210_l16c + f2210_l17c))", "line": "Lines 14-15, column (d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l16d", "expr": "(f2210_l16c + f2210_l17c) - f2210_l13d if f2210_l15d == 0 else 0", "line": "Line 16, column (d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l17d", "expr": "max(0, f2210_req - f2210_l15d)", "line": "Line 17, column (d)", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "f2210_l18d", "expr": "max(0, f2210_l15d - f2210_req)", "line": "Line 18, column (d)"}
+      {
+        "name": "f2210_line4",
+        "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0)",
+        "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025",
+          "i2210-2024-line2",
+          "i2210-2025-line2"
+        ]
+      },
+      {
+        "name": "f2210_line6",
+        "expr": "federal_withholding + additional_medicare_withholding",
+        "line": "Line 6 (Form 1040 line 25d)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "f2210_line9",
+        "expr": "min(round_cents(f2210_line4 * 0.90), (round_cents(prior_year_tax_2210 * 1.10) if every(prior_year_agi_over_150k, prior_year_tax_2210 >= 0) else prior_year_tax_2210) if prior_year_return_12_months else round_cents(f2210_line4 * 0.90))",
+        "line": "Lines 5, 8, 9",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "f2210_may_owe",
+        "expr": "f2210_line4 >= 1000 and f2210_line4 - f2210_line6 >= 1000 and f2210_line9 > f2210_line6",
+        "line": "Lines 4, 7 and 'Is line 9 more than line 6?'",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_req",
+        "expr": "f2210_line9 * 0.25",
+        "line": "Line 10",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_quarters",
+        "expr": "(est_payment_q1 + est_payment_q2 + est_payment_q3 + est_payment_q4 == estimated_payments or unsupported('The four estimated tax installments must add up to the estimated payments stated')) if estimated_payments > 0 else True",
+        "line": "Table 1 (payments by due date)"
+      },
+      {
+        "name": "f2210_l15a",
+        "expr": "(f2210_line6 * 0.25 + (est_payment_q1 if estimated_payments > 0 else 0)) if f2210_quarters else 0",
+        "line": "Lines 11 and 15, column (a)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l17a",
+        "expr": "max(0, f2210_req - f2210_l15a)",
+        "line": "Line 17, column (a)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l18a",
+        "expr": "max(0, f2210_l15a - f2210_req)",
+        "line": "Line 18, column (a)"
+      },
+      {
+        "name": "f2210_l13b",
+        "expr": "f2210_line6 * 0.25 + (est_payment_q2 if estimated_payments > 0 else 0) + f2210_l18a",
+        "line": "Lines 11-13, column (b)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_payb",
+        "expr": "min(f2210_l13b, f2210_l17a)",
+        "line": "Column (b) payments applied to earlier underpayments",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "f2210_l15b",
+        "expr": "max(0, f2210_l13b - f2210_l17a)",
+        "line": "Lines 14-15, column (b)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l16b",
+        "expr": "f2210_l17a - f2210_l13b if f2210_l15b == 0 else 0",
+        "line": "Line 16, column (b)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l17b",
+        "expr": "max(0, f2210_req - f2210_l15b)",
+        "line": "Line 17, column (b)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l18b",
+        "expr": "max(0, f2210_l15b - f2210_req)",
+        "line": "Line 18, column (b)"
+      },
+      {
+        "name": "f2210_l13c",
+        "expr": "f2210_line6 * 0.25 + (est_payment_q3 if estimated_payments > 0 else 0) + f2210_l18b",
+        "line": "Lines 11-13, column (c)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_payc",
+        "expr": "min(f2210_l13c, (f2210_l16b + f2210_l17b))",
+        "line": "Column (c) payments applied to earlier underpayments",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "f2210_l15c",
+        "expr": "max(0, f2210_l13c - (f2210_l16b + f2210_l17b))",
+        "line": "Lines 14-15, column (c)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l16c",
+        "expr": "(f2210_l16b + f2210_l17b) - f2210_l13c if f2210_l15c == 0 else 0",
+        "line": "Line 16, column (c)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l17c",
+        "expr": "max(0, f2210_req - f2210_l15c)",
+        "line": "Line 17, column (c)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l18c",
+        "expr": "max(0, f2210_l15c - f2210_req)",
+        "line": "Line 18, column (c)"
+      },
+      {
+        "name": "f2210_l13d",
+        "expr": "f2210_line6 * 0.25 + (est_payment_q4 if estimated_payments > 0 else 0) + f2210_l18c",
+        "line": "Lines 11-13, column (d)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_payd",
+        "expr": "min(f2210_l13d, (f2210_l16c + f2210_l17c))",
+        "line": "Column (d) payments applied to earlier underpayments",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "f2210_l15d",
+        "expr": "max(0, f2210_l13d - (f2210_l16c + f2210_l17c))",
+        "line": "Lines 14-15, column (d)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l16d",
+        "expr": "(f2210_l16c + f2210_l17c) - f2210_l13d if f2210_l15d == 0 else 0",
+        "line": "Line 16, column (d)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l17d",
+        "expr": "max(0, f2210_req - f2210_l15d)",
+        "line": "Line 17, column (d)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_l18d",
+        "expr": "max(0, f2210_l15d - f2210_req)",
+        "line": "Line 18, column (d)"
+      }
     ],
-    "outputs": ["f2210_may_owe", "f2210_l17a", "f2210_l17b", "f2210_l17c", "f2210_l17d", "f2210_payb", "f2210_payc", "f2210_payd"]
+    "outputs": [
+      "f2210_may_owe",
+      "f2210_l17a",
+      "f2210_l17b",
+      "f2210_l17c",
+      "f2210_l17d",
+      "f2210_payb",
+      "f2210_payc",
+      "f2210_payd",
+      "f2210_line4",
+      "f2210_line6"
+    ]
   },
   {
     "id": "fed.ind.form_2210_penalty",
@@ -59,58 +339,451 @@
     "kind": "calculation",
     "title": "Form 2210 Part III Section B: the Penalty Worksheet",
     "jurisdiction": "US",
-    "years": [2024, 2025],
-    "authorities": ["i2210-2024", "i2210-2025"],
-    "forms": ["Worksheet for Form 2210, Part III, Section B (Penalty Worksheet)"],
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "i2210-2024",
+      "i2210-2025"
+    ],
+    "forms": [
+      "Worksheet for Form 2210, Part III, Section B (Penalty Worksheet)"
+    ],
     "notes": "Each underpayment runs from its due date until paid or April 15 of the next year; payments are applied in the order made first to the earliest underpayment. Day counts are the Table 4-1 numbers (04/15 = 0, 06/15 = 61, 09/15 = 153, 01/15 = 275, 04/15 = 365) and the rate periods end on day 76, 168, 260 and 365 (Table 2). Each column's amount per rate period is rounded to the cent. Withholding counts as estimated tax paid in four equal parts on the due dates (IRC 6654(g)(1)) and is credited to the earliest unpaid installment (IRC 6654(b)(3)), so it ends an earlier underpayment's period like any payment; the worksheet note that keeps withholding off line 1b is read as avoiding a second entry for the same amount.",
-    "inputs": {
-    },
+    "inputs": {},
     "params": {
-      "pen_rate": {"authority": ["i2210-2024", "i2210-2025"], "by_year": {"2024": {"p1": 0.08, "p2": 0.08, "p3": 0.08, "p4": 0.07}, "2025": {"p1": 0.07, "p2": 0.07, "p3": 0.07, "p4": 0.07}}},
-      "pen_days": {"authority": ["i2210-2024", "i2210-2025"], "by_year": {"2024": {"p1": 366, "p2": 366, "p3": 366, "p4": 365}, "2025": {"p1": 365, "p2": 365, "p3": 365, "p4": 365}}}
+      "pen_rate": {
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "p1": 0.08,
+            "p2": 0.08,
+            "p3": 0.08,
+            "p4": 0.07
+          },
+          "2025": {
+            "p1": 0.07,
+            "p2": 0.07,
+            "p3": 0.07,
+            "p4": 0.07
+          }
+        }
+      },
+      "pen_days": {
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ],
+        "by_year": {
+          "2024": {
+            "p1": 366,
+            "p2": 366,
+            "p3": 366,
+            "p4": 365
+          },
+          "2025": {
+            "p1": 365,
+            "p2": 365,
+            "p3": 365,
+            "p4": 365
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "pen_paid_a_b", "expr": "min(f2210_l17a, f2210_payb)", "line": "Column (a) underpayment paid on 06/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_paid_a_c", "expr": "min(f2210_l17a - pen_paid_a_b, f2210_payc)", "line": "Column (a) paid on 09/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_paid_b_c", "expr": "min(f2210_l17b, f2210_payc - pen_paid_a_c)", "line": "Column (b) paid on 09/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_paid_a_d", "expr": "min(f2210_l17a - pen_paid_a_b - pen_paid_a_c, f2210_payd)", "line": "Column (a) paid on 01/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_paid_b_d", "expr": "min(f2210_l17b - pen_paid_b_c, f2210_payd - pen_paid_a_d)", "line": "Column (b) paid on 01/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_paid_c_d", "expr": "min(f2210_l17c, f2210_payd - pen_paid_a_d - pen_paid_b_d)", "line": "Column (c) paid on 01/15", "authority": ["i2210-2024", "i2210-2025", "irc-6654-b-g"]},
-      {"name": "pen_col_a", "expr": "round_cents(pen_paid_a_b * 61 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_c * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_c * 77 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_a_d * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_d * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_a_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_a_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 105 / pen_days['p4'] * pen_rate['p4'])", "line": "Penalty Worksheet, column (a)", "authority": ["i2210-2024", "i2210-2025"]},
-      {"name": "pen_col_b", "expr": "round_cents(pen_paid_b_c * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_b_c * 77 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_b_d * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_b_d * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_b_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_b_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 105 / pen_days['p4'] * pen_rate['p4'])", "line": "Penalty Worksheet, column (b)", "authority": ["i2210-2024", "i2210-2025"]},
-      {"name": "pen_col_c", "expr": "round_cents(pen_paid_c_d * 15 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_c_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_c_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17c - pen_paid_c_d) * 15 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17c - pen_paid_c_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17c - pen_paid_c_d) * 105 / pen_days['p4'] * pen_rate['p4'])", "line": "Penalty Worksheet, column (c)", "authority": ["i2210-2024", "i2210-2025"]},
-      {"name": "pen_col_d", "expr": "round_cents(f2210_l17d * 90 / pen_days['p4'] * pen_rate['p4'])", "line": "Penalty Worksheet, column (d)", "authority": ["i2210-2024", "i2210-2025"]},
-      {"name": "penalty_worksheet_total", "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d", "line": "Penalty Worksheet, line 14 (Form 2210 line 19)", "authority": ["i2210-2024", "i2210-2025"]}
+      {
+        "name": "pen_paid_a_b",
+        "expr": "min(f2210_l17a, f2210_payb)",
+        "line": "Column (a) underpayment paid on 06/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_paid_a_c",
+        "expr": "min(f2210_l17a - pen_paid_a_b, f2210_payc)",
+        "line": "Column (a) paid on 09/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_paid_b_c",
+        "expr": "min(f2210_l17b, f2210_payc - pen_paid_a_c)",
+        "line": "Column (b) paid on 09/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_paid_a_d",
+        "expr": "min(f2210_l17a - pen_paid_a_b - pen_paid_a_c, f2210_payd)",
+        "line": "Column (a) paid on 01/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_paid_b_d",
+        "expr": "min(f2210_l17b - pen_paid_b_c, f2210_payd - pen_paid_a_d)",
+        "line": "Column (b) paid on 01/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_paid_c_d",
+        "expr": "min(f2210_l17c, f2210_payd - pen_paid_a_d - pen_paid_b_d)",
+        "line": "Column (c) paid on 01/15",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025",
+          "irc-6654-b-g"
+        ]
+      },
+      {
+        "name": "pen_col_a",
+        "expr": "round_cents(pen_paid_a_b * 61 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_c * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_c * 77 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_a_d * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_a_d * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_a_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_a_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 76 / pen_days['p1'] * pen_rate['p1']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17a - pen_paid_a_b - pen_paid_a_c - pen_paid_a_d) * 105 / pen_days['p4'] * pen_rate['p4'])",
+        "line": "Penalty Worksheet, column (a)",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "pen_col_b",
+        "expr": "round_cents(pen_paid_b_c * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_b_c * 77 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_b_d * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents(pen_paid_b_d * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_b_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_b_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 15 / pen_days['p1'] * pen_rate['p1']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 92 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17b - pen_paid_b_c - pen_paid_b_d) * 105 / pen_days['p4'] * pen_rate['p4'])",
+        "line": "Penalty Worksheet, column (b)",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "pen_col_c",
+        "expr": "round_cents(pen_paid_c_d * 15 / pen_days['p2'] * pen_rate['p2']) + round_cents(pen_paid_c_d * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents(pen_paid_c_d * 15 / pen_days['p4'] * pen_rate['p4']) + round_cents((f2210_l17c - pen_paid_c_d) * 15 / pen_days['p2'] * pen_rate['p2']) + round_cents((f2210_l17c - pen_paid_c_d) * 92 / pen_days['p3'] * pen_rate['p3']) + round_cents((f2210_l17c - pen_paid_c_d) * 105 / pen_days['p4'] * pen_rate['p4'])",
+        "line": "Penalty Worksheet, column (c)",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "pen_col_d",
+        "expr": "round_cents(f2210_l17d * 90 / pen_days['p4'] * pen_rate['p4'])",
+        "line": "Penalty Worksheet, column (d)",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "penalty_worksheet_total",
+        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d",
+        "line": "Penalty Worksheet, line 14 (Form 2210 line 19)",
+        "authority": [
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      }
     ],
-    "outputs": ["penalty_worksheet_total"]
+    "outputs": [
+      "penalty_worksheet_total"
+    ]
+  },
+  {
+    "id": "fed.ind.form_2210f",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 2210-F: underpayment of estimated tax by farmers and fishers",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "f2210f-2024",
+      "f2210f-2025",
+      "i2210f-2024",
+      "i2210f-2025"
+    ],
+    "forms": [
+      "Form 2210-F"
+    ],
+    "notes": "Used when farmer_or_fisherman_2210f (at least two-thirds of gross income from farming or fishing). Lines 1-4 and the withholding on line 8 are Form 2210 lines 1-4 and 6 (fed.ind.form_2210). The required annual payment is the smaller of 66 2/3% (0.667) of this year's tax and 100% of the prior-year tax (prior_year_tax_2210; line 7 alone without a 12-month prior-year return), due January 15; line 12 is the withholding and the estimated payments, all made by January 15. No penalty when the return is filed and the tax paid by the March date in the instructions (form_2210f_filed_by_march_1). Line 15 is the days from January 15 to payment, 90 at April 15 (form_2210f_line15_days). 2024 and 2025; for 2026 the penalty is 0 when Form 2210 line 4 or line 7 is under $1,000 and otherwise refused by name until the 2026 Form 2210-F is published.",
+    "params": {},
+    "inputs": {
+      "form_2210f_filed_by_march_1": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The return was not filed with all the tax paid by the March date of the Form 2210-F exception",
+        "description": "Form 2210-F exception: you file your return and pay all the tax due by March 1 (the instructions give the date: March 3, 2025 for 2024; March 2, 2026 for 2025)"
+      },
+      "form_2210f_line15_days": {
+        "type": "count",
+        "default": 90,
+        "assumption": "The Form 2210-F underpayment is paid on April 15 (90 days after January 15)",
+        "description": "Form 2210-F line 15: the number of days from January 15 to the date the line 13 underpayment was paid (April 15 at the latest, 90 days)"
+      }
+    },
+    "steps": [
+      {
+        "name": "f2210f_line6",
+        "expr": "f2210_line4",
+        "line": "Form 2210-F, lines 1-6",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      },
+      {
+        "name": "f2210f_line7",
+        "expr": "round_cents(f2210f_line6 * 0.667)",
+        "line": "Form 2210-F, line 7",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      },
+      {
+        "name": "f2210f_line9",
+        "expr": "f2210f_line6 - f2210_line6",
+        "line": "Form 2210-F, lines 8-9",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      },
+      {
+        "name": "f2210f_line11",
+        "expr": "min(f2210f_line7, prior_year_tax_2210) if prior_year_return_12_months else f2210f_line7",
+        "line": "Form 2210-F, lines 10-11",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      },
+      {
+        "name": "f2210f_line13",
+        "expr": "0 if f2210f_line6 < 1000 or f2210f_line9 < 1000 or form_2210f_filed_by_march_1 else max(0, f2210f_line11 - (f2210_line6 + estimated_payments))",
+        "line": "Form 2210-F, lines 12-13",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      },
+      {
+        "name": "f2210f_line15",
+        "expr": "form_2210f_line15_days if 0 <= form_2210f_line15_days <= 90 else unsupported('Form 2210-F line 15 counts the days from January 15 to the payment, at most 90 (April 15)')",
+        "line": "Form 2210-F, lines 14-15",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025",
+          "i2210f-2024",
+          "i2210f-2025"
+        ]
+      }
+    ],
+    "outputs": [
+      "f2210f_line13",
+      "f2210f_line15",
+      "f2210f_line7",
+      "f2210f_line11"
+    ]
+  },
+  {
+    "id": "fed.ind.form_2210f_penalty",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Form 2210-F line 16: the penalty",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2025
+    ],
+    "authorities": [
+      "f2210f-2024",
+      "f2210f-2025"
+    ],
+    "forms": [
+      "Form 2210-F"
+    ],
+    "notes": "Line 16 = line 13 x line 15 days / 365 x the rate printed on the form (0.07 for 2024 and 2025), to the cent. 2026 waits for the 2026 Form 2210-F.",
+    "params": {
+      "f2210f_rate": {
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025"
+        ],
+        "by_year": {
+          "2024": 0.07,
+          "2025": 0.07
+        }
+      }
+    },
+    "inputs": {},
+    "steps": [
+      {
+        "name": "f2210f_line16",
+        "expr": "round_cents(f2210f_line13 * f2210f_line15 / 365 * f2210f_rate) if f2210f_line13 > 0 else 0",
+        "line": "Form 2210-F, line 16",
+        "authority": [
+          "f2210f-2024",
+          "f2210f-2025"
+        ]
+      }
+    ],
+    "outputs": [
+      "f2210f_line16"
+    ]
   },
   {
     "id": "fed.ind.estimated_tax_penalty",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Estimated tax penalty (Form 1040 line 38) and the balance with it",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"],
-    "forms": ["Form 1040, lines 35a, 37 and 38"],
-    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Abstains for a waiver (Part II boxes A-B), the annualized income installment method (box C), actual withholding dates (box D), farmers and fishermen (Form 2210-F), estimated payments not made on their due dates, and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct.",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2210-2024",
+      "f2210-2025",
+      "f2210-2026",
+      "i2210-2024",
+      "i2210-2025",
+      "f2210f-2024",
+      "f2210f-2025",
+      "i2210f-2024",
+      "i2210f-2025"
+    ],
+    "forms": [
+      "Form 1040, lines 35a, 37 and 38"
+    ],
+    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Abstains for a waiver (Part II boxes A-B), the annualized income installment method (box C), actual withholding dates (box D), estimated payments not made on their due dates, and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025).",
     "inputs": {
-      "form_2210_waiver": {"type": "bool", "description": "You request a waiver of all or part of the penalty (Form 2210 Part II, box A or B)", "default": false, "assumption": "No penalty waiver requested"},
-      "form_2210_annualized": {"type": "bool", "description": "You use the annualized income installment method (Form 2210 Part II, box C; Schedule AI)", "default": false, "assumption": "The annualized income installment method is not used"},
-      "form_2210_actual_withholding_dates": {"type": "bool", "description": "You treat withholding as paid on the dates it was actually withheld (Form 2210 Part II, box D)", "default": false, "assumption": "Withholding is treated as paid in equal amounts on the due dates"},
-      "farmer_or_fisherman_2210f": {"type": "bool", "description": "At least two-thirds of your gross income is from farming or fishing (Form 2210-F applies)", "default": false, "assumption": "Not a farmer or fisherman for Form 2210-F"},
-      "estimated_payments_on_due_dates": {"type": "bool", "default": true, "assumption": "Each estimated tax payment was made on its due date", "description": "Each estimated tax payment was made on (not after) the due date it is listed under"}
+      "form_2210_waiver": {
+        "type": "bool",
+        "description": "You request a waiver of all or part of the penalty (Form 2210 Part II, box A or B)",
+        "default": false,
+        "assumption": "No penalty waiver requested"
+      },
+      "form_2210_annualized": {
+        "type": "bool",
+        "description": "You use the annualized income installment method (Form 2210 Part II, box C; Schedule AI)",
+        "default": false,
+        "assumption": "The annualized income installment method is not used"
+      },
+      "form_2210_actual_withholding_dates": {
+        "type": "bool",
+        "description": "You treat withholding as paid on the dates it was actually withheld (Form 2210 Part II, box D)",
+        "default": false,
+        "assumption": "Withholding is treated as paid in equal amounts on the due dates"
+      },
+      "farmer_or_fisherman_2210f": {
+        "type": "bool",
+        "description": "At least two-thirds of your gross income is from farming or fishing (Form 2210-F applies)",
+        "default": false,
+        "assumption": "Not a farmer or fisherman for Form 2210-F"
+      },
+      "estimated_payments_on_due_dates": {
+        "type": "bool",
+        "default": true,
+        "assumption": "Each estimated tax payment was made on its due date",
+        "description": "Each estimated tax payment was made on (not after) the due date it is listed under"
+      }
     },
     "params": {
-      "penalty_rates_published": {"authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"], "by_year": {"2024": true, "2025": true, "2026": false}}
+      "penalty_rates_published": {
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      }
     },
     "steps": [
-      {"name": "etp_supported", "expr": "unsupported('A waiver of the estimated tax penalty (Form 2210 Part II, box A or B) is not implemented') if form_2210_waiver else (unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else (unsupported('Form 2210-F (farmers and fishermen) is not implemented') if farmer_or_fisherman_2210f else (unsupported('Estimated payments made after their due dates are not implemented') if not estimated_payments_on_due_dates else (unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))))", "authority": ["f2210-2024", "f2210-2025", "f2210-2026"]},
-      {"name": "estimated_tax_penalty", "expr": "(0 if not f2210_may_owe else (0 if f2210_l17a + f2210_l17b + f2210_l17c + f2210_l17d <= 0 else ((penalty_worksheet_total if penalty_rates_published else unsupported('The 2026 Penalty Worksheet rates (through April 15, 2027) are not published yet')) if etp_supported else 0)))", "line": "Form 1040, line 38", "authority": ["f2210-2024", "f2210-2025", "f2210-2026", "i2210-2024", "i2210-2025"]},
-      {"name": "balance_due_with_penalty", "expr": "amount_owed + estimated_tax_penalty if amount_owed > 0 else max(0, estimated_tax_penalty - refund)", "line": "Form 1040, line 37 with the penalty included", "authority": ["i1040gi-2024-38", "i1040gi-2025-38", "i1040gi-2026-38"]},
-      {"name": "refund_after_penalty", "expr": "max(0, refund - estimated_tax_penalty)", "line": "Form 1040, lines 35a and 36 (line 34 less the penalty)", "authority": ["i1040gi-2024-38", "i1040gi-2025-38", "i1040gi-2026-38"]}
+      {
+        "name": "etp_supported",
+        "expr": "unsupported('A waiver of the estimated tax penalty (Form 2210 Part II, box A or B) is not implemented') if form_2210_waiver else (unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Estimated payments made after their due dates are not implemented') if not estimated_payments_on_due_dates else (unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))))",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "estimated_tax_penalty",
+        "expr": "((0 if f2210f_line13 <= 0 else (f2210f_line16 if etp_supported else 0)) if penalty_rates_published else (0 if f2210_line4 < 1000 or f2210_line4 - f2210_line6 < 1000 else unsupported('The 2026 Form 2210-F is not published yet'))) if farmer_or_fisherman_2210f else ((0 if not f2210_may_owe else (0 if f2210_l17a + f2210_l17b + f2210_l17c + f2210_l17d <= 0 else ((penalty_worksheet_total if penalty_rates_published else unsupported('The 2026 Penalty Worksheet rates (through April 15, 2027) are not published yet')) if etp_supported else 0))))",
+        "line": "Form 1040, line 38",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024",
+          "i2210-2025"
+        ]
+      },
+      {
+        "name": "balance_due_with_penalty",
+        "expr": "amount_owed + estimated_tax_penalty if amount_owed > 0 else max(0, estimated_tax_penalty - refund)",
+        "line": "Form 1040, line 37 with the penalty included",
+        "authority": [
+          "i1040gi-2024-38",
+          "i1040gi-2025-38",
+          "i1040gi-2026-38"
+        ]
+      },
+      {
+        "name": "refund_after_penalty",
+        "expr": "max(0, refund - estimated_tax_penalty)",
+        "line": "Form 1040, lines 35a and 36 (line 34 less the penalty)",
+        "authority": [
+          "i1040gi-2024-38",
+          "i1040gi-2025-38",
+          "i1040gi-2026-38"
+        ]
+      }
     ],
-    "outputs": ["estimated_tax_penalty", "balance_due_with_penalty", "refund_after_penalty"]
+    "outputs": [
+      "estimated_tax_penalty",
+      "balance_due_with_penalty",
+      "refund_after_penalty"
+    ]
   }
 ]

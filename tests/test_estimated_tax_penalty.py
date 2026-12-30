@@ -112,7 +112,6 @@ def test_guard_only_without_prior_year_tax(kb):
     (2025, {"form_2210_waiver": True}, "waiver"),
     (2025, {"form_2210_annualized": True}, "annualized"),
     (2025, {"form_2210_actual_withholding_dates": True}, "box D"),
-    (2025, {"farmer_or_fisherman_2210f": True}, "2210-F"),
     (2025, {"estimated_payments_on_due_dates": False}, "after their due dates"),
     (2025, {"other_taxes": 500}, "other_taxes"),
     (2026, {}, "2026 Penalty Worksheet rates"),

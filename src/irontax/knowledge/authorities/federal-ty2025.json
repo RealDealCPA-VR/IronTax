@@ -7405,5 +7405,43 @@
       "2024 Tax Rate Schedules—Line 16 Schedule X—Use if your 2024 filing status was Single. Schedule Y-2—Use if your 2024 filing status was Married filing separately. If Schedule J, line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— If Schedule J , line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— $0 11,600 ........... 10% $0 $0 $11,600 ........... 10% $0 11,600 47,150 $1,160.00 + 12% 11,600 11,600 47,150 $1,160.00 + 12% 11,600 47,150 100,525 5,426.00 + 22% 47,150 47,150 100,525 5,426.00 + 22% 47,150 100,525 191,950 17,168.50 + 24% 100,525 100,525 191,950 17,168.50 + 24% 100,525 191,950 243,725 39,110.50 + 32% 191,950 191,950 243,725 39,110.50 + 32% 191,950 243,725 609,350 55,678.50 + 35% 243,725 243,725 365,600 55,678.50 + 35% 243,725 609,350 ............. 183,647.25 + 37% 609,350 365,600 .......... 98,334.75 + 37% 365,600 Schedule Y-1—Use if your 2024 filing status was Married Schedule Z—Use if your 2024 filing status was Head of household. filing jointly or Qualifying surviving spouse. If Schedule J, line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— If Schedule J , line 15, is: Over— But not over— Enter on Schedule J, line 16 of the amount over— $0 $23,200 ........... 10% $0 $0 $16,550 ........... 10% $0 23,200 94,300 $2,320.00 + 12% 23,200 16,550 63,100 $1,655.00 + 12% 16,550 94,300 201,050 10,852.00 + 22% 94,300 63,100 100,500 7,241.00 + 22% 63,100 201,050 383,900 34,337.00 + 24% 201,050 100,500 191,950 15,469.00 + 24% 100,500 383,900 487,450 78,221.00 + 32% 383,900 191,950 243,700 37,417.00 + 32% 191,950 487,450 731,200 111,357.00 + 35% 487,450 243,700 609,350 53,977.00 + 35% 243,700 731,200 ............ 196,669.50 + 37% 731,200 609,350 ........... 181,954.50 + 37% 609,350 12"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f2210f-2025",
+    "citation": "Form 2210-F (2025)",
+    "title": "Form 2210-F, underpayment of estimated tax by farmers and fishers, tax year 2025",
+    "type": "form",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f2210f-2025",
+    "locator": "Parts II-III, lines 7-16",
+    "excerpts": [
+      "7 Multiply line 6 by 662/3% (0.667)",
+      "9 Subtract line 8 from line 6. If less than $1,000, you don’t owe a penalty",
+      "11 Required annual payment. Enter the smaller of line 7 or line 10",
+      "12 Enter the estimated tax payments you made by January 15, 2026, and any federal income tax and excess social security or tier 1 railroad retirement tax withheld during 2025",
+      "13 Underpayment. Subtract line 12 from line 11. If the result is zero or less, stop here; you don’t owe the penalty.",
+      "14 Enter the date the amount on line 13 was paid or April 15, 2026, whichever is earlier",
+      "15 Number of days from January 15, 2026, to the date on line 14",
+      "16 Penalty. Underpayment × Number of days on line 15 × 0.07"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2210f-2025",
+    "citation": "Instructions for Form 2210-F (2025)",
+    "title": "Form 2210-F: who uses it, the required annual payment and the March filing exception, tax year 2025",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i2210f-2025",
+    "locator": "Purpose of Form; Who Must Pay the Underpayment Penalty; Exceptions to the Penalty; Line 10",
+    "excerpts": [
+      "If you are an individual, estate, or trust and at least two-thirds of your 2024 or 2025 gross income is from farming or fishing, use Form 2210-F to see if you owe a penalty for underpaying your estimated tax.",
+      "You may owe the penalty for 2025 if you didn’t pay, by January 15, 2026, at least the smaller of: 1. Two-thirds of the tax shown on your 2025 return, or 2. 100% of the tax shown on your 2024 return.",
+      "You file your return and pay the tax due by March 2, 2026.",
+      "If you didn’t file a return for 2024 or if your 2024 tax year was less than 12 months, don’t complete line 10. Instead, enter the amount from line 7 on line 11."
+    ],
+    "verification": "verified"
   }
 ]
