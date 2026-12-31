@@ -1101,7 +1101,7 @@
   },
   {
     "id": "fed.ind.schedule_a",
-    "version": "1.8.1",
+    "version": "1.8.2",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule A itemized deductions computed from its lines (before the 2026 overall limitation)",
@@ -1500,7 +1500,9 @@
       "schedule_a_before_overall_limit",
       "mortgage_limit_computed",
       "charitable_limits_computed",
-      "schedule_a_line7"
+      "schedule_a_line7",
+      "gifts_total",
+      "charity_by_category"
     ]
   },
   {

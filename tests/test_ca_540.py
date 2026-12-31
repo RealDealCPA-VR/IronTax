@@ -233,8 +233,15 @@ def test_form_ftb_3506_limits():
     assert v["ca_line40"] == 0
     _, v, _ = _run(2025, **{**CARE, "ca_prior_year_care_credit_3506": 40})
     assert v["ca_line40"] == Decimal("298.00")
-    _, v, wp = _run(2025, **{**CARE, "ca_care_outside_california_3506": True})
-    assert "ca_line40" not in v
+    # Some care outside California (FTB 3506 instructions: only care provided in California qualifies). Line 3 is the
+    # column (e) expenses for care in California, 2,000; line 6 = smallest of 2,000, 38,000 and 9,000; 2,000 x .20 =
+    # 400 x .43 = 172.
+    wp, v, _ = _run(2025, **{**CARE, "ca_care_outside_california_3506": True})
+    assert "ca_3506_california_expenses" in wp.calculation["missing_facts"]
+    _, v, _ = _run(2025, **{**CARE, "ca_care_outside_california_3506": True, "ca_3506_california_expenses": 2000})
+    assert v["ca_line40"] == Decimal("172.00")
+    _, v, ab = _run(2025, **{**CARE, "ca_care_outside_california_3506": True, "ca_3506_california_expenses": 6000})
+    assert "ca_line40" not in v and any("ca_3506_california_expenses" in str(m) for m in ab.values())
 
 
 @pytest.mark.parametrize("year", [2024, 2025])
@@ -315,9 +322,19 @@ def test_schedule_ca_line_29_worksheet():
     assert v["ca_line18"] == Decimal("32132.18")
 
 
-def test_schedule_ca_refuses_gifts_over_half_of_agi():
-    _, v, _ = _run(2025, **{**ITEMIZER, "gifts_by_cash_or_check": 80000})
-    assert "ca_line18" not in v
+def test_schedule_ca_limits_cash_gifts_to_half_of_agi():
+    # Schedule CA (540) Part II line 11 instructions: California limits the deduction to 50% of federal AGI (the federal
+    # 60% cash limit does not apply). AGI 150,000: 80,000 of cash gifts is 75,000 for California, 5,000 in column B.
+    # Line 18 = 7,000 real estate taxes + 12,000 mortgage interest + 75,000 (state income taxes come off; the 1,000
+    # of preparation fees is under the 2% floor) = 94,000.
+    for year in (2024, 2025):
+        _, v, _ = _run(year, **{**ITEMIZER, "gifts_by_cash_or_check": 80000})
+        assert v["ca_line18"] == 94000
+    _, v, _ = _run(2025, **{**ITEMIZER, "gifts_by_cash_or_check": 75000})
+    assert v["ca_line18"] == 94000
+    # Noncash gifts over the limit (the 30% and 20% classes) are still refused by name.
+    _, v, ab = _run(2025, **{**ITEMIZER, "gifts_by_cash_or_check": 70000, "gifts_other_than_cash": 10000})
+    assert "ca_line18" not in v and any("50% of federal AGI" in str(m) for m in ab.values())
 
 
 def test_schedule_ca_part_i_named_differences():

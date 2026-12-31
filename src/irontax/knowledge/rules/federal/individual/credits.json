@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2441",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Child and dependent care credit before the tax limit (Form 2441 Part II, lines 3-9c)",
@@ -206,7 +206,9 @@
     ],
     "outputs": [
       "dc_line9c",
-      "dc_line6"
+      "dc_line6",
+      "dc_cap",
+      "dc_line4"
     ]
   },
   {

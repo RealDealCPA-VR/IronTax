@@ -2743,6 +2743,14 @@ Global acceptance rules (apply to every task):
   line 23a wages (ca_yctc_line23a) and the total net loss (ca_yctc_total_net_loss) at most $34,602 / $35,640 and
   federal AGI at most $31,950 / $32,900: line 28 is the full $1,154 / $1,189. A claim with earned income above zero
   is refused by name. Hand-worked tests in tests/test_ca_540.py.
+  Part 19 done 2026-12-31: form FTB 3506 with care provided outside California (FTB 3506 and its instructions,
+  2024-2025: only care provided in California qualifies): line 3 is the column (e) expenses for care in California
+  (ca_3506_california_expenses), not more than $3,000 or $6,000 less the benefits (Part IV line 29) nor the federal
+  Form 2441 line 31, and line 6 the smallest of lines 3-5. And the 50%-of-AGI charitable limit (Schedule CA (540)
+  instructions, Part II line 11) for gifts by cash or check: the excess over 50% of federal AGI goes in column B
+  (ca_part2_line11_column_b); the check now counts gifts by Pub. 526 category too, and noncash gifts, a carryover
+  or category gifts over the limit stay refused by name (ca.ind.form_540 2.22.0). Tests in tests/test_ca_540.py
+  (credit 172; line 18 94,000).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2930,6 +2938,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (California FTB 3506 care outside California and the 50% charitable limit, 14.4 part 19):** in
+  California expenses only; cash gifts over half of AGI.
+  Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,248 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 line 7 with Form 2555 and Part III, 12.12):** the AMT capital gain excess.
   Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,242 authorities, 674 snapshots.
 - **2026-12-31 (Negative Form 8978 line 14, 12.16):** Schedule 3 line 6l and the Schedule 2 adjustment.
