@@ -10506,5 +10506,24 @@
       "No one can claim you as a dependent for the year."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8962-2024-allocation",
+    "citation": "2024 Instructions for Form 8962",
+    "title": "Form 8962 Part IV: allocating a policy's enrollment premium, SLCSP premium and APTC with another taxpayer (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8962-2024",
+    "locator": "Part IV—Allocation of Policy Amounts",
+    "excerpts": [
+      "but you must allocate all three amounts using the same percentage.",
+      "If you do not agree on a percentage, you and your former spouse must allocate 50% of each of these amounts to you and 50% of each to your former spouse.",
+      "Leave column (f) blank because you do not allocate the applicable SLCSP premium.",
+      "Instead, enter the SLCSP premium that applies to your coverage family on lines 12 through 23.",
+      "If you complete Part IV, check “No” on line 10.",
+      "You must repay the APTC allocated to you"
+    ],
+    "verification": "verified"
   }
 ]

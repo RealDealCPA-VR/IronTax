@@ -135,7 +135,8 @@ def test_monthly_calculation_lines_12_to_23(kb):
     assert run(kb, 2025, f).values["net_ptc"] == 253
 
 
-@pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Parts IV-V"),
+@pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Part V"),
+                                       ({"ptc_allocation": True, "ptc_allocation_more": True}, "more than one"),
                                        ({"ptc_qsehra": True}, "QSEHRA"),
                                        ({"can_be_claimed_as_dependent": True, "ptc_claimed_by_another": False},
                                         "dependent")])
@@ -172,3 +173,28 @@ def test_someone_who_can_be_claimed_as_a_dependent(kb):
     assert "who reconciles" in r.abstained["net_ptc"]
     # The same facts without the dependent: the credit is figured (6,000 allowed, 2,000 net).
     assert run(kb, 2025, facts | {"can_be_claimed_as_dependent": False}).values["net_ptc"] == 2000
+
+
+def test_part_iv_allocation_of_policy_amounts(kb):
+    # Single, wages 30,000: line 8b 49 (as above). A policy covering the filer and a former spouse's family January-July:
+    # premium 1,000 and SLCSP 1,100 a month, APTC 6,300. Allocation Situation 1, 67% to you (columns (e)-(g) 0.67):
+    # each month premium 670, SLCSP 737 less 49 = 688, column (e) 670; line 24 4,690; APTC 4,221; net PTC 469.
+    months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    f = {"filing_status": "single", "wages": 30000, **M, "ptc_tax_family_size": 1, "ptc_annual_aptc": 6300,
+         "ptc_same_every_month": False, "ptc_allocation": True, "ptc_alloc_start": 1, "ptc_alloc_stop": 7,
+         "ptc_alloc_policy_aptc": 6300}
+    for i, m in enumerate(months):
+        f[f"ptc_{m}_premium"] = 1000 if i < 7 else 0
+        f[f"ptc_{m}_slcsp"] = 1100 if i < 7 else 0
+    pct = lambda x: {"ptc_alloc_premium_pct": x, "ptc_alloc_slcsp_pct": x, "ptc_alloc_aptc_pct": x}
+    assert run(kb, 2025, f | pct(0.67)).values["net_ptc"] == 469
+    # No agreement, 50% each: column (e) 500 x 7 = 3,500; APTC 3,150; net PTC 350.
+    assert run(kb, 2025, f | pct(0.5)).values["net_ptc"] == 350
+    # Allocation Situation 2, married filing separately without an exception: not an applicable taxpayer; column (g)
+    # 0.50 of the APTC, 3,150, repaid up to the line 28 limit (under 200%, not single: 750). Columns (e)-(f) not asked.
+    r = run(kb, 2025, f | {"filing_status": "mfs", "ptc_mfs_exception": False, "ptc_alloc_aptc_pct": 0.5})
+    assert not r.missing and r.values["net_ptc"] == 0 and r.values["excess_aptc_repayment"] == 750
+    # Part IV needs lines 12-23 (line 10 No), and the percentages are fractions.
+    r = run(kb, 2025, f | pct(0.5) | {"ptc_same_every_month": True, "ptc_annual_premiums": 7000, "ptc_annual_slcsp": 7700})
+    assert "month by month" in r.abstained["net_ptc"]
+    assert "from 0 to 1" in run(kb, 2025, f | pct(0.5) | {"ptc_alloc_aptc_pct": 50}).abstained["net_ptc"]

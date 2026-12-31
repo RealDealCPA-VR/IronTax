@@ -8417,5 +8417,25 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8962-2026-allocation",
+    "citation": "2026 Instructions for Form 8962",
+    "title": "Form 8962 Part IV: allocating a policy's enrollment premium, SLCSP premium and APTC with another taxpayer (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8962-2026-draft",
+    "locator": "Part IV—Allocation of Policy Amounts",
+    "excerpts": [
+      "but you must allocate all three amounts using the same percentage.",
+      "If you do not agree on a percentage, you and your former spouse must allocate 50% of each of these amounts to you and 50% of each to your former spouse.",
+      "Leave column (f) blank because you do not allocate the applicable SLCSP premium.",
+      "Instead, enter the SLCSP premium that applies to your coverage family on lines 12 through 23.",
+      "If you complete Part IV, check “No” on line 10.",
+      "You must repay the APTC allocated to you"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

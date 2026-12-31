@@ -386,6 +386,13 @@ Global acceptance rules (apply to every task):
   return has neither credit nor repayment. Without advance payments nothing is asked. Refused by name: someone who
   can be claimed but is not, with advance payments (the instructions do not say who reconciles them).
   Hand-worked test in tests/test_ptc.py.
+  2026-12-31: Form 8962 Part IV, one allocation of policy amounts (fed.ind.form_8962 1.4.0; Instructions for Form
+  8962, 2024-2026, Part IV—Allocation of Policy Amounts): with ptc_allocation, the line 30 months (columns (c)-(d))
+  take the policy's monthly premium and SLCSP times columns (e) and (f) (1 when column (f) is left blank and the
+  SLCSP given is your own), and line 25 the policy's APTC for those months times column (g); lines 12-23 are
+  required (line 10 No). Married filing separately without an exception repays the allocated APTC up to the line 28
+  limit. Refused by name: more than one allocation line, and Part V (the alternative calculation for year of
+  marriage). Hand-worked tests in tests/test_ptc.py (net PTC 469 and 350; repayment 750).
   Added 2026-12-31: Schedule 1 line 21, the Student Loan Interest Deduction Worksheet for 2024-2026 (2026 from the
   draft; fed.ind.agi 1.5.0). student_loan_interest_paid (capped at $2,500) is phased out over $80,000 / $85,000
   ($165,000 / $170,000 / $175,000 joint) of worksheet line 4 by $15,000 ($30,000 joint), line 7 to three places; none
@@ -3047,6 +3054,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8962 Part IV, 12.9):** one allocation of policy amounts with another taxpayer.
+  Gate: 2,390 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,299 authorities, 685 snapshots.
 - **2026-12-31 (premium tax credit for a dependent, 12.9):** no PTC; the person who claims you reconciles the APTC.
   Gate: 2,388 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,296 authorities, 685 snapshots.
 - **2026-12-31 (Form 461 excess business loss, 13.16 part 88):** section 461(l) figured instead of refused.
