@@ -2144,6 +2144,12 @@ Global acceptance rules (apply to every task):
   33,000, cost 27,000, depreciation 3,150; the covenant sold at a loss apart). Refused by name: such a group held
   one year or less, sold on different dates or with different net investment income answers. Still open: retained
   intangibles with different periods or earlier increases.
+  Part 15 done 2026-12-31: a loss not recognized with retained intangibles placed in service in different months or
+  with earlier basis increases: each takes the loss by its adjusted basis on the date of the disposition
+  (adjusted_basis_on_disposition, the filer's figure, checked against cost plus increases; Regulations section
+  1.197-2(g)(1)(i)(A)(2)), amortized over the rest of its own 15-year period (1.197-2(f)(2)(i)). Hand-worked test in
+  tests/test_section_197_sale.py (shares 7,383.87 and 3,516.13 over 129 and 147 months). Refused by name: a second
+  loss not recognized in one year on the same transaction's intangibles, and fully amortized retained intangibles.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -2777,6 +2783,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (retained section 197 intangibles with different periods, 13.30 part 15):** the unrecognized loss
+  goes by each retained intangible's adjusted basis on the date of the disposition.
+  Gate: 2,337 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-31 (Forms W-2G, 1099-MISC and 1098-E, 7.6 part 6):** three more documents read box by box.
   Gate: 2,336 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-31 (section 1245(b)(8), 13.30 part 14):** section 197 intangibles sold in one transaction are one section

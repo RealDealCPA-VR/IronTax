@@ -391,7 +391,10 @@ def _retained_197(items: list, rows: list, lines: dict) -> None:
     recognized; it increases the adjusted basis of each retained intangible (the assets with the same transaction)
     by the loss times its adjusted basis on the date of the disposition over the total of theirs (Regulations section
     1.197-2(g)(1)(i)(A)), amortized ratably over the rest of its 15-year period from the first day of the month of
-    the increase (1.197-2(f)(2)(i))."""
+    the increase (1.197-2(f)(2)(i)). Where the retained intangibles were placed in service in different months or have
+    earlier basis increases, their adjusted bases on the date of the disposition are the filer's
+    (adjusted_basis_on_disposition on each), and each increase is amortized over the rest of that intangible's own
+    period."""
     for i, row in zip(items, rows):
         loss = row.get("loss_not_recognized")
         if loss is None:
@@ -403,16 +406,38 @@ def _retained_197(items: list, rows: list, lines: dict) -> None:
             raise ValueError(f"{i['what']}: the loss on a section 197 intangible sold while others from the same "
                              "transaction are kept increases their bases (section 197(f)(1)): give each retained "
                              "intangible in assets, with the same transaction as this one")
+        if any("basis_increase" in r for _, r in kept):
+            raise ValueError(f"{i['what']}: a second loss not recognized this year on intangibles from the same "
+                             "transaction is not supported (TODO 13.30)")
         if len({j["placed"].replace(day=1) for j, _ in kept}) > 1 or any(j["a"].get("basis_increases") for j, _ in kept):
-            raise ValueError(f"{i['what']}: retained intangibles with different amortization periods or earlier basis "
-                             "increases: their adjusted bases on the date of the disposition are not figured (TODO 13.30)")
-        months = _months(kept[0][0]["placed"]) + 180 - _months(when)
-        if months <= 0:
-            raise ValueError(f"{i['what']}: the retained intangibles are fully amortized (TODO 13.30)")
-        total = sum((j["basis"] for j, _ in kept), Decimal(0))
-        shares = [_cents(loss * j["basis"] / total) for j, _ in kept]
-        shares[max(range(len(kept)), key=lambda n: kept[n][0]["basis"])] += loss - sum(shares, Decimal(0))
+            bases = []
+            for j, _ in kept:   # 1.197-2(g)(1)(i)(A)(2): the adjusted basis of each on the date of the disposition
+                stated = j["a"].get("adjusted_basis_on_disposition")
+                if stated is None:
+                    raise ValueError(f"{j['what']}: retained intangibles placed in service in different months or with "
+                                     "earlier basis increases take the loss by their adjusted bases on the date of the "
+                                     f"disposition ({when}): give adjusted_basis_on_disposition (Regulations section "
+                                     "1.197-2(g)(1)(i)(A))")
+                value = _d(stated, f"{j['what']} adjusted_basis_on_disposition")
+                ceiling = j["basis"] + sum((_d(x["amount"], j["what"]) for x in j["a"].get("basis_increases") or []),
+                                           Decimal(0))
+                if not 0 <= value <= ceiling:
+                    raise ValueError(f"{j['what']}: adjusted_basis_on_disposition must be between 0 and its cost plus "
+                                     f"basis increases ({ceiling})")
+                bases.append(value)
+        else:
+            bases = [j["basis"] for j, _ in kept]
+        total = sum(bases, Decimal(0))
+        if total <= 0:
+            raise ValueError(f"{i['what']}: the retained intangibles have no adjusted basis left (TODO 13.30)")
+        shares = [_cents(loss * b / total) for b in bases]
+        shares[max(range(len(kept)), key=lambda n: bases[n])] += loss - sum(shares, Decimal(0))
         for (j, r), share in zip(kept, shares):
+            if not share:
+                continue
+            months = _months(j["placed"]) + 180 - _months(when)
+            if months <= 0:
+                raise ValueError(f"{j['what']}: the retained intangible is fully amortized (TODO 13.30)")
             this_year = _cents(share * min(months, 12 - when.month + 1) / months)
             r["basis_increase"] = {"amount": share, "month": f"{when.year}-{when.month:02d}", "months": months}
             r["amortization"] += this_year

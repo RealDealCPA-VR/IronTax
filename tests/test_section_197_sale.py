@@ -96,12 +96,35 @@ def test_loss_with_retained_intangibles_increases_their_bases(kb):
     assert form4562.prepare([a], 2025, kb.registry)["lines"]["43"] == 2520
 
 
-def test_retained_intangibles_with_different_periods_are_refused(kb):
+def test_retained_intangibles_with_different_periods_need_their_adjusted_bases(kb):
     sold = {**goodwill(5000, retained_same_transaction=True, amortization=300), "transaction": "A"}
     kept = [{"description": d, "property_class": "197", "cost": 9000, "placed_in_service": p, "transaction": "A"}
             for d, p in (("Trade name", "2023-07-01"), ("Covenant", "2023-09-01"))]
-    with pytest.raises(ValueError, match="different amortization periods"):
+    with pytest.raises(ValueError, match="adjusted_basis_on_disposition"):
         form4562.prepare([sold, *kept], 2025, kb.registry)
+
+
+def test_retained_intangibles_with_different_periods_take_the_loss_by_adjusted_basis(kb):
+    # The loss not recognized is 10,900 (as above). Retained, from the same series of related transactions: a trade
+    # name, 30,000 placed January 2021 (adjusted basis on April 15, 2025 stated as 21,000), and a covenant, 12,000
+    # placed July 2022 with an earlier increase of 1,620 from January 2024 (stated 10,000). Shares: 10,900 x 21,000 / 31,000 =
+    # 7,383.87 and 10,900 x 10,000 / 31,000 = 3,516.13. Rest of each 15-year period from April 2025: trade name
+    # 180 - 51 = 129 months, covenant 180 - 33 = 147; 9 months in 2025: 7,383.87 x 9 / 129 = 515.15 and
+    # 3,516.13 x 9 / 147 = 215.27.
+    sold = {**goodwill(5000, retained_same_transaction=True, amortization=300), "transaction": "A"}
+    name = {"description": "Trade name", "property_class": "197", "cost": 30000, "placed_in_service": "2021-01-01",
+            "transaction": "A", "adjusted_basis_on_disposition": 21000}
+    cov = {"description": "Covenant", "property_class": "197", "cost": 12000, "placed_in_service": "2022-07-01",
+           "transaction": "A", "adjusted_basis_on_disposition": 10000,
+           "basis_increases": [{"amount": "1620", "month": "2024-01", "months": 162}]}
+    r = form4562.prepare([sold, name, cov], 2025, kb.registry)
+    assert [x["basis_increase"] for x in r["rows"][1:]] == [
+        {"amount": Decimal("7383.87"), "month": "2025-04", "months": 129},
+        {"amount": Decimal("3516.13"), "month": "2025-04", "months": 147}]
+    # Trade name 2,000 + 515.15; covenant 800 + 1,620 / 162 x 12 = 120, + 215.27.
+    assert [x["amortization"] for x in r["rows"][1:]] == [Decimal("2515.15"), Decimal("1135.27")]
+    with pytest.raises(ValueError, match="between 0"):
+        form4562.prepare([sold, {**name, "adjusted_basis_on_disposition": 31000}, cov], 2025, kb.registry)
 
 
 def test_an_intangible_with_a_basis_increase_is_sold(kb):
