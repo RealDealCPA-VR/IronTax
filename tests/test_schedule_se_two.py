@@ -52,3 +52,37 @@ def test_one_persons_schedule_se_line_13_is_refused_by_name(kb):
     wp, _ = run(kb, schedule_c_net_profit=250000, both_spouses_self_employed=True, spouse_schedule_c_net_profit=50000,
                 spouse_k1_se_earnings=0, f7206_premiums=6000)
     assert "two Schedules SE" in str(wp.calculation["abstained"])
+
+
+def test_the_spouse_elects_the_nonfarm_optional_method_on_the_spouse_s_own_schedule_se(kb):
+    # 2025: the taxpayer's Schedule C 10,000 (regular method): line 4a 9,235; line 10 1,145.14, line 11 267.82 (267.815):
+    # 1,412.96. The spouse's Schedule C 1,000 with 6,000 of gross nonfarm income (1,000 is less than 7,840 and than
+    # 4,331.34, 72.189%): line 2 is skipped, line 17 = smaller of 4,000 (2/3) and 7,240 = 4,000, not less than 923.50
+    # (1,000 x 92.35%); line 4c 4,000; line 12 612 (496 + 116). SE tax 2,024.96; deduction 706.48 + 306 = 1,012.48;
+    # AGI 11,000 - 1,012.48 = 9,987.52.
+    wp, v = run(kb, schedule_c_net_profit=11000, both_spouses_self_employed=True, spouse_schedule_c_net_profit=1000,
+                spouse_k1_se_earnings=0, spouse_se_nonfarm_optional_method=True, spouse_se_gross_nonfarm_income=6000,
+                spouse_se_regularly_self_employed=True, spouse_se_nonfarm_optional_prior_years=0)
+    assert (v["sp_line17"], v["sp_line3"], v["sp_line6"]) == (Decimal("4000"), Decimal("0"), Decimal("4000"))
+    assert (v["own_line12"], v["sp_line12"]) == (Decimal("1412.96"), Decimal("612"))
+    assert (v["se_tax"], v["se_tax_deduction"], v["agi"]) == (Decimal("2024.96"), Decimal("1012.48"), Decimal("9987.52"))
+
+
+def test_the_taxpayer_and_spouse_each_use_their_own_optional_method_limits(kb):
+    # The taxpayer's own Schedule C 1,000 with 6,000 gross (nonfarm method: 4,000); the spouse's 2,000 with 2,500
+    # gross is not less than 72.189% of 2,500 (1,804.73), so the spouse's election is refused by name.
+    wp, v = run(kb, schedule_c_net_profit=3000, both_spouses_self_employed=True, spouse_schedule_c_net_profit=2000,
+                spouse_k1_se_earnings=0, se_nonfarm_optional_method=True, se_gross_nonfarm_income=6000,
+                se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0,
+                spouse_se_nonfarm_optional_method=True, spouse_se_gross_nonfarm_income=2500,
+                spouse_se_regularly_self_employed=True, spouse_se_nonfarm_optional_prior_years=0)
+    assert v["se_line17"] == Decimal("4000")
+    assert "se_tax" not in wp.calculation["values"]
+    assert any("spouse's nonfarm optional method may be used only" in str(x)
+               for x in wp.calculation.get("abstained", {}).values())
+
+
+def test_a_spouse_election_needs_two_schedules_se(kb):
+    wp, v = run(kb, schedule_c_net_profit=3000, spouse_se_nonfarm_optional_method=True)
+    assert "se_tax" not in wp.calculation["values"]
+    assert any("apply only with two Schedules SE" in str(x) for x in wp.calculation.get("abstained", {}).values())

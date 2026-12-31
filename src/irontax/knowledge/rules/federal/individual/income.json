@@ -747,7 +747,7 @@
   },
   {
     "id": "fed.ind.earned_income",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
@@ -775,12 +775,18 @@
         "default": 0,
         "assumption": "No partnership self-employment earnings from farm partnerships",
         "description": "The part of k1_se_earnings from farm partnerships (Schedule K-1 (Form 1065) box 14 code A of a farm partnership): Earned Income Worksheet line 2c, not line 2b"
+      },
+      "spouse_se_farm_optional_method": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The spouse does not elect the Schedule SE farm optional method",
+        "description": "With two Schedules SE (both spouses self-employed): the spouse elects the farm optional method on the spouse's own Schedule SE (line 15)"
       }
     },
     "steps": [
       {
         "name": "f8812_line2e",
-        "expr": "min(farm_profit + k1_se_farm_earnings - se_crp_payments, se_line15) if se_farm_optional_method and farm_profit + k1_se_farm_earnings - se_crp_payments > 0 else farm_profit + k1_se_farm_earnings - se_crp_payments",
+        "expr": "unsupported('The Schedule 8812 Earned Income Worksheet line 2d with two Schedules SE and the farm optional method is not figured: line 2c combines both spouses while line 15 is each spouse\\'s own') if se_two_schedules and (se_farm_optional_method or spouse_se_farm_optional_method) else (min(farm_profit + k1_se_farm_earnings - se_crp_payments, se_line15) if se_farm_optional_method and farm_profit + k1_se_farm_earnings - se_crp_payments > 0 else farm_profit + k1_se_farm_earnings - se_crp_payments)",
         "line": "Earned Income Worksheet, lines 2c-2e"
       },
       {

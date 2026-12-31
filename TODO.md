@@ -1066,6 +1066,13 @@ Global acceptance rules (apply to every task):
   Earned Income Worksheet line 2c follow. Hand-worked tests in tests/test_schedule_se_optional.py (nonfarm: line 17
   6,000, SE tax 918, AGI 1,541; farm partnership: line 15 6,000, AGI 2,541; a farm partnership profit of 8,000 makes
   the farm method unavailable). Two Schedules SE with an optional method stay refused.
+  Part 84 done 2026-12-30: the optional methods with two Schedules SE (fed.ind.se_tax 1.8.0, fed.ind.earned_income
+  1.6.0): each spouse may elect them on the spouse's own Schedule SE (spouse_se_farm_optional_method,
+  spouse_se_nonfarm_optional_method, with the spouse's own gross income, regular self-employment and prior uses), under
+  the same limits; the spouse's lines 15-17, 4b and 4c feed line 6, and EIC Worksheet B adds the spouse's line 4b.
+  Hand-worked tests in tests/test_schedule_se_two.py (the spouse's line 17 4,000, SE tax 2,024.96, AGI 9,987.52; an
+  ineligible spouse election refused by name). Refused by name: two Schedules SE with an optional method and
+  partnership box 14 earnings, and the Schedule 8812 line 2d with two Schedules SE and the farm method.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2745,6 +2752,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (optional methods with two Schedules SE, 13.16 part 84):** each spouse may use the Schedule SE
+  optional methods on the spouse's own schedule.
+  Gate: 2,329 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (Schedule SE optional methods with K-1s, 13.16 part 83):** partnership box 14 codes A-C feed the
   farm and nonfarm optional methods instead of being refused.
   Gate: 2,326 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
