@@ -141,9 +141,26 @@ def test_payments_on_their_actual_dates(kb):
     assert "est_paid_1 to est_paid_8" in r.abstained["estimated_tax_penalty"]
 
 
+def test_box_d_withholding_on_its_actual_dates(kb):
+    # Box D: 20,000 all withheld April 15, 2025 (default: one-fourth on each due date, penalty 605.23). Installments
+    # 8,250. (a) 20,000 pays 8,250 and carries 11,750 to (b), which carries 3,500 to (c): 4,750 of (c) stays unpaid
+    # from September 15 to April 15, 2026, 15 + 92 + 105 days (13.66 + 83.81 + 95.65), and all 8,250 of (d) from
+    # January 15 for 90 days (142.40), all at 7% / 365. Penalty 335.52.
+    facts = S25 | PRIOR | {"federal_withholding": 20000, "form_2210_actual_withholding_dates": True}
+    r = run(kb, 2025, facts | {"wh_paid_1": 20000, "wh_paid_1_date": "2025-04-15"}, T)
+    assert r.values["estimated_tax_penalty"] == Decimal("335.52")
+    assert [trace(r)[f"f2210_wh_{c}"] for c in "abcd"] == [20000, 0, 0, 0]
+    # withholding dated on the due dates in equal amounts gives the default answer
+    even = {f"wh_paid_{k}": 5000 for k in range(1, 5)} | {
+        f"wh_paid_{k}_date": d for k, d in enumerate(["2025-04-15", "2025-06-15", "2025-09-15", "2026-01-15"], 1)}
+    assert run(kb, 2025, facts | even).values["estimated_tax_penalty"] == Decimal("605.23")
+    # the dated amounts must add up to the withholding on line 6
+    r = run(kb, 2025, facts | {"wh_paid_1": 19000, "wh_paid_1_date": "2025-04-15"})
+    assert "wh_paid_1 to wh_paid_8" in r.abstained["estimated_tax_penalty"]
+
+
 @pytest.mark.parametrize("year,extra,needle", [
     (2025, {"form_2210_annualized": True}, "annualized"),
-    (2025, {"form_2210_actual_withholding_dates": True}, "box D"),
     (2025, {"other_taxes": 500}, "other_taxes"),
     (2026, {}, "2026 Penalty Worksheet rates"),
 ])

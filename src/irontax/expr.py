@@ -26,7 +26,7 @@ from typing import Any, Callable
 
 from .errors import Abstain, ExprError, Missing
 from .money import ZERO, ceil_to_multiple, floor_to_multiple, round_half_up
-from .underpayment import dated_penalty, paid_in_column
+from .underpayment import dated_penalty, on_due, paid_in_column
 
 Resolver = Callable[[str], Any]
 SUPPLIED = "supplied:"
@@ -199,6 +199,7 @@ FUNCTIONS: dict[str, Callable[..., Any]] = {
     "every": every,
     "paid_in_column": paid_in_column,
     "dated_penalty": dated_penalty,
+    "on_due": on_due,
     "unsupported": unsupported,
 }
 

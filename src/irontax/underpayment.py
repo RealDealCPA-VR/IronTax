@@ -117,3 +117,8 @@ def dated_penalty(required, withheld_each, dates, rates, year_days, *pairs) -> D
     credits = [(d, withheld_each) for d in dates["due"]] + _pairs(pairs)
     return installment_penalty([required] * 4, credits, dates["due"], dates["ends"],
                                [rates[k] for k in keys], [year_days[k] for k in keys])
+
+
+def on_due(column, dates) -> str:
+    """The due date of ``column`` (0-3) from the rule parameter, for a payment made on it."""
+    return dates["due"][int(column)]

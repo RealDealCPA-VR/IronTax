@@ -421,6 +421,11 @@ Global acceptance rules (apply to every task):
   underpayment from its due date to the day paid, payments going first to the earliest underpayment, by rate period
   (irontax.underpayment); a payment on the next weekday after a weekend due date counts as on time. 2026 waits for
   the rate periods. Hand-worked test in tests/test_estimated_tax_penalty.py (the 10,000 paid July 15: 284.94).
+  Done 2026-12-31: box D, withholding on the dates it was actually withheld (Instructions for Form 2210, line 11:
+  "unless you can show otherwise"; fed.ind.form_2210 1.6.0, fed.ind.form_2210_penalty 1.2.0). With
+  form_2210_actual_withholding_dates, each amount withheld and its date (wh_paid_1 and wh_paid_1_date, up to eight,
+  adding up to line 6) goes in its line 11 column and the Penalty Worksheet runs by date. Hand-worked test: 20,000
+  withheld April 15, 2025 gives 335.52 (605.23 by default). Still refused: Schedule AI (box C) and 2026.
 - [x] 12.14 Kiddie tax (Form 8615)
   (lines 1-18 for 2024-2026 with the itemizing child's line 2, other children's line 7 and the 12b share; lines 9,
   10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax
@@ -2945,6 +2950,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 2210 box D, withholding on its actual dates, 12.13):** the Penalty Worksheet by withholding date.
+  Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,253 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 estimated payments on their actual dates, 12.13):** the Penalty Worksheet by date.
   Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,251 authorities, 674 snapshots.
 - **2026-12-31 (California FTB 3506 care outside California and the 50% charitable limit, 14.4 part 19):** in

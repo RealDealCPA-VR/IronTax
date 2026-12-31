@@ -10176,5 +10176,20 @@
       "on line 1a was paid or 04/15/25, whichever is earlier"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i2210-2024-box-d",
+    "citation": "Instructions for Form 2210 (2024)",
+    "title": "Form 2210 box D: withholding on the dates it was actually withheld (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Part III, Section A, line 11 (withheld federal income tax)",
+    "excerpts": [
+      "you are considered to have paid one-fourth of these amounts on each payment due date unless you can show otherwise.",
+      "If you treat withholding as paid on the dates it was actually withheld for estimated tax purposes, you must check box D in Part II and complete and attach Form 2210 to your return."
+    ],
+    "verification": "verified"
   }
 ]

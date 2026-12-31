@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A",
@@ -17,7 +17,9 @@
       "i2210-2024",
       "i2210-2025",
       "i2210-2024-dated-payments",
-      "i2210-2025-dated-payments"
+      "i2210-2025-dated-payments",
+      "i2210-2024-box-d",
+      "i2210-2025-box-d"
     ],
     "forms": [
       "Form 2210, Part I",
@@ -140,6 +142,92 @@
         "default": true,
         "assumption": "Each estimated tax payment was made on its due date",
         "description": "Each estimated tax payment was made on (not before or after) its due date; when false, give each payment and its date (est_paid_1 and est_paid_1_date, up to est_paid_8)"
+      },
+      "form_2210_actual_withholding_dates": {
+        "type": "bool",
+        "description": "You treat withholding as paid on the dates it was actually withheld (Form 2210 Part II, box D); give each amount withheld and its date (wh_paid_1 and wh_paid_1_date, up to wh_paid_8)",
+        "default": false,
+        "assumption": "Withholding is treated as paid in equal amounts on the due dates"
+      },
+      "wh_paid_1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No first dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the first amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_1_date"
+      },
+      "wh_paid_1_date": {
+        "type": "date",
+        "description": "The date wh_paid_1 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No second dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the second amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_2_date"
+      },
+      "wh_paid_2_date": {
+        "type": "date",
+        "description": "The date wh_paid_2 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No third dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the third amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_3_date"
+      },
+      "wh_paid_3_date": {
+        "type": "date",
+        "description": "The date wh_paid_3 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fourth dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the fourth amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_4_date"
+      },
+      "wh_paid_4_date": {
+        "type": "date",
+        "description": "The date wh_paid_4 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fifth dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the fifth amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_5_date"
+      },
+      "wh_paid_5_date": {
+        "type": "date",
+        "description": "The date wh_paid_5 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No sixth dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the sixth amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_6_date"
+      },
+      "wh_paid_6_date": {
+        "type": "date",
+        "description": "The date wh_paid_6 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No seventh dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the seventh amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_7_date"
+      },
+      "wh_paid_7_date": {
+        "type": "date",
+        "description": "The date wh_paid_7 was withheld, as YYYY-MM-DD"
+      },
+      "wh_paid_8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No eighth dated withholding amount",
+        "description": "With box D (form_2210_actual_withholding_dates): the eighth amount of federal income tax (and Additional Medicare Tax) withheld, grouped by the date withheld; its date is wh_paid_8_date"
+      },
+      "wh_paid_8_date": {
+        "type": "date",
+        "description": "The date wh_paid_8 was withheld, as YYYY-MM-DD"
       }
     },
     "params": {
@@ -256,6 +344,76 @@
         "line": "Table 1 (payments by due date)"
       },
       {
+        "name": "f2210_wh_ok",
+        "expr": "True if not form_2210_actual_withholding_dates else (wh_paid_1 + wh_paid_2 + wh_paid_3 + wh_paid_4 + wh_paid_5 + wh_paid_6 + wh_paid_7 + wh_paid_8 == f2210_line6 or unsupported('With box D the dated withholding (wh_paid_1 to wh_paid_8) must add up to the withholding on Form 2210 line 6'))",
+        "line": "Form 2210 box D: the withholding on its actual dates adds up to line 6",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_wh_a",
+        "expr": "f2210_line6 * 0.25 if not form_2210_actual_withholding_dates else (paid_in_column(0, pen_dates, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8) if f2210_wh_ok else 0)",
+        "line": "Form 2210 line 11, column (a): withholding, one-fourth on each due date or (box D) the amounts actually withheld in the period",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_wh_b",
+        "expr": "f2210_line6 * 0.25 if not form_2210_actual_withholding_dates else (paid_in_column(1, pen_dates, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8) if f2210_wh_ok else 0)",
+        "line": "Form 2210 line 11, column (b): withholding, one-fourth on each due date or (box D) the amounts actually withheld in the period",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_wh_c",
+        "expr": "f2210_line6 * 0.25 if not form_2210_actual_withholding_dates else (paid_in_column(2, pen_dates, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8) if f2210_wh_ok else 0)",
+        "line": "Form 2210 line 11, column (c): withholding, one-fourth on each due date or (box D) the amounts actually withheld in the period",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_wh_d",
+        "expr": "f2210_line6 * 0.25 if not form_2210_actual_withholding_dates else (paid_in_column(3, pen_dates, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8) if f2210_wh_ok else 0)",
+        "line": "Form 2210 line 11, column (d): withholding, one-fourth on each due date or (box D) the amounts actually withheld in the period",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
         "name": "f2210_paid_a",
         "expr": "est_payment_q1 if estimated_payments_on_due_dates else paid_in_column(0, pen_dates, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
         "line": "Form 2210 line 11, column (a): the estimated tax paid in the period (on the due date, or by the dated payments made after the previous due date and by this one)",
@@ -305,7 +463,7 @@
       },
       {
         "name": "f2210_l15a",
-        "expr": "(f2210_line6 * 0.25 + (f2210_paid_a if estimated_payments > 0 else 0)) if f2210_quarters else 0",
+        "expr": "(f2210_wh_a + (f2210_paid_a if estimated_payments > 0 else 0)) if f2210_quarters else 0",
         "line": "Lines 11 and 15, column (a)",
         "authority": [
           "f2210-2024",
@@ -330,7 +488,7 @@
       },
       {
         "name": "f2210_l13b",
-        "expr": "f2210_line6 * 0.25 + (f2210_paid_b if estimated_payments > 0 else 0) + f2210_l18a",
+        "expr": "f2210_wh_b + (f2210_paid_b if estimated_payments > 0 else 0) + f2210_l18a",
         "line": "Lines 11-13, column (b)",
         "authority": [
           "f2210-2024",
@@ -388,7 +546,7 @@
       },
       {
         "name": "f2210_l13c",
-        "expr": "f2210_line6 * 0.25 + (f2210_paid_c if estimated_payments > 0 else 0) + f2210_l18b",
+        "expr": "f2210_wh_c + (f2210_paid_c if estimated_payments > 0 else 0) + f2210_l18b",
         "line": "Lines 11-13, column (c)",
         "authority": [
           "f2210-2024",
@@ -446,7 +604,7 @@
       },
       {
         "name": "f2210_l13d",
-        "expr": "f2210_line6 * 0.25 + (f2210_paid_d if estimated_payments > 0 else 0) + f2210_l18c",
+        "expr": "f2210_wh_d + (f2210_paid_d if estimated_payments > 0 else 0) + f2210_l18c",
         "line": "Lines 11-13, column (d)",
         "authority": [
           "f2210-2024",
@@ -519,7 +677,7 @@
   },
   {
     "id": "fed.ind.form_2210_penalty",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 2210 Part III Section B: the Penalty Worksheet",
@@ -532,7 +690,9 @@
       "i2210-2024",
       "i2210-2025",
       "i2210-2024-dated-payments",
-      "i2210-2025-dated-payments"
+      "i2210-2025-dated-payments",
+      "i2210-2024-box-d",
+      "i2210-2025-box-d"
     ],
     "forms": [
       "Worksheet for Form 2210, Part III, Section B (Penalty Worksheet)"
@@ -727,13 +887,15 @@
       },
       {
         "name": "penalty_worksheet_total",
-        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d if estimated_payments_on_due_dates else dated_penalty(f2210_req, f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d if estimated_payments_on_due_dates and not form_2210_actual_withholding_dates else dated_penalty(f2210_req, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, on_due(0, pen_dates), (est_payment_q1 if estimated_payments > 0 else 0), on_due(1, pen_dates), (est_payment_q2 if estimated_payments > 0 else 0), on_due(2, pen_dates), (est_payment_q3 if estimated_payments > 0 else 0), on_due(3, pen_dates), (est_payment_q4 if estimated_payments > 0 else 0)) if estimated_payments_on_due_dates else dated_penalty(f2210_req, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
         "line": "Penalty Worksheet, line 14 (Form 2210 line 19); with payments on their actual dates, each part of an underpayment runs from its due date to the day it was paid (payments go first to the earliest underpayment)",
         "authority": [
           "i2210-2024",
           "i2210-2025",
           "i2210-2024-dated-payments",
-          "i2210-2025-dated-payments"
+          "i2210-2025-dated-payments",
+          "i2210-2024-box-d",
+          "i2210-2025-box-d"
         ]
       }
     ],
@@ -901,7 +1063,7 @@
   },
   {
     "id": "fed.ind.estimated_tax_penalty",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Estimated tax penalty (Form 1040 line 38) and the balance with it",
@@ -924,7 +1086,7 @@
     "forms": [
       "Form 1040, lines 35a, 37 and 38"
     ],
-    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Abstains for the annualized income installment method (box C), actual withholding dates (box D), estimated payments not made on their due dates, and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
+    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Estimated payments made on other dates than the due dates (est_paid_1..8 with their dates) and withholding on the dates it was actually withheld (box D, wh_paid_1..8) go in the line 11 column for their period, and the Penalty Worksheet runs each part of an underpayment from its due date to the day paid, earliest underpayment first. Abstains for the annualized income installment method (box C) and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
     "inputs": {
       "form_2210_waiver": {
         "type": "bool",
@@ -940,7 +1102,7 @@
       },
       "form_2210_actual_withholding_dates": {
         "type": "bool",
-        "description": "You treat withholding as paid on the dates it was actually withheld (Form 2210 Part II, box D)",
+        "description": "You treat withholding as paid on the dates it was actually withheld (Form 2210 Part II, box D); give each amount withheld and its date (wh_paid_1 and wh_paid_1_date, up to wh_paid_8)",
         "default": false,
         "assumption": "Withholding is treated as paid in equal amounts on the due dates"
       },
@@ -984,7 +1146,7 @@
     "steps": [
       {
         "name": "etp_supported",
-        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))",
+        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (((unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))",
         "authority": [
           "f2210-2024",
           "f2210-2025",
