@@ -1330,6 +1330,14 @@ Global acceptance rules (apply to every task):
   tests/test_form_1041_grantor_trust.py. Still open: partly grantor trusts and the other special filers, Schedule J,
   tax-exempt income other than interest, the ESBT's S portion with qualified dividends or capital gain, and the AMT
   foreign tax credit.
+  Part 29 done 2026-12-31: distributions with tax-exempt income other than tax-exempt interest (Instructions for Form
+  1041, Schedule B line 12, 2024-2026: "subtracting the total of the following from tax-exempt income included on line
+  11"): with fid_other_tax_exempt_distributed, line 12 is the tax-exempt income included on line 11
+  (fid_tax_exempt_in_distributions) less the charitable deduction and expenses allocable to it, as the fiduciary
+  states them (fed.fid.distribution_deduction 1.2.0); more than line 11 is refused by name. Guard
+  fed.fid.guard.distribution_rules 1.2.0 now covers only Schedule J. Hand-worked test in tests/test_form_1041.py (line
+  15 19,500). Still open: partly grantor trusts and the other special filers, Schedule J, the ESBT's S portion with
+  qualified dividends or capital gain, and the AMT foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -2791,6 +2799,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (trust distributions with other tax-exempt income, 13.18 part 29):** Schedule B line 12 when line 11
+  includes tax-exempt income other than interest.
+  Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,171 authorities, 674 snapshots.
 - **2026-12-31 (K-1 box 15 code AX, 13.16 part 86):** carbon oxide sequestration credit recapture on Schedule 2
   line 1y.
   Gate: 2,338 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,168 authorities, 674 snapshots.

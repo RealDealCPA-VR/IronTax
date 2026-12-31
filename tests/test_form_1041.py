@@ -58,6 +58,22 @@ def test_tax_exempt_interest_reduces_the_distribution_deduction(kb):
     assert v["fid_sch_g_line1a"] == 5294 and v["fid_niit"] == D("148.20") and v["fid_amount_owed"] == D("5442.20")
 
 
+
+def test_tax_exempt_income_other_than_interest_in_the_distributions(kb):
+    # Instructions for Form 1041, Schedule B line 12: with tax-exempt income other than interest on line 11, line 12 is
+    # the tax-exempt income included on line 11 (6,000) less the expenses allocable to it (500): 5,500. Line 15 is the
+    # smaller of line 11 less line 12 (25,000 - 5,500 = 19,500) and DNI less line 2 (50,000 - 10,000 = 40,000).
+    facts = {"fid_entity": "complex_trust", "fid_interest": 40000, "fid_adjusted_tax_exempt_interest": 10000,
+             "fid_other_distributions": 25000, "fid_nii": 40000, "fid_nii_deductions": 19500, "fid_agi": 20400,
+             "fid_other_tax_exempt_distributed": True, "fid_tax_exempt_in_distributions": 6000,
+             "fid_tax_exempt_expenses_allocable": 500}
+    _, v = fid(kb, 2025, facts)
+    assert (v["fid_sch_b_line7"], v["fid_sch_b_line15"]) == (50000, 19500)
+    assert v["fid_line23"] == 20400   # 40,000 - 19,500 - 100
+    r = calc(kb, 2025, {**facts, "fid_tax_exempt_in_distributions": 30000}, ["fid_sch_b_line15"])
+    assert "more than line 11" in r.abstained["fid_sch_b_line15"]
+
+
 def test_simple_trust_distributing_all_income_owes_nothing(kb):
     facts = {"fid_entity": "simple_trust", "fid_interest": 12000, "fid_adjusted_tax_exempt_interest": 7200,
              "fid_fiduciary_fees": 1200, "fid_income_required": 18000}

@@ -8061,5 +8061,21 @@
       "3. Recapture of any non-EPE credit from Form 8933 reported on Form 4255, line 2a, column (j). Also, any section 6418(g)(3) amounts attributable to re- capture from Form 8933 reported on Form 4255, line 2a, column (m)(3). Identify as “NEPE8933.”"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1041-2025-sch-b-line12-other",
+    "citation": "Instructions for Form 1041 (2025)",
+    "title": "Schedule B line 12 with tax-exempt income other than interest (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1041-2025",
+    "locator": "Schedule B, Line 12—Adjustment for Tax-Exempt Income",
+    "excerpts": [
+      "If line 11 includes tax-exempt income other than tax-exempt interest, figure line 12 by subtracting the total of the following from tax-exempt income included on line 11.",
+      "1. The charitable contribution deduction allocable to such tax-exempt income.",
+      "2. Expenses allocable to tax-exempt income."
+    ],
+    "verification": "verified"
   }
 ]

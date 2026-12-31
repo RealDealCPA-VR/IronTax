@@ -215,7 +215,7 @@
   },
   {
     "id": "fed.fid.distribution_deduction",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Distributable net income and the income distribution deduction (Schedule B (Form 1041))",
@@ -236,7 +236,7 @@
       "Schedule B (Form 1041) lines 1-15",
       "Form 1041 line 18"
     ],
-    "notes": "Line 12 is figured for tax-exempt interest, the only tax-exempt income the rule takes: all of line 2 when DNI is no more than the distributions, otherwise line 2 times distributions over DNI. Other tax-exempt income in the distributions, the separate share rule and accumulation distributions (Schedule J) are reported by guard fed.fid.guard.distribution_rules. A simple trust distributes no amounts other than income (line 10).",
+    "notes": "Line 12 is figured for tax-exempt interest, the only tax-exempt income the rule takes: all of line 2 when DNI is no more than the distributions, otherwise line 2 times distributions over DNI. When line 11 includes tax-exempt income other than tax-exempt interest (fid_other_tax_exempt_distributed), line 12 is the tax-exempt income included on line 11 less the charitable contribution deduction and the expenses allocable to it, as the fiduciary states them. The separate share rule and accumulation distributions (Schedule J) are reported by guard fed.fid.guard.distribution_rules. A simple trust distributes no amounts other than income (line 10).",
     "inputs": {
       "fid_corpus_dividends": {
         "type": "money",
@@ -289,6 +289,28 @@
       "fid_separate_share_idd": {
         "type": "money",
         "description": "With separate shares: the income distribution deduction, the total over the shares of each share's Schedule B line 15 figured with its own DNI (irontax simulate figures it from the shares)"
+      },
+      "fid_other_tax_exempt_distributed": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The distributions (Schedule B line 11) include no tax-exempt income other than tax-exempt interest",
+        "description": "Schedule B line 11 includes tax-exempt income other than tax-exempt interest (line 12 is then the tax-exempt income included on line 11 less the charitable deduction and expenses allocable to it)"
+      },
+      "fid_tax_exempt_in_distributions": {
+        "type": "money",
+        "description": "Schedule B line 12: the tax-exempt income (of every kind) included in the total distributions on line 11. Asked only with fid_other_tax_exempt_distributed"
+      },
+      "fid_tax_exempt_charity_allocable": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No charitable contribution deduction allocable to the tax-exempt income in the distributions",
+        "description": "Schedule B line 12, item 1: the charitable contribution deduction allocable to the tax-exempt income included on line 11"
+      },
+      "fid_tax_exempt_expenses_allocable": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No expenses allocable to the tax-exempt income in the distributions",
+        "description": "Schedule B line 12, item 2: expenses allocable to the tax-exempt income included on line 11 (directly allocable expenses, and a reasonable proportion of those indirectly allocable)"
       }
     },
     "steps": [
@@ -330,12 +352,15 @@
       },
       {
         "name": "fid_sch_b_line12",
-        "expr": "fid_adjusted_tax_exempt_interest if fid_sch_b_line7 <= fid_sch_b_line11 else fid_adjusted_tax_exempt_interest * fid_sch_b_line11 / fid_sch_b_line7",
-        "line": "Schedule B line 12 (tax-exempt interest)",
+        "expr": "(unsupported('Schedule B line 12: the tax-exempt income included on line 11 (fid_tax_exempt_in_distributions) is more than line 11') if fid_tax_exempt_in_distributions > fid_sch_b_line11 else max(0, fid_tax_exempt_in_distributions - fid_tax_exempt_charity_allocable - fid_tax_exempt_expenses_allocable)) if fid_other_tax_exempt_distributed else (fid_adjusted_tax_exempt_interest if fid_sch_b_line7 <= fid_sch_b_line11 else fid_adjusted_tax_exempt_interest * fid_sch_b_line11 / fid_sch_b_line7)",
+        "line": "Schedule B line 12 (tax-exempt interest; with other tax-exempt income, the tax-exempt income on line 11 less allocable charitable deduction and expenses)",
         "authority": [
           "i1041-2024",
           "i1041-2025",
-          "i1041-2026"
+          "i1041-2026",
+          "i1041-2024-sch-b-line12-other",
+          "i1041-2025-sch-b-line12-other",
+          "i1041-2026-sch-b-line12-other"
         ]
       },
       {
@@ -1322,7 +1347,7 @@
   },
   {
     "id": "fed.fid.guard.distribution_rules",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1330,7 +1355,7 @@
       2024,
       2026
     ],
-    "title": "Accumulation distributions and tax-exempt income other than interest",
+    "title": "Accumulation distributions (Schedule J)",
     "authorities": [
       "f1041-2024",
       "f1041-2025",
@@ -1343,12 +1368,12 @@
       "fid_special_distribution_rules": {
         "type": "bool",
         "default": false,
-        "assumption": "No accumulation distribution or tax-exempt income other than interest in the distributions",
-        "description": "A complex trust's distributions exceed accounting income and it has accumulated income from earlier years (Schedule J), or the distributions include tax-exempt income other than tax-exempt interest (separate shares are fid_separate_shares)"
+        "assumption": "No accumulation distribution (Schedule J)",
+        "description": "A complex trust's distributions exceed accounting income and it has accumulated income from earlier years (Schedule J). Tax-exempt income other than interest is fid_other_tax_exempt_distributed; separate shares are fid_separate_shares"
       }
     },
     "condition": "fid_special_distribution_rules",
-    "provision": "Schedule J accumulation distributions and tax-exempt income other than interest",
+    "provision": "Schedule J accumulation distributions",
     "message": "These distribution rules are not computed.",
     "todo": "13.18",
     "affects": [
