@@ -8400,5 +8400,22 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8962-2026-dependent",
+    "citation": "2026 Instructions for Form 8962",
+    "title": "Someone who can be claimed as a dependent: no PTC, and the person who claims them reconciles the APTC (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8962-2026-draft",
+    "locator": "Who Must File; Who Can Take the PTC",
+    "excerpts": [
+      "If you are claimed as a dependent on another person’s tax return, the person who claims you will file Form 8962 to take the PTC and, if necessary, repay excess APTC for your coverage.",
+      "You do not need to file Form 8962.",
+      "No one can claim you as a dependent for the year."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

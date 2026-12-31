@@ -137,7 +137,8 @@ def test_monthly_calculation_lines_12_to_23(kb):
 
 @pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Parts IV-V"),
                                        ({"ptc_qsehra": True}, "QSEHRA"),
-                                       ({"can_be_claimed_as_dependent": True}, "dependent")])
+                                       ({"can_be_claimed_as_dependent": True, "ptc_claimed_by_another": False},
+                                        "dependent")])
 def test_abstains_where_not_implemented(kb, extra, msg):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, **M, "ptc_tax_family_size": 1,
                        "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000, "ptc_annual_aptc": 2500, **extra})
@@ -155,3 +156,19 @@ def test_social_security_in_modified_agi(kb):
                        "ptc_tax_family_size": 1, "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6000,
                        "ptc_annual_aptc": 2500})
     assert r.values["net_ptc"] == 1660
+
+
+def test_someone_who_can_be_claimed_as_a_dependent(kb):
+    # "No one can claim you as a dependent" is a condition of the PTC; a dependent who is claimed does not file
+    # Form 8962 (the person who claims them reconciles the APTC): no credit and no repayment on this return.
+    facts = {"filing_status": "single", "wages": 20000, "can_be_claimed_as_dependent": True, "received_form_1095a": True,
+             "ptc_tax_family_size": 1, "ptc_annual_premiums": 6000, "ptc_annual_slcsp": 6500, "ptc_annual_aptc": 4000}
+    r = run(kb, 2025, facts | {"ptc_claimed_by_another": True})
+    assert r.values["net_ptc"] == 0 and r.values["excess_aptc_repayment"] == 0
+    assert "ptc_claimed_by_another" in run(kb, 2025, facts).missing
+    # Without advance payments there is nothing to reconcile; not claimed with APTC, the instructions are silent.
+    assert run(kb, 2025, facts | {"ptc_annual_aptc": 0}).values["net_ptc"] == 0
+    r = run(kb, 2025, facts | {"ptc_claimed_by_another": False})
+    assert "who reconciles" in r.abstained["net_ptc"]
+    # The same facts without the dependent: the credit is figured (6,000 allowed, 2,000 net).
+    assert run(kb, 2025, facts | {"can_be_claimed_as_dependent": False}).values["net_ptc"] == 2000

@@ -8825,5 +8825,21 @@
       "Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8962-2025-dependent",
+    "citation": "2025 Instructions for Form 8962",
+    "title": "Someone who can be claimed as a dependent: no PTC, and the person who claims them reconciles the APTC (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8962-2025",
+    "locator": "Who Must File; Who Can Take the PTC",
+    "excerpts": [
+      "If you are claimed as a dependent on another person’s tax return, the person who claims you will file Form 8962 to take the PTC and, if necessary, repay excess APTC for your coverage.",
+      "You do not need to file Form 8962.",
+      "No one can claim you as a dependent for the year."
+    ],
+    "verification": "verified"
   }
 ]

@@ -380,6 +380,12 @@ Global acceptance rules (apply to every task):
   (ptc_jan_premium ...) or the SLCSP (ptc_jan_slcsp ...) less line 8b, a month with both blank left blank, and line
   24 is their sum. A QSEHRA (Form W-2 box 12 code FF), which no rule handled, is now refused by name (affordability
   follows Pub. 974, not stored). Hand-worked test in tests/test_ptc.py (net PTC 955 and 253).
+  2026-12-31: a filer who can be claimed as a dependent, which was refused (fed.ind.form_8962 1.3.0; Instructions for
+  Form 8962, 2024-2026, Who Must File and Who Can Take the PTC): no PTC ("No one can claim you as a dependent" is a
+  condition), and when someone does claim you (ptc_claimed_by_another) that person reconciles the APTC, so this
+  return has neither credit nor repayment. Without advance payments nothing is asked. Refused by name: someone who
+  can be claimed but is not, with advance payments (the instructions do not say who reconciles them).
+  Hand-worked test in tests/test_ptc.py.
   Added 2026-12-31: Schedule 1 line 21, the Student Loan Interest Deduction Worksheet for 2024-2026 (2026 from the
   draft; fed.ind.agi 1.5.0). student_loan_interest_paid (capped at $2,500) is phased out over $80,000 / $85,000
   ($165,000 / $170,000 / $175,000 joint) of worksheet line 4 by $15,000 ($30,000 joint), line 7 to three places; none
@@ -3041,6 +3047,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (premium tax credit for a dependent, 12.9):** no PTC; the person who claims you reconciles the APTC.
+  Gate: 2,388 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,296 authorities, 685 snapshots.
 - **2026-12-31 (Form 461 excess business loss, 13.16 part 88):** section 461(l) figured instead of refused.
   Gate: 2,387 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,293 authorities, 685 snapshots.
 - **2026-12-31 (Form 5329 Part VII from Form 8889, 12.25 part 3):** excess HSA contributions figured.
