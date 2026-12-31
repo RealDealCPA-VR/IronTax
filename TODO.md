@@ -437,6 +437,11 @@ Global acceptance rules (apply to every task):
   dated-payment ledger now takes the four installments. Hand-worked tests: 120,000 of interest earned late, 365.16
   (748.60 by the regular method); Schedule C 80,000, 547.63. The expression language now joins text with + for
   refusal messages that name a value (Schedule J's line 4 refusal raised an error before).
+  Fixed 2026-12-31: Form 2210 line 2 left out household employment taxes (Schedule 2 line 9, Schedule H), which the
+  instructions list ("If you're a household employer, include your household employment taxes on line 2"). They now
+  count (fed.ind.form_2210 1.8.0, and Schedule AI column (d) line 16), except when no federal income tax was withheld
+  and estimated payments would not be required without them (f2210_estimates_required_without_household_tax, asked
+  only then). Hand-worked test: a 20,000 household employee, penalty 750.20 (621.96 without Schedule H).
 - [x] 12.14 Kiddie tax (Form 8615)
   (lines 1-18 for 2024-2026 with the itemizing child's line 2, other children's line 7 and the 12b share; lines 9,
   10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax
@@ -2974,6 +2979,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 2210 line 2 with household employment taxes, 12.13 fix):** Schedule H on line 2.
+  Gate: 2,372 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,263 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 Schedule AI, box C, 12.13):** the annualized income installment method.
   Gate: 2,371 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,261 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Part III line 10 with FTB 3803 tax, 14.4 part 21):** the child's tax in each annualized column.

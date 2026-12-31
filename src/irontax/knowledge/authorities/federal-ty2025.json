@@ -8585,5 +8585,22 @@
       "You may adjust your 2025 taxable income here for any provision you did not account for elsewhere on Form 2210 before calculating your 2025 tax subject to underpayment of estimated income tax."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i2210-2025-household",
+    "citation": "Instructions for Form 2210 (2025)",
+    "title": "Form 2210 line 2 includes household employment taxes (Schedule 2 line 9) (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i2210-2025",
+    "locator": "Part I, Line 2 (the table of Schedule 2 lines and its footnote)",
+    "excerpts": [
+      "THEN include on line 2 the amounts on...",
+      "Line 8 (additional tax on distributions only), Line 9,* Line 11,",
+      "If you’re a household employer, include your household employment taxes on line 2.",
+      "Don’t include household employment taxes if both of the following are true: (1) you didn’t have federal income tax withheld from your income, and (2) you wouldn’t be required to make estimated tax payments even if the household employment taxes weren’t included."
+    ],
+    "verification": "verified"
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A with Schedule AI",
@@ -23,7 +23,9 @@
       "f2210-2024-schedule-ai",
       "f2210-2025-schedule-ai",
       "i2210-2024-schedule-ai",
-      "i2210-2025-schedule-ai"
+      "i2210-2025-schedule-ai",
+      "i2210-2024-household",
+      "i2210-2025-household"
     ],
     "forms": [
       "Form 2210, Part I",
@@ -356,6 +358,10 @@
         "default": 0,
         "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
         "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863 and the refundable adoption credit (line 30) from Form 8839 when its inputs are given; do not include them. Leave out Schedule 3 line 13c (the net elective payment election amount), which IronTax figures from Form 3800. Partnership K-1 box 15 code H and S corporation K-1 box 13 code H (taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a) are added from the case's K-1s: leave them out"
+      },
+      "f2210_estimates_required_without_household_tax": {
+        "type": "bool",
+        "description": "With household employment taxes (Schedule H) and no federal income tax withheld from your income: you would have to make estimated tax payments even without the household employment taxes (if not, Form 2210 line 2 leaves them out)"
       }
     },
     "params": {
@@ -486,8 +492,20 @@
     },
     "steps": [
       {
+        "name": "f2210_household",
+        "expr": "(schedule_h_tax if federal_withholding > 0 or f2210_estimates_required_without_household_tax else 0) if schedule_h_tax > 0 else 0",
+        "line": "Form 2210 line 2: household employment taxes (Schedule 2 line 9), unless no federal income tax was withheld and estimated payments would not be required without them",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-household",
+          "i2210-2025-household"
+        ]
+      },
+      {
         "name": "f2210_line4",
-        "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0) + (unsupported('Form 2210 line 2 with a negative Form 8978 adjustment on Schedule 2 line 17z (13z for 2026) is not figured: the chapter 1 taxes it offsets are stated in other_taxes') if f8978_sch2_adjustment > 0 else 0)",
+        "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 + f2210_household - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0) + (unsupported('Form 2210 line 2 with a negative Form 8978 adjustment on Schedule 2 line 17z (13z for 2026) is not figured: the chapter 1 taxes it offsets are stated in other_taxes') if f8978_sch2_adjustment > 0 else 0)",
         "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)",
         "authority": [
           "f2210-2024",
@@ -496,7 +514,9 @@
           "i2210-2024",
           "i2210-2025",
           "i2210-2024-line2",
-          "i2210-2025-line2"
+          "i2210-2025-line2",
+          "i2210-2024-household",
+          "i2210-2025-household"
         ]
       },
       {
@@ -593,7 +613,7 @@
       },
       {
         "name": "sai_16d",
-        "expr": "additional_medicare_tax + niit + f5329_line4 + f5329_line8 + amt + form_8814_tax + form_4972_tax",
+        "expr": "additional_medicare_tax + niit + f5329_line4 + f5329_line8 + amt + form_8814_tax + form_4972_tax + f2210_household",
         "line": "Schedule AI line 16, column (d): the Part I line 2 taxes other than self-employment tax, Form 4972 and 8814 tax and AMT",
         "authority": [
           "f2210-2024-schedule-ai",

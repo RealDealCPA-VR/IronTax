@@ -10250,5 +10250,22 @@
       "If you’re married and filing a joint return and both you and your spouse had net earnings from self-employment, complete a separate Part II for each spouse."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i2210-2024-household",
+    "citation": "Instructions for Form 2210 (2024)",
+    "title": "Form 2210 line 2 includes household employment taxes (Schedule 2 line 9) (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Part I, Line 2 (the table of Schedule 2 lines and its footnote)",
+    "excerpts": [
+      "THEN include on line 2 the amounts on...",
+      "Line 8 (additional tax on distributions only), Line 9,* Line 10,",
+      "If you’re a household employer, include your household employment taxes on line 2.",
+      "Don’t include household employment taxes if both of the following are true: (1) You didn’t have federal income tax withheld from your income, and (2) You wouldn’t be required to make estimated tax payments even if the household employment taxes weren't included."
+    ],
+    "verification": "verified"
   }
 ]

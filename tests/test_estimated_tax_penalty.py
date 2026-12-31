@@ -159,6 +159,25 @@ def test_box_d_withholding_on_its_actual_dates(kb):
     assert "wh_paid_1 to wh_paid_8" in r.abstained["estimated_tax_penalty"]
 
 
+def test_household_employment_taxes_count_on_line_2(kb):
+    # Form 2210 line 2 includes Schedule 2 line 9 (household employment taxes). Single, wages 200,000, 20,000 withheld,
+    # a household employee paid 20,000: Schedule H 3,060 (15.3%). Line 4 40,127, line 9 36,114.30 (90%; prior-year tax
+    # 50,000), installments 9,028.575 against 5,000 withheld on each due date: (a) 4,028.575 for 61 days; (b) 5,000
+    # paid September 15 (15 + 77 days) and 3,057.15 paid January 15 (15 + 92 + 92 + 15); (c) 1,942.85 paid January 15
+    # (15 + 92 + 15) and 7,085.725 unpaid (15 + 92 + 105); (d) 9,028.575 for 90 days; at 7% / 365: 750.20.
+    facts = {"filing_status": "single", "wages": 200000, "federal_withholding": 20000, "prior_year_tax_2210": 50000,
+             "prior_year_agi_over_150k": True, "sch_h_ss_wages": 20000, "sch_h_medicare_wages": 20000}
+    r = run(kb, 2025, facts, T + ["f2210_line4"])
+    assert r.values["f2210_line4"] == Decimal("40127") and r.values["estimated_tax_penalty"] == Decimal("750.20")
+    # Left out only when no income tax was withheld and estimated payments would not be required without them.
+    none = facts | {"federal_withholding": 0}
+    assert run(kb, 2025, none, T + ["f2210_line4"]).missing == ["f2210_estimates_required_without_household_tax"]
+    out = run(kb, 2025, none | {"f2210_estimates_required_without_household_tax": False}, ["f2210_line4"])
+    assert out.values["f2210_line4"] == Decimal("37067")
+    inc = run(kb, 2025, none | {"f2210_estimates_required_without_household_tax": True}, ["f2210_line4"])
+    assert inc.values["f2210_line4"] == Decimal("40127")
+
+
 # Schedule AI (box C), 2025. Single; 120,000 of interest for the year (Tax Computation Worksheet 17,867.00, line 9
 # 16,080.30 = 90%); AGI 10,000 / 20,000 / 30,000 by March 31, May 31 and August 31. Line 13 is AGI x 4 / 2.4 / 1.5 less
 # the 15,750 standard deduction: 24,250 / 32,250 / 29,250 (Tax Table 2,675 / 3,635 / 3,275) and 104,250 for the year.
