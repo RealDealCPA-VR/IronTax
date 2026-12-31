@@ -7875,5 +7875,29 @@
       "Enter one-half of the Additional Medicare Tax, if any, on RRTA compensation as an employee representative (one-half of Form 8959, line 11)"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1116-2026-worksheet-a",
+    "citation": "Instructions for Form 1116 (2026)",
+    "title": "Worksheet A: the U.S. capital loss adjustment to foreign source capital gains (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1116-2026-draft",
+    "locator": "Line 1a, Adjustments to foreign capital gains and losses; Worksheet A and its instructions",
+    "excerpts": [
+      "You can use Worksheet A to determine the adjustments you must make to your foreign source capital gains or losses if you have foreign source capital gains or losses in no more than two separate categories and any of the following apply.",
+      "You qualify for the adjustment exception discussed earlier under Adjustments to foreign qualified dividends under Schedule D Filers and you didn’t make any adjustments to your foreign qualified dividends (if any).",
+      "For each separate category for which you have foreign source capital gains or losses, combine your foreign source capital gains and losses in that separate category and enter the result on line 1.",
+      "Combine the amounts entered on line 1.",
+      "Enter the amount from line 16 of Schedule D (Form 1040), less the portion of net capital gain you included on Form 4952, line 4g. If the result is zero or less, enter -0-.",
+      "Subtract line 3 from line 2 and enter the result on line 4. If the result is zero or less, don’t complete the rest of the worksheet.",
+      "If only one separate category has a positive amount on line 1, subtract line 4 from that positive amount.",
+      "For each separate category, divide line 1 by line 2 and round off the result to at least four decimal places.",
+      "For each separate category, multiply line 4 by line 6.",
+      "For each separate category, subtract line 7 from line 1. Enter the result here and include the result on line 1a of the applicable Form 1116."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

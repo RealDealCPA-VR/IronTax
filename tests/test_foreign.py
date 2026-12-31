@@ -132,6 +132,45 @@ def test_foreign_dividend_adjustments_not_figured():
     assert {"ftc_credit", "ftc_line35"} & set(wp.calculation["abstained"])
 
 
+# TODO 13.25 part 10: Form 1116 Worksheet A, the U.S. capital loss adjustment to foreign capital gains (2025).
+WSA = {"wages": 100000, "taxable_interest": 4000, "capital_gain_or_loss": 5000, "net_long_term_capital_gain": 5000,
+       "has_foreign_taxes": True, "ftc_passive_income": 12000, "ftc_passive_gross_foreign": 12000,
+       "ftc_passive_taxes": 1500, "ftc_passive_qdcg": 8000, "ftc_qdcg_schedule_d_gains": True,
+       "ftc_gross_income_all": 109000}
+
+
+def test_worksheet_a_one_category():
+    # Foreign gains 8,000 (passive), U.S. losses 3,000: Schedule D line 16 is 5,000. TI 93,250 and 8,000 < 20,000: the
+    # adjustment exception, so Worksheet A. Line 2 8,000, line 3 5,000, line 4 3,000; one category positive, so line 5
+    # = 8,000 - 3,000 = 5,000 and line 1a = 12,000 - 3,000 = 9,000. Line 3f 12,000 / 109,000 = 0.1101; line 7 = 9,000 -
+    # 15,750 x 0.1101 (1,734.08) = 7,265.92.
+    assert "ftc_passive_capital_gain" in {m["name"] for m in run(**WSA).missing_facts}
+    wp = run(**WSA, ftc_passive_capital_gain=8000)
+    assert value(wp, "ftc_passive_line7") == Decimal("7265.92")
+
+
+def test_worksheet_a_two_categories():
+    # Add 4,000 of general category gains (U.S. losses 7,000, line 16 still 5,000): line 2 12,000, line 4 7,000. Line 6
+    # 8,000 / 12,000 = 0.6667 and 0.3333; line 7 4,666.90 and 2,333.10; line 1a 12,000 - 4,666.90 = 7,333.10 and 6,000 -
+    # 2,333.10 = 3,666.90.
+    facts = {**WSA, "ftc_passive_capital_gain": 8000, "ftc_general_income": 6000, "ftc_general_gross_foreign": 6000,
+             "ftc_general_taxes": 300, "ftc_general_qdcg": 4000, "ftc_general_capital_gain": 4000}
+    wp = run(**facts)
+    step = {t["step"]: t["result"] for t in wp.calculation["trace"] if t.get("rule") == "fed.ind.form_1116"}
+    assert (step["ftc_wsa_line4"], step["ftc_wsa_passive_adjustment"], step["ftc_wsa_general_adjustment"]) == \
+        (7000, 4666.9, 2333.1)
+    assert (step["ftc_passive_line1a"], step["ftc_general_line1a"]) == (7333.1, 3666.9)
+
+
+@pytest.mark.parametrize("extra, words", [
+    ({"ftc_passive_capital_gain": -1000}, "is a loss"),
+    ({"ftc_passive_capital_gain": 8000, "form_4952_line4g": 500, "ftc_passive_qdcg_4g": 0}, "line 4g"),
+])
+def test_worksheet_a_refusals(extra, words):
+    wp = run(**{**WSA, **extra})
+    assert any(words in str(m) for m in wp.calculation["abstained"].values())
+
+
 # TODO 13.25 part 9: foreign qualified dividends elected on Form 4952 line 4g are not adjusted (Instructions for
 # Form 1116, line 1a: "Don't adjust the amount of any foreign source qualified dividends that you elected to include
 # on Form 4952, line 4g").

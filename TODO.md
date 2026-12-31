@@ -1669,6 +1669,15 @@ Global acceptance rules (apply to every task):
   each category's amount or than line 4g together is refused by name. Hand-worked test in tests/test_foreign.py
   (line 7 23,965.32). Still open: Worksheets A and B (foreign capital gains of a Schedule D filer), a section
   904(f)(3) disposition and the cases above.
+  Part 10 done 2026-12-31: Worksheet A (Instructions for Form 1116, 2024-2026). A Schedule D filer's foreign capital
+  gains (ftc_qdcg_schedule_d_gains) used to go on line 1a unadjusted when no adjustment was made to foreign qualified
+  dividends; now Worksheet A reduces them by the U.S. capital loss adjustment: line 1 per category
+  (ftc_passive_capital_gain, ftc_general_capital_gain, asked only then), line 3 Schedule D line 16 (zero or less: 0),
+  line 4 = line 2 - line 3; one category positive takes all of line 4 (line 5), two share it by line 1 / line 2 to
+  four places (lines 6-8) (fed.ind.form_1116 1.12.0). Refused by name: a loss on line 1 (it goes on line 5 of that
+  Form 1116) and a Form 4952 line 4g election (the net capital gain part is not stated). Hand-worked tests in
+  tests/test_foreign.py (line 7 7,265.92; 4,666.90 and 2,333.10). Still open: Worksheet B and Pub. 514 (adjusted
+  foreign qualified dividends with foreign capital gains), a section 904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -2835,6 +2844,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 1116 Worksheet A, 13.25 part 10):** the U.S. capital loss adjustment to foreign capital gains.
+  Gate: 2,345 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,192 authorities, 674 snapshots.
 - **2026-12-31 (Schedule 8812 line 21 with tier 1 RRTA taxes, 12.8):** worksheet lines 8-15.
   Gate: 2,341 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,189 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Part III line 6 worksheet, 14.4 part 17):** the annualized itemized deduction limit.
