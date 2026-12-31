@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.child_tax_credit",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child tax credit and credit for other dependents before the tax limit (Schedule 8812 lines 1-12, 16b and 18-26)",
@@ -30,7 +30,10 @@
       "i1040s8-2026-amt-rrta",
       "i1040s8-2024-clwb",
       "i1040s8-2025-clwb",
-      "i1040s8-2026-clwb"
+      "i1040s8-2026-clwb",
+      "i1040s8-2024-rrta-tier1",
+      "i1040s8-2025-rrta-tier1",
+      "i1040s8-2026-rrta-tier1"
     ],
     "forms": [
       "Schedule 8812 (Form 1040)",
@@ -42,7 +45,7 @@
       "For each other dependent: identification and dependency support",
       "From 2025: a valid social security number for you, or for at least one spouse on a joint return (Schedule 8812 instructions)"
     ],
-    "notes": "Lines 13-17 and 27 are rule fed.ind.child_tax_credit_limit. Credit Limit Worksheet B lines 1-14 are figured here for Form 5695 Part I (rule fed.ind.form_5695); its line 6 Puerto Rico branch is not modeled. Part II-B (three or more children) is computed; tier 1 RRTA taxes in it make the engine abstain, and bona fide residents of Puerto Rico are not modeled. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
+    "notes": "Lines 13-17 and 27 are rule fed.ind.child_tax_credit_limit. Credit Limit Worksheet B lines 1-14 are figured here for Form 5695 Part I (rule fed.ind.form_5695); its line 6 Puerto Rico branch is not modeled. Part II-B (three or more children) is computed, with tier 1 RRTA taxes (worksheet lines 8-15) for an employee of a railroad or an employee representative, not both; bona fide residents of Puerto Rico are not modeled. From 2025 the CTC and ACTC also require a valid SSN for the filer (one spouse on a joint return); when that test fails (2025 and later) the engine abstains, because whether those children then count for the credit for other dependents is not modeled.",
     "inputs": {
       "qualifying_children_under_17": {
         "type": "count",
@@ -85,6 +88,32 @@
         "default": 0,
         "assumption": "No excess social security or tier 1 RRTA tax withheld (Schedule 3 line 11)",
         "description": "Schedule 3 line 11: excess social security and tier 1 RRTA tax withheld, for Schedule 8812 line 24"
+      },
+      "rrta_employee_representative": {
+        "type": "bool",
+        "description": "The RRTA compensation (Form 8959 RRTA line) is as an employee representative (Form CT-2), not as an employee of a railroad (Form W-2 box 14); asked only for Schedule 8812 Part II-B with RRTA compensation. Compensation of both kinds is refused by name: the worksheet splits Form 8959's RRTA Additional Medicare Tax between lines 10 and 14"
+      },
+      "rrta_both_kinds": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The RRTA compensation is all as an employee of a railroad or all as an employee representative",
+        "description": "RRTA compensation both as an employee of a railroad (W-2) and as an employee representative (Form CT-2)"
+      },
+      "rrta_tier1_tax": {
+        "type": "money",
+        "description": "Additional Medicare Tax and RRTA Tax Worksheet line 8: Tier 1 tax from Form(s) W-2, box 14 (2026: box 14a), not Additional Medicare Tax or Tier 2 tax; asked only for Part II-B with RRTA compensation as an employee"
+      },
+      "rrta_tier1_medicare_tax": {
+        "type": "money",
+        "description": "Additional Medicare Tax and RRTA Tax Worksheet line 9: Medicare tax from Form(s) W-2, box 14 (2026: box 14a), not Additional Medicare Tax; asked only for Part II-B with RRTA compensation as an employee"
+      },
+      "ct2_tier1_tax": {
+        "type": "money",
+        "description": "Forms CT-2 line 1 for all 4 quarters: Tier 1 tax of an employee representative (worksheet line 12 takes one-half); asked only for Part II-B with RRTA compensation as an employee representative"
+      },
+      "ct2_tier1_medicare_tax": {
+        "type": "money",
+        "description": "Forms CT-2 line 2 for all 4 quarters: Tier 1 Medicare tax of an employee representative (worksheet line 13 takes one-half); asked only for Part II-B with RRTA compensation as an employee representative"
       }
     },
     "params": {
@@ -245,16 +274,29 @@
         "line": "Schedule 8812, line 20"
       },
       {
+        "name": "p2b_rrta",
+        "expr": "0 if f8959_rrta <= 0 else (unsupported('RRTA compensation both as an employee of a railroad and as an employee representative: the Additional Medicare Tax and RRTA Tax Worksheet splits Form 8959 RRTA Additional Medicare Tax between lines 10 and 14, which is not figured') if rrta_both_kinds else (round_cents(ct2_tier1_tax * 0.5) + round_cents(ct2_tier1_medicare_tax * 0.5) + round_cents(f8959_rrta_tax * 0.5) if rrta_employee_representative else rrta_tier1_tax + rrta_tier1_medicare_tax + f8959_rrta_tax))",
+        "line": "Additional Medicare Tax and RRTA Tax Worksheet lines 8-15: Tier 1 RRTA taxes as an employee (lines 8-11) or one-half as an employee representative (lines 12-15)",
+        "authority": [
+          "i1040s8-2024-rrta-tier1",
+          "i1040s8-2025-rrta-tier1",
+          "i1040s8-2026-rrta-tier1"
+        ]
+      },
+      {
         "name": "p2b_line21",
-        "expr": "(0 if wages == 0 and not supplied(ss_tax_withheld, medicare_tax_withheld) else ss_tax_withheld + medicare_tax_withheld) + f8959_line7 - f8959_line22 + round_cents(f8959_se_tax * 0.5) + (unsupported('Tier 1 RRTA taxes on Schedule 8812 line 21 (Additional Medicare Tax and RRTA Tax Worksheet lines 8-15) are not implemented') if f8959_rrta > 0 else 0)",
-        "line": "Schedule 8812, line 21 (Additional Medicare Tax and RRTA Tax Worksheet, lines 1-7 and 16)",
+        "expr": "(0 if wages == 0 and not supplied(ss_tax_withheld, medicare_tax_withheld) else ss_tax_withheld + medicare_tax_withheld) + f8959_line7 - f8959_line22 + round_cents(f8959_se_tax * 0.5) + p2b_rrta",
+        "line": "Schedule 8812, line 21 (Additional Medicare Tax and RRTA Tax Worksheet, lines 1-16)",
         "authority": [
           "f1040s8-2024-part2b",
           "f1040s8-2025-part2b",
           "f1040s8-2026-part2b",
           "i1040s8-2024-amt-rrta",
           "i1040s8-2025-amt-rrta",
-          "i1040s8-2026-amt-rrta"
+          "i1040s8-2026-amt-rrta",
+          "i1040s8-2024-rrta-tier1",
+          "i1040s8-2025-rrta-tier1",
+          "i1040s8-2026-rrta-tier1"
         ]
       },
       {

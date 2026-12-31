@@ -351,6 +351,12 @@ Global acceptance rules (apply to every task):
 - [x] 12.8 ACTC Part II-B (three or more children)
   (lines 21-26 with the Additional Medicare Tax and RRTA Tax Worksheet lines 1-7; tier 1 RRTA taxes abstain;
   bona fide residents of Puerto Rico are not modeled)
+  Done 2026-12-31: tier 1 RRTA taxes on line 21 (worksheet lines 8-15, 2024-2026 instructions; fed.ind.child_tax_credit
+  1.9.0). With RRTA compensation the engine asks whether it is as an employee of a railroad (W-2 box 14, 2026 box 14a:
+  Tier 1 tax and Medicare tax, plus the Form 8959 RRTA Additional Medicare Tax) or an employee representative
+  (one-half of each, from Forms CT-2 lines 1 and 2). Compensation of both kinds is refused by name (rrta_both_kinds):
+  the worksheet splits the Form 8959 amount between lines 10 and 14 without saying how. Hand-worked test in
+  tests/test_actc_part_iib.py (306 and 320).
 - [x] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
   (Forms 8880, 2441 with Part III benefits, 8863 with a per-student Part III, and 8962 for 2024–2026, in Schedule 3
   order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business; Form 8962 Parts
@@ -2829,6 +2835,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Schedule 8812 line 21 with tier 1 RRTA taxes, 12.8):** worksheet lines 8-15.
+  Gate: 2,341 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,189 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Part III line 6 worksheet, 14.4 part 17):** the annualized itemized deduction limit.
   Gate: 2,340 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.
 - **2026-12-31 (FTB 3514 Worksheet 4, 14.3 part 12):** the part-year CalEITC, YCTC and FYTC with negative total

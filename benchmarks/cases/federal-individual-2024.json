@@ -322,7 +322,8 @@
         "rrta_compensation": 5000,
         "eic_age_25_to_64": true,
         "eic_main_home_us": true,
-        "eic_valid_ssn": true
+        "eic_valid_ssn": true,
+        "rrta_both_kinds": true
       },
       "expect": {
         "abstain": [
@@ -336,9 +337,9 @@
       "evidence": {
         "kind": "source",
         "source_id": "irs-i1040s8-2024",
-        "quote": "Enter the Tier 1 tax (Form(s) W-2, box 14)"
+        "quote": "Do not use the same amount from Form 8959, line 17, for both this line 14 and line 10"
       },
-      "notes": "16b = 5,100 and line 20 (1,125) < line 17 (5,100): Part II-B applies. With RRTA compensation, line 21 needs the tier 1 RRTA taxes of the Additional Medicare Tax and RRTA Tax Worksheet (lines 8-15), which IronTax does not implement, so it abstains."
+      "notes": "16b = 5,100 and line 20 (1,125) < line 17 (5,100): Part II-B applies. RRTA compensation both as an employee of a railroad and as an employee representative: the Additional Medicare Tax and RRTA Tax Worksheet puts the Form 8959 RRTA Additional Medicare Tax on line 10 or line 14 but not both and does not say how to split it, so IronTax abstains (one kind or the other is figured, TODO 12.8)."
     },
     {
       "id": "missing-se-facts",

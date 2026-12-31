@@ -7855,5 +7855,25 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i1040s8-2026-rrta-tier1",
+    "citation": "Instructions for Schedule 8812 (Form 1040) (2026)",
+    "title": "Additional Medicare Tax and RRTA Tax Worksheet lines 8-15: Tier 1 RRTA taxes on Schedule 8812 line 21 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040s8-2026",
+    "locator": "Additional Medicare Tax and RRTA Tax Worksheet, lines 8-15",
+    "excerpts": [
+      "Tier 1 RRTA taxes as an employee of a railroad (enter amounts on lines 8, 9, 10, and 11) or employee representative (enter amounts on lines 12, 13, 14, and 15).",
+      "Enter the Tier 1 tax (Form(s) W-2, box 14a)",
+      "Enter the Medicare tax (Form(s) W-2, box 14a)",
+      "Enter the Additional Medicare Tax, if any, on RRTA compensation as an employee (Form 8959, line 11)",
+      "Enter one-half of Tier 1 tax (one-half of Forms CT-2, line 1, for all 4 quarters of 2026)",
+      "Enter one-half of Tier 1 Medicare tax (one-half of Forms CT-2, line 2, for all 4 quarters of 2026)",
+      "Enter one-half of the Additional Medicare Tax, if any, on RRTA compensation as an employee representative (one-half of Form 8959, line 11)"
+    ],
+    "verification": "verified"
   }
 ]

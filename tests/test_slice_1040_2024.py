@@ -72,9 +72,9 @@ def test_part_iib(kb):
     # line 21 = 620 + 145 = 765, less the EIC on line 24: line 25 is below line 20, so line 26 = line 20 = 1,125
     r = run(kb, {**facts, "ss_tax_withheld": 620, "medicare_tax_withheld": 145})
     assert r.values["additional_child_tax_credit"] == 1125
-    # tier 1 RRTA taxes on line 21 are not implemented
+    # tier 1 RRTA taxes on line 21 (TODO 12.8): the worksheet asks whose they are
     r = run(kb, {**facts, "ss_tax_withheld": 620, "medicare_tax_withheld": 145, "rrta_compensation": 5000})
-    assert "RRTA" in r.abstained["additional_child_tax_credit"] and "refund" in r.abstained
+    assert "rrta_employee_representative" in r.missing
 
 
 def test_dependent_standard_deduction(kb):

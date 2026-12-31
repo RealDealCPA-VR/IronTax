@@ -39,3 +39,22 @@ def test_line_24_and_two_children(kb):
     r = evaluate(kb.registry, 2024, {"filing_status": "mfj", "wages": 4000, "taxable_interest": 12000,
                                      "qualifying_children_under_17": 2}, ["additional_child_tax_credit"])
     assert not r.missing and r.values["additional_child_tax_credit"] == 225
+
+
+def test_tier_1_rrta_taxes_on_line_21(kb):
+    # Additional Medicare Tax and RRTA Tax Worksheet (2024), the first hand-worked case with railroad pay: W-2 boxes 4
+    # and 6 are 0 and box 14 shows Tier 1 tax 248 and Medicare tax 58 (lines 8-11: 306, Form 8959 line 17 is 0), so
+    # line 21 is 306 and the credit 306 as before. As an employee representative, one-half of Forms CT-2 lines 1 and 2
+    # (524 and 116): 262 + 58 = 320.
+    base = {"filing_status": "mfj", "wages": 4000, "taxable_interest": 12000, "qualifying_children_under_17": 3,
+            "ss_tax_withheld": 0, "medicare_tax_withheld": 0, "rrta_compensation": 4000}
+    r = evaluate(kb.registry, 2024, base, ["additional_child_tax_credit"])
+    assert r.missing == ["rrta_employee_representative"]
+    employee = {**base, "rrta_employee_representative": False, "rrta_tier1_tax": 248, "rrta_tier1_medicare_tax": 58}
+    r = evaluate(kb.registry, 2024, employee, ["additional_child_tax_credit"])
+    assert not r.missing and r.values["additional_child_tax_credit"] == 306
+    rep = {**base, "rrta_employee_representative": True, "ct2_tier1_tax": 524, "ct2_tier1_medicare_tax": 116}
+    r = evaluate(kb.registry, 2024, rep, ["additional_child_tax_credit"])
+    assert not r.missing and r.values["additional_child_tax_credit"] == 320
+    r = evaluate(kb.registry, 2024, {**employee, "rrta_both_kinds": True}, ["additional_child_tax_credit"])
+    assert "employee representative" in r.abstained["additional_child_tax_credit"]
