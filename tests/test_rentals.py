@@ -51,6 +51,12 @@ def test_special_allowance_phases_out(kb):
     assert v["agi"] == 120000
     row = wp.schedule_e["rows"][0]
     assert (row["line22"], row["unallowed"]) == (-10000, 5000)
+    # Form 8582 line 6 takes the HSA deduction (Schedule 1 line 13) into account: 4,000 brings MAGI to 126,000, so
+    # 25,000 - 50% of 26,000 = 12,000 is allowed; AGI 130,000 - 4,000 - 12,000 = 114,000.
+    wp, v = run(kb, [house(expenses={"mortgage_interest": 8000, "taxes": 3000, "insurance": 1000, "repairs": 2000,
+                                     "depreciation": 19000})], wages=130000, hsa_coverage="self_only", hsa_age_55=False,
+                hsa_contributions=4000)
+    assert v["agi"] == 114000 and wp.schedule_e["rows"][0]["unallowed"] == 3000
 
 
 def test_without_active_participation_the_loss_waits_for_passive_income(kb):

@@ -3078,6 +3078,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8582 line 6 fix):** modified AGI now takes the HSA deduction (Schedule 1 line 13) into account, as the instructions' "combine all the amounts used to figure adjusted gross income" requires (fed.ind.form_8582 1.2.1; test in tests/test_rentals.py, 114,000). An audit found no other step rebuilding AGI without it.
+  Gate: 2,397 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,312 authorities, 690 snapshots.
 - **2026-12-31 (social security recipients who contribute to a traditional IRA, 12.10-12.11):** Pub. 590-A Appendix B; the social security worksheet's line 6.
   Gate: 2,397 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,312 authorities, 690 snapshots.
 - **2026-12-31 (IRA deduction modified AGI, 12.10):** Pub. 590-A Worksheet 1-1 add-backs; the HSA deduction on IRA worksheet line 4.

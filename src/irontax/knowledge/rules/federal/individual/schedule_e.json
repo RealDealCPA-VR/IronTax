@@ -346,7 +346,7 @@
   },
   {
     "id": "fed.ind.form_8582",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Passive activity loss limitations (Form 8582 Parts I-III): the special allowance for rental real estate with active participation and the passive losses allowed",
@@ -508,8 +508,8 @@
       },
       {
         "name": "f8582_magi",
-        "expr": "income_before_passive - self_employed_plan_deduction - other_adjustments - f7206_line14 - (form_2555_line50 if files_form_2555 else 0) + f8582_magi_exclusions + adoption_line30",
-        "line": "Form 8582, line 6 (modified adjusted gross income)",
+        "expr": "income_before_passive - self_employed_plan_deduction - f8889_line13 - other_adjustments - f7206_line14 - (form_2555_line50 if files_form_2555 else 0) + f8582_magi_exclusions + adoption_line30",
+        "line": "Form 8582, line 6 (modified adjusted gross income): every amount used to figure AGI except those listed, so the HSA deduction (Schedule 1 line 13) is taken into account",
         "authority": [
           "i8582-2024",
           "i8582-2025",
