@@ -51,3 +51,32 @@ def test_pub_590a_appendix_b_social_security_recipients(kb):
     # 83,500; (89,000 - 83,500) x 70% = 3,850. Worksheet 3: 71,150 + 5,000 = 76,150; 8,500. AGI 79,650.
     r = run(kb, 2025, BASE | {"wages": 75000, "social_security_benefits": 10000})
     assert (r.values["ira_deduction"], r.values["taxable_social_security"], r.values["agi"]) == (3850, 8500, 79650)
+
+
+def test_kay_bailey_hutchison_spousal_ira_limit(kb):
+    joint = {"filing_status": "mfj", "ira_covered_you": False, "ira_covered_spouse": False, "ira_age_50_you": False,
+             "ira_age_50_spouse": False}
+    # Pub. 590-A example: no compensation for you, 30,000 for your spouse, 7,000 each: line 10 is not under
+    # 14,000, so the 1040 worksheet applies: 14,000.
+    r = run(kb, 2025, joint | {"wages": 30000, "ira_contributions_you": 7000, "ira_contributions_spouse": 7000})
+    assert r.values["ira_deduction"] == 14000
+    # Line 10 of 10,000 is under 14,000: each spouse's compensation is asked. All 10,000 is your spouse's; they put
+    # 2,000 in a traditional IRA, so your limit is 0 + (10,000 - 2,000) = 8,000: 7,000 + 2,000 = 9,000.
+    f = joint | {"wages": 10000, "ira_contributions_you": 7000, "ira_contributions_spouse": 2000}
+    assert run(kb, 2025, f).missing == ["ira_compensation_spouse"]
+    assert run(kb, 2025, f | {"ira_compensation_spouse": 10000}).values["ira_deduction"] == 9000
+    # With 5,000 in your spouse's IRA, yours is held to 5,000: total 10,000, the couple's compensation.
+    r = run(kb, 2025, f | {"ira_contributions_spouse": 5000, "ira_compensation_spouse": 10000})
+    assert r.values["ira_deduction"] == 10000
+    # Roth contributions: you earn 12,000 and put 6,000 in a Roth IRA; your spouse (no compensation) gets
+    # 12,000 - 0 - 6,000 = 6,000 of their 7,000 traditional contribution.
+    f = joint | {"wages": 12000, "ira_contributions_spouse": 7000, "ira_roth_contributions_too": True,
+                 "ira_compensation_spouse": 0}
+    assert run(kb, 2025, f).missing == ["ira_roth_you"]
+    assert run(kb, 2025, f | {"ira_roth_you": 6000}).values["ira_deduction"] == 6000
+    # With 100,000 of compensation the Roth contribution doesn't bind: 100,000 - 7,000 leaves the full 7,000.
+    r = run(kb, 2025, f | {"wages": 100000, "ira_roth_you": 7000})
+    assert r.values["ira_deduction"] == 7000
+    # 2024 uses the 2024 Pub. 590-A; 2026 is refused by name.
+    assert run(kb, 2024, f | {"ira_roth_you": 6000}).values["ira_deduction"] == 6000
+    assert "2026 Pub. 590-A" in " ".join(run(kb, 2026, f | {"ira_roth_you": 6000}).abstained.values())

@@ -870,7 +870,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -889,7 +889,9 @@
       "p590a-2024-magi",
       "p590a-2025-magi",
       "p590a-2024-appb",
-      "p590a-2025-appb"
+      "p590a-2025-appb",
+      "p590a-2024-spousal",
+      "p590a-2025-spousal"
     ],
     "forms": [
       "Schedule 1 (Form 1040), line 20",
@@ -927,7 +929,7 @@
       },
       "ira_roth_contributions_too": {
         "type": "bool",
-        "description": "On a joint return, you or your spouse also contributed to a Roth IRA for the year (then Pub. 590-A figures the deduction)",
+        "description": "On a joint return, you or your spouse also contributed to a Roth IRA for the year (Pub. 590-A then figures each spouse's compensation)",
         "default": false,
         "assumption": "No Roth IRA contributions alongside the traditional IRA contributions"
       },
@@ -968,6 +970,18 @@
         "default": 0,
         "assumption": "No Form 2555 housing deduction (line 50)",
         "description": "Form 2555 line 50: the housing deduction (Schedule 1 line 24j)"
+      },
+      "ira_compensation_spouse": {
+        "type": "money",
+        "description": "Your spouse's part of IRA Deduction Worksheet line 10: their wages, alimony, nontaxable combat pay and self-employment earnings less Schedule 1 lines 15 and 16. Asked on a joint return when line 10 is under the two IRA limits or a Roth IRA contribution was made (Pub. 590-A, Kay Bailey Hutchison Spousal IRA Limit)"
+      },
+      "ira_roth_you": {
+        "type": "money",
+        "description": "Your Roth IRA contributions for the year. Asked on a joint return with Roth IRA contributions when the spousal IRA limit applies (Pub. 590-A Worksheet 1-2 line 5)"
+      },
+      "ira_roth_spouse": {
+        "type": "money",
+        "description": "Your spouse's Roth IRA contributions for the year. Asked on a joint return with Roth IRA contributions when the spousal IRA limit applies (Pub. 590-A Worksheet 1-2 line 5)"
       }
     },
     "params": {
@@ -1085,7 +1099,9 @@
           "p590a-2025-magi",
           "i1040gi-2026-ira",
           "p590a-2024-appb",
-          "p590a-2025-appb"
+          "p590a-2025-appb",
+          "p590a-2024-spousal",
+          "p590a-2025-spousal"
         ],
         "by_year": {
           "2024": true,
@@ -1158,12 +1174,13 @@
       },
       {
         "name": "ira_supported",
-        "expr": "unsupported('A joint return with contributions to both a traditional and a Roth IRA: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_roth_contributions_too else True",
+        "expr": "True",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
           "i1040gi-2026-ira"
-        ]
+        ],
+        "line": "Joint returns with Roth contributions follow Pub. 590-A (ira_kbh)"
       },
       {
         "name": "ira_you_covered",
@@ -1360,38 +1377,84 @@
         ]
       },
       {
-        "name": "ira_joint_check",
-        "expr": "unsupported('Joint return with line 10 under the two IRA limits: the IRA deduction comes from Pub. 590-A') if ira_mfj and ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b else True",
-        "line": "Caution after line 10",
+        "name": "ira_kbh",
+        "expr": "(unsupported('A joint return with contributions to both a traditional and a Roth IRA, or with line 10 under the two IRA limits, for 2026: the IRA deduction comes from the 2026 Pub. 590-A, not yet published') if not ira_pub590a_magi else True) if ira_mfj and (ira_roth_contributions_too or (ira_line10 < 2 * ira_limit['a50'] and ira_line10 < ira_limit_a + ira_limit_b)) else False",
+        "line": "Caution after line 10 and the Roth exception: on a joint return, Pub. 590-A figures each spouse's compensation (Worksheet 1-2 line 5)",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
+          "i1040gi-2026-ira",
+          "p590a-2024-spousal",
+          "p590a-2025-spousal"
+        ]
+      },
+      {
+        "name": "ira_comp_spouse_ok",
+        "expr": "unsupported('ira_compensation_spouse cannot be more than IRA Deduction Worksheet line 10, the compensation of both spouses') if ira_compensation_spouse > ira_line10 or ira_compensation_spouse < 0 else True",
+        "line": "Each spouse's compensation",
+        "authority": [
+          "p590a-2024-spousal",
+          "p590a-2025-spousal",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_comp_you",
+        "expr": "ira_line10 - ira_compensation_spouse",
+        "line": "Your compensation (line 10 less your spouse's)",
+        "authority": [
+          "p590a-2024-spousal",
+          "p590a-2025-spousal",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_kbh_line5a",
+        "expr": "ira_comp_you + (max(0, ira_compensation_spouse - ira_contributions_spouse - (ira_roth_spouse if ira_roth_contributions_too else 0)) if ira_comp_you < ira_compensation_spouse else 0)",
+        "line": "Pub. 590-A Worksheet 1-2 line 5, your IRA: your compensation, plus your spouse's reduced by their traditional and Roth IRA contributions if yours is less",
+        "authority": [
+          "p590a-2024-spousal",
+          "p590a-2025-spousal",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_kbh_line5b",
+        "expr": "ira_compensation_spouse + (max(0, ira_comp_you - ira_contributions_you - (ira_roth_you if ira_roth_contributions_too else 0)) if ira_compensation_spouse < ira_comp_you else 0)",
+        "line": "Pub. 590-A Worksheet 1-2 line 5, your spouse's IRA",
+        "authority": [
+          "p590a-2024-spousal",
+          "p590a-2025-spousal",
           "i1040gi-2026-ira"
         ]
       },
       {
         "name": "ira_line12a",
-        "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, ira_line10, ira_contributions_you)",
+        "expr": "0 if ira_contributions_you <= 0 else min(ira_line7a, (ira_kbh_line5a if ira_comp_spouse_ok else 0) if ira_kbh else ira_line10, ira_contributions_you)",
         "line": "Line 12a",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
-          "i1040gi-2026-ira"
+          "i1040gi-2026-ira",
+          "p590a-2024-spousal",
+          "p590a-2025-spousal"
         ]
       },
       {
         "name": "ira_line12b",
-        "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, ira_line10, ira_contributions_spouse)",
+        "expr": "0 if not ira_mfj or ira_contributions_spouse <= 0 else min(ira_line7b, (ira_kbh_line5b if ira_comp_spouse_ok else 0) if ira_kbh else ira_line10, ira_contributions_spouse)",
         "line": "Line 12b",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
-          "i1040gi-2026-ira"
+          "i1040gi-2026-ira",
+          "p590a-2024-spousal",
+          "p590a-2025-spousal"
         ]
       },
       {
         "name": "ira_deduction",
-        "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_supported and ira_cov_check and ira_ss_check and ira_joint_check else 0)",
+        "expr": "0 if not ira_any else (ira_line12a + ira_line12b if ira_questions and ira_cov_check and ira_ss_check else 0)",
         "line": "Schedule 1, line 20",
         "authority": [
           "i1040gi-2024-ira",

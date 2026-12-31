@@ -99,10 +99,10 @@ def test_ira_questions_and_pub_590a_cases(kb):
     assert sorted(r.missing) == ["ira_age_50_you", "ira_covered_you"]
     base = {"wages": 100000, "ira_contributions_you": 7000, "ira_covered_you": True, "ira_covered_spouse": False,
             "ira_age_50_you": False}
-    assert run(kb, 2025, {**base, "filing_status": "mfj", "ira_roth_contributions_too": True}, IRA).abstained
+    assert run(kb, 2026, {**base, "filing_status": "mfj", "ira_roth_contributions_too": True}, IRA).abstained
     assert run(kb, 2026, {**base, "filing_status": "single", "files_form_2555": True}, IRA).abstained  # 2026 Pub. 590-A not out
-    r = run(kb, 2025, {**base, "filing_status": "mfj", "wages": 10000, "ira_age_50_spouse": False}, IRA)
-    assert r.abstained  # line 10 under 14,000 on a joint return
+    r = run(kb, 2026, {**base, "filing_status": "mfj", "wages": 10000, "ira_age_50_spouse": False}, IRA)
+    assert r.abstained  # line 10 under 14,000 on a joint return: 2026 Pub. 590-A not out
     assert run(kb, 2025, {"filing_status": "single", "wages": 50000}, IRA).values["ira_deduction"] == 0
 
 

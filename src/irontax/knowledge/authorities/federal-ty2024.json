@@ -10620,5 +10620,24 @@
       "2. Deduction(s) from line 7 of Worksheet(s) 2"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p590a-2024-spousal",
+    "citation": "Publication 590-A (2024)",
+    "type": "publication",
+    "title": "Kay Bailey Hutchison Spousal IRA Limit and Worksheet 1-2 line 5 (2024)",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p590a-2024",
+    "locator": "Chapter 1, How Much Can Be Contributed?, Kay Bailey Hutchison Spousal IRA Limit; Worksheet 1-2, line 5",
+    "excerpts": [
+      "Hutchison Spousal IRA Limit, each spouse figures their limit separately, using their own com- pensation.",
+      "For 2024, if you file a joint return and your taxable com- pensation is less than that of your spouse, the most that can be contributed for the year to your IRA is the smaller of the following two amounts.",
+      "The total compensation includible in the gross income of both you and your spouse for the year, reduced by the following two amounts.",
+      "a. Your spouse's IRA contribution for the year to a traditional IRA.",
+      "b. Any contributions for the year to a Roth IRA on be- half of your spouse.",
+      "If you are filing a joint return and your compensation is less than your spouse's, include your spouse's compensation reduced by their traditional IRA and Roth IRA contributions for this year."
+    ],
+    "verification": "verified"
   }
 ]
