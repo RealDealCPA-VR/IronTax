@@ -83,6 +83,10 @@ S382 = {"corp_section_382_ownership_change": True, "corp_nol_all_pre_change": Tr
     ({"corp_section_382_rate": 0.15}, 130000, 120000, 20000),
     # Section 382(c)(1): the business enterprise not continued -> limitation zero.
     ({"corp_section_382_continuity_met": False}, 0, 250000, 0),
+    # Section 382(c)(2)(B): continuity not met with 20,000 of unused limitation carried in, 8,000 of it from recognized
+    # built-in gains: the limitation is 8,000 (not zero); pre-2018 8,000 is deducted and 242,000 carries.
+    ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 20000,
+      "corp_section_382_unused_builtin_in": 8000}, 8000, 242000, 0),
 ])
 def test_the_section_382_limitation_caps_pre_change_losses(kb, extra, line29a, carry_out, unused_out):
     facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_pre2018": 50000,
@@ -125,7 +129,8 @@ def test_section_382_in_the_year_that_includes_the_change_date(kb, extra, line29
       "corp_section_382_days_in_year": 365, "corp_section_382_unused_limitation_in": 1}, "carried into the year"),
     ({"corp_section_382_built_in_items": True}, "382(h)"),
     ({"corp_nol_all_pre_change": False}, "not all pre-change"),
-    ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 1}, "382(c)(2)"),
+    ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 1,
+      "corp_section_382_unused_builtin_in": 2}, "from 0 up to"),
 ])
 def test_section_382_refusals(kb, extra, message):
     facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_post2017": 200000,

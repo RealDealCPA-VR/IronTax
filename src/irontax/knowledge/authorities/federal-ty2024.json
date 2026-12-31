@@ -8941,7 +8941,9 @@
     "locator": "26 U.S.C. §382(c)(1)",
     "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
     "excerpts": [
-      "if the new loss corporation does not continue the business enterprise of the old loss corporation at all times during the 2-year period beginning on the change date, the section 382 limitation for any post-change year shall be zero."
+      "if the new loss corporation does not continue the business enterprise of the old loss corporation at all times during the 2-year period beginning on the change date, the section 382 limitation for any post-change year shall be zero.",
+      "The section 382 limitation for any postchange year shall not be less than the sum of—",
+      "(B) any increase in such limitation under subsection (b)(2) for amounts described in subparagraph (A) which are carried forward to such year."
     ],
     "verification": "verified",
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."

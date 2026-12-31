@@ -1103,6 +1103,11 @@ Global acceptance rules (apply to every task):
   rest. Hand-worked tests in tests/test_form_1120.py (150,000 of income, 146 of 365 days after: 90,000 unlimited, a
   14,000 limitation, 104,000 deducted). Refused by name: an allocation other than by day under the regulations, and
   an unused limitation carried into the change year.
+  Part 11 done 2026-12-30: the section 382(c)(2) exception (fed.corp.taxable_income 1.7.0): when the business
+  enterprise was not continued, the limitation is zero except for the part of the unused limitation carried in that
+  came from recognized built-in gains or section 338 gain ("shall not be less than the sum of ... any increase ...
+  under subsection (b)(2) for amounts described in subparagraph (A)"), asked as corp_section_382_unused_builtin_in.
+  Hand-worked test: 20,000 carried in, 8,000 of it from built-in gains, gives an 8,000 limitation.
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2707,6 +2712,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382(c)(2), 13.17 part 11):** the built-in gain exception to a zero limitation after a broken
+  business continuity is figured instead of refused.
+  Gate: 2,313 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (section 382 change year, 13.17 part 10):** a corporation's NOL deduction in the year that includes
   the ownership change date is figured under section 382(b)(3) instead of refused.
   Gate: 2,312 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
