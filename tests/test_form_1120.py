@@ -87,6 +87,10 @@ S382 = {"corp_section_382_ownership_change": True, "corp_nol_all_pre_change": Tr
     # recognition period, 30,000 recognized this year: the increase is the smaller, 15,000; limitation 50,000.
     ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubig", "corp_section_382_nubig": 60000,
       "corp_section_382_rbig": 30000, "corp_section_382_prior_rbig": 45000}, 50000, 200000, 0),
+    # Section 382(h)(1)(C): section 338 gain of 40,000 recognized this year, a net unrealized built-in gain of 25,000
+    # figured without the threshold: the increase is the lesser, 25,000; limitation 60,000.
+    ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "section_338", "corp_section_382_nubig": 25000,
+      "corp_section_382_rbig": 40000}, 60000, 190000, 0),
     # The same with business continuity broken: the limitation is not less than the 15,000 increase (382(c)(2)(A)).
     ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubig", "corp_section_382_nubig": 60000,
       "corp_section_382_rbig": 30000, "corp_section_382_prior_rbig": 45000, "corp_section_382_continuity_met": False},

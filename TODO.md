@@ -1115,6 +1115,10 @@ Global acceptance rules (apply to every task):
   45,000 earlier, 30,000 this year: increase 15,000, limitation 50,000 (15,000 with continuity broken). Refused by
   name: a net unrealized built-in loss (382(h)(1)(B)), section 338 gain (382(h)(1)(C)) and built-in items in the
   change year (382(h)(5)).
+  Part 13 done 2026-12-30: section 338 gain (section 382(h)(1)(C); fed.corp.taxable_income 1.9.0): with the net
+  unrealized built-in gain zero only by the 382(h)(3)(B) threshold, the limitation for the year the election's gain is
+  recognized increases by the lesser of that gain and the net unrealized built-in gain figured without the threshold.
+  Hand-worked test: 40,000 of gain, 25,000 NUBIG, increase 25,000, limitation 60,000.
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2719,6 +2723,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382(h)(1)(C), 13.17 part 13):** section 338 gain increases the section 382 limitation.
+  Gate: 2,317 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,155 authorities, 667 snapshots.
 - **2026-12-30 (section 382(h) built-in gain, 13.17 part 12):** a net unrealized built-in gain raises the section 382
   limitation by the year's recognized built-in gains.
   Gate: 2,316 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,155 authorities, 667 snapshots.

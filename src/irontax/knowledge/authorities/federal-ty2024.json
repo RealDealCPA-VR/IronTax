@@ -9615,15 +9615,16 @@
   },
   {
     "id": "irc-382-h",
-    "citation": "IRC §382(h)(1)(A)",
-    "title": "26 U.S.C. 382(h)(1)(A): net unrealized built-in gain",
+    "citation": "IRC §382(h)(1)(A), (C)",
+    "title": "26 U.S.C. 382(h)(1)(A) and (C): net unrealized built-in gain and section 338 gain",
     "type": "statute",
     "source_id": "usc-26-382-2023",
-    "locator": "26 U.S.C. §382(h)(1)(A)",
+    "locator": "26 U.S.C. §382(h)(1)(A), (C)",
     "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
     "excerpts": [
       "If the old loss corporation has a net unrealized built-in gain, the section 382 limitation for any recognition period taxable year shall be increased by the recognized built-in gains for such taxable year.",
-      "The increase under clause (i) for any recognition period taxable year shall not exceed— (I) the net unrealized built-in gain, reduced by (II) recognized built-in gains for prior years ending in the recognition period."
+      "The increase under clause (i) for any recognition period taxable year shall not exceed— (I) the net unrealized built-in gain, reduced by (II) recognized built-in gains for prior years ending in the recognition period.",
+      "the section 382 limitation for the post-change year in which gain is recognized by reason of such election shall be increased by the lesser of— (i) the recognized built-in gains by reason of such election, or (ii) the net unrealized built-in gain (determined without regard to paragraph (3)(B))."
     ],
     "verification": "verified",
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
