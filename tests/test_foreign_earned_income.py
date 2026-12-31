@@ -95,9 +95,29 @@ def test_amt_foreign_earned_income_tax_worksheet(kb):
     # 384,250) - 24,047 (tax on 130,000) = 79,987.75. AMT 52,762.25.
     r = run(kb, 2025, S | {"wages": 400000, "amt_iso_adjustment": 300000}, ["amt"])
     assert r.values["amt"] == Decimal("52762.25")
-    # With qualified dividends Part III needs the Form 2555 modifications, which are refused by name.
-    r = run(kb, 2025, S | {"wages": 400000, "amt_iso_adjustment": 300000, "qualified_dividends": 1000,
-                           "ordinary_dividends": 1000}, ["amt"])
+    # The same with 1,000 of qualified dividends: Part III (worksheet line 4). Taxable income 255,250. Regular tax: the
+    # Foreign Earned Income Tax Worksheet line 3 is 385,250; its QDCG worksheet line 5 is 384,250, line 17 1,000 at
+    # 15% = 150 plus tax on 384,250 (104,034.75) = 104,184.75, less 24,047 = 80,137.75. AMT line 4 = 255,250 +
+    # 15,750 + 300,000 = 571,000; line 6 482,900; line 12 = worksheet line 3 = 612,900; AMT capital gain excess
+    # 1,000 - 482,900 is not above zero, so line 13 is 1,000; line 16 1,000; line 17 611,900: line 18 = 28% less
+    # 4,782 = 166,550. Line 20 (the regular QDCG worksheet line 5, as figured inside the Foreign Earned Income Tax
+    # Worksheet) 384,250: line 21 0; line 22 1,000; line 30 1,000 at 15% = 150; line 38 166,700; line 39 = 28% of
+    # 612,900 less 4,782 = 166,830; line 40 166,700. Worksheet line 6 = 166,700 - 33,800 = 132,900; AMT 52,762.25.
+    f = S | {"wages": 400000, "amt_iso_adjustment": 300000, "qualified_dividends": 1000, "ordinary_dividends": 1000}
+    r = run(kb, 2025, f, ["amt", "regular_tax"])
+    assert (r.values["regular_tax"], trace(r)["amt_line7"], r.values["amt"]) == (
+        Decimal("80137.75"), 132900, Decimal("52762.25"))
+    # An AMT capital gain excess (modifications 1 and 2): wages 140,000 (10,000 after the exclusion) and 100,000 of
+    # qualified dividends: taxable income 94,250. Regular: capital gain excess 100,000 - 94,250 = 5,750; the QDCG
+    # worksheet line 4 is 94,250 and line 5 130,000 (224,250 - 94,250): 94,250 at 15% = 14,137.50 + 24,047 =
+    # 38,184.50, less 24,047 = 14,137.50. AMT, ISO adjustment 70,000: line 4 180,000, line 6 91,900; line 12
+    # 221,900; AMT capital gain excess 100,000 - 91,900 = 8,100, so line 13 is 91,900; line 17 130,000 at 26% =
+    # 33,800; line 20 130,000, line 21 0; line 30 91,900 at 15% = 13,785; line 38 47,585; line 39 26% of 221,900 =
+    # 57,694. Worksheet line 6 = 47,585 - 33,800 = 13,785, under the regular tax: no AMT.
+    f = S | {"wages": 140000, "qualified_dividends": 100000, "ordinary_dividends": 100000, "amt_iso_adjustment": 70000}
+    r = run(kb, 2025, f, ["amt", "regular_tax"])
+    assert (r.values["regular_tax"], trace(r)["amt_line7"], r.values["amt"]) == (Decimal("14137.50"), 13785, 0)
+    r = run(kb, 2025, f | {"amt_gains_refigured": True}, ["amt"])
     assert "Form 2555" in r.abstained["amt"]
 
 

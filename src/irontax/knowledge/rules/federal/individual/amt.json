@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.18.0",
+    "version": "1.19.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -37,7 +37,10 @@
       "i6251-2025-part3-refigured",
       "f6251-2025-part3-refigured",
       "i6251-2026-part3-refigured",
-      "f6251-2026-part3-refigured"
+      "f6251-2026-part3-refigured",
+      "i6251-2024-fe-part3",
+      "i6251-2025-fe-part3",
+      "i6251-2026-fe-part3"
     ],
     "forms": [
       "Form 6251, Parts I-III",
@@ -630,9 +633,19 @@
         "expr": "tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet'"
       },
       {
+        "name": "amt_l12",
+        "expr": "amt_line6 + fe_line2c if files_form_2555 else amt_line6",
+        "line": "Form 6251 line 12: line 6, or with Form 2555 line 3 of the Foreign Earned Income Tax Worksheet—Line 7 (line 6 plus the Form 2555 exclusions)",
+        "authority": [
+          "i6251-2024-fe-part3",
+          "i6251-2025-fe-part3",
+          "i6251-2026-fe-part3"
+        ]
+      },
+      {
         "name": "amt_l13",
-        "expr": "amt_refigured_line13 if amt_gains_refigured else (sdtw_line13 if amt_sdtw else (qdcgtw_line4 if amt_qdcg else 0))",
-        "line": "Part III line 13 (as refigured for the AMT: the AMT worksheet, amt_refigured_line13)",
+        "expr": "amt_refigured_line13 if amt_gains_refigured else (sdtw_line13 if amt_sdtw else (qdcgtw_line4 if amt_qdcg else (min(qdcgtw_line4, amt_line6) if files_form_2555 and uses_preferential_rates else 0)))",
+        "line": "Part III line 13 (as refigured for the AMT: the AMT worksheet, amt_refigured_line13); with Form 2555, the AMT Qualified Dividends and Capital Gain Tax Worksheet line 4 less the AMT capital gain excess (the amount over Form 6251 line 6), modifications 1 and 2",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -642,7 +655,10 @@
           "i6251-2025-part3-refigured",
           "f6251-2025-part3-refigured",
           "i6251-2026-part3-refigured",
-          "f6251-2026-part3-refigured"
+          "f6251-2026-part3-refigured",
+          "i6251-2024-fe-part3",
+          "i6251-2025-fe-part3",
+          "i6251-2026-fe-part3"
         ]
       },
       {
@@ -663,7 +679,7 @@
       },
       {
         "name": "amt_l16",
-        "expr": "min(amt_line6, (min(amt_l13 + amt_l14, amt_refigured_sdtw_line10) if amt_sdtw or amt_refigured_sdtw else amt_l13) if amt_gains_refigured else (min(amt_l13 + amt_l14, sdtw_line10) if amt_sdtw else amt_l13))",
+        "expr": "min(amt_l12, (min(amt_l13 + amt_l14, amt_refigured_sdtw_line10) if amt_sdtw or amt_refigured_sdtw else amt_l13) if amt_gains_refigured else (min(amt_l13 + amt_l14, sdtw_line10) if amt_sdtw else amt_l13))",
         "line": "Lines 15-16 (with gains refigured for the AMT: lines 13 and 14, limited to the AMT Schedule D Tax Worksheet line 10 when a Schedule D Tax Worksheet was completed for the regular tax or the AMT)",
         "authority": [
           "f6251-2024",
@@ -679,12 +695,22 @@
       },
       {
         "name": "amt_l17",
-        "expr": "amt_line6 - amt_l16",
+        "expr": "amt_l12 - amt_l16",
         "line": "Line 17"
       },
       {
+        "name": "amt_l20",
+        "expr": "sdtw_line14 if amt_sdtw else (qdcgtw_line5 if amt_qdcg else (fe4_l5 if files_form_2555 and uses_preferential_rates else taxable_income))",
+        "line": "Form 6251 line 20: the regular-tax Schedule D Tax Worksheet or Qualified Dividends and Capital Gain Tax Worksheet line 5 (with Form 2555 as figured inside the Foreign Earned Income Tax Worksheet, with the regular capital gain excess), else Form 1040 line 15",
+        "authority": [
+          "i6251-2024-fe-part3",
+          "i6251-2025-fe-part3",
+          "i6251-2026-fe-part3"
+        ]
+      },
+      {
         "name": "amt_l21",
-        "expr": "max(0, amt_zero_rate_max[amt_rate_key] - (sdtw_line14 if amt_sdtw else (qdcgtw_line5 if amt_qdcg else taxable_income)))",
+        "expr": "max(0, amt_zero_rate_max[amt_rate_key] - amt_l20)",
         "line": "Lines 19-21",
         "authority": [
           "f6251-2024",
@@ -694,7 +720,7 @@
       },
       {
         "name": "amt_l22",
-        "expr": "min(amt_line6, amt_l13)",
+        "expr": "min(amt_l12, amt_l13)",
         "line": "Line 22"
       },
       {
@@ -703,8 +729,18 @@
         "line": "Line 23 (taxed at 0%)"
       },
       {
+        "name": "amt_l27",
+        "expr": "sdtw_line21 if amt_sdtw else (qdcgtw_line5 if amt_qdcg else (fe4_l5 if files_form_2555 and uses_preferential_rates else taxable_income))",
+        "line": "Form 6251 line 27: the regular-tax Schedule D Tax Worksheet or Qualified Dividends and Capital Gain Tax Worksheet line 5 (with Form 2555 as figured inside the Foreign Earned Income Tax Worksheet, with the regular capital gain excess), else Form 1040 line 15",
+        "authority": [
+          "i6251-2024-fe-part3",
+          "i6251-2025-fe-part3",
+          "i6251-2026-fe-part3"
+        ]
+      },
+      {
         "name": "amt_l30",
-        "expr": "min(amt_l22 - amt_l23, max(0, amt_fifteen_rate_max[amt_rate_key] - (amt_l21 + (sdtw_line21 if amt_sdtw else (qdcgtw_line5 if amt_qdcg else taxable_income)))))",
+        "expr": "min(amt_l22 - amt_l23, max(0, amt_fifteen_rate_max[amt_rate_key] - (amt_l21 + amt_l27)))",
         "line": "Lines 24-30",
         "authority": [
           "f6251-2024",
@@ -719,12 +755,12 @@
       },
       {
         "name": "amt_l33",
-        "expr": "0 if amt_l32 == amt_line6 else amt_l22 - amt_l32",
+        "expr": "0 if amt_l32 == amt_l12 else amt_l22 - amt_l32",
         "line": "Line 33"
       },
       {
         "name": "amt_l36",
-        "expr": "0 if amt_l32 == amt_line6 or amt_l14 <= 0 else amt_line6 - (amt_l17 + amt_l32 + amt_l33)",
+        "expr": "0 if amt_l32 == amt_l12 or amt_l14 <= 0 else amt_l12 - (amt_l17 + amt_l32 + amt_l33)",
         "line": "Lines 35-36"
       },
       {
@@ -739,7 +775,7 @@
       },
       {
         "name": "amt_l39",
-        "expr": "(round_cents(amt_line6 * 0.26) if amt_line6 <= amt_rate_break[amt_mfs_key] else round_cents(amt_line6 * 0.28 - amt_rate_subtract[amt_mfs_key]))",
+        "expr": "(round_cents(amt_l12 * 0.26) if amt_l12 <= amt_rate_break[amt_mfs_key] else round_cents(amt_l12 * 0.28 - amt_rate_subtract[amt_mfs_key]))",
         "line": "Line 39 (the tax on line 6 at 26% and 28%)",
         "authority": [
           "f6251-2024",
@@ -759,12 +795,15 @@
       },
       {
         "name": "amt_line7",
-        "expr": "(0 if amt_line6 <= 0 else (unsupported('Form 6251 line 7 with Form 2555 and Part III (qualified dividends or capital gains): the Form 2555 modifications to Part III and the worksheet line 4 through Part III are not figured') if uses_preferential_rates else (round_cents(amt_fe_line3 * 0.26) if amt_fe_line3 <= amt_rate_break[amt_mfs_key] else round_cents(amt_fe_line3 * 0.28 - amt_rate_subtract[amt_mfs_key])) - (round_cents(fe_line2c * 0.26) if fe_line2c <= amt_rate_break[amt_mfs_key] else round_cents(fe_line2c * 0.28 - amt_rate_subtract[amt_mfs_key])))) if files_form_2555 else min(amt_l38, amt_l39)",
+        "expr": "(0 if amt_line6 <= 0 else (((unsupported('Form 6251 line 7 with Form 2555 and gains refigured for the AMT (amt_gains_refigured) is not figured: the AMT capital gain excess modifications then apply to the AMT worksheets and AMT Schedule D') if amt_gains_refigured else min(amt_l38, amt_l39)) if uses_preferential_rates else (round_cents(amt_fe_line3 * 0.26) if amt_fe_line3 <= amt_rate_break[amt_mfs_key] else round_cents(amt_fe_line3 * 0.28 - amt_rate_subtract[amt_mfs_key]))) - (round_cents(fe_line2c * 0.26) if fe_line2c <= amt_rate_break[amt_mfs_key] else round_cents(fe_line2c * 0.28 - amt_rate_subtract[amt_mfs_key])))) if files_form_2555 else min(amt_l38, amt_l39)",
         "line": "Line 7 (with Form 2555: the Foreign Earned Income Tax Worksheet, line 4 the tax on line 3 at 26%/28% less line 5 the tax on line 2c)",
         "authority": [
           "i6251-2024-fe-worksheet",
           "i6251-2025-fe-worksheet",
-          "i6251-2026-fe-worksheet"
+          "i6251-2026-fe-worksheet",
+          "i6251-2024-fe-part3",
+          "i6251-2025-fe-part3",
+          "i6251-2026-fe-part3"
         ]
       },
       {

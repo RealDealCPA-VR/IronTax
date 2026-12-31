@@ -8461,5 +8461,27 @@
       "Chapter 1 taxes include taxes from sections 1 through 1400Z-2 of the Code"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i6251-2025-fe-part3",
+    "citation": "Instructions for Form 6251 (2025)",
+    "title": "Form 6251 line 7 with Form 2555 and Part III: the AMT capital gain excess (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i6251-2025",
+    "locator": "Foreign Earned Income Tax Worksheet—Line 7, line 4; Lines 13 through 15, Form 2555; Line 20, Form 2555; Line 27, Form 2555",
+    "excerpts": [
+      "this worksheet on Form 6251, line 12. Complete the rest of Form 6251, Part III.",
+      "Then enter the amount from Form 6251, line 40, here.",
+      "If you are filing Form 2555 and you have an AMT capital gain excess, you must complete Part III of Form 6251 with certain modifications.",
+      "To see if you have an AMT capital gain excess, subtract Form 6251, line 6, from line 4 of your AMT Qualified Dividends and Capital Gain Tax Worksheet or line 10 of your AMT Schedule D Tax Worksheet, whichever applies.",
+      "Reduce the amount you would otherwise enter on line 3 of your AMT Qualified Dividends and Capital Gain Tax Worksheet or line 9 of your AMT Schedule D Tax Worksheet (but not below zero) by your AMT capital gain excess.",
+      "Reduce the amount you would otherwise enter on line 2 of your AMT Qualified Dividends and Capital Gain Tax",
+      "(but not below zero) by any of your AMT capital gain excess not used in (1).",
+      "If you are filing Form 2555, the amount you enter on line 20 will take into account your regular tax capital gain excess, if any.",
+      "If you are filing Form 2555, the amount you enter on line 27 will take into account your regular tax capital gain excess, if any."
+    ],
+    "verification": "verified"
   }
 ]

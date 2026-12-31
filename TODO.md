@@ -401,6 +401,13 @@ Global acceptance rules (apply to every task):
   (amt_refigured_line13 and amt_refigured_line14), and line 15 is limited to the AMT Schedule D Tax Worksheet line 10
   when one was completed for the regular tax or the AMT; lines 20 and 27 keep the regular amounts. It replaces the
   refusal (and covers Schedule K-1 (Form 1041) box 12 codes B-F). Hand-worked test in tests/test_amt.py (AMT 25,527).
+  Done 2026-12-31: line 7 with Form 2555 and Part III (Instructions for Form 6251, 2024-2026, Foreign Earned Income
+  Tax Worksheet—Line 7 and Form 2555 under lines 13-15, 20 and 27; fed.ind.form_6251 1.19.0): line 12 is the
+  worksheet line 3, line 13 is the AMT worksheet line 4 less the AMT capital gain excess (modifications 1 and 2),
+  lines 20 and 27 are the regular QDCG worksheet line 5 as figured inside the Foreign Earned Income Tax Worksheet,
+  and the worksheet line 4 is line 40. With gains refigured for the AMT it is refused by name. Hand-worked tests in
+  tests/test_foreign_earned_income.py (line 7 132,900 and AMT 52,762.25; with an AMT capital gain excess, line 7
+  13,785).
 - [x] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (Part I with the $1,000 tests, 90% / 100% / 110% safe harbors and the no-prior-return rule; Part III Section A; the
   Penalty Worksheet for 2024 and 2025 with each rate period. Withholding is spread over the four due dates and payments
@@ -2923,6 +2930,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 6251 line 7 with Form 2555 and Part III, 12.12):** the AMT capital gain excess.
+  Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,242 authorities, 674 snapshots.
 - **2026-12-31 (Negative Form 8978 line 14, 12.16):** Schedule 3 line 6l and the Schedule 2 adjustment.
   Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,239 authorities, 674 snapshots.
 - **2026-12-31 (Form 8962 monthly calculation, 12.9):** lines 12-23; a QSEHRA refused by name.
