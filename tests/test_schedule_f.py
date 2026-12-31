@@ -43,14 +43,6 @@ def test_farm_loss_reduces_income_and_is_asked_about_risk(kb):
     assert "schedule_f_all_at_risk" in wp.calculation["missing_facts"]
 
 
-@pytest.mark.parametrize("facts, words", [
-    ({"schedule_f_material_participation": True, "schedule_f_prior_unallowed": 5000}, "former passive activity"),
-])
-def test_schedule_f_refusals_by_name(kb, facts, words):
-    wp, _ = run(kb, **{"schedule_f_net_profit": 40000, **facts})
-    assert words in str(wp.calculation["abstained"])
-
-
 def test_both_spouses_farm_on_two_schedules_se(kb):
     # 2025 joint return: Schedule F 60,000, of which the spouse's 20,000; no other self-employment. Taxpayer 40,000:
     # 5,651.82 as above; spouse 20,000: line 4a 18,470, 2,290.28 + 535.63 = 2,825.91. Total 8,477.73.

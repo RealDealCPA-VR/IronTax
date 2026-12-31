@@ -2206,6 +2206,11 @@ Global acceptance rules (apply to every task):
   fed.ind.form_8582 1.2.0. Hand-worked tests: a 10,000 loss alone is all unallowed; with 7,000 of passive partnership
   income, 7,000 is allowed and 3,000 carries; a 15,000 profit frees a 10,000 prior loss (line 34 5,000). Refused by
   name: a former passive farm (material participation this year with a prior-year unallowed loss).
+  Part 16 done 2026-12-30: a former passive farm (Instructions for Form 8582, Former Passive Activities, 2024-2026):
+  with material participation this year and a prior-year unallowed loss, only the prior loss and the net income up to
+  it go on Form 8582; the rest of the income, or a current-year loss, is not passive (fed.ind.schedule_f 1.4.0).
+  Hand-worked tests with a 5,000 prior loss: net income 3,000 (line 34 0, 2,000 carries), 8,000 (line 34 3,000) and a
+  2,000 loss (line 34 -2,000, 5,000 carries). The part 15 refusal is lifted.
 
 ## Phase 14 — State and local
 
@@ -2663,6 +2668,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (former passive farm, 13.32 part 16):** a farm with material participation and a prior-year
+  unallowed loss now follows the Form 8582 former passive activity rule instead of being refused.
+  Gate: 2,292 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (passive farm, 13.32 part 15):** Schedule F without material participation goes through Form 8582 with
   the K-1 and rental activities instead of being refused; its allowed amount is Schedule F line 34 and its unallowed
   loss carries forward.

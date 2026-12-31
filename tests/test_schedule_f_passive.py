@@ -4,6 +4,8 @@ line 34") and line 34 (prior-year unallowed losses, "PAL"). The farm goes on For
 activities). Expected amounts are worked by hand from the Form 8582 lines."""
 from decimal import Decimal
 
+import pytest
+
 from irontax import carryforward
 from irontax.pipeline import resolve
 
@@ -62,9 +64,26 @@ def test_the_unallowed_loss_rolls_forward(kb):
     assert carryforward.roll_forward(case, kb)["next_year"]["facts"]["schedule_f_prior_unallowed"] == 10000
 
 
-def test_former_passive_farm_is_refused_by_name(kb):
-    wp = run(kb, schedule_f_net_profit=5000, schedule_f_material_participation=True, schedule_f_prior_unallowed=2000)
-    assert "former passive activity" in str(wp.calculation["abstained"])
+@pytest.mark.parametrize("net, line34, carry, total", [
+    # Instructions for Form 8582, Former Passive Activities; a 5,000 prior-year unallowed loss, material
+    # participation this year, no other passive activities.
+    # Net income 3,000 (not more than the prior loss): line 2a 3,000, line 2c 5,000, line 3 -2,000, so 2,000 stays
+    # unallowed; 3,000 of the prior loss is allowed against the 3,000: line 34 is 0.
+    (3000, 0, 2000, 80000),
+    # Net income 8,000: only 5,000 (up to the prior loss) goes on Form 8582 with the 5,000 loss, line 3 is 0 and the
+    # prior loss is allowed in full; the other 3,000 is not passive: line 34 is 8,000 - 5,000 = 3,000.
+    (8000, 3000, 0, 83000),
+    # Net loss 2,000: only the prior loss goes on Form 8582 (line 2c 5,000, line 3 -5,000, all unallowed); the
+    # current-year loss is not passive and is deducted in full: line 34 is -2,000.
+    (-2000, -2000, 5000, 78000),
+])
+def test_former_passive_farm(kb, net, line34, carry, total):
+    wp = run(kb, schedule_f_net_profit=net, schedule_f_material_participation=True, schedule_f_prior_unallowed=5000,
+             ss_wages=80000)
+    assert not wp.missing_facts and not wp.calculation["abstained"]
+    assert value(wp, "farm_profit") == line34
+    assert value(wp, "schedule_f_unallowed_next") == carry
+    assert value(wp, "total_income") == total
 
 
 def test_farm_with_material_participation_is_unchanged(kb):

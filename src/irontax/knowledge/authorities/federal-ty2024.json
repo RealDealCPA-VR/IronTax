@@ -3055,7 +3055,10 @@
       "Column (b). Divide each of the individual losses shown in column (a) by the total of all the losses in column (a), and enter this ratio for each activity in column (b).",
       "A. Enter as a positive amount Part I, line 3, of Form 8582",
       "Multiply each ratio in column (b) by the amount on line C above, and enter the result in column (c).",
-      "Cancellation of debt income to the extent that at the time the debt was discharged, the debt wasn’t properly allocable under Temporary Regulations section 1.163-8T to passive activities."
+      "Cancellation of debt income to the extent that at the time the debt was discharged, the debt wasn’t properly allocable under Temporary Regulations section 1.163-8T to passive activities.",
+      "A prior year unallowed loss from a former passive activity is allowed to the extent of current year income from the activity.",
+      "If current year net income from the activity is more than the prior year unallowed loss from the activity, enter the prior year unallowed loss and the current year net income up to the amount of prior year unallowed loss on Form 8582.",
+      "If the activity has a net loss for the current year, enter the prior year unallowed loss (but not the current year loss) on Form 8582."
     ],
     "verification": "verified"
   },

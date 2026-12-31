@@ -919,17 +919,18 @@ def _prepare_rentals(case: dict, year: int, facts: dict, conflicts: list) -> dic
 def _passive_farm(year: int, kb: KnowledgeBase, facts: dict) -> list:
     """A Schedule F farm without material participation (line E "No") is a passive activity (Instructions for
     Schedule F, line E and line 34): its line 34 after the at-risk rules (rule fed.ind.schedule_f, farm_at_risk_line34)
-    and its prior-year unallowed loss go on Form 8582 line 2 (Worksheet 2). Returns its activity, or [] with no
-    passive farm or a missing fact (the main evaluation then asks for it)."""
+    and its prior-year unallowed loss go on Form 8582 line 2 (Worksheet 2). A former passive farm (material
+    participation this year, with a prior-year unallowed loss) puts only the prior loss and its net income up to that
+    loss on Form 8582, not a current-year loss (Instructions for Form 8582, Former Passive Activities). Returns its
+    activity, or [] with no passive farm or a missing fact (the main evaluation then asks for it)."""
     mp = facts.get("schedule_f_material_participation")
-    if mp is None or mp.value is not False:
-        return []
     net = Decimal(str(facts["schedule_f_net_profit"].value)) if "schedule_f_net_profit" in facts else Decimal(0)
     prior = Decimal(str(facts["schedule_f_prior_unallowed"].value)) if "schedule_f_prior_unallowed" in facts else Decimal(0)
     if prior < 0:
         raise ValueError("schedule_f_prior_unallowed is a loss carried forward: give it as a positive amount")
-    if not net and not prior:
+    if mp is None or (mp.value is not False and not prior) or (not net and not prior):
         return []
+    former = mp.value is not False
     for name in ("schedule_f_passive_line34", "schedule_f_passive_unallowed"):
         if name in facts:
             raise ValueError(f"{name} is figured from Form 8582: give schedule_f_net_profit and schedule_f_prior_unallowed")
@@ -937,8 +938,10 @@ def _passive_farm(year: int, kb: KnowledgeBase, facts: dict) -> list:
     if "farm_at_risk_line34" not in v:
         return []
     amount = Decimal(str(v["farm_at_risk_line34"]))
+    income = min(max(Decimal(0), amount), prior) if former else max(Decimal(0), amount)
     act = {"partnership": None, "property": None, "farm": True, "class": "trade_or_business", "part": "V",
-           "income": max(Decimal(0), amount), "loss": max(Decimal(0), -amount), "prior": prior}
+           "income": income, "loss": Decimal(0) if former else max(Decimal(0), -amount), "prior": prior,
+           "former_passive": former}
     for line, value in (("2a", act["income"]), ("2b", act["loss"]), ("2c", act["prior"])):
         name = f"f8582_line{line}"
         stated = Decimal(str(facts[name].value)) if name in facts else Decimal(0)
@@ -970,7 +973,8 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
         farm_income, farm_allowed = farm_row["income"], farm_row["allowed"]
         ref = "Form 8582 for the Schedule F farm without material participation"
         facts["schedule_f_passive_line34"] = Fact(farm_income - farm_allowed, "computed",
-                                                  f"{ref}: its income less the loss allowed (Schedule F line 34)")
+                                                  f"{ref}: its income on Form 8582 less the loss allowed (the Form 8582 part of "
+                                                  "Schedule F line 34)")
         facts["schedule_f_passive_unallowed"] = Fact(farm_row["unallowed"], "computed", f"{ref}: the unallowed loss")
     if partners.get("passive"):
         partners["form_8582"] = {**lines, "activities": [a for a in activities
