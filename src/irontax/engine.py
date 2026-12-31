@@ -6,6 +6,7 @@ A name resolves, in order, to: a fact the caller supplied, a rule output, or a d
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from decimal import Decimal
 from typing import Any
 
@@ -59,6 +60,11 @@ def coerce(spec: InputSpec | None, raw: Any, name: str) -> Any:
             if v < 0 or v != v.to_integral_value():
                 raise ValueError("expected a whole number >= 0")
             return v
+        if t == "date":
+            try:
+                return date.fromisoformat(str(raw).strip()).isoformat()
+            except ValueError:
+                raise ValueError("expected a date as YYYY-MM-DD") from None
         if t == "enum":
             if raw not in spec.values:
                 raise ValueError(f"expected one of {spec.values}")

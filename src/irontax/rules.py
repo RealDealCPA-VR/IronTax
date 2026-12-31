@@ -26,7 +26,7 @@ from .errors import ExprError, RuleError
 from .expr import Compiled, bracket_tax, compile_expr
 from .money import D
 
-INPUT_TYPES = {"money", "number", "count", "bool", "enum", "text"}
+INPUT_TYPES = {"money", "number", "count", "bool", "enum", "text", "date"}
 STATUSES = {"draft", "validated", "deprecated"}
 KINDS = {"calculation", "guard"}
 

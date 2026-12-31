@@ -8191,5 +8191,22 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f2210-2026-due-dates",
+    "citation": "Form 2210 (2026)",
+    "title": "Form 2210 Part III payment due dates (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f2210-2026-draft",
+    "locator": "Part III, Section A, column headings (Payment Due Dates)",
+    "excerpts": [
+      "Payment Due Dates",
+      "4/15/26 6/15/26 9/15/26",
+      "1/15/27"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

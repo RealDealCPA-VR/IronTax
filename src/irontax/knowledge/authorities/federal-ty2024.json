@@ -10151,5 +10151,30 @@
       "If you are filing Form 2555, the amount you enter on line 27 will take into account your regular tax capital gain excess, if any."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i2210-2024-dated-payments",
+    "citation": "Instructions for Form 2210 (2024)",
+    "title": "Form 2210 line 11 by payment date and the Penalty Worksheet with payments on their actual dates (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2210-2024",
+    "locator": "Part III, Section A, line 11 (Table 1, Entries on Form 2210); Section B—Figure the Penalty; Worksheet for Form 2210, Part III, Section B, Rate Periods 1-4",
+    "excerpts": [
+      "Column (a)—payments you made by April 15, 2024.",
+      "Column (b)—payments you made after April 15, 2024, through June 17, 2024.",
+      "Column (c)—payments you made after June 17, 2024, through September 16, 2024.",
+      "Column (d)—payments you made after September 16, 2024, through January 15, 2025.",
+      "Your payments are applied first to any underpayment balance on an earlier installment even if you designate a payment for a later period.",
+      "The penalty is figured for the number of days that each underpayment remains unpaid.",
+      "Rate Period 1: April 16, 2024–June 30, 2024",
+      "Rate Period 2: July 1, 2024–September 30, 2024",
+      "Rate Period 3: October 1, 2024–December 31, 2024",
+      "Rate Period 4: January 1, 2025–April 15, 2025",
+      "on line 1a was paid or 06/30/24, whichever is earlier",
+      "on line 1a was paid or 04/15/25, whichever is earlier"
+    ],
+    "verification": "verified"
   }
 ]

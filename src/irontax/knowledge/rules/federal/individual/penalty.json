@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A",
@@ -15,7 +15,9 @@
       "f2210-2025",
       "f2210-2026",
       "i2210-2024",
-      "i2210-2025"
+      "i2210-2025",
+      "i2210-2024-dated-payments",
+      "i2210-2025-dated-payments"
     ],
     "forms": [
       "Form 2210, Part I",
@@ -52,9 +54,143 @@
       "est_payment_q4": {
         "type": "money",
         "description": "Estimated tax paid after the third and by the fourth due date (January 15)"
+      },
+      "est_paid_1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No first dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the first estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_1_date"
+      },
+      "est_paid_1_date": {
+        "type": "date",
+        "description": "The date of est_paid_1, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No second dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the second estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_2_date"
+      },
+      "est_paid_2_date": {
+        "type": "date",
+        "description": "The date of est_paid_2, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No third dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the third estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_3_date"
+      },
+      "est_paid_3_date": {
+        "type": "date",
+        "description": "The date of est_paid_3, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fourth dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the fourth estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_4_date"
+      },
+      "est_paid_4_date": {
+        "type": "date",
+        "description": "The date of est_paid_4, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fifth dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the fifth estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_5_date"
+      },
+      "est_paid_5_date": {
+        "type": "date",
+        "description": "The date of est_paid_5, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No sixth dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the sixth estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_6_date"
+      },
+      "est_paid_6_date": {
+        "type": "date",
+        "description": "The date of est_paid_6, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No seventh dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the seventh estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_7_date"
+      },
+      "est_paid_7_date": {
+        "type": "date",
+        "description": "The date of est_paid_7, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "est_paid_8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No eighth dated estimated tax payment",
+        "description": "With estimated_payments_on_due_dates false: the eighth estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is est_paid_8_date"
+      },
+      "est_paid_8_date": {
+        "type": "date",
+        "description": "The date of est_paid_8, as YYYY-MM-DD (the U.S. postmark date for a mailed payment)"
+      },
+      "estimated_payments_on_due_dates": {
+        "type": "bool",
+        "default": true,
+        "assumption": "Each estimated tax payment was made on its due date",
+        "description": "Each estimated tax payment was made on (not before or after) its due date; when false, give each payment and its date (est_paid_1 and est_paid_1_date, up to est_paid_8)"
       }
     },
-    "params": {},
+    "params": {
+      "pen_dates": {
+        "authority": [
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments",
+          "f2210-2026-due-dates"
+        ],
+        "by_year": {
+          "2024": {
+            "due": [
+              "2024-04-15",
+              "2024-06-15",
+              "2024-09-15",
+              "2025-01-15"
+            ],
+            "ends": [
+              "2024-06-30",
+              "2024-09-30",
+              "2024-12-31",
+              "2025-04-15"
+            ]
+          },
+          "2025": {
+            "due": [
+              "2025-04-15",
+              "2025-06-15",
+              "2025-09-15",
+              "2026-01-15"
+            ],
+            "ends": [
+              "2025-06-30",
+              "2025-09-30",
+              "2025-12-31",
+              "2026-04-15"
+            ]
+          },
+          "2026": {
+            "due": [
+              "2026-04-15",
+              "2026-06-15",
+              "2026-09-15",
+              "2027-01-15"
+            ],
+            "ends": []
+          }
+        },
+        "note": "2026: the due dates are from the draft Form 2210; the rate periods (ends) wait for the 2026 Instructions for Form 2210 (TODO 12.19)"
+      }
+    },
     "steps": [
       {
         "name": "f2210_line4",
@@ -116,12 +252,60 @@
       },
       {
         "name": "f2210_quarters",
-        "expr": "(est_payment_q1 + est_payment_q2 + est_payment_q3 + est_payment_q4 == estimated_payments or unsupported('The four estimated tax installments must add up to the estimated payments stated')) if estimated_payments > 0 else True",
+        "expr": "((est_payment_q1 + est_payment_q2 + est_payment_q3 + est_payment_q4 == estimated_payments or unsupported('The four estimated tax installments must add up to the estimated payments stated')) if estimated_payments_on_due_dates else (est_paid_1 + est_paid_2 + est_paid_3 + est_paid_4 + est_paid_5 + est_paid_6 + est_paid_7 + est_paid_8 == estimated_payments or unsupported('The dated estimated tax payments (est_paid_1 to est_paid_8) must add up to the estimated payments stated'))) if estimated_payments > 0 else True",
         "line": "Table 1 (payments by due date)"
       },
       {
+        "name": "f2210_paid_a",
+        "expr": "est_payment_q1 if estimated_payments_on_due_dates else paid_in_column(0, pen_dates, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "line": "Form 2210 line 11, column (a): the estimated tax paid in the period (on the due date, or by the dated payments made after the previous due date and by this one)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_paid_b",
+        "expr": "est_payment_q2 if estimated_payments_on_due_dates else paid_in_column(1, pen_dates, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "line": "Form 2210 line 11, column (b): the estimated tax paid in the period (on the due date, or by the dated payments made after the previous due date and by this one)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_paid_c",
+        "expr": "est_payment_q3 if estimated_payments_on_due_dates else paid_in_column(2, pen_dates, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "line": "Form 2210 line 11, column (c): the estimated tax paid in the period (on the due date, or by the dated payments made after the previous due date and by this one)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "f2210_paid_d",
+        "expr": "est_payment_q4 if estimated_payments_on_due_dates else paid_in_column(3, pen_dates, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "line": "Form 2210 line 11, column (d): the estimated tax paid in the period (on the due date, or by the dated payments made after the previous due date and by this one)",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
+        ]
+      },
+      {
         "name": "f2210_l15a",
-        "expr": "(f2210_line6 * 0.25 + (est_payment_q1 if estimated_payments > 0 else 0)) if f2210_quarters else 0",
+        "expr": "(f2210_line6 * 0.25 + (f2210_paid_a if estimated_payments > 0 else 0)) if f2210_quarters else 0",
         "line": "Lines 11 and 15, column (a)",
         "authority": [
           "f2210-2024",
@@ -146,7 +330,7 @@
       },
       {
         "name": "f2210_l13b",
-        "expr": "f2210_line6 * 0.25 + (est_payment_q2 if estimated_payments > 0 else 0) + f2210_l18a",
+        "expr": "f2210_line6 * 0.25 + (f2210_paid_b if estimated_payments > 0 else 0) + f2210_l18a",
         "line": "Lines 11-13, column (b)",
         "authority": [
           "f2210-2024",
@@ -204,7 +388,7 @@
       },
       {
         "name": "f2210_l13c",
-        "expr": "f2210_line6 * 0.25 + (est_payment_q3 if estimated_payments > 0 else 0) + f2210_l18b",
+        "expr": "f2210_line6 * 0.25 + (f2210_paid_c if estimated_payments > 0 else 0) + f2210_l18b",
         "line": "Lines 11-13, column (c)",
         "authority": [
           "f2210-2024",
@@ -262,7 +446,7 @@
       },
       {
         "name": "f2210_l13d",
-        "expr": "f2210_line6 * 0.25 + (est_payment_q4 if estimated_payments > 0 else 0) + f2210_l18c",
+        "expr": "f2210_line6 * 0.25 + (f2210_paid_d if estimated_payments > 0 else 0) + f2210_l18c",
         "line": "Lines 11-13, column (d)",
         "authority": [
           "f2210-2024",
@@ -329,12 +513,13 @@
       "f2210_payc",
       "f2210_payd",
       "f2210_line4",
-      "f2210_line6"
+      "f2210_line6",
+      "f2210_req"
     ]
   },
   {
     "id": "fed.ind.form_2210_penalty",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 2210 Part III Section B: the Penalty Worksheet",
@@ -345,7 +530,9 @@
     ],
     "authorities": [
       "i2210-2024",
-      "i2210-2025"
+      "i2210-2025",
+      "i2210-2024-dated-payments",
+      "i2210-2025-dated-payments"
     ],
     "forms": [
       "Worksheet for Form 2210, Part III, Section B (Penalty Worksheet)"
@@ -392,6 +579,53 @@
             "p4": 365
           }
         }
+      },
+      "pen_dates": {
+        "authority": [
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments",
+          "f2210-2026-due-dates"
+        ],
+        "by_year": {
+          "2024": {
+            "due": [
+              "2024-04-15",
+              "2024-06-15",
+              "2024-09-15",
+              "2025-01-15"
+            ],
+            "ends": [
+              "2024-06-30",
+              "2024-09-30",
+              "2024-12-31",
+              "2025-04-15"
+            ]
+          },
+          "2025": {
+            "due": [
+              "2025-04-15",
+              "2025-06-15",
+              "2025-09-15",
+              "2026-01-15"
+            ],
+            "ends": [
+              "2025-06-30",
+              "2025-09-30",
+              "2025-12-31",
+              "2026-04-15"
+            ]
+          },
+          "2026": {
+            "due": [
+              "2026-04-15",
+              "2026-06-15",
+              "2026-09-15",
+              "2027-01-15"
+            ],
+            "ends": []
+          }
+        },
+        "note": "2026: the due dates are from the draft Form 2210; the rate periods (ends) wait for the 2026 Instructions for Form 2210 (TODO 12.19)"
       }
     },
     "steps": [
@@ -493,11 +727,13 @@
       },
       {
         "name": "penalty_worksheet_total",
-        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d",
-        "line": "Penalty Worksheet, line 14 (Form 2210 line 19)",
+        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d if estimated_payments_on_due_dates else dated_penalty(f2210_req, f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "line": "Penalty Worksheet, line 14 (Form 2210 line 19); with payments on their actual dates, each part of an underpayment runs from its due date to the day it was paid (payments go first to the earliest underpayment)",
         "authority": [
           "i2210-2024",
-          "i2210-2025"
+          "i2210-2025",
+          "i2210-2024-dated-payments",
+          "i2210-2025-dated-payments"
         ]
       }
     ],
@@ -665,7 +901,7 @@
   },
   {
     "id": "fed.ind.estimated_tax_penalty",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Estimated tax penalty (Form 1040 line 38) and the balance with it",
@@ -714,12 +950,6 @@
         "default": false,
         "assumption": "Not a farmer or fisherman for Form 2210-F"
       },
-      "estimated_payments_on_due_dates": {
-        "type": "bool",
-        "default": true,
-        "assumption": "Each estimated tax payment was made on its due date",
-        "description": "Each estimated tax payment was made on (not after) the due date it is listed under"
-      },
       "form_2210_waiver_entire": {
         "type": "bool",
         "description": "Form 2210 Part II box A: you request a waiver of your entire penalty (then the penalty is not figured and line 38 shows none). Asked only with a waiver request (Form 2210-F has no such box)"
@@ -727,6 +957,12 @@
       "form_2210_waiver_amount": {
         "type": "money",
         "description": "The amount of the penalty you ask to have waived (Form 2210 box B, entered next to line 19; Form 2210-F box A, next to line 16). Asked only with a partial waiver request"
+      },
+      "estimated_payments_on_due_dates": {
+        "type": "bool",
+        "default": true,
+        "assumption": "Each estimated tax payment was made on its due date",
+        "description": "Each estimated tax payment was made on (not before or after) its due date; when false, give each payment and its date (est_paid_1 and est_paid_1_date, up to est_paid_8)"
       }
     },
     "params": {
@@ -748,7 +984,7 @@
     "steps": [
       {
         "name": "etp_supported",
-        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Estimated payments made after their due dates are not implemented') if not estimated_payments_on_due_dates else (unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True))))",
+        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (unsupported('Withholding on its actual dates (Form 2210 box D) is not implemented') if form_2210_actual_withholding_dates else ((unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))",
         "authority": [
           "f2210-2024",
           "f2210-2025",

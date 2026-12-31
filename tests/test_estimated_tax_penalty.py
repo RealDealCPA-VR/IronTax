@@ -108,10 +108,42 @@ def test_guard_only_without_prior_year_tax(kb):
     assert "fed.ind.guard.estimated_tax_penalty" not in guards(run(kb, 2025, f | PRIOR, ["amount_owed"]))
 
 
+def dated(*payments):
+    f = {"estimated_payments": sum(a for _, a in payments), "estimated_payments_on_due_dates": False}
+    for k, (d, a) in enumerate(payments, 1):
+        f |= {f"est_paid_{k}": a, f"est_paid_{k}_date": d}
+    return f
+
+
+def test_payments_on_their_actual_dates(kb):
+    # The same four payments dated on the due dates give the Q penalty, 227.40; June 15, 2025 was a Sunday, so a
+    # payment on Monday, June 16 counts as made on the due date (Form 2210 instructions, Table 1 note).
+    on_time = [("2025-04-15", 5000), ("2025-06-15", 10000), ("2025-09-15", 5000), ("2026-01-15", 10000)]
+    assert run(kb, 2025, S25 | PRIOR | dated(*on_time)).values["estimated_tax_penalty"] == Decimal("227.40")
+    on_time[1] = ("2025-06-16", 10000)
+    assert run(kb, 2025, S25 | PRIOR | dated(*on_time)).values["estimated_tax_penalty"] == Decimal("227.40")
+    # The 10,000 paid July 15 instead of June 15 (Section B: payments go first to the earliest underpayment; each
+    # part runs from its due date to the day paid, by rate period, 7% / 365). Installments 8,250. April 15: 5,000
+    # leaves 3,250 of (a). July 15: 3,250 of (a) for 76 + 15 days (47.37 + 9.35) and 6,750 of (b) for 15 + 15 days
+    # (19.42 + 19.42), leaving 1,500 of (b). September 15: 1,500 of (b) for 15 + 77 days (4.32 + 22.15) and 3,500
+    # of (c), leaving 4,750 of (c). January 15: 4,750 of (c) for 15 + 92 + 15 days (13.66 + 83.81 + 13.66) and 5,250
+    # of (d); 3,000 of (d) unpaid to April 15, 90 days (51.78). Penalty 284.94.
+    late = [("2025-04-15", 5000), ("2025-07-15", 10000), ("2025-09-15", 5000), ("2026-01-15", 10000)]
+    r = run(kb, 2025, S25 | PRIOR | dated(*late), T + ["f2210_l17a"])
+    assert r.values["estimated_tax_penalty"] == Decimal("284.94")
+    t = trace(r)
+    assert [t[f"f2210_paid_{c}"] for c in "abcd"] == [5000, 0, 15000, 10000]
+    # each date is asked once its amount is given; the amounts must add up to the estimated payments
+    r = run(kb, 2025, S25 | PRIOR | {"estimated_payments": 30000, "estimated_payments_on_due_dates": False,
+                                     "est_paid_1": 30000})
+    assert r.missing == ["est_paid_1_date"]
+    r = run(kb, 2025, S25 | PRIOR | dated(*late) | {"estimated_payments": 31000})
+    assert "est_paid_1 to est_paid_8" in r.abstained["estimated_tax_penalty"]
+
+
 @pytest.mark.parametrize("year,extra,needle", [
     (2025, {"form_2210_annualized": True}, "annualized"),
     (2025, {"form_2210_actual_withholding_dates": True}, "box D"),
-    (2025, {"estimated_payments_on_due_dates": False}, "after their due dates"),
     (2025, {"other_taxes": 500}, "other_taxes"),
     (2026, {}, "2026 Penalty Worksheet rates"),
 ])
