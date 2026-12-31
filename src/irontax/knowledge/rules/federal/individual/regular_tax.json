@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.20.3",
+    "version": "1.20.4",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -758,6 +758,32 @@
         "name": "ordinary_rate_schedule",
         "expr": "rate_schedule[table_status]",
         "line": "The Tax Rate Schedule for the filing status (shared with Form 2210 Schedule AI line 14)"
+      },
+      {
+        "name": "ordinary_qd_zero_max",
+        "expr": "qd_zero_rate_max[table_status]",
+        "line": "Qualified Dividends and Capital Gain Tax Worksheet line 6 amount for the filing status (shared with Form 2210 Schedule AI line 14)",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
+      },
+      {
+        "name": "ordinary_qd_fifteen_max",
+        "expr": "qd_fifteen_rate_max[table_status]",
+        "line": "Qualified Dividends and Capital Gain Tax Worksheet line 13 amount for the filing status (shared with Form 2210 Schedule AI line 14)",
+        "authority": [
+          "i1040gi-2024-qdcg",
+          "i1040gi-2025-qdcg",
+          "i1040gi-2026-qdcg",
+          "rp-2023-34-3.03",
+          "rp-2024-40-3.03",
+          "rp-2025-32-4.03"
+        ]
       },
       {
         "name": "tax_on_taxable_income",
@@ -4259,7 +4285,9 @@
       "f8582cr_line27",
       "fe_line2c",
       "fe4_l5",
-      "ordinary_rate_schedule"
+      "ordinary_rate_schedule",
+      "ordinary_qd_zero_max",
+      "ordinary_qd_fifteen_max"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

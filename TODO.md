@@ -442,6 +442,13 @@ Global acceptance rules (apply to every task):
   count (fed.ind.form_2210 1.8.0, and Schedule AI column (d) line 16), except when no federal income tax was withheld
   and estimated payments would not be required without them (f2210_estimates_required_without_household_tax, asked
   only then). Hand-worked test: a 20,000 household employee, penalty 750.20 (621.96 without Schedule H).
+  Done 2026-12-31: Schedule AI line 14 with qualified dividends or net capital gain (fed.ind.form_2210 1.9.0). The
+  Form 2210 instructions name the Qualified Dividends and Capital Gain Tax Worksheet for line 14; Pub. 505 (2024, 2025;
+  now stored) Worksheet 2-8 annualizes each period's qualified dividends and net capital gain by the period's
+  annualization amount (f2210_ai_qd_a / f2210_ai_cg_a and the like, asked only then). Column (d) uses the year's
+  amounts. Still refused: a period with a 28% rate gain or unrecaptured section 1250 gain, or with preferential income
+  the year lacks (f2210_ai_period_rate_gains, assumed false and reported), and the Schedule D Tax Worksheet, Foreign
+  Earned Income Tax Worksheet and Form 8615 methods. Hand-worked test: 40,000 of qualified dividends, penalty 280.48.
 - [x] 12.14 Kiddie tax (Form 8615)
   (lines 1-18 for 2024-2026 with the itemizing child's line 2, other children's line 7 and the 12b share; lines 9,
   10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax
@@ -2979,6 +2986,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 2210 Schedule AI line 14 with qualified dividends, 12.13):** the annualized QDCG Worksheet.
+  Gate: 2,373 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,267 authorities, 676 snapshots.
 - **2026-12-31 (Form 2210 line 2 with household employment taxes, 12.13 fix):** Schedule H on line 2.
   Gate: 2,372 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,263 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 Schedule AI, box C, 12.13):** the annualized income installment method.

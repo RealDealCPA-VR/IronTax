@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A with Schedule AI",
@@ -25,13 +25,17 @@
       "i2210-2024-schedule-ai",
       "i2210-2025-schedule-ai",
       "i2210-2024-household",
-      "i2210-2025-household"
+      "i2210-2025-household",
+      "p505-2024-annualized-qdcg",
+      "p505-2025-annualized-qdcg",
+      "i2210-2024-schedule-ai-qdcg",
+      "i2210-2025-schedule-ai-qdcg"
     ],
     "forms": [
       "Form 2210, Part I",
       "Form 2210, Part III, Section A"
     ],
-    "notes": "The prior-year tax (line 8) is asked only when lines 4 and 7 are both at least $1,000; guard fed.ind.guard.estimated_tax_penalty still reports the open question when the balance is figured without it. Withholding is treated as paid in four equal amounts on the due dates; estimated payments are stated by due date and taken as paid on it. Line 3 takes Form 1040 lines 27-31 refundable credits (other_refundable_credits stands for lines 30-31). Box C (form_2210_annualized): Schedule AI (2024-2025) gives the line 10 installments; Box C: the required installments of Form 2210 line 10 from Schedule AI line 27. Columns (a)-(c) take the period amounts stated (f2210_ai_*); column (d), the whole year, comes from the return. Line 14 uses the Tax Table or Tax Computation Worksheet; qualified dividends and capital gain (each period's Qualified Dividends and Capital Gain Tax Worksheet), Schedule 1-A deductions, Schedule J, two Schedules SE and the other cases in sai_ok are refused by name. Line 21 is rounded to cents.",
+    "notes": "The prior-year tax (line 8) is asked only when lines 4 and 7 are both at least $1,000; guard fed.ind.guard.estimated_tax_penalty still reports the open question when the balance is figured without it. Withholding is treated as paid in four equal amounts on the due dates; estimated payments are stated by due date and taken as paid on it. Line 3 takes Form 1040 lines 27-31 refundable credits (other_refundable_credits stands for lines 30-31). Box C (form_2210_annualized; line 14 with qualified dividends or net capital gain by the QDCG Worksheet, each period's amounts annualized as Pub. 505 Worksheet 2-8 directs): Schedule AI (2024-2025) gives the line 10 installments; Box C: the required installments of Form 2210 line 10 from Schedule AI line 27. Columns (a)-(c) take the period amounts stated (f2210_ai_*); column (d), the whole year, comes from the return. Line 14 uses the Tax Table or Tax Computation Worksheet; qualified dividends and capital gain (each period's Qualified Dividends and Capital Gain Tax Worksheet), Schedule 1-A deductions, Schedule J, two Schedules SE and the other cases in sai_ok are refused by name. Line 21 is rounded to cents.",
     "inputs": {
       "prior_year_tax_2210": {
         "type": "money",
@@ -362,6 +366,36 @@
       "f2210_estimates_required_without_household_tax": {
         "type": "bool",
         "description": "With household employment taxes (Schedule H) and no federal income tax withheld from your income: you would have to make estimated tax payments even without the household employment taxes (if not, Form 2210 line 2 leaves them out)"
+      },
+      "f2210_ai_qd_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: qualified dividends for the period, not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet; leave out any you elect to treat as investment income on Form 4952)"
+      },
+      "f2210_ai_cg_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: net capital gain for the period (the smaller of net long-term gain or net gain, zero if none), not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet)"
+      },
+      "f2210_ai_qd_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: qualified dividends for the period, not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet; leave out any you elect to treat as investment income on Form 4952)"
+      },
+      "f2210_ai_cg_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: net capital gain for the period (the smaller of net long-term gain or net gain, zero if none), not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet)"
+      },
+      "f2210_ai_qd_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: qualified dividends for the period, not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet; leave out any you elect to treat as investment income on Form 4952)"
+      },
+      "f2210_ai_cg_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: net capital gain for the period (the smaller of net long-term gain or net gain, zero if none), not annualized (asked when the year's tax uses the Qualified Dividends and Capital Gain Tax Worksheet)"
+      },
+      "f2210_ai_period_rate_gains": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Schedule AI period (a)-(c) has a 28% rate gain or unrecaptured section 1250 gain, or qualified dividends or a net capital gain when the year has none",
+        "description": "Form 2210 Schedule AI: a period (a)-(c) has a 28% rate gain or unrecaptured section 1250 gain (Pub. 505 Worksheet 2-8 lines 5-6), or qualified dividends or a net capital gain when the year's tax has none"
       }
     },
     "params": {
@@ -565,14 +599,18 @@
       },
       {
         "name": "sai_ok",
-        "expr": "unsupported('Schedule AI for 2026 waits for the 2026 Instructions for Form 2210') if 'ann' not in sai else (unsupported('Schedule AI line 14 with the ' + tax_method + ' (the tax on each period\\'s annualized income with qualified dividends, capital gain or that worksheet) is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet'] else (unsupported('Schedule AI with Schedule 1-A deductions (the line 14 instructions let you adjust each period\\'s taxable income for them) is not figured') if schedule_1a_deductions > 0 else (unsupported('Schedule AI with Schedule 2 line 1 taxes (for example, excess advance premium tax credit repayment) or Form 1040 line 16 box 3 taxes, which the line 16 instructions do not list, is not figured') if schedule2_line1z > 0 or line16_box3_taxes > 0 else (unsupported('Schedule AI with Schedule J is not figured') if schedule_j_elected else (unsupported('Schedule AI with a Form 4684 line 15 disaster loss added to the standard deduction is not figured') if f4684_line15 > 0 else (unsupported('Schedule AI Part II with two Schedules SE (a separate Part II for each spouse), a Schedule SE optional method, church employee income or Conservation Reserve Program payments (a separate Schedule SE for each period) is not figured') if se_two_schedules or se_optional_elected or church_employee_income > 0 or se_crp_payments > 0 else True))))))",
-        "line": "Schedule AI: what is figured (Form 1040 filers; line 14 by the Tax Table or Tax Computation Worksheet)",
+        "expr": "unsupported('Schedule AI for 2026 waits for the 2026 Instructions for Form 2210') if 'ann' not in sai else (unsupported('Schedule AI line 14 with the ' + tax_method + ' (the tax on each period\\'s annualized income with qualified dividends, capital gain or that worksheet) is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet'] else (unsupported('Schedule AI with a 28% rate gain or unrecaptured section 1250 gain in a period, or a period\\'s qualified dividends or net capital gain when the year has none (each period\\'s Schedule D Tax Worksheet or Qualified Dividends and Capital Gain Tax Worksheet), is not figured') if f2210_ai_period_rate_gains else (unsupported('Schedule AI with Schedule 1-A deductions (the line 14 instructions let you adjust each period\\'s taxable income for them) is not figured') if schedule_1a_deductions > 0 else (unsupported('Schedule AI with Schedule 2 line 1 taxes (for example, excess advance premium tax credit repayment) or Form 1040 line 16 box 3 taxes, which the line 16 instructions do not list, is not figured') if schedule2_line1z > 0 or line16_box3_taxes > 0 else (unsupported('Schedule AI with Schedule J is not figured') if schedule_j_elected else (unsupported('Schedule AI with a Form 4684 line 15 disaster loss added to the standard deduction is not figured') if f4684_line15 > 0 else (unsupported('Schedule AI Part II with two Schedules SE (a separate Part II for each spouse), a Schedule SE optional method, church employee income or Conservation Reserve Program payments (a separate Schedule SE for each period) is not figured') if se_two_schedules or se_optional_elected or church_employee_income > 0 or se_crp_payments > 0 else True)))))))",
+        "line": "Schedule AI: what is figured (Form 1040 filers; line 14 by the Tax Table, Tax Computation Worksheet or Qualified Dividends and Capital Gain Tax Worksheet)",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
         ]
       },
       {
@@ -948,15 +986,211 @@
         ]
       },
       {
-        "name": "sai_14a",
-        "expr": "(0 if sai_13a <= 0 else (tax_table(sai_13a, ordinary_rate_schedule) if sai_13a < 100000 else round_cents(bracket_tax(sai_13a, ordinary_rate_schedule))))",
-        "line": "Schedule AI line 14, column (a): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "name": "sai_qda_4",
+        "expr": "(f2210_ai_qd_a + f2210_ai_cg_a) * sai['ann']['a'] if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0",
+        "line": "Schedule AI line 14, column (a), QDCG Worksheet lines 2-4: the period's qualified dividends and net capital gain times the annualization amount (Pub. 505 Worksheet 2-8)",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_5",
+        "expr": "max(0, sai_13a - sai_qda_4)",
+        "line": "QDCG Worksheet line 5, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_7",
+        "expr": "min(sai_13a, ordinary_qd_zero_max)",
+        "line": "QDCG Worksheet line 7, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_9",
+        "expr": "sai_qda_7 - min(sai_qda_5, sai_qda_7)",
+        "line": "QDCG Worksheet line 9, column (a): taxed at 0%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_10",
+        "expr": "min(sai_13a, sai_qda_4)",
+        "line": "QDCG Worksheet line 10, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_12",
+        "expr": "sai_qda_10 - sai_qda_9",
+        "line": "QDCG Worksheet line 12, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_16",
+        "expr": "max(0, min(sai_13a, ordinary_qd_fifteen_max) - (sai_qda_5 + sai_qda_9))",
+        "line": "QDCG Worksheet lines 13-15, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_17",
+        "expr": "min(sai_qda_12, sai_qda_16)",
+        "line": "QDCG Worksheet line 16, column (a): taxed at 15%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_18",
+        "expr": "round_cents(sai_qda_17 * 0.15)",
+        "line": "QDCG Worksheet line 18, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_21",
+        "expr": "round_cents((sai_qda_10 - (sai_qda_9 + sai_qda_17)) * 0.20)",
+        "line": "QDCG Worksheet line 21, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qda_22",
+        "expr": "(0 if sai_qda_5 <= 0 else (tax_table(sai_qda_5, ordinary_rate_schedule) if sai_qda_5 < 100000 else round_cents(bracket_tax(sai_qda_5, ordinary_rate_schedule))))",
+        "line": "QDCG Worksheet line 22, column (a): the tax on line 5",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14oa",
+        "expr": "(0 if sai_13a <= 0 else (tax_table(sai_13a, ordinary_rate_schedule) if sai_13a < 100000 else round_cents(bracket_tax(sai_13a, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (a): the tax on line 13 by the Tax Table (under $100,000) or Tax Rate Schedule (QDCG Worksheet line 24)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14a",
+        "expr": "sai_14oa if sai_qda_4 <= 0 else min(sai_qda_18 + sai_qda_21 + sai_qda_22, sai_14oa)",
+        "line": "Schedule AI line 14, column (a): the tax on line 13 (Tax Table or Tax Rate Schedule, or with qualified dividends or net capital gain the Qualified Dividends and Capital Gain Tax Worksheet, line 25)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
         ]
       },
       {
@@ -1044,15 +1278,211 @@
         ]
       },
       {
-        "name": "sai_14b",
-        "expr": "(0 if sai_13b <= 0 else (tax_table(sai_13b, ordinary_rate_schedule) if sai_13b < 100000 else round_cents(bracket_tax(sai_13b, ordinary_rate_schedule))))",
-        "line": "Schedule AI line 14, column (b): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "name": "sai_qdb_4",
+        "expr": "(f2210_ai_qd_b + f2210_ai_cg_b) * sai['ann']['b'] if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0",
+        "line": "Schedule AI line 14, column (b), QDCG Worksheet lines 2-4: the period's qualified dividends and net capital gain times the annualization amount (Pub. 505 Worksheet 2-8)",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_5",
+        "expr": "max(0, sai_13b - sai_qdb_4)",
+        "line": "QDCG Worksheet line 5, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_7",
+        "expr": "min(sai_13b, ordinary_qd_zero_max)",
+        "line": "QDCG Worksheet line 7, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_9",
+        "expr": "sai_qdb_7 - min(sai_qdb_5, sai_qdb_7)",
+        "line": "QDCG Worksheet line 9, column (b): taxed at 0%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_10",
+        "expr": "min(sai_13b, sai_qdb_4)",
+        "line": "QDCG Worksheet line 10, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_12",
+        "expr": "sai_qdb_10 - sai_qdb_9",
+        "line": "QDCG Worksheet line 12, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_16",
+        "expr": "max(0, min(sai_13b, ordinary_qd_fifteen_max) - (sai_qdb_5 + sai_qdb_9))",
+        "line": "QDCG Worksheet lines 13-15, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_17",
+        "expr": "min(sai_qdb_12, sai_qdb_16)",
+        "line": "QDCG Worksheet line 16, column (b): taxed at 15%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_18",
+        "expr": "round_cents(sai_qdb_17 * 0.15)",
+        "line": "QDCG Worksheet line 18, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_21",
+        "expr": "round_cents((sai_qdb_10 - (sai_qdb_9 + sai_qdb_17)) * 0.20)",
+        "line": "QDCG Worksheet line 21, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdb_22",
+        "expr": "(0 if sai_qdb_5 <= 0 else (tax_table(sai_qdb_5, ordinary_rate_schedule) if sai_qdb_5 < 100000 else round_cents(bracket_tax(sai_qdb_5, ordinary_rate_schedule))))",
+        "line": "QDCG Worksheet line 22, column (b): the tax on line 5",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14ob",
+        "expr": "(0 if sai_13b <= 0 else (tax_table(sai_13b, ordinary_rate_schedule) if sai_13b < 100000 else round_cents(bracket_tax(sai_13b, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (b): the tax on line 13 by the Tax Table (under $100,000) or Tax Rate Schedule (QDCG Worksheet line 24)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14b",
+        "expr": "sai_14ob if sai_qdb_4 <= 0 else min(sai_qdb_18 + sai_qdb_21 + sai_qdb_22, sai_14ob)",
+        "line": "Schedule AI line 14, column (b): the tax on line 13 (Tax Table or Tax Rate Schedule, or with qualified dividends or net capital gain the Qualified Dividends and Capital Gain Tax Worksheet, line 25)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
         ]
       },
       {
@@ -1140,15 +1570,211 @@
         ]
       },
       {
-        "name": "sai_14c",
-        "expr": "(0 if sai_13c <= 0 else (tax_table(sai_13c, ordinary_rate_schedule) if sai_13c < 100000 else round_cents(bracket_tax(sai_13c, ordinary_rate_schedule))))",
-        "line": "Schedule AI line 14, column (c): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "name": "sai_qdc_4",
+        "expr": "(f2210_ai_qd_c + f2210_ai_cg_c) * sai['ann']['c'] if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0",
+        "line": "Schedule AI line 14, column (c), QDCG Worksheet lines 2-4: the period's qualified dividends and net capital gain times the annualization amount (Pub. 505 Worksheet 2-8)",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_5",
+        "expr": "max(0, sai_13c - sai_qdc_4)",
+        "line": "QDCG Worksheet line 5, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_7",
+        "expr": "min(sai_13c, ordinary_qd_zero_max)",
+        "line": "QDCG Worksheet line 7, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_9",
+        "expr": "sai_qdc_7 - min(sai_qdc_5, sai_qdc_7)",
+        "line": "QDCG Worksheet line 9, column (c): taxed at 0%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_10",
+        "expr": "min(sai_13c, sai_qdc_4)",
+        "line": "QDCG Worksheet line 10, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_12",
+        "expr": "sai_qdc_10 - sai_qdc_9",
+        "line": "QDCG Worksheet line 12, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_16",
+        "expr": "max(0, min(sai_13c, ordinary_qd_fifteen_max) - (sai_qdc_5 + sai_qdc_9))",
+        "line": "QDCG Worksheet lines 13-15, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_17",
+        "expr": "min(sai_qdc_12, sai_qdc_16)",
+        "line": "QDCG Worksheet line 16, column (c): taxed at 15%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_18",
+        "expr": "round_cents(sai_qdc_17 * 0.15)",
+        "line": "QDCG Worksheet line 18, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_21",
+        "expr": "round_cents((sai_qdc_10 - (sai_qdc_9 + sai_qdc_17)) * 0.20)",
+        "line": "QDCG Worksheet line 21, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdc_22",
+        "expr": "(0 if sai_qdc_5 <= 0 else (tax_table(sai_qdc_5, ordinary_rate_schedule) if sai_qdc_5 < 100000 else round_cents(bracket_tax(sai_qdc_5, ordinary_rate_schedule))))",
+        "line": "QDCG Worksheet line 22, column (c): the tax on line 5",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14oc",
+        "expr": "(0 if sai_13c <= 0 else (tax_table(sai_13c, ordinary_rate_schedule) if sai_13c < 100000 else round_cents(bracket_tax(sai_13c, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (c): the tax on line 13 by the Tax Table (under $100,000) or Tax Rate Schedule (QDCG Worksheet line 24)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14c",
+        "expr": "sai_14oc if sai_qdc_4 <= 0 else min(sai_qdc_18 + sai_qdc_21 + sai_qdc_22, sai_14oc)",
+        "line": "Schedule AI line 14, column (c): the tax on line 13 (Tax Table or Tax Rate Schedule, or with qualified dividends or net capital gain the Qualified Dividends and Capital Gain Tax Worksheet, line 25)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
         ]
       },
       {
@@ -1236,15 +1862,211 @@
         ]
       },
       {
-        "name": "sai_14d",
-        "expr": "(0 if sai_13d <= 0 else (tax_table(sai_13d, ordinary_rate_schedule) if sai_13d < 100000 else round_cents(bracket_tax(sai_13d, ordinary_rate_schedule))))",
-        "line": "Schedule AI line 14, column (d): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "name": "sai_qdd_4",
+        "expr": "qdcgtw_line4 if tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' else 0",
+        "line": "Schedule AI line 14, column (d), QDCG Worksheet lines 2-4: the year's qualified dividends and net capital gain",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_5",
+        "expr": "max(0, sai_13d - sai_qdd_4)",
+        "line": "QDCG Worksheet line 5, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_7",
+        "expr": "min(sai_13d, ordinary_qd_zero_max)",
+        "line": "QDCG Worksheet line 7, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_9",
+        "expr": "sai_qdd_7 - min(sai_qdd_5, sai_qdd_7)",
+        "line": "QDCG Worksheet line 9, column (d): taxed at 0%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_10",
+        "expr": "min(sai_13d, sai_qdd_4)",
+        "line": "QDCG Worksheet line 10, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_12",
+        "expr": "sai_qdd_10 - sai_qdd_9",
+        "line": "QDCG Worksheet line 12, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_16",
+        "expr": "max(0, min(sai_13d, ordinary_qd_fifteen_max) - (sai_qdd_5 + sai_qdd_9))",
+        "line": "QDCG Worksheet lines 13-15, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_17",
+        "expr": "min(sai_qdd_12, sai_qdd_16)",
+        "line": "QDCG Worksheet line 16, column (d): taxed at 15%",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_18",
+        "expr": "round_cents(sai_qdd_17 * 0.15)",
+        "line": "QDCG Worksheet line 18, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_21",
+        "expr": "round_cents((sai_qdd_10 - (sai_qdd_9 + sai_qdd_17)) * 0.20)",
+        "line": "QDCG Worksheet line 21, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_qdd_22",
+        "expr": "(0 if sai_qdd_5 <= 0 else (tax_table(sai_qdd_5, ordinary_rate_schedule) if sai_qdd_5 < 100000 else round_cents(bracket_tax(sai_qdd_5, ordinary_rate_schedule))))",
+        "line": "QDCG Worksheet line 22, column (d): the tax on line 5",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14od",
+        "expr": "(0 if sai_13d <= 0 else (tax_table(sai_13d, ordinary_rate_schedule) if sai_13d < 100000 else round_cents(bracket_tax(sai_13d, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (d): the tax on line 13 by the Tax Table (under $100,000) or Tax Rate Schedule (QDCG Worksheet line 24)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
+        ]
+      },
+      {
+        "name": "sai_14d",
+        "expr": "sai_14od if sai_qdd_4 <= 0 else min(sai_qdd_18 + sai_qdd_21 + sai_qdd_22, sai_14od)",
+        "line": "Schedule AI line 14, column (d): the tax on line 13 (Tax Table or Tax Rate Schedule, or with qualified dividends or net capital gain the Qualified Dividends and Capital Gain Tax Worksheet, line 25)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026",
+          "p505-2024-annualized-qdcg",
+          "p505-2025-annualized-qdcg",
+          "i2210-2024-schedule-ai-qdcg",
+          "i2210-2025-schedule-ai-qdcg"
         ]
       },
       {

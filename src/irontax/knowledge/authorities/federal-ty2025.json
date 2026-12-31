@@ -8602,5 +8602,38 @@
       "Don’t include household employment taxes if both of the following are true: (1) you didn’t have federal income tax withheld from your income, and (2) you wouldn’t be required to make estimated tax payments even if the household employment taxes weren’t included."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p505-2025-annualized-qdcg",
+    "citation": "IRS Publication 505 (2025)",
+    "title": "Annualized Estimated Tax Worksheet, line 10: the Qualified Dividends and Capital Gain Tax Worksheet with each period's amounts annualized (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p505-2025",
+    "locator": "Worksheet 2-8 (its note and lines 2-3)",
+    "excerpts": [
+      "Worksheet 2-8.",
+      "Note. To figure the annualized entries for lines 2, 3, 5, and 6 below, multiply the expected amount for the period by the annualization amount on line 2 of Worksheet 2-7 for the same period.",
+      "2. Enter your annualized qualified dividends expected for 2025",
+      "3. Enter your annualized net capital gain expected"
+    ],
+    "verification": "verified",
+    "notes": "The Form 2210 line 14 instructions name the Qualified Dividends and Capital Gain Tax Worksheet but do not say how a period's qualified dividends and net capital gain enter it; Pub. 505 Worksheet 2-8, the same worksheet for the annualized method, multiplies them by the period's annualization amount. The tax itself follows the return's worksheet (Tax Table under $100,000), as the Form 2210 instructions direct."
+  },
+  {
+    "id": "i2210-2025-schedule-ai-qdcg",
+    "citation": "Instructions for Form 2210 (2025)",
+    "title": "Schedule AI line 14: the tax by the return's Tax Table or worksheet, including the Qualified Dividends and Capital Gain Tax Worksheet (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i2210-2025",
+    "locator": "Schedule AI, Line 14",
+    "excerpts": [
+      "Qualified Dividends and Capital Gain Tax Worksheet;",
+      "To compute the tax, see the instructions for your tax return for the applicable Tax Table or worksheet to use."
+    ],
+    "verification": "verified"
   }
 ]

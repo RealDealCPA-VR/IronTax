@@ -222,8 +222,28 @@ def test_schedule_ai_with_self_employment(kb):
     assert r.values["estimated_tax_penalty"] == Decimal("547.63")
 
 
+def test_schedule_ai_with_qualified_dividends(kb):
+    # 2025 single: interest 60,000 and qualified dividends 40,000; AGI 10,000 / 30,000 / 50,000 and qualified dividends
+    # 4,000 / 10,000 / 20,000 by period. Line 13 24,250 / 56,250 / 59,250 / 84,250; Pub. 505 Worksheet 2-8 annualizes the
+    # dividends: 16,000 / 24,000 / 30,000 / 40,000. QDCG Worksheet (0% up to 48,350, 15% up to 533,400): (a) line 5
+    # 8,250, all 16,000 at 0%, Tax Table on 8,250 = 828; (b) line 5 32,250 (3,635), 16,100 at 0%, 7,900 at 15% (1,185):
+    # 4,820; (c) line 5 29,250 (3,275), 19,100 at 0%, 10,900 at 15% (1,635): 4,910; (d) line 5 44,250 (5,075), 4,100 at
+    # 0%, 35,900 at 15% (5,385): 10,460, the year's tax. Line 21 186.30 / 2,169.00 / 3,314.25 / 9,414.00; line 9 9,414;
+    # line 24 2,353.50; line 27 186.30 / 1,982.70 / 1,145.25 / 6,099.75. Nothing paid: penalty 280.48.
+    facts = {"filing_status": "single", "taxable_interest": 60000, "ordinary_dividends": 40000,
+             "qualified_dividends": 40000, "prior_year_tax_2210": 30000, "prior_year_agi_over_150k": False,
+             "form_2210_annualized": True, "f2210_ai_agi_a": 10000, "f2210_ai_agi_b": 30000, "f2210_ai_agi_c": 50000}
+    r = run(kb, 2025, facts, T + AI27)
+    assert set(r.missing) == {f"f2210_ai_{k}_{c}" for k in ("qd", "cg") for c in "abc"}
+    facts |= {"f2210_ai_qd_a": 4000, "f2210_ai_qd_b": 10000, "f2210_ai_qd_c": 20000,
+              "f2210_ai_cg_a": 0, "f2210_ai_cg_b": 0, "f2210_ai_cg_c": 0}
+    r = run(kb, 2025, facts, T + AI27)
+    assert [r.values[k] for k in AI27] == [Decimal("186.30"), Decimal("1982.70"), Decimal("1145.25"), Decimal("6099.75")]
+    assert r.values["estimated_tax_penalty"] == Decimal("280.48")
+
+
 @pytest.mark.parametrize("year,extra,needle", [
-    (2025, {"qualified_dividends": 5000, "ordinary_dividends": 5000}, "Schedule AI line 14 with the Qualified"),
+    (2025, {"f2210_ai_period_rate_gains": True}, "Schedule AI with a 28% rate gain"),
     (2026, {}, "Schedule AI for 2026"),
 ])
 def test_schedule_ai_refusals(kb, year, extra, needle):

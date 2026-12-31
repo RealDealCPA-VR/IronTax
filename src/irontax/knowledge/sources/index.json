@@ -8176,5 +8176,29 @@
   "text_sha256": "4b8cbef26e9a554aaaf13e8054ebf6aaf32a3854bd81ebd6e85e6542b3b0fb5b",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p505-2024",
+  "title": "Publication 505, Tax Withholding and Estimated Tax (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/p505--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "9808dc6ec9307d97785d5d92881eb3f8e24572aacef1fbd5523883bd4b4caaa6",
+  "original_bytes": 1673502,
+  "file": "irs-p505-2024.txt",
+  "text_sha256": "a469b474e1de0e021d59169cc8f0e47218d454cf107871fcb08f1b5191d17afb",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p505-2025",
+  "title": "Publication 505, Tax Withholding and Estimated Tax (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/p505--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "7cb7800da48fd9466b6aea2f4e4937d520bf554ea72f41252ac576f5d671f999",
+  "original_bytes": 1728846,
+  "file": "irs-p505-2025.txt",
+  "text_sha256": "c47b77fb346b25fbedf6b7d901e3ce7e5101c93a58d07c39f040aa08067f3407",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
