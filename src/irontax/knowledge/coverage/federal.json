@@ -167,11 +167,12 @@
           ]
         },
         {
-          "form": "Net operating losses of individuals, 2024-2026: the year's NOL (Form 172 Part I), the NOL deduction for losses from tax years before 2018 (in full, with the 20-year carryforward) and after 2017 (the 80% limit) (Schedule 1 line 8a), the Form 6251 line 2e add-back, the line 2f ATNOLD from the ATNOL carryovers at most 90% of AMTI, and the NOL and ATNOL carried to the next year",
+          "form": "Net operating losses of individuals, 2024-2026: the year's NOL (Form 172 Part I), the NOL deduction for losses from tax years before 2018 (in full, with the 20-year carryforward) and after 2017 (the 80% limit) (Schedule 1 line 8a), the Form 6251 line 2e add-back, the line 2f ATNOLD from the ATNOL carryovers at most 90% of AMTI, and the NOL and ATNOL carried to the next year; Form 461, the excess business loss (Schedule 1 line 8p), added to the NOL carried forward",
           "rules": [
             "fed.ind.form_172",
             "fed.ind.nol_deduction",
-            "fed.ind.nol_carryover"
+            "fed.ind.nol_carryover",
+            "fed.ind.form_461"
           ]
         }
       ],
@@ -237,6 +238,12 @@
           "form": "Excess HSA contributions (Form 5329 Part VII, excess employer contributions as other income)",
           "guards": [
             "fed.ind.guard.hsa_excess"
+          ]
+        },
+        {
+          "form": "The excess business loss in the alternative tax NOL carryover",
+          "guards": [
+            "fed.ind.guard.excess_business_loss_amt"
           ]
         }
       ],

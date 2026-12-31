@@ -1,0 +1,178 @@
+[
+  {
+    "id": "fed.ind.form_461",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Form 461, limitation on business losses (section 461(l)): the excess business loss on Schedule 1 line 8p",
+    "authorities": [
+      "f461-2024",
+      "f461-2025",
+      "f461-2026",
+      "i461-2024",
+      "i461-2025",
+      "i461-2026",
+      "i172-2024-ebl",
+      "i172-2025-ebl",
+      "i172-2026-ebl",
+      "i8995-2024-suspended",
+      "i8995-2025-suspended",
+      "i8995-2026-suspended"
+    ],
+    "inputs": {
+      "schedule_c_net_profit": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Schedule C business",
+        "description": "Schedule C line 31 net profit or (loss), carried to Schedule 1 line 3"
+      },
+      "form_4797_other_gains": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other gains or losses (Schedule 1 line 4, Form 4797)",
+        "description": "Schedule 1 line 4: other gains or (losses) from Form 4797 (line 18b; 2026: line 20b)"
+      },
+      "f461_line8": {
+        "type": "money",
+        "description": "Form 461 line 8: other trade or business income, gain or loss not reported on Schedule 1 lines 3-6 or Form 1040 line 7 that you reported on your return (a loss as a negative amount); asked only when the business losses could exceed the line 15 threshold"
+      },
+      "f461_nonbusiness_income": {
+        "type": "money",
+        "description": "Form 461 line 10, other than capital gains: income or gain included on Schedule 1 lines 3-6 or Form 461 line 8 that is not from a trade or business (for example royalties held for investment, or a rental that is not a trade or business); asked only when the business losses could exceed the line 15 threshold"
+      },
+      "f461_nonbusiness_losses": {
+        "type": "money",
+        "description": "Form 461 line 11, other than capital losses (added back from line 3 automatically): losses or deductions included on Schedule 1 lines 3-6 or Form 461 line 8 that are not from a trade or business, as a positive amount; asked only when the business losses could exceed the line 15 threshold"
+      },
+      "f461_capital_gain_business": {
+        "type": "money",
+        "description": "Form 461 lines 3 and 10: capital gain net income figured with only the gains and losses attributable to a trade or business (the capital gain kept on Form 461 is the lesser of this or Form 1040 line 7); asked when Form 1040 line 7 is a gain and the business losses could exceed the threshold"
+      },
+      "f461_qbi_disallowed": {
+        "type": "money",
+        "description": "The part of the excess business loss (Form 461 line 16) that is a loss of a qualified trade or business (qualified business income): suspended by section 461(l), it is not QBI this year (Instructions for Form 8995); a positive amount from 0 to the excess business loss, asked when there is one"
+      }
+    },
+    "params": {},
+    "steps": [
+      {
+        "name": "f461_screen_clear",
+        "expr": "f461_business_losses <= f461_line15",
+        "line": "Form 461 is not needed: the business losses on Schedule 1 lines 3-6 (and up to $3,000 of capital loss) are not more than the line 15 threshold",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_line9",
+        "expr": "schedule_c_net_profit + capital_gain_line7 + form_4797_other_gains + schedule_e_nonpassive + k1_passive_reported + farm_profit + f461_line8",
+        "line": "Form 461 lines 2-9: Schedule 1 lines 3, 4, 5 (Schedule E line 41: the nonpassive amounts and the passive amounts Form 8582 allows) and 6, Form 1040 line 7 and line 8 combined",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_line10",
+        "expr": "f461_nonbusiness_income + (max(0, capital_gain_line7 - max(0, f461_capital_gain_business)) if capital_gain_line7 > 0 else 0)",
+        "line": "Form 461 line 10: income or gain not from a trade or business, including the capital gain on line 3 beyond business capital gain net income",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_line11",
+        "expr": "f461_nonbusiness_losses + max(0, -capital_gain_line7)",
+        "line": "Form 461 line 11: losses or deductions not from a trade or business, including any capital loss on line 3",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_line14",
+        "expr": "f461_line9 - (f461_line10 - f461_line11)",
+        "line": "Form 461 lines 12-14: line 9 less line 12 (lines 10 less 11)",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_line16",
+        "expr": "f461_line14 + f461_line15",
+        "line": "Form 461 line 16: line 14 plus the line 15 threshold",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_excess",
+        "expr": "0 if f461_screen_clear else (unsupported('f461_nonbusiness_income and f461_nonbusiness_losses are amounts of 0 or more') if f461_nonbusiness_income < 0 or f461_nonbusiness_losses < 0 else max(0, -f461_line16))",
+        "line": "Schedule 1 line 8p (ELA): the excess business loss, line 16 as a positive amount when below zero; carried forward as an NOL",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
+      },
+      {
+        "name": "f461_qbi_adjustment",
+        "expr": "0 if f461_excess <= 0 else (unsupported('f461_qbi_disallowed is from 0 to the excess business loss (Form 461 line 16)') if f461_qbi_disallowed < 0 or f461_qbi_disallowed > f461_excess else f461_qbi_disallowed)",
+        "line": "The disallowed part of qualified business losses, added back to qualified business income",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026",
+          "i8995-2024-suspended",
+          "i8995-2025-suspended",
+          "i8995-2026-suspended"
+        ]
+      }
+    ],
+    "outputs": [
+      "f461_excess",
+      "f461_qbi_adjustment",
+      "f461_line16"
+    ],
+    "notes": "Form 461 for an individual return, 2024-2026. Lines 2-6 come from Schedule 1 lines 3-6 and Form 1040 line 7 after the at-risk and passive limits; line 8 and the amounts not from a trade or business (lines 10-11) are asked only when the screen (the business losses could exceed line 15) fails. A capital loss on line 3 is added back on line 11, and a capital gain beyond business capital gain net income on line 10. The excess business loss goes on Schedule 1 line 8p (after Form 8582, which does not see it), is added to the NOL carried to next year (Form 172 worksheet line 3), and its part that is a qualified business loss (f461_qbi_disallowed) is taken out of qualified business income."
+  }
+]

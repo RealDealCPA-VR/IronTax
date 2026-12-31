@@ -449,5 +449,33 @@
       "total_tax",
       "agi"
     ]
+  },
+  {
+    "id": "fed.ind.guard.excess_business_loss_amt",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "An excess business loss and the alternative minimum tax carryover",
+    "authorities": [
+      "f461-2024",
+      "f461-2025",
+      "f461-2026",
+      "i461-2024",
+      "i461-2025",
+      "i461-2026"
+    ],
+    "inputs": {},
+    "condition": "f461_excess > 0",
+    "provision": "The excess business loss (Form 461) carried forward as an NOL, for the alternative tax net operating loss (ATNOL) carryover",
+    "message": "The excess business loss is added to the regular NOL carried to next year (nol_carryover_next_year). The alternative tax NOL carryover reported (amt_atnol_carryover_next_year) does not include any excess business loss: figure that part for the AMT yourself.",
+    "todo": "13.16",
+    "affects": [
+      "amt_atnol_carryover_next_year"
+    ]
   }
 ]

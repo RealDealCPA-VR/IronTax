@@ -126,13 +126,17 @@ def test_the_k1_guard_now_names_other_flow_through_entities(kb):
 
 
 @pytest.mark.parametrize("year, limit", [(2024, 305000), (2025, 313000), (2026, 256000)])
-def test_form_461_screen_refuses_business_losses_over_the_threshold(kb, year, limit):
+def test_form_461_screen_asks_form_461_over_the_threshold(kb, year, limit):
     facts = {"filing_status": "single", "wages": 900000, "k1_business_losses": limit - 3000,
              "k1_nonpassive_income": -(limit - 3000)}
-    r = evaluate(kb.registry, year, facts, ["schedule_e_line41"])
-    assert r.values["schedule_e_line41"] == -(limit - 3000)
-    r = evaluate(kb.registry, year, {**facts, "k1_business_losses": limit - 2999}, ["schedule_e_line41"])
-    assert "schedule_e_line41" not in r.values
+    r = evaluate(kb.registry, year, facts, ["schedule_e_line41", "agi"])
+    assert r.values["schedule_e_line41"] == -(limit - 3000) and not r.missing
+    # Over the screen Form 461 asks its lines; the net business loss is under line 15, so no excess.
+    r = evaluate(kb.registry, year, {**facts, "k1_business_losses": limit - 2999}, ["agi"])
+    assert "f461_nonbusiness_income" in r.missing
+    r = evaluate(kb.registry, year, {**facts, "k1_business_losses": limit - 2999, "f461_line8": 0,
+                                     "f461_nonbusiness_income": 0, "f461_nonbusiness_losses": 0}, ["agi", "f461_excess"])
+    assert r.values["f461_excess"] == 0 and r.values["agi"] == 900000 - (limit - 3000)
 
 
 def test_form_6198_limits_box_1_to_the_amount_at_risk():

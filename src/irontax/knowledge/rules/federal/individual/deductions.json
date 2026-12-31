@@ -519,7 +519,7 @@
   },
   {
     "id": "fed.ind.qbi_form_8995",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
@@ -548,7 +548,10 @@
       "pl-119-21-70105",
       "i8995-2024-rental",
       "i8995-2025-rental",
-      "i8995-2026-rental"
+      "i8995-2026-rental",
+      "i8995-2024-suspended",
+      "i8995-2025-suspended",
+      "i8995-2026-suspended"
     ],
     "forms": [
       "Form 8995",
@@ -681,15 +684,18 @@
     "steps": [
       {
         "name": "qualified_business_income",
-        "expr": "schedule_c_net_profit + farm_profit + k1_qbi + rental_qbi - se_tax_deduction - self_employed_plan_deduction - f7206_line14 - qbi_other_business_deductions",
-        "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI",
+        "expr": "schedule_c_net_profit + farm_profit + k1_qbi + rental_qbi - se_tax_deduction - self_employed_plan_deduction - f7206_line14 - qbi_other_business_deductions + f461_qbi_adjustment",
+        "line": "Form 8995, lines 1-2 (Form 8995-A, line 2): Schedule C and the partnerships' Schedule K-1 box 20 code Z QBI; less the qualified business losses suspended by section 461(l) (the excess business loss)",
         "authority": [
           "i8995-2024",
           "i8995-2025",
           "i8995-2026",
           "i1065sk1-2024",
           "i1065sk1-2025",
-          "i1065sk1-2026"
+          "i1065sk1-2026",
+          "i8995-2024-suspended",
+          "i8995-2025-suspended",
+          "i8995-2026-suspended"
         ]
       },
       {

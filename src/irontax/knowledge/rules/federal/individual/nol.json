@@ -328,7 +328,7 @@
   },
   {
     "id": "fed.ind.nol_carryover",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "NOL carried to the next year",
@@ -342,7 +342,10 @@
       "irc-172-b-2",
       "i172-2024",
       "i172-2025",
-      "i172-2026"
+      "i172-2026",
+      "i172-2024-ebl",
+      "i172-2025-ebl",
+      "i172-2026-ebl"
     ],
     "forms": [
       "Form 172"
@@ -362,13 +365,16 @@
       },
       {
         "name": "nol_carryover_next_year",
-        "expr": "(0 if nol_carryover <= nol_post2017_deduction else max(0, nol_carryover - max(0, max(0, nol_modified_taxable_income - max(0, nol_carryover_pre2018)) - round_cents(0.20 * max(0, nol_taxable_income_without_nol - max(0, nol_carryover_pre2018)))))) + nol_generated",
-        "line": "NOL carried to the next year (from tax years after 2017, with this year's NOL)",
+        "expr": "(0 if nol_carryover <= nol_post2017_deduction else max(0, nol_carryover - max(0, max(0, nol_modified_taxable_income - max(0, nol_carryover_pre2018)) - round_cents(0.20 * max(0, nol_taxable_income_without_nol - max(0, nol_carryover_pre2018)))))) + nol_generated + f461_excess",
+        "line": "NOL carried to the next year (from tax years after 2017, with this year's NOL); plus the excess business loss (Form 172 NOL Carryover with an Excess Business Loss Worksheet line 3)",
         "authority": [
           "irc-172-b-2",
           "i172-2024",
           "i172-2025",
-          "i172-2026"
+          "i172-2026",
+          "i172-2024-ebl",
+          "i172-2025-ebl",
+          "i172-2026-ebl"
         ]
       },
       {

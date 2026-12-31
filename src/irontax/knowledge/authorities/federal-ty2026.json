@@ -8337,5 +8337,68 @@
       "Also include on line 47 any excess contributions your employer made."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i461-2026",
+    "citation": "Instructions for Form 461 (2026)",
+    "title": "Form 461, limitation on business losses (section 461(l)): lines 2-16, the threshold and Schedule 1 line 8p (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i461-2026",
+    "locator": "Purpose of Form; Definitions; Ordering Rules; Specific Instructions, lines 1-16",
+    "excerpts": [
+      "Taxpayers can’t deduct an excess business loss (see Definitions, later) in the current year.",
+      "the excess business loss is treated as a net operating loss (NOL) carryover for subsequent years.",
+      "Losses from sales or exchanges of capital assets are not included in the calculation of the total deductions from your trades or businesses.",
+      "You may need to apply other loss limitations before figuring your excess business loss limit under Code section 461(l).",
+      "Complete one Form 461 containing all the information for both spouses.",
+      "capital gains or losses reported on Form 1040 or 1040-SR, line 7a;",
+      "Enter any business income or loss reported on Schedule 1 (Form 1040), line 3,",
+      "Enter any other gains or losses reported on Schedule 1 (Form 1040), line 4;",
+      "This is reported on Schedule 1 (Form 1040), line 5;",
+      "Enter any farm income or loss reported on Schedule 1 (Form 1040), line 6;",
+      "Enter any other trade or business income, gain, or loss not reported on lines 1 through 7 that you reported on your tax return.",
+      "So any such amounts included here in line 3 should be added back on line 11 to remove them from the computation.",
+      "So any capital gains not attributable to your trade or business that are included here in line 3 should be added back on line 10 to remove them from the computation.",
+      "Enter the combined amount of income or gain you reported on lines 1 through 8 above that’s not from a trade or business.",
+      "Enter the combined amount of losses or deductions you reported on lines 1 through 8 above that’s not from a trade or business.",
+      "For Schedule 1 (Form 1040), enter any excess business loss adjustment on line 8p.",
+      "the threshold amount is $256,000 ($512,000 for taxpayers filing a joint return)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i172-2026-ebl",
+    "citation": "Instructions for Form 172 (Rev. December 2024)",
+    "title": "Excess business loss: the NOL Carryover with an Excess Business Loss Worksheet (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i172-current",
+    "locator": "Excess Business Loss; NOL Carryover with an Excess Business Loss Worksheet",
+    "excerpts": [
+      "Excess business losses that are disallowed are treated as an NOL carryover to the following tax year.",
+      "3. Enter the total excess business loss from Form 461. Enter as a negative number",
+      "4. Combine lines 1 through 3. This is your NOL to carry over to the next tax year"
+    ],
+    "verification": "verified",
+    "notes": "A continuous-use form: the December 2024 revision is used for 2024 and later years until revised."
+  },
+  {
+    "id": "i8995-2026-suspended",
+    "citation": "Instructions for Form 8995 (2026)",
+    "title": "Losses suspended by section 461(l) and other provisions are not QBI for the year (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8995-2026-draft",
+    "locator": "Definitions, Qualified Business Income",
+    "excerpts": [
+      "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year.",
+      "Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

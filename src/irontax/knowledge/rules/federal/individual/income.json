@@ -284,7 +284,7 @@
   },
   {
     "id": "fed.ind.income_with_passive",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule E lines 32 and 41 and Form 1040 income before social security, with the passive partnership amounts Form 8582 allows",
@@ -305,7 +305,13 @@
       "f1040se-2026",
       "i1065sk1-2024",
       "i1065sk1-2025",
-      "i1065sk1-2026"
+      "i1065sk1-2026",
+      "f461-2024",
+      "f461-2025",
+      "f461-2026",
+      "i461-2024",
+      "i461-2025",
+      "i461-2026"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 32 and 41",
@@ -342,8 +348,16 @@
       },
       {
         "name": "income_before_ss",
-        "expr": "income_before_passive + k1_passive_reported + farm_passive_reported",
-        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts); Schedule 1 line 6 for a farm without material participation"
+        "expr": "income_before_passive + k1_passive_reported + farm_passive_reported + f461_excess",
+        "line": "Form 1040, lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (Schedule 1 line 5 with the passive partnership amounts); Schedule 1 line 6 for a farm without material participation; plus Schedule 1 line 8p, the excess business loss adjustment (Form 461 line 16)",
+        "authority": [
+          "f461-2024",
+          "f461-2025",
+          "f461-2026",
+          "i461-2024",
+          "i461-2025",
+          "i461-2026"
+        ]
       }
     ],
     "outputs": [

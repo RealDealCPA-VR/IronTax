@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -302,7 +302,7 @@
       },
       {
         "name": "schedule_e_nonpassive",
-        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income + k1_gambling_business_winnings - k1_gambling_business_deduction - k1_educational_assistance_deduction + estate_trust_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
+        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income + k1_gambling_business_winnings - k1_gambling_business_deduction - k1_educational_assistance_deduction + estate_trust_income",
         "line": "Schedule E lines 26, 28 columns (i) and (k) and 33 column (f): the amounts that are not passive (royalties and nonpassive K-1 amounts)",
         "authority": [
           "i1065sk1-2024",
@@ -339,7 +339,9 @@
       "schedule_e_nonpassive",
       "schedule_e_line26",
       "k1_educational_assistance_deduction",
-      "k1_gambling_business_deduction"
+      "k1_gambling_business_deduction",
+      "f461_business_losses",
+      "f461_line15"
     ]
   },
   {

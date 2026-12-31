@@ -585,6 +585,11 @@ Global acceptance rules (apply to every task):
   excess (the spouse's own Form 5329) and excess employer contributions (other income unless on Form W-2). Tests:
   42.00; none when withdrawn; 1,000 of last year's excess deducted; 102.00. Still open: a married filer 55 or older
   with both self-only and family months, and line 6 for spouses sharing family coverage for part of the year.
+  Both stay refused by name because the sources leave them unsettled (checked 2026-12-31 against the Instructions for
+  Form 8889 and Pub. 969 for 2025). For the first, the Line 3 Limitation Chart gives a filer 55 or older $5,300 for a
+  self-only month, but the line 3 Note puts the whole additional amount on line 7 for a married filer with family
+  coverage at any time, and line 7 counts months with family coverage. For the second, line 6 Step 1 refigures line 5
+  from "the total of the worksheet amounts" for the family months without saying whether that total is divided by 12.
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -1222,6 +1227,17 @@ Global acceptance rules (apply to every task):
   SE, which were refused by name: each spouse's own amounts on that spouse's Schedule SE (se_crp_payments and
   church_employee_income for the taxpayer, spouse_se_crp_payments and spouse_church_employee_income for the spouse;
   fed.ind.se_tax 1.9.0). Hand-worked tests in tests/test_schedule_se_two.py (6,358.30 and 9,890.69).
+  Part 88 done 2026-12-31: Form 461, the excess business loss limitation (section 461(l)), which the Form 461 screen
+  refused by name above the threshold (new rule fed.ind.form_461, 2024-2026; sources: the Instructions for Form 461
+  for 2024-2026). Lines 2-6 come from Schedule 1 lines 3-6 and Form 1040 line 7 after the at-risk and passive limits;
+  line 8 and the amounts not from a trade or business (lines 10-11) are asked only when the screen fails; a capital
+  loss on line 3 is added back on line 11, and a capital gain beyond business capital gain net income goes on line 10.
+  The excess goes on Schedule 1 line 8p (after Form 8582, whose modified AGI does not see it), into the NOL carried to
+  next year (the Form 172 NOL Carryover with an Excess Business Loss Worksheet), and its qualified-business part
+  (f461_qbi_disallowed) out of qualified business income (Instructions for Form 8995). California refuses it by name
+  (Schedule CA line 8p and form FTB 3461), and a guard says the ATNOL carryover leaves it out. Hand-worked tests in
+  tests/test_form_461.py (the 2026 instructions' example, 94,000; 74,000 with an investment gain; 87,000 with a
+  capital loss; 137,000 with a line 8 loss).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3025,6 +3041,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 461 excess business loss, 13.16 part 88):** section 461(l) figured instead of refused.
+  Gate: 2,387 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,293 authorities, 685 snapshots.
 - **2026-12-31 (Form 5329 Part VII from Form 8889, 12.25 part 3):** excess HSA contributions figured.
   Gate: 2,383 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,284 authorities, 682 snapshots.
 - **2026-12-31 (Form 8889 for both spouses, 12.25 part 2):** a Form 8889 for each spouse and the line 6 split.

@@ -8272,5 +8272,41 @@
   "text_sha256": "f676751a87e3adee1a63b90d63f4ba6774f24584c53f93b3b8bc988a7d809ff0",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i461-2024",
+  "title": "2024 Instructions for Form 461, Limitation on Business Losses",
+  "url": "https://www.irs.gov/pub/irs-prior/i461--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "9a9746b7e1d3865a458ce9aec298cc2064a42876b6ed19daf240c25384af8378",
+  "original_bytes": 148187,
+  "file": "irs-i461-2024.txt",
+  "text_sha256": "9ff298d2e26725c2ba91af6c26da5c65f585a898fddbd345e457538a4c2dac1c",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i461-2025",
+  "title": "2025 Instructions for Form 461, Limitation on Business Losses",
+  "url": "https://www.irs.gov/pub/irs-prior/i461--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "b809a8aafd955b9e4ba81c6fc9b81d2dc975c3896add21410b590f8a91d3a31e",
+  "original_bytes": 146892,
+  "file": "irs-i461-2025.txt",
+  "text_sha256": "74f89696930b22ea48e7c8d4d15a85e543de36db7faf282a68b3f4766411795c",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i461-2026",
+  "title": "2026 Instructions for Form 461, Limitation on Business Losses",
+  "url": "https://www.irs.gov/pub/irs-pdf/i461.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "f6f684296ba661012516b642fb92ccf3a4bec501f734ffc3dc389b73ac5e282f",
+  "original_bytes": 157797,
+  "file": "irs-i461-2026.txt",
+  "text_sha256": "946fc2596eb587bc48fa2618bcfce69a3d047f208f69d40003f2f444ddb3def0",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
