@@ -80,10 +80,37 @@ def test_distributions_and_the_additional_taxes(kb):
     assert not r.missing and r.values["f8889_line13"] == 0 and r.values["f8889_tax"] == 0
 
 
-def test_both_spouses_with_hsas_is_refused(kb):
-    r = run(kb, 2025, {"filing_status": "mfj", "wages": 80000, "hsa_coverage": "family", "hsa_age_55": False,
-                       "hsa_contributions": 3000, "hsa_spouse_has_hsa": True})
-    assert "both spouses" in r.abstained["f8889_line13"]
+SPOUSES = {"filing_status": "mfj", "wages": 100000, "hsa_coverage": "family", "hsa_age_55": False, "hsa_contributions": 5000,
+           "hsa_spouse_has_hsa": True, "hsa_spouse_coverage": "self_only", "hsa_spouse_age_55": False,
+           "hsa_spouse_contributions": 3000}
+
+
+def test_both_spouses_with_hsas(kb):
+    # Both eligible, one with family coverage: both use only the family plan (8,550); line 6 splits line 5 equally:
+    # 4,275 each. You 5,000 (deduct 4,275, 725 excess), your spouse 3,000: Schedule 1 line 13 7,275.
+    r = run(kb, 2025, SPOUSES)
+    assert r.values["f8889_line13"] == Decimal("7275.00") and r.values["f8889_excess"] == Decimal("725.00")
+    # Both 55: line 7 adds 1,000 to each form (5,275 each).
+    r = run(kb, 2025, SPOUSES | {"hsa_age_55": True, "hsa_spouse_age_55": True, "hsa_contributions": 6000,
+                                 "hsa_spouse_contributions": 6000})
+    assert r.values["f8889_line13"] == Decimal("10550.00")
+    # Both self-only: nothing shared; married with self-only at 55, the $1,000 is on line 3 (5,300 each).
+    r = run(kb, 2025, SPOUSES | {"hsa_coverage": "self_only", "hsa_age_55": True, "hsa_spouse_age_55": True,
+                                 "hsa_contributions": 6000, "hsa_spouse_contributions": 6000})
+    assert r.values["f8889_line13"] == 10600
+    # An agreed allocation of the whole family limit to you: 8,550 for you, none for your spouse.
+    r = run(kb, 2025, SPOUSES | {"hsa_family_limit_equal": False, "hsa_family_limit_you": 8550, "hsa_contributions": 9000})
+    assert r.values["f8889_line13"] == 8550 and r.values["f8889_excess"] == 450 + 3000
+    # Filing separately: only your form, with your half of the shared family limit.
+    r = run(kb, 2025, SPOUSES | {"filing_status": "mfs", "hsa_spouse_coverage": "family"})
+    assert r.values["f8889_line13"] == Decimal("4275.00")
+    # Your spouse's distributions: 1,000 not for medical expenses, 1,000 income and 200 of additional tax.
+    r = run(kb, 2025, {"filing_status": "mfj", "wages": 100000, "hsa_spouse_has_hsa": True, "hsa_spouse_coverage": "none",
+                       "hsa_spouse_distributions": 1000, "hsa_spouse_qualified_medical_expenses": 0})
+    assert r.values["f8889_income"] == 1000 and r.values["f8889_tax"] == 200
+    # Shared family coverage for part of the year (line 6 steps 1-4) is refused by name.
+    r = run(kb, 2025, SPOUSES | {"hsa_spouse_full_year": False})
+    assert "line 6 for spouses" in r.abstained["f8889_line13"]
 
 
 def test_california_adds_the_deduction_back_and_takes_the_distributions_out():

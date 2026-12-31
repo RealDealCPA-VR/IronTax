@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8889",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Health savings accounts (Form 8889): the HSA deduction, taxable distributions and the additional taxes",
@@ -16,7 +16,10 @@
       "f8889-2025",
       "i8889-2025",
       "f8889-2026",
-      "i8889-2026"
+      "i8889-2026",
+      "i8889-2024-spouses",
+      "i8889-2025-spouses",
+      "i8889-2026-spouses"
     ],
     "forms": [
       "Form 8889",
@@ -65,8 +68,8 @@
       "hsa_spouse_has_hsa": {
         "type": "bool",
         "default": false,
-        "assumption": "Only one spouse has an HSA (one Form 8889)",
-        "description": "Married filing jointly and both spouses have HSAs (a separate Form 8889 for each)"
+        "assumption": "Your spouse has no HSA of their own",
+        "description": "Married, and your spouse has an HSA of their own (on a joint return a second Form 8889 is figured from the hsa_spouse_ facts; filing separately, it matters only for sharing family coverage)"
       },
       "hsa_contributions": {
         "type": "money",
@@ -142,6 +145,110 @@
           "qss"
         ],
         "description": "Filing status: single, mfj (married filing jointly), mfs (married filing separately), hoh (head of household), qss (qualifying surviving spouse)"
+      },
+      "hsa_spouse_coverage": {
+        "type": "enum",
+        "values": [
+          "none",
+          "self_only",
+          "family"
+        ],
+        "description": "Your spouse's Form 8889 line 1: your spouse's HDHP coverage with their HSA, or none (asked when your spouse has an HSA)"
+      },
+      "hsa_spouse_full_year": {
+        "type": "bool",
+        "default": true,
+        "assumption": "Spouse: An eligible individual with the same HDHP coverage on the first day of every month (or under the last-month rule), never enrolled in Medicare",
+        "description": "Your spouse's Form 8889: Form 8889 line 3: you were, or were considered (the last-month rule), an eligible individual with the same coverage on the first day of every month of the year"
+      },
+      "hsa_spouse_months_self_only": {
+        "type": "count",
+        "description": "Your spouse's Form 8889: Form 8889 Line 3 Limitation Chart: the months of the year on whose first day you were an eligible individual with self-only HDHP coverage and not enrolled in Medicare (asked when you were not eligible with the same coverage all year)"
+      },
+      "hsa_spouse_months_family": {
+        "type": "count",
+        "description": "Your spouse's Form 8889: Form 8889 Line 3 Limitation Chart: the months of the year on whose first day you were an eligible individual with family HDHP coverage and not enrolled in Medicare (asked when you were not eligible with the same coverage all year)"
+      },
+      "hsa_spouse_december_coverage": {
+        "type": "enum",
+        "values": [
+          "none",
+          "self_only",
+          "family"
+        ],
+        "description": "Your spouse's Form 8889: Form 8889 line 3: your spouse's HDHP coverage on December 1 as an eligible individual, or none (on December 1 the last-month rule treats you as eligible all year with that coverage; asked when line 3 uses the chart)"
+      },
+      "hsa_spouse_age_55": {
+        "type": "bool",
+        "description": "Your spouse's Form 8889: Your spouse was age 55 or older at the end of the year (asked when you have HDHP coverage)"
+      },
+      "hsa_spouse_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No HSA contributions of your own",
+        "description": "Your spouse's Form 8889: Form 8889 line 2: HSA contributions you made for the year, or others made for you, by the unextended due date; not employer or cafeteria-plan contributions, rollovers or a qualified HSA funding distribution"
+      },
+      "hsa_spouse_archer_msa_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No Archer MSA contributions",
+        "description": "Your spouse's Form 8889: Form 8889 line 4: Archer MSA contributions for the year (Form 8853 lines 1 and 2; with family coverage, also your spouse's)"
+      },
+      "hsa_spouse_employer_contributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No employer HSA contributions",
+        "description": "Your spouse's Form 8889: Form 8889 line 9: employer contributions to your HSAs for the year, including cafeteria-plan payroll contributions (Form W-2 box 12 code W, adjusted by the Employer Contribution Worksheet for contributions made in another year)"
+      },
+      "hsa_spouse_funding_distribution": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No qualified HSA funding distribution from an IRA",
+        "description": "Your spouse's Form 8889: Form 8889 line 10: a qualified HSA funding distribution (a direct transfer from a traditional or Roth IRA to the HSA) this year"
+      },
+      "hsa_spouse_distributions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No HSA distributions",
+        "description": "Your spouse's Form 8889: Form 8889 line 14a: total HSA distributions in the year (Form 1099-SA box 1)"
+      },
+      "hsa_spouse_distributions_rolled_over": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No HSA distributions rolled over or excess contributions withdrawn",
+        "description": "Your spouse's Form 8889: Form 8889 line 14b: line 14a distributions rolled over to another HSA, and excess contributions (with their earnings) withdrawn by the due date of the return"
+      },
+      "hsa_spouse_qualified_medical_expenses": {
+        "type": "money",
+        "description": "Your spouse's Form 8889: Form 8889 line 15: unreimbursed qualified medical expenses (incurred after the HSA was set up, for you, your spouse and dependents) paid with HSA distributions (asked when there are distributions)"
+      },
+      "hsa_spouse_distributions_excepted": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No taxable HSA distribution was made after the account beneficiary died, became disabled or turned 65",
+        "description": "Your spouse's Form 8889: Form 8889 line 17a: the part of the taxable distributions (line 16) made after the account beneficiary died, became disabled or turned 65, which escapes the additional 20% tax"
+      },
+      "hsa_spouse_last_month_rule_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No failure to stay eligible after using the last-month rule",
+        "description": "Your spouse's Form 8889: Form 8889 line 18: the excess of an earlier year's contribution under the last-month rule over the contribution the Line 3 Limitation Chart allows, when you stopped being an eligible individual during the testing period"
+      },
+      "hsa_spouse_funding_distribution_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "Spouse: No failure to stay eligible after a qualified HSA funding distribution",
+        "description": "Your spouse's Form 8889: Form 8889 line 19: a qualified HSA funding distribution included in income because you stopped being an eligible individual during its testing period"
+      },
+      "hsa_family_limit_equal": {
+        "type": "bool",
+        "default": true,
+        "assumption": "The shared family limit (line 5) is divided equally between the spouses",
+        "description": "Form 8889 line 6: spouses with separate HSAs sharing family coverage divide line 5 equally (false: you both agreed on another allocation, given in hsa_family_limit_you)"
+      },
+      "hsa_family_limit_you": {
+        "type": "money",
+        "description": "Form 8889 line 6: your agreed share of the shared family limit (line 5); your spouse gets the rest (asked when the split is not equal)"
       }
     },
     "params": {
@@ -176,19 +283,6 @@
     },
     "steps": [
       {
-        "name": "f8889_ok",
-        "expr": "unsupported('Form 8889 for both spouses (married filing jointly, each with an HSA: a separate Form 8889 for each and the line 6 allocation of the family limit) is not figured') if hsa_spouse_has_hsa else True",
-        "line": "Form 8889: one account beneficiary (a joint return with two HSAs takes two Forms 8889)",
-        "authority": [
-          "f8889-2024",
-          "i8889-2024",
-          "f8889-2025",
-          "i8889-2025",
-          "f8889-2026",
-          "i8889-2026"
-        ]
-      },
-      {
         "name": "f8889_married",
         "expr": "filing_status in ['mfj', 'mfs']",
         "line": "Married at the end of the year (filing jointly or separately)",
@@ -202,223 +296,751 @@
         ]
       },
       {
-        "name": "f8889_chart",
+        "name": "f8889_two",
+        "expr": "hsa_spouse_has_hsa and filing_status == 'mfj'",
+        "line": "A joint return where both spouses have HSAs: a Form 8889 for each",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889_shared_family",
+        "expr": "hsa_spouse_has_hsa and f8889_married and hsa_coverage != 'none' and hsa_spouse_coverage != 'none' and (hsa_coverage == 'family' or hsa_spouse_coverage == 'family')",
+        "line": "Spouses with separate HSAs, both eligible, either with family coverage: both are treated as having only the family plan",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889_shared_ok",
+        "expr": "True if not f8889_shared_family else (unsupported('Form 8889 line 6 for spouses with separate HSAs who did not both have the coverage all year (line 6 steps 1-4) is not figured') if not (hsa_full_year and hsa_spouse_full_year) else (unsupported('Form 8889 line 6 for spouses with separate HSAs and Archer MSA contributions (line 4) is not figured') if hsa_archer_msa_contributions + (hsa_spouse_archer_msa_contributions if f8889_two else 0) > 0 else True))",
+        "line": "Line 6 for spouses sharing family coverage: figured when both had it all year and neither has Archer MSA contributions",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_cov",
+        "expr": "'family' if f8889_shared_family else hsa_coverage",
+        "line": "Line 1 coverage used for your line 3 (family when shared with your spouse)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_cov",
+        "expr": "'family' if f8889_shared_family else hsa_spouse_coverage",
+        "line": "Line 1 coverage used for your spouse's line 3",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_chart",
         "expr": "round_cents((hsa_months_self_only * (hsa['self_only'] + (hsa['catch_up'] if hsa_age_55 else 0)) + hsa_months_family * (hsa['family'] + (hsa['catch_up'] if hsa_age_55 and not f8889_married else 0))) / 12)",
-        "line": "Line 3 Limitation Chart and Worksheet: for each month eligible, the self-only amount (plus $1,000 at 55) or the family amount (plus $1,000 if unmarried and 55); the total divided by 12",
+        "line": "Line 3 Limitation Chart and Worksheet: for each month eligible, the self-only amount (plus $1,000 at 55) or the family amount (plus $1,000 if unmarried and 55); the total divided by 12 (your Form 8889)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
-        "name": "f8889_line3",
-        "expr": "0 if hsa_coverage == 'none' else ((hsa[hsa_coverage] + (hsa['catch_up'] if hsa_age_55 and (not f8889_married or hsa_coverage == 'self_only') else 0)) if hsa_full_year else (unsupported('Form 8889 line 3 with more than 12 months on the Line 3 Limitation Chart') if hsa_months_self_only + hsa_months_family > 12 else (unsupported('Form 8889 line 3 for a married filer 55 or older with both self-only and family months (the additional contribution amount splits between line 3 and line 7) is not figured') if f8889_married and hsa_age_55 and hsa_months_self_only > 0 and hsa_months_family > 0 else (f8889_chart if hsa_december_coverage == 'none' else max(f8889_chart, hsa[hsa_december_coverage] + (hsa['catch_up'] if hsa_age_55 and (not f8889_married or hsa_december_coverage == 'self_only') else 0))))))",
-        "line": "Line 3: the full-year amount for the line 1 coverage (plus $1,000 at 55 if unmarried or self-only); otherwise the Line 3 Limitation Chart, or with coverage on December 1 (the last-month rule) the greater of the chart and the amount for December's coverage",
+        "name": "f8889a_line3",
+        "expr": "0 if f8889a_cov == 'none' else ((hsa[f8889a_cov] + (hsa['catch_up'] if hsa_age_55 and (not f8889_married or f8889a_cov == 'self_only') else 0)) if hsa_full_year else (unsupported('Form 8889 line 3 with more than 12 months on the Line 3 Limitation Chart') if hsa_months_self_only + hsa_months_family > 12 else (unsupported('Form 8889 line 3 for a married filer 55 or older with both self-only and family months (the additional contribution amount splits between line 3 and line 7) is not figured') if f8889_married and hsa_age_55 and hsa_months_self_only > 0 and hsa_months_family > 0 else (f8889a_chart if hsa_december_coverage == 'none' else max(f8889a_chart, hsa[hsa_december_coverage] + (hsa['catch_up'] if hsa_age_55 and (not f8889_married or hsa_december_coverage == 'self_only') else 0))))))",
+        "line": "Line 3: the full-year amount for the line 1 coverage (plus $1,000 at 55 if unmarried or self-only); otherwise the Line 3 Limitation Chart, or with coverage on December 1 (the last-month rule) the greater of the chart and the amount for December's coverage (your Form 8889)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
-        "name": "f8889_line5",
-        "expr": "max(0, f8889_line3 - hsa_archer_msa_contributions)",
-        "line": "Lines 4-6: line 3 less Archer MSA contributions (line 6 is line 5 with one HSA)",
+        "name": "f8889a_line5",
+        "expr": "max(0, f8889a_line3 - hsa_archer_msa_contributions)",
+        "line": "Lines 4-6: line 3 less Archer MSA contributions (line 6 is line 5 with one HSA) (your Form 8889)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
-        "name": "f8889_line7",
-        "expr": "0 if hsa_coverage == 'none' or not (f8889_married and hsa_age_55) else (hsa['catch_up'] if hsa_full_year and hsa_coverage == 'family' else (0 if hsa_full_year else round_cents(hsa['catch_up'] * (12 if hsa_december_coverage == 'family' else hsa_months_family) / 12)))",
-        "line": "Line 7: married, 55 or older, with family coverage: $1,000, or the Additional Contribution Amount Worksheet ($1,000 x months eligible with family coverage / 12)",
+        "name": "f8889a_line6",
+        "expr": "f8889a_line5 if not f8889_shared_family else (f8889a_line5 if not f8889_shared_ok else (round_cents(f8889a_line5 / 2) if hsa_family_limit_equal else min(f8889a_line5, hsa_family_limit_you)))",
+        "line": "Line 6 (your Form 8889): line 5, or with family coverage shared with your spouse your allocable share of it (half unless you both agree otherwise)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
-        "name": "f8889_line8",
-        "expr": "f8889_line5 + f8889_line7",
-        "line": "Line 8: lines 6 and 7",
+        "name": "f8889a_line7",
+        "expr": "0 if f8889a_cov == 'none' or not (f8889_married and hsa_age_55) else (hsa['catch_up'] if hsa_full_year and f8889a_cov == 'family' else (0 if hsa_full_year else round_cents(hsa['catch_up'] * (12 if hsa_december_coverage == 'family' else hsa_months_family) / 12)))",
+        "line": "Line 7: married, 55 or older, with family coverage: $1,000, or the Additional Contribution Amount Worksheet ($1,000 x months eligible with family coverage / 12) (your Form 8889)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
-        "name": "f8889_line12",
-        "expr": "max(0, f8889_line8 - (hsa_employer_contributions + hsa_funding_distribution))",
-        "line": "Lines 9-12: line 8 less employer contributions and qualified HSA funding distributions",
+        "name": "f8889a_line8",
+        "expr": "f8889a_line6 + f8889a_line7",
+        "line": "Line 8: lines 6 and 7 (your Form 8889)",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line12",
+        "expr": "max(0, f8889a_line8 - (hsa_employer_contributions + hsa_funding_distribution))",
+        "line": "Lines 9-12: line 8 less employer contributions and qualified HSA funding distributions (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line13",
+        "expr": "0 if hsa_contributions <= 0 else (0 if can_be_claimed_as_dependent else min(hsa_contributions, f8889a_line12))",
+        "line": "Line 13 (Schedule 1 line 13): the smaller of line 2 or line 12; none for someone else's dependent (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_excess",
+        "expr": "0 if f8889a_cov == 'none' and hsa_contributions + hsa_employer_contributions + hsa_funding_distribution <= 0 else (max(0, hsa_contributions - f8889a_line13) + max(0, hsa_employer_contributions + hsa_funding_distribution - f8889a_line8))",
+        "line": "Excess contributions: line 2 over line 13 (Form 5329 Part VII) and employer contributions plus a funding distribution over line 8 (other income unless included on Form W-2) (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line14c",
+        "expr": "max(0, hsa_distributions - hsa_distributions_rolled_over)",
+        "line": "Line 14c: distributions less rollovers and withdrawn excess contributions (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line16",
+        "expr": "0 if f8889a_line14c <= 0 else max(0, f8889a_line14c - hsa_qualified_medical_expenses)",
+        "line": "Line 16 (Schedule 1 line 8f): line 14c less qualified medical expenses paid with distributions (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line17b",
+        "expr": "0 if f8889a_line16 <= 0 else (unsupported('Form 8889 line 17a: the distributions meeting an exception are more than line 16') if hsa_distributions_excepted > f8889a_line16 else round_cents((f8889a_line16 - hsa_distributions_excepted) * 0.20))",
+        "line": "Line 17b: 20% of line 16 not made after the account beneficiary died, became disabled or turned 65 (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line20",
+        "expr": "hsa_last_month_rule_income + hsa_funding_distribution_income",
+        "line": "Lines 18-20 (Schedule 1 line 8f): income for failing to stay an eligible individual during a testing period (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line21",
+        "expr": "round_cents(f8889a_line20 * 0.10)",
+        "line": "Line 21: 10% of line 20 (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_income",
+        "expr": "f8889a_line16 + f8889a_line20",
+        "line": "Schedule 1 line 8f: Form 8889 lines 16 and 20 (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_tax",
+        "expr": "f8889a_line17b + f8889a_line21",
+        "line": "Schedule 2 lines 17c and 17d (2026: 13c and 13d): Form 8889 lines 17b and 21 (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889a_line10_used",
+        "expr": "hsa_funding_distribution + hsa_funding_distribution_income + hsa_last_month_rule_income",
+        "line": "Line 10 and Part III amounts (California does not recognize HSAs; refused there) (your Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_chart",
+        "expr": "round_cents((hsa_spouse_months_self_only * (hsa['self_only'] + (hsa['catch_up'] if hsa_spouse_age_55 else 0)) + hsa_spouse_months_family * (hsa['family'] + (hsa['catch_up'] if hsa_spouse_age_55 and not f8889_married else 0))) / 12)",
+        "line": "Line 3 Limitation Chart and Worksheet: for each month eligible, the self-only amount (plus $1,000 at 55) or the family amount (plus $1,000 if unmarried and 55); the total divided by 12 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line3",
+        "expr": "0 if f8889b_cov == 'none' else ((hsa[f8889b_cov] + (hsa['catch_up'] if hsa_spouse_age_55 and (not f8889_married or f8889b_cov == 'self_only') else 0)) if hsa_spouse_full_year else (unsupported('Form 8889 line 3 with more than 12 months on the Line 3 Limitation Chart') if hsa_spouse_months_self_only + hsa_spouse_months_family > 12 else (unsupported('Form 8889 line 3 for a married filer 55 or older with both self-only and family months (the additional contribution amount splits between line 3 and line 7) is not figured') if f8889_married and hsa_spouse_age_55 and hsa_spouse_months_self_only > 0 and hsa_spouse_months_family > 0 else (f8889b_chart if hsa_spouse_december_coverage == 'none' else max(f8889b_chart, hsa[hsa_spouse_december_coverage] + (hsa['catch_up'] if hsa_spouse_age_55 and (not f8889_married or hsa_spouse_december_coverage == 'self_only') else 0))))))",
+        "line": "Line 3: the full-year amount for the line 1 coverage (plus $1,000 at 55 if unmarried or self-only); otherwise the Line 3 Limitation Chart, or with coverage on December 1 (the last-month rule) the greater of the chart and the amount for December's coverage (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line5",
+        "expr": "max(0, f8889b_line3 - hsa_spouse_archer_msa_contributions)",
+        "line": "Lines 4-6: line 3 less Archer MSA contributions (line 6 is line 5 with one HSA) (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line6",
+        "expr": "f8889b_line5 if not f8889_shared_family else max(0, f8889b_line5 - f8889a_line6)",
+        "line": "Line 6 (your spouse's Form 8889): line 5 less the part allocated to you",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line7",
+        "expr": "0 if f8889b_cov == 'none' or not (f8889_married and hsa_spouse_age_55) else (hsa['catch_up'] if hsa_spouse_full_year and f8889b_cov == 'family' else (0 if hsa_spouse_full_year else round_cents(hsa['catch_up'] * (12 if hsa_spouse_december_coverage == 'family' else hsa_spouse_months_family) / 12)))",
+        "line": "Line 7: married, 55 or older, with family coverage: $1,000, or the Additional Contribution Amount Worksheet ($1,000 x months eligible with family coverage / 12) (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line8",
+        "expr": "f8889b_line6 + f8889b_line7",
+        "line": "Line 8: lines 6 and 7 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line12",
+        "expr": "max(0, f8889b_line8 - (hsa_spouse_employer_contributions + hsa_spouse_funding_distribution))",
+        "line": "Lines 9-12: line 8 less employer contributions and qualified HSA funding distributions (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line13",
+        "expr": "0 if hsa_spouse_contributions <= 0 else (0 if can_be_claimed_as_dependent else min(hsa_spouse_contributions, f8889b_line12))",
+        "line": "Line 13 (Schedule 1 line 13): the smaller of line 2 or line 12; none for someone else's dependent (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_excess",
+        "expr": "0 if f8889b_cov == 'none' and hsa_spouse_contributions + hsa_spouse_employer_contributions + hsa_spouse_funding_distribution <= 0 else (max(0, hsa_spouse_contributions - f8889b_line13) + max(0, hsa_spouse_employer_contributions + hsa_spouse_funding_distribution - f8889b_line8))",
+        "line": "Excess contributions: line 2 over line 13 (Form 5329 Part VII) and employer contributions plus a funding distribution over line 8 (other income unless included on Form W-2) (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line14c",
+        "expr": "max(0, hsa_spouse_distributions - hsa_spouse_distributions_rolled_over)",
+        "line": "Line 14c: distributions less rollovers and withdrawn excess contributions (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line16",
+        "expr": "0 if f8889b_line14c <= 0 else max(0, f8889b_line14c - hsa_spouse_qualified_medical_expenses)",
+        "line": "Line 16 (Schedule 1 line 8f): line 14c less qualified medical expenses paid with distributions (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line17b",
+        "expr": "0 if f8889b_line16 <= 0 else (unsupported('Form 8889 line 17a: the distributions meeting an exception are more than line 16') if hsa_spouse_distributions_excepted > f8889b_line16 else round_cents((f8889b_line16 - hsa_spouse_distributions_excepted) * 0.20))",
+        "line": "Line 17b: 20% of line 16 not made after the account beneficiary died, became disabled or turned 65 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line20",
+        "expr": "hsa_spouse_last_month_rule_income + hsa_spouse_funding_distribution_income",
+        "line": "Lines 18-20 (Schedule 1 line 8f): income for failing to stay an eligible individual during a testing period (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line21",
+        "expr": "round_cents(f8889b_line20 * 0.10)",
+        "line": "Line 21: 10% of line 20 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_income",
+        "expr": "f8889b_line16 + f8889b_line20",
+        "line": "Schedule 1 line 8f: Form 8889 lines 16 and 20 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_tax",
+        "expr": "f8889b_line17b + f8889b_line21",
+        "line": "Schedule 2 lines 17c and 17d (2026: 13c and 13d): Form 8889 lines 17b and 21 (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_line10_used",
+        "expr": "hsa_spouse_funding_distribution + hsa_spouse_funding_distribution_income + hsa_spouse_last_month_rule_income",
+        "line": "Line 10 and Part III amounts (California does not recognize HSAs; refused there) (spouse's Form 8889)",
+        "authority": [
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_line13",
-        "expr": "0 if hsa_contributions <= 0 or not f8889_ok else (0 if can_be_claimed_as_dependent else min(hsa_contributions, f8889_line12))",
-        "line": "Line 13 (Schedule 1 line 13): the smaller of line 2 or line 12; none for someone else's dependent",
+        "expr": "f8889a_line13 + (f8889b_line13 if f8889_two else 0)",
+        "line": "Schedule 1 line 13: line 13 of both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_excess",
-        "expr": "0 if hsa_coverage == 'none' and hsa_contributions + hsa_employer_contributions + hsa_funding_distribution <= 0 else (max(0, hsa_contributions - f8889_line13) + max(0, hsa_employer_contributions + hsa_funding_distribution - f8889_line8))",
-        "line": "Excess contributions: line 2 over line 13 (Form 5329 Part VII) and employer contributions plus a funding distribution over line 8 (other income unless included on Form W-2)",
+        "expr": "f8889a_excess + (f8889b_excess if f8889_two else 0)",
+        "line": "Excess contributions on both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
-        ]
-      },
-      {
-        "name": "f8889_line14c",
-        "expr": "max(0, hsa_distributions - hsa_distributions_rolled_over)",
-        "line": "Line 14c: distributions less rollovers and withdrawn excess contributions",
-        "authority": [
-          "f8889-2024",
-          "i8889-2024",
-          "f8889-2025",
-          "i8889-2025",
-          "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_line16",
-        "expr": "0 if f8889_line14c <= 0 or not f8889_ok else max(0, f8889_line14c - hsa_qualified_medical_expenses)",
-        "line": "Line 16 (Schedule 1 line 8f): line 14c less qualified medical expenses paid with distributions",
+        "expr": "f8889a_line16 + (f8889b_line16 if f8889_two else 0)",
+        "line": "Line 16 of both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
-        ]
-      },
-      {
-        "name": "f8889_line17b",
-        "expr": "0 if f8889_line16 <= 0 else (unsupported('Form 8889 line 17a: the distributions meeting an exception are more than line 16') if hsa_distributions_excepted > f8889_line16 else round_cents((f8889_line16 - hsa_distributions_excepted) * 0.20))",
-        "line": "Line 17b: 20% of line 16 not made after the account beneficiary died, became disabled or turned 65",
-        "authority": [
-          "f8889-2024",
-          "i8889-2024",
-          "f8889-2025",
-          "i8889-2025",
-          "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_line20",
-        "expr": "(hsa_last_month_rule_income + hsa_funding_distribution_income) if f8889_ok else 0",
-        "line": "Lines 18-20 (Schedule 1 line 8f): income for failing to stay an eligible individual during a testing period",
+        "expr": "f8889a_line20 + (f8889b_line20 if f8889_two else 0)",
+        "line": "Line 20 of both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
-        ]
-      },
-      {
-        "name": "f8889_line21",
-        "expr": "round_cents(f8889_line20 * 0.10)",
-        "line": "Line 21: 10% of line 20",
-        "authority": [
-          "f8889-2024",
-          "i8889-2024",
-          "f8889-2025",
-          "i8889-2025",
-          "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_income",
-        "expr": "f8889_line16 + f8889_line20",
-        "line": "Schedule 1 line 8f: Form 8889 lines 16 and 20",
+        "expr": "f8889a_income + (f8889b_income if f8889_two else 0)",
+        "line": "Schedule 1 line 8f: lines 16 and 20 of both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_tax",
-        "expr": "f8889_line17b + f8889_line21",
-        "line": "Schedule 2 lines 17c and 17d (2026: 13c and 13d): Form 8889 lines 17b and 21",
+        "expr": "f8889a_tax + (f8889b_tax if f8889_two else 0)",
+        "line": "Schedule 2 (lines 17c-17d; 13c-13d for 2026): lines 17b and 21 of both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       },
       {
         "name": "f8889_line10_used",
-        "expr": "hsa_funding_distribution + hsa_funding_distribution_income + hsa_last_month_rule_income",
-        "line": "Line 10 and Part III amounts (California does not recognize HSAs; refused there)",
+        "expr": "f8889a_line10_used + (f8889b_line10_used if f8889_two else 0)",
+        "line": "Line 10 and Part III amounts on both Forms 8889",
         "authority": [
           "f8889-2024",
           "i8889-2024",
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-spouses",
+          "i8889-2025-spouses",
+          "i8889-2026-spouses"
         ]
       }
     ],
     "outputs": [
       "f8889_line13",
-      "f8889_line16",
-      "f8889_line10_used",
       "f8889_excess",
+      "f8889_line16",
+      "f8889_line20",
       "f8889_income",
       "f8889_tax",
-      "f8889_line20"
+      "f8889_line10_used"
     ],
-    "notes": "One Form 8889 for one account beneficiary (a joint return where both spouses have HSAs is refused by name). Line 3 is the full-year amount, or the Line 3 Limitation Chart by months with the last-month rule (December coverage), plus the $1,000 additional contribution amount at 55 (line 7 when married with family coverage). Line 13 goes on Schedule 1 line 13, lines 16 and 20 on Schedule 1 line 8f, lines 17b and 21 on Schedule 2 (lines 17c and 17d; 13c and 13d for 2026). Excess contributions are flagged for Form 5329 Part VII and other income (fed.ind.guard.hsa_excess). California adds the deduction back and takes the taxable distributions out (Schedule CA (540) lines 13 and 8f)."
+    "notes": "A Form 8889 for you and, on a joint return where your spouse has an HSA, one for your spouse (hsa_spouse_ facts); the totals go on Schedule 1 and Schedule 2. When both spouses are eligible and either has family coverage, both use the family amount and line 6 divides line 5 (equally unless agreed); a partial year or Archer MSA contributions then are refused by name. Line 3 is the full-year amount, or the Line 3 Limitation Chart by months with the last-month rule (December coverage), plus the $1,000 additional contribution amount at 55 (line 7 when married with family coverage). Line 13 goes on Schedule 1 line 13, lines 16 and 20 on Schedule 1 line 8f, lines 17b and 21 on Schedule 2 (lines 17c and 17d; 13c and 13d for 2026). Excess contributions are flagged for Form 5329 Part VII and other income (fed.ind.guard.hsa_excess). California adds the deduction back and takes the taxable distributions out (Schedule CA (540) lines 13 and 8f)."
   }
 ]

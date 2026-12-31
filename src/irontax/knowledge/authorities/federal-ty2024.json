@@ -10387,5 +10387,26 @@
       "contributions over your limitation on line 8."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8889-2024-spouses",
+    "citation": "Instructions for Form 8889 (2024)",
+    "title": "Both spouses with HSAs: a Form 8889 for each, family coverage shared, and the line 6 allocation (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8889-2024",
+    "locator": "How To Complete Part I; Line 6",
+    "excerpts": [
+      "If both you and your spouse have HSAs, complete lines 1 through 13 as instructed on the form.",
+      "However, if you and your spouse are both eligible individuals and either of you has an HDHP with family coverage, you both are treated as having only the family coverage plan.",
+      "Disregard any plans with self-only coverage.",
+      "Complete a separate Form 8889 for each spouse.",
+      "Combine the amounts on line 13 of both Forms 8889",
+      "If you are treated as having family coverage for each month, divide the amount on line 5 equally between you and your spouse, unless you both agree on a different allocation (such as allocating nothing to one spouse).",
+      "Enter your allocable share on line 6.",
+      "If you are not treated as having family coverage for each month, use the following steps to determine the amount to enter on line 6."
+    ],
+    "verification": "verified"
   }
 ]

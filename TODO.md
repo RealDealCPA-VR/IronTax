@@ -569,6 +569,14 @@ Global acceptance rules (apply to every task):
   Tests tests/test_hsa.py. Still open: both spouses with HSAs on a joint return (two Forms 8889 and the line 6
   allocation), a married filer 55 or older with both self-only and family months, and Form 5329 Part VII line 47
   figured from Form 8889.
+  Part 2 done 2026-12-31: both spouses with HSAs (fed.ind.form_8889 1.1.0). On a joint return a second Form 8889 is
+  figured from the hsa_spouse_ facts and the totals go on Schedule 1 and Schedule 2. When both are eligible and either
+  has family coverage, both use only the family plan and line 6 divides line 5 equally, or as agreed
+  (hsa_family_limit_you); filing separately, your form takes your share. Refused by name: sharing family coverage for
+  part of the year (line 6 steps 1-4) or with Archer MSA contributions. Tests: 7,275; 10,550 at 55; 10,600 both
+  self-only; 8,550 by agreement; 4,275 filing separately; the spouse's distributions. Still open: a married filer 55
+  or older with both self-only and family months, line 6 for a partial year, and Form 5329 Part VII line 47 figured
+  from Form 8889.
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -3009,6 +3017,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8889 for both spouses, 12.25 part 2):** a Form 8889 for each spouse and the line 6 split.
+  Gate: 2,382 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,281 authorities, 682 snapshots.
 - **2026-12-31 (Form 8889 health savings accounts, 12.25 part 1):** HSA deduction, distributions and additional taxes.
   Gate: 2,382 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,278 authorities, 682 snapshots.
 - **2026-12-31 (Student Loan Interest Deduction Worksheet, 12.9 and 7.6 part 7):** Schedule 1 line 21 figured.
