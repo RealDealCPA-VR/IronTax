@@ -127,10 +127,23 @@ def test_line_18_worksheet_with_the_schedule_d_tax_worksheet():
     assert value(wp, "ftc_line18") == 409386 and value(wp, "ftc_credit") == Decimal("2662.11")
 
 
-@pytest.mark.parametrize("extra", [{"ftc_qdcg_schedule_d_gains": True}, {"form_4952_line4g": 1000}])
-def test_foreign_dividend_adjustments_not_figured(extra):
-    wp = run(**{**FQD, **extra})
+def test_foreign_dividend_adjustments_not_figured():
+    wp = run(**{**FQD, "ftc_qdcg_schedule_d_gains": True})
     assert {"ftc_credit", "ftc_line35"} & set(wp.calculation["abstained"])
+
+
+# TODO 13.25 part 9: foreign qualified dividends elected on Form 4952 line 4g are not adjusted (Instructions for
+# Form 1116, line 1a: "Don't adjust the amount of any foreign source qualified dividends that you elected to include
+# on Form 4952, line 4g").
+def test_foreign_dividends_elected_on_form_4952_line_4g_are_not_adjusted():
+    facts = {**FQD, "form_4952_line4g": 10000}
+    assert "ftc_passive_qdcg_4g" in {m["name"] for m in run(**facts).missing_facts}
+    # Line 1a: 10,000 elected, unadjusted, + 40,000 x 0.4054 (16,216) = 26,216; line 3f stays 0.1429, so line 7 =
+    # 26,216 - 2,250.68 = 23,965.32 (without the election, 18,019.32).
+    wp = run(**facts, ftc_passive_qdcg_4g=10000)
+    assert value(wp, "ftc_passive_line7") == Decimal("23965.32")
+    over = run(**facts, ftc_passive_qdcg_4g=12000)
+    assert {"ftc_credit", "ftc_line35"} & set(over.calculation["abstained"])
 
 
 # TODO 13.25: Form 1116 line 34, the reduction for international boycott operations (Instructions for Form 1116,

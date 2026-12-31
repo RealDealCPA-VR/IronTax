@@ -7839,5 +7839,21 @@
       "corrected on line 17, see the detailed examples in the"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1116-2026-line1a-4952-4g",
+    "citation": "Instructions for Form 1116 (2026)",
+    "title": "Line 1a: foreign qualified dividends elected on Form 4952 line 4g are not adjusted (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1116-2026-draft",
+    "locator": "Line 1a, Adjustments to foreign qualified dividends",
+    "excerpts": [
+      "Don’t adjust the amount of any foreign source qualified dividends that you elected to include on Form 4952, line 4g.",
+      "Ignore any qualified dividends you elected to include on Form 4952, line 4g, in determining the amount of your foreign source qualified dividends."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

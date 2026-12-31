@@ -1655,6 +1655,14 @@ Global acceptance rules (apply to every task):
   statute does not say how the two shares combine). Still open: that case, a section 904(f)(3) disposition, and an
   overall domestic loss recapture in a year with a new overall foreign loss (Treas. Reg. 1.904(g)-2(c) and
   1.904(g)-3(h) leave open whether the 50% applies before or after the new loss reduces U.S. income).
+  Part 9 done 2026-12-31: foreign qualified dividends elected on Form 4952 line 4g (Instructions for Form 1116, line
+  1a, 2024-2026: "Don't adjust the amount of any foreign source qualified dividends that you elected to include on
+  Form 4952, line 4g"; they are also ignored for the adjustment exception). The part of each category's foreign
+  qualified dividends and gains elected (ftc_passive_qdcg_4g, ftc_general_qdcg_4g, asked only with the election) goes
+  on line 1a at full value and the rest takes the 0.4054/0.5405 adjustment (fed.ind.form_1116 1.11.0); more than
+  each category's amount or than line 4g together is refused by name. Hand-worked test in tests/test_foreign.py
+  (line 7 23,965.32). Still open: Worksheets A and B (foreign capital gains of a Schedule D filer), a section
+  904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -2807,6 +2815,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 1116 line 1a with a Form 4952 line 4g election, 13.25 part 9):** elected foreign qualified
+  dividends are not adjusted.
+  Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.
 - **2026-12-31 (Additional Medicare Tax corrections with nonadministrative errors, 13.28 part 9):** Forms 941-X,
   943-X, 944-X and CT-1 X.
   Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,183 authorities, 674 snapshots.
