@@ -1331,7 +1331,8 @@
       "$0—15,000 .35",
       "15,000—17,000 .34",
       "19,000—21,000 .32 31,000—33,000 .26 43,000—No limit .20",
-      "Enter $5,000 ($2,500 if married filing separately and you were"
+      "Enter $5,000 ($2,500 if married filing separately and you were",
+      "21 Enter $5,000 ($2,500 if married filing separately and you were required to enter your spouse’s earned income on line 19)."
     ],
     "verification": "verified"
   },
@@ -1353,7 +1354,10 @@
       "You lived apart from your spouse during the last 6 months of",
       "If you use either optional method to figure self-employment",
       "line 15, from the total of the amounts shown on",
-      "lines 3 and 4b."
+      "lines 3 and 4b.",
+      "Filing Separately, earlier. Are you considered unmarried",
+      "Enter your earned income (from line 18) on line 19.",
+      "Enter your spouse's earned income on line 19."
     ],
     "verification": "verified"
   },

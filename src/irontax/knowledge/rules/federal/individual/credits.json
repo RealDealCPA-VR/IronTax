@@ -6,67 +6,387 @@
     "kind": "calculation",
     "title": "Child and dependent care credit before the tax limit (Form 2441 Part II, lines 3-9c)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"],
-    "forms": ["Form 2441", "Form 1040, line 1e"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2441-2024",
+      "f2441-2025",
+      "f2441-2026",
+      "i2441-2024",
+      "i2441-2025",
+      "i2441-2026"
+    ],
+    "forms": [
+      "Form 2441",
+      "Form 1040, line 1e"
+    ],
     "notes": "Line 3 uses Part III (fed.ind.form_2441_benefits) when there are benefits. The line 8 decimal follows each year's table: 2024-2025 from .35 down to .20; 2026 from .50 down to .35 and, above $75,000 ($150,000 joint), down to .20.",
     "inputs": {
-      "dependent_care_qualifying_persons": {"type": "count", "description": "Number of qualifying persons (Form 2441 line 2): one, or two or more. Asked when there are care expenses or benefits"},
-      "dependent_care_mfs_lived_apart": {"type": "bool", "default": false, "assumption": "Married filing separately without the lived-apart exception: no dependent care credit", "description": "Married filing separately and you meet the exception in the instructions (lived apart from your spouse during the last 6 months, the qualifying person lived with you more than half the year, and you paid more than half the cost of keeping up your home)"},
-      "dependent_care_line_9b": {"type": "money", "description": "Form 2441 line 9b: credit for prior-year expenses paid this year (Worksheet A, line 13)", "default": 0, "assumption": "No prior-year care expenses paid this year (Form 2441 line 9b)"}
+      "dependent_care_qualifying_persons": {
+        "type": "count",
+        "description": "Number of qualifying persons (Form 2441 line 2): one, or two or more. Asked when there are care expenses or benefits"
+      },
+      "dependent_care_mfs_lived_apart": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Married filing separately without the lived-apart exception: no dependent care credit",
+        "description": "Married filing separately and you meet the exception in the instructions (lived apart from your spouse during the last 6 months, the qualifying person lived with you more than half the year, and you paid more than half the cost of keeping up your home)"
+      },
+      "dependent_care_line_9b": {
+        "type": "money",
+        "description": "Form 2441 line 9b: credit for prior-year expenses paid this year (Worksheet A, line 13)",
+        "default": 0,
+        "assumption": "No prior-year care expenses paid this year (Form 2441 line 9b)"
+      }
     },
     "params": {
-      "dc_expense_cap": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026"], "by_year": {"2024": {"one": 3000, "two_or_more": 6000}, "2025": {"one": 3000, "two_or_more": 6000}, "2026": {"one": 3000, "two_or_more": 6000}}},
-      "dc_base_rate": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": 0.35, "2025": 0.35, "2026": 0.5}},
-      "dc_phase1_floor": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": 0.2, "2025": 0.2, "2026": 0.35}},
-      "dc_phase2_start": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": {"mfj": 43000, "other": 43000}, "2025": {"mfj": 43000, "other": 43000}, "2026": {"mfj": 150000, "other": 75000}}},
-      "dc_phase2_width": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"], "by_year": {"2024": {"mfj": 2000, "other": 2000}, "2025": {"mfj": 2000, "other": 2000}, "2026": {"mfj": 4000, "other": 2000}}}
+      "dc_expense_cap": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "one": 3000,
+            "two_or_more": 6000
+          },
+          "2025": {
+            "one": 3000,
+            "two_or_more": 6000
+          },
+          "2026": {
+            "one": 3000,
+            "two_or_more": 6000
+          }
+        }
+      },
+      "dc_base_rate": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ],
+        "by_year": {
+          "2024": 0.35,
+          "2025": 0.35,
+          "2026": 0.5
+        }
+      },
+      "dc_phase1_floor": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ],
+        "by_year": {
+          "2024": 0.2,
+          "2025": 0.2,
+          "2026": 0.35
+        }
+      },
+      "dc_phase2_start": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 43000,
+            "other": 43000
+          },
+          "2025": {
+            "mfj": 43000,
+            "other": 43000
+          },
+          "2026": {
+            "mfj": 150000,
+            "other": 75000
+          }
+        }
+      },
+      "dc_phase2_width": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 2000,
+            "other": 2000
+          },
+          "2025": {
+            "mfj": 2000,
+            "other": 2000
+          },
+          "2026": {
+            "mfj": 4000,
+            "other": 2000
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "dc_cap", "expr": "dc_expense_cap['two_or_more' if dependent_care_qualifying_persons >= 2 else 'one']", "line": "Form 2441, lines 3 and 27"},
-      {"name": "dc_line3", "expr": "min(dc_cap, dependent_care_expenses) if dc_line15 <= 0 else max(0, min(dc_cap - dc_line25, dependent_care_expenses - dc_line25))", "line": "Form 2441, line 3 (lines 27-31 with benefits)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
-      {"name": "dc_line4", "expr": "dc_earned_before_benefits + dc_wages_added - dc_spouse_earned", "line": "Form 2441, line 4", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
-      {"name": "dc_line6", "expr": "max(0, min(dc_line3, dc_line4, dc_spouse_earned if filing_status == 'mfj' else dc_line4))", "line": "Form 2441, lines 4-6"},
-      {"name": "dc_rate_bucket", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
-      {"name": "dc_line8", "expr": "max(0.20, max(dc_phase1_floor, dc_base_rate - 0.01 * ceil_to(max(0, agi - 15000), 2000) / 2000) - 0.01 * ceil_to(max(0, agi - dc_phase2_start[dc_rate_bucket]), dc_phase2_width[dc_rate_bucket]) / dc_phase2_width[dc_rate_bucket])", "line": "Form 2441, lines 7-8", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
-      {"name": "dc_line9c", "expr": "0 if dependent_care_expenses == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else round_cents(dc_line6 * dc_line8) + dependent_care_line_9b", "line": "Form 2441, lines 9a-9c", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]}
+      {
+        "name": "dc_cap",
+        "expr": "dc_expense_cap['two_or_more' if dependent_care_qualifying_persons >= 2 else 'one']",
+        "line": "Form 2441, lines 3 and 27"
+      },
+      {
+        "name": "dc_line3",
+        "expr": "min(dc_cap, dependent_care_expenses) if dc_line15 <= 0 else max(0, min(dc_cap - dc_line25, dependent_care_expenses - dc_line25))",
+        "line": "Form 2441, line 3 (lines 27-31 with benefits)",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line4",
+        "expr": "dc_earned_before_benefits + dc_wages_added - dc_spouse_earned",
+        "line": "Form 2441, line 4",
+        "authority": [
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line6",
+        "expr": "max(0, min(dc_line3, dc_line4, dc_spouse_earned if filing_status == 'mfj' else dc_line4))",
+        "line": "Form 2441, lines 4-6"
+      },
+      {
+        "name": "dc_rate_bucket",
+        "expr": "'mfj' if filing_status == 'mfj' else 'other'"
+      },
+      {
+        "name": "dc_line8",
+        "expr": "max(0.20, max(dc_phase1_floor, dc_base_rate - 0.01 * ceil_to(max(0, agi - 15000), 2000) / 2000) - 0.01 * ceil_to(max(0, agi - dc_phase2_start[dc_rate_bucket]), dc_phase2_width[dc_rate_bucket]) / dc_phase2_width[dc_rate_bucket])",
+        "line": "Form 2441, lines 7-8",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line9c",
+        "expr": "0 if dependent_care_expenses == 0 or (filing_status == 'mfs' and not dependent_care_mfs_lived_apart) else round_cents(dc_line6 * dc_line8) + dependent_care_line_9b",
+        "line": "Form 2441, lines 9a-9c",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      }
     ],
-    "outputs": ["dc_line9c", "dc_line6"]
+    "outputs": [
+      "dc_line9c",
+      "dc_line6"
+    ]
   },
   {
     "id": "fed.ind.form_2441_benefits",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Dependent care benefits: excluded and taxable amounts (Form 2441 Part III, lines 12-26)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"],
-    "forms": ["Form 2441, Part III", "Form 1040, line 1e"],
-    "notes": "Earned income is Form 1040 line 1z plus Schedule SE line 3 less the Schedule 1 line 15 deduction (i2441, lines 4-5); for lines 18-19 it leaves out the taxable benefits. On a joint return the spouse's earned income is asked for and the rest is yours (taxable benefits are counted as yours). Part III does not cover benefits from your own sole proprietorship or partnership (line 22) or married filing separately with benefits: both abstain. The plan maximum on line 21 is taken to be at least the statutory amount.",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2441-2024",
+      "f2441-2025",
+      "f2441-2026",
+      "i2441-2024",
+      "i2441-2025",
+      "i2441-2026"
+    ],
+    "forms": [
+      "Form 2441, Part III",
+      "Form 1040, line 1e"
+    ],
+    "notes": "Earned income is Form 1040 line 1z plus Schedule SE line 3 less the Schedule 1 line 15 deduction (i2441, lines 4-5); for lines 18-19 it leaves out the taxable benefits. On a joint return the spouse's earned income is asked for and the rest is yours (taxable benefits are counted as yours). On a separate return, line 19 is your own earned income if you meet the lived-apart exception (considered unmarried) and otherwise your spouse's, and line 21 is then half the limit ($2,500; $3,750 for 2026). Part III does not cover benefits from your own sole proprietorship or partnership (line 22): it abstains. The plan maximum on line 21 is taken to be at least the statutory amount.",
     "inputs": {
-      "dependent_care_expenses": {"type": "money", "description": "Qualified expenses for the care of qualifying persons incurred and paid in the year (Form 2441 line 2 column (d) before benefits, and line 16)", "default": 0, "assumption": "No child or dependent care expenses"},
-      "dependent_care_benefits": {"type": "money", "description": "Dependent care benefits received (W-2 box 10, not included in box 1; Form 2441 line 12)", "default": 0, "assumption": "No dependent care benefits (W-2 box 10)"},
-      "dependent_care_benefits_carryover_in": {"type": "money", "description": "Form 2441 line 13: benefits carried over from the prior year and used during the grace period", "default": 0, "assumption": "No dependent care benefits carried over from a grace period"},
-      "dependent_care_benefits_forfeited": {"type": "money", "description": "Form 2441 line 14: benefits forfeited or carried forward to next year", "default": 0, "assumption": "No dependent care benefits forfeited or carried forward"},
-      "dependent_care_benefits_from_own_business": {"type": "bool", "default": false, "assumption": "No dependent care benefits from your own sole proprietorship or partnership", "description": "Any dependent care benefits came from your own sole proprietorship or partnership (Form 2441 line 22)"},
-      "dependent_care_spouse_earned_income": {"type": "money", "description": "Your spouse's earned income on a joint return (Form 2441 lines 5 and 19), including deemed income of $250 or $500 a month if your spouse was a student or disabled"},
-      "dependent_care_taxable_benefits_in_wages": {"type": "bool", "description": "Whether the wages amount (Form 1040 line 1z) already includes the taxable dependent care benefits from Form 2441 line 26 (Form 1040 line 1e). Asked only when some benefits are taxable"}
+      "dependent_care_expenses": {
+        "type": "money",
+        "description": "Qualified expenses for the care of qualifying persons incurred and paid in the year (Form 2441 line 2 column (d) before benefits, and line 16)",
+        "default": 0,
+        "assumption": "No child or dependent care expenses"
+      },
+      "dependent_care_benefits": {
+        "type": "money",
+        "description": "Dependent care benefits received (W-2 box 10, not included in box 1; Form 2441 line 12)",
+        "default": 0,
+        "assumption": "No dependent care benefits (W-2 box 10)"
+      },
+      "dependent_care_benefits_carryover_in": {
+        "type": "money",
+        "description": "Form 2441 line 13: benefits carried over from the prior year and used during the grace period",
+        "default": 0,
+        "assumption": "No dependent care benefits carried over from a grace period"
+      },
+      "dependent_care_benefits_forfeited": {
+        "type": "money",
+        "description": "Form 2441 line 14: benefits forfeited or carried forward to next year",
+        "default": 0,
+        "assumption": "No dependent care benefits forfeited or carried forward"
+      },
+      "dependent_care_benefits_from_own_business": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No dependent care benefits from your own sole proprietorship or partnership",
+        "description": "Any dependent care benefits came from your own sole proprietorship or partnership (Form 2441 line 22)"
+      },
+      "dependent_care_spouse_earned_income": {
+        "type": "money",
+        "description": "Your spouse's earned income on a joint return, or on a separate return without the lived-apart exception (Form 2441 lines 5 and 19), including deemed income of $250 or $500 a month if your spouse was a student or disabled"
+      },
+      "dependent_care_taxable_benefits_in_wages": {
+        "type": "bool",
+        "description": "Whether the wages amount (Form 1040 line 1z) already includes the taxable dependent care benefits from Form 2441 line 26 (Form 1040 line 1e). Asked only when some benefits are taxable"
+      },
+      "dependent_care_mfs_lived_apart": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Married filing separately without the lived-apart exception",
+        "description": "Married filing separately and you meet the exception in the instructions (lived apart from your spouse during the last 6 months, the qualifying person lived with you more than half the year, and you paid more than half the cost of keeping up your home)"
+      }
     },
     "params": {
-      "dc_exclusion_limit": {"authority": ["f2441-2024", "f2441-2025", "f2441-2026"], "by_year": {"2024": 5000, "2025": 5000, "2026": 7500}}
+      "dc_exclusion_limit": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ],
+        "by_year": {
+          "2024": 5000,
+          "2025": 5000,
+          "2026": 7500
+        }
+      },
+      "dc_exclusion_limit_mfs": {
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ],
+        "by_year": {
+          "2024": 2500,
+          "2025": 2500,
+          "2026": 3750
+        }
+      }
     },
     "steps": [
-      {"name": "dc_earned_before_benefits", "expr": "wages + adoption_wages_added + se_line3_plus_line4b - se_tax_deduction", "line": "Form 2441, lines 18-19 earned income (instructions for lines 4-5, without line 12 benefits)", "authority": ["i2441-2024", "i2441-2025", "i2441-2026"]},
-      {"name": "dc_spouse_earned", "expr": "dependent_care_spouse_earned_income if filing_status == 'mfj' else 0", "line": "Form 2441, lines 5 and 19"},
-      {"name": "dc_line15", "expr": "0 if dependent_care_benefits == 0 else dependent_care_benefits + dependent_care_benefits_carryover_in - dependent_care_benefits_forfeited", "line": "Form 2441, lines 12-15"},
-      {"name": "dc_part3_supported", "expr": "unsupported('Form 2441 Part III for benefits from your own sole proprietorship or partnership (line 22) is not implemented') if dependent_care_benefits_from_own_business else (unsupported('Form 2441 Part III for married filing separately (line 19 and the $2,500 limit) is not implemented') if filing_status == 'mfs' else True)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
-      {"name": "dc_line20", "expr": "0 if dc_line15 <= 0 or not dc_part3_supported else max(0, min(dc_line15, dependent_care_expenses, dc_earned_before_benefits - dc_spouse_earned, dc_spouse_earned if filing_status == 'mfj' else dc_earned_before_benefits))", "line": "Form 2441, lines 16-20"},
-      {"name": "dc_line25", "expr": "min(dc_line20, dc_exclusion_limit)", "line": "Form 2441, lines 21 and 25 (excluded benefits)", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
-      {"name": "dc_line26", "expr": "max(0, dc_line15 - dc_line25)", "line": "Form 2441, line 26; Form 1040, line 1e", "authority": ["f2441-2024", "f2441-2025", "f2441-2026"]},
-      {"name": "dc_wages_added", "expr": "0 if dc_line26 == 0 or dependent_care_taxable_benefits_in_wages else dc_line26", "line": "Form 1040, line 1e (added when not already in wages)"}
+      {
+        "name": "dc_earned_before_benefits",
+        "expr": "wages + adoption_wages_added + se_line3_plus_line4b - se_tax_deduction",
+        "line": "Form 2441, lines 18-19 earned income (instructions for lines 4-5, without line 12 benefits)",
+        "authority": [
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      },
+      {
+        "name": "dc_spouse_earned",
+        "expr": "dependent_care_spouse_earned_income if filing_status == 'mfj' else 0",
+        "line": "Form 2441, lines 5 and 19"
+      },
+      {
+        "name": "dc_line15",
+        "expr": "0 if dependent_care_benefits == 0 else dependent_care_benefits + dependent_care_benefits_carryover_in - dependent_care_benefits_forfeited",
+        "line": "Form 2441, lines 12-15"
+      },
+      {
+        "name": "dc_part3_supported",
+        "expr": "unsupported('Form 2441 Part III for benefits from your own sole proprietorship or partnership (line 22) is not implemented') if dependent_care_benefits_from_own_business else True",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line19",
+        "expr": "dc_spouse_earned if filing_status == 'mfj' else ((dc_earned_before_benefits if dependent_care_mfs_lived_apart else dependent_care_spouse_earned_income) if filing_status == 'mfs' else dc_earned_before_benefits)",
+        "line": "Form 2441, line 19 (a separate return: your earned income with the lived-apart exception, else your spouse's)",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line20",
+        "expr": "0 if dc_line15 <= 0 or not dc_part3_supported else max(0, min(dc_line15, dependent_care_expenses, dc_earned_before_benefits - dc_spouse_earned, dc_line19))",
+        "line": "Form 2441, lines 16-20"
+      },
+      {
+        "name": "dc_line25",
+        "expr": "min(dc_line20, dc_exclusion_limit_mfs if filing_status == 'mfs' and not dependent_care_mfs_lived_apart else dc_exclusion_limit)",
+        "line": "Form 2441, lines 21 and 25 (excluded benefits)",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ]
+      },
+      {
+        "name": "dc_line26",
+        "expr": "max(0, dc_line15 - dc_line25)",
+        "line": "Form 2441, line 26; Form 1040, line 1e",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026"
+        ]
+      },
+      {
+        "name": "dc_wages_added",
+        "expr": "0 if dc_line26 == 0 or dependent_care_taxable_benefits_in_wages else dc_line26",
+        "line": "Form 1040, line 1e (added when not already in wages)"
+      }
     ],
-    "outputs": ["dc_wages_added", "dc_line15", "dc_line25", "dc_line26", "dc_earned_before_benefits", "dc_spouse_earned"]
+    "outputs": [
+      "dc_wages_added",
+      "dc_line15",
+      "dc_line25",
+      "dc_line26",
+      "dc_earned_before_benefits",
+      "dc_spouse_earned"
+    ]
   },
   {
     "id": "fed.ind.form_8863",
@@ -75,35 +395,202 @@
     "kind": "calculation",
     "title": "Education credits: refundable American opportunity credit and the credit before the tax limit (Form 8863 Parts I-II)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f8863-2024", "f8863-2025", "f8863-2026", "i8863-2024", "i8863-2025", "i8863-2026"],
-    "forms": ["Form 8863, Parts I and II", "Form 1040, line 29"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8863-2024",
+      "f8863-2025",
+      "f8863-2026",
+      "i8863-2024",
+      "i8863-2025",
+      "i8863-2026"
+    ],
+    "forms": [
+      "Form 8863, Parts I and II",
+      "Form 1040, line 29"
+    ],
     "notes": "Line 1 and line 10 come from Part III, one per student: give the case a 'students' list (irontax.form8863) or state them. MAGI is AGI plus the excluded foreign and Puerto Rico income (magi_additions). Nobody may claim an education credit when married filing separately, as a nonresident alien without the election, or when claimed as someone else's dependent. From 2026 you (or one spouse on a joint return) need a valid SSN.",
     "inputs": {
-      "aotc_line1": {"type": "money", "default": 0, "assumption": "No American opportunity credit (Form 8863 line 1)", "description": "Form 8863 line 1: total of Part III line 30 for every student claimed for the American opportunity credit"},
-      "llc_line10": {"type": "money", "default": 0, "assumption": "No lifetime learning credit expenses (Form 8863 line 10)", "description": "Form 8863 line 10: total of Part III line 31 (adjusted qualified education expenses of lifetime learning credit students)"},
-      "aotc_refundable_barred": {"type": "bool", "description": "Form 8863 line 7 box: you were under 24 at the end of the year and the instructions' conditions apply (under 18; or 18, or a full-time student under 24, with earned income less than half your support; a parent alive; not filing jointly), so no part of the American opportunity credit is refundable"},
-      "claimed_as_dependent_by_another": {"type": "bool", "description": "Someone else claims you as a dependent on their return (then you cannot claim an education credit)"},
-      "education_valid_ssn": {"type": "bool", "description": "From 2026: you (or either spouse on a joint return) have an SSN valid for employment issued by the return's due date"}
+      "aotc_line1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No American opportunity credit (Form 8863 line 1)",
+        "description": "Form 8863 line 1: total of Part III line 30 for every student claimed for the American opportunity credit"
+      },
+      "llc_line10": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No lifetime learning credit expenses (Form 8863 line 10)",
+        "description": "Form 8863 line 10: total of Part III line 31 (adjusted qualified education expenses of lifetime learning credit students)"
+      },
+      "aotc_refundable_barred": {
+        "type": "bool",
+        "description": "Form 8863 line 7 box: you were under 24 at the end of the year and the instructions' conditions apply (under 18; or 18, or a full-time student under 24, with earned income less than half your support; a parent alive; not filing jointly), so no part of the American opportunity credit is refundable"
+      },
+      "claimed_as_dependent_by_another": {
+        "type": "bool",
+        "description": "Someone else claims you as a dependent on their return (then you cannot claim an education credit)"
+      },
+      "education_valid_ssn": {
+        "type": "bool",
+        "description": "From 2026: you (or either spouse on a joint return) have an SSN valid for employment issued by the return's due date"
+      }
     },
     "params": {
-      "edu_magi_limit": {"authority": ["f8863-2024", "f8863-2025", "f8863-2026"], "by_year": {"2024": {"mfj": 180000, "other": 90000}, "2025": {"mfj": 180000, "other": 90000}, "2026": {"mfj": 180000, "other": 90000}}},
-      "edu_phase_range": {"authority": ["f8863-2024", "f8863-2025", "f8863-2026"], "by_year": {"2024": {"mfj": 20000, "other": 10000}, "2025": {"mfj": 20000, "other": 10000}, "2026": {"mfj": 20000, "other": 10000}}},
-      "edu_ssn_required": {"authority": ["i8863-2024", "i8863-2025", "i8863-2026"], "by_year": {"2024": false, "2025": false, "2026": true}}
+      "edu_magi_limit": {
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 180000,
+            "other": 90000
+          },
+          "2025": {
+            "mfj": 180000,
+            "other": 90000
+          },
+          "2026": {
+            "mfj": 180000,
+            "other": 90000
+          }
+        }
+      },
+      "edu_phase_range": {
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 20000,
+            "other": 10000
+          },
+          "2025": {
+            "mfj": 20000,
+            "other": 10000
+          },
+          "2026": {
+            "mfj": 20000,
+            "other": 10000
+          }
+        }
+      },
+      "edu_ssn_required": {
+        "authority": [
+          "i8863-2024",
+          "i8863-2025",
+          "i8863-2026"
+        ],
+        "by_year": {
+          "2024": false,
+          "2025": false,
+          "2026": true
+        }
+      }
     },
     "steps": [
-      {"name": "edu_any", "expr": "aotc_line1 + llc_line10 > 0"},
-      {"name": "edu_allowed", "expr": "edu_any and not (filing_status == 'mfs' or nonresident_alien or (can_be_claimed_as_dependent and claimed_as_dependent_by_another) or (edu_ssn_required and not education_valid_ssn))", "line": "Instructions, Who cannot claim a credit (and the 2026 identification requirement)", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]},
-      {"name": "edu_bucket", "expr": "'mfj' if filing_status == 'mfj' else 'other'"},
-      {"name": "edu_line4", "expr": "max(0, edu_magi_limit[edu_bucket] - (agi + magi_additions + form_2555_exclusions))", "line": "Form 8863, lines 2-4 and 13-15", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
-      {"name": "edu_line6", "expr": "1 if edu_line4 >= edu_phase_range[edu_bucket] else round_to(edu_line4 / edu_phase_range[edu_bucket], 3)", "line": "Form 8863, lines 5-6 and 16-17", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
-      {"name": "edu_line7", "expr": "round_cents(aotc_line1 * edu_line6) if edu_allowed else 0", "line": "Form 8863, line 7", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
-      {"name": "refundable_aotc", "expr": "0 if edu_line7 == 0 or aotc_refundable_barred else round_cents(edu_line7 * 0.40)", "line": "Form 8863, line 8; Form 1040, line 29", "authority": ["f8863-2024", "f8863-2025", "f8863-2026", "i8863-2024", "i8863-2025", "i8863-2026"]},
-      {"name": "edu_line9", "expr": "edu_line7 - refundable_aotc", "line": "Form 8863, line 9", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
-      {"name": "edu_line18", "expr": "round_cents(min(llc_line10, 10000) * 0.20 * edu_line6) if edu_allowed else 0", "line": "Form 8863, lines 10-18", "authority": ["f8863-2024", "f8863-2025", "f8863-2026"]},
-      {"name": "edu_clw3", "expr": "edu_line18 + edu_line9", "line": "Form 8863 Credit Limit Worksheet, lines 1-3", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]}
+      {
+        "name": "edu_any",
+        "expr": "aotc_line1 + llc_line10 > 0"
+      },
+      {
+        "name": "edu_allowed",
+        "expr": "edu_any and not (filing_status == 'mfs' or nonresident_alien or (can_be_claimed_as_dependent and claimed_as_dependent_by_another) or (edu_ssn_required and not education_valid_ssn))",
+        "line": "Instructions, Who cannot claim a credit (and the 2026 identification requirement)",
+        "authority": [
+          "i8863-2024",
+          "i8863-2025",
+          "i8863-2026"
+        ]
+      },
+      {
+        "name": "edu_bucket",
+        "expr": "'mfj' if filing_status == 'mfj' else 'other'"
+      },
+      {
+        "name": "edu_line4",
+        "expr": "max(0, edu_magi_limit[edu_bucket] - (agi + magi_additions + form_2555_exclusions))",
+        "line": "Form 8863, lines 2-4 and 13-15",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ]
+      },
+      {
+        "name": "edu_line6",
+        "expr": "1 if edu_line4 >= edu_phase_range[edu_bucket] else round_to(edu_line4 / edu_phase_range[edu_bucket], 3)",
+        "line": "Form 8863, lines 5-6 and 16-17",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ]
+      },
+      {
+        "name": "edu_line7",
+        "expr": "round_cents(aotc_line1 * edu_line6) if edu_allowed else 0",
+        "line": "Form 8863, line 7",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ]
+      },
+      {
+        "name": "refundable_aotc",
+        "expr": "0 if edu_line7 == 0 or aotc_refundable_barred else round_cents(edu_line7 * 0.40)",
+        "line": "Form 8863, line 8; Form 1040, line 29",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026",
+          "i8863-2024",
+          "i8863-2025",
+          "i8863-2026"
+        ]
+      },
+      {
+        "name": "edu_line9",
+        "expr": "edu_line7 - refundable_aotc",
+        "line": "Form 8863, line 9",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ]
+      },
+      {
+        "name": "edu_line18",
+        "expr": "round_cents(min(llc_line10, 10000) * 0.20 * edu_line6) if edu_allowed else 0",
+        "line": "Form 8863, lines 10-18",
+        "authority": [
+          "f8863-2024",
+          "f8863-2025",
+          "f8863-2026"
+        ]
+      },
+      {
+        "name": "edu_clw3",
+        "expr": "edu_line18 + edu_line9",
+        "line": "Form 8863 Credit Limit Worksheet, lines 1-3",
+        "authority": [
+          "i8863-2024",
+          "i8863-2025",
+          "i8863-2026"
+        ]
+      }
     ],
-    "outputs": ["refundable_aotc", "edu_clw3"]
+    "outputs": [
+      "refundable_aotc",
+      "edu_clw3"
+    ]
   },
   {
     "id": "fed.ind.form_8880",
@@ -112,31 +599,160 @@
     "kind": "calculation",
     "title": "Saver's credit before the tax limit (Form 8880 lines 1-10)",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f8880-2024", "f8880-2025", "f8880-2026"],
-    "forms": ["Form 8880"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f8880-2024",
+      "f8880-2025",
+      "f8880-2026"
+    ],
+    "forms": [
+      "Form 8880"
+    ],
     "notes": "Line 8 is AGI (the foreign-income adjustments of Pub. 590-A are not modeled; Form 2555 abstains elsewhere). Column (b) is used only on a joint return.",
     "inputs": {
-      "saver_contributions_you": {"type": "money", "default": 0, "assumption": "No retirement or ABLE contributions by you for the saver's credit", "description": "Form 8880 lines 1-3, column (a): your traditional and Roth IRA contributions, ABLE contributions as designated beneficiary, and elective deferrals and voluntary employee contributions to employer plans (no rollovers)"},
-      "saver_contributions_spouse": {"type": "money", "default": 0, "assumption": "No retirement or ABLE contributions by your spouse for the saver's credit", "description": "Form 8880 lines 1-3, column (b): the same for your spouse (joint return only)"},
-      "saver_distributions_you": {"type": "money", "default": 0, "assumption": "No retirement or ABLE distributions to you in the saver's credit testing period", "description": "Form 8880 line 4, column (a): distributions in the testing period (the two prior years, the tax year and up to the return's due date); on a joint return include both spouses' distributions"},
-      "saver_distributions_spouse": {"type": "money", "default": 0, "assumption": "No retirement or ABLE distributions to your spouse in the saver's credit testing period", "description": "Form 8880 line 4, column (b)"},
-      "saver_you_ineligible": {"type": "bool", "default": false, "assumption": "You were at least 18, not claimed as a dependent and not a student", "description": "You can't take the saver's credit for your contributions: you were under 18 (born after January 1 of the 18th year before), were claimed as a dependent on someone else's return, or were a student"},
-      "saver_spouse_ineligible": {"type": "bool", "default": false, "assumption": "Your spouse was at least 18, not claimed as a dependent and not a student", "description": "The same for your spouse"}
+      "saver_contributions_you": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No retirement or ABLE contributions by you for the saver's credit",
+        "description": "Form 8880 lines 1-3, column (a): your traditional and Roth IRA contributions, ABLE contributions as designated beneficiary, and elective deferrals and voluntary employee contributions to employer plans (no rollovers)"
+      },
+      "saver_contributions_spouse": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No retirement or ABLE contributions by your spouse for the saver's credit",
+        "description": "Form 8880 lines 1-3, column (b): the same for your spouse (joint return only)"
+      },
+      "saver_distributions_you": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No retirement or ABLE distributions to you in the saver's credit testing period",
+        "description": "Form 8880 line 4, column (a): distributions in the testing period (the two prior years, the tax year and up to the return's due date); on a joint return include both spouses' distributions"
+      },
+      "saver_distributions_spouse": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No retirement or ABLE distributions to your spouse in the saver's credit testing period",
+        "description": "Form 8880 line 4, column (b)"
+      },
+      "saver_you_ineligible": {
+        "type": "bool",
+        "default": false,
+        "assumption": "You were at least 18, not claimed as a dependent and not a student",
+        "description": "You can't take the saver's credit for your contributions: you were under 18 (born after January 1 of the 18th year before), were claimed as a dependent on someone else's return, or were a student"
+      },
+      "saver_spouse_ineligible": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Your spouse was at least 18, not claimed as a dependent and not a student",
+        "description": "The same for your spouse"
+      }
     },
     "params": {
-      "saver_50_max": {"authority": ["f8880-2024", "f8880-2025", "f8880-2026"], "by_year": {"2024": {"mfj": 46000, "hoh": 34500, "other": 23000}, "2025": {"mfj": 47500, "hoh": 35625, "other": 23750}, "2026": {"mfj": 48500, "hoh": 36375, "other": 24250}}},
-      "saver_20_max": {"authority": ["f8880-2024", "f8880-2025", "f8880-2026"], "by_year": {"2024": {"mfj": 50000, "hoh": 37500, "other": 25000}, "2025": {"mfj": 51000, "hoh": 38250, "other": 25500}, "2026": {"mfj": 52500, "hoh": 39375, "other": 26250}}},
-      "saver_10_max": {"authority": ["f8880-2024", "f8880-2025", "f8880-2026"], "by_year": {"2024": {"mfj": 76500, "hoh": 57375, "other": 38250}, "2025": {"mfj": 79000, "hoh": 59250, "other": 39500}, "2026": {"mfj": 80500, "hoh": 60375, "other": 40250}}}
+      "saver_50_max": {
+        "authority": [
+          "f8880-2024",
+          "f8880-2025",
+          "f8880-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 46000,
+            "hoh": 34500,
+            "other": 23000
+          },
+          "2025": {
+            "mfj": 47500,
+            "hoh": 35625,
+            "other": 23750
+          },
+          "2026": {
+            "mfj": 48500,
+            "hoh": 36375,
+            "other": 24250
+          }
+        }
+      },
+      "saver_20_max": {
+        "authority": [
+          "f8880-2024",
+          "f8880-2025",
+          "f8880-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 50000,
+            "hoh": 37500,
+            "other": 25000
+          },
+          "2025": {
+            "mfj": 51000,
+            "hoh": 38250,
+            "other": 25500
+          },
+          "2026": {
+            "mfj": 52500,
+            "hoh": 39375,
+            "other": 26250
+          }
+        }
+      },
+      "saver_10_max": {
+        "authority": [
+          "f8880-2024",
+          "f8880-2025",
+          "f8880-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "mfj": 76500,
+            "hoh": 57375,
+            "other": 38250
+          },
+          "2025": {
+            "mfj": 79000,
+            "hoh": 59250,
+            "other": 39500
+          },
+          "2026": {
+            "mfj": 80500,
+            "hoh": 60375,
+            "other": 40250
+          }
+        }
+      }
     },
     "steps": [
-      {"name": "saver_bucket", "expr": "'mfj' if filing_status == 'mfj' else ('hoh' if filing_status == 'hoh' else 'other')"},
-      {"name": "saver_rate", "expr": "0.5 if agi <= saver_50_max[saver_bucket] else (0.2 if agi <= saver_20_max[saver_bucket] else (0.1 if agi <= saver_10_max[saver_bucket] else 0))", "line": "Form 8880, lines 8-9"},
-      {"name": "saver_line6a", "expr": "0 if saver_rate == 0 or saver_contributions_you == 0 or saver_you_ineligible else min(2000, max(0, saver_contributions_you - saver_distributions_you))", "line": "Form 8880, lines 1-6, column (a)"},
-      {"name": "saver_line6b", "expr": "0 if saver_rate == 0 or filing_status != 'mfj' or saver_contributions_spouse == 0 or saver_spouse_ineligible else min(2000, max(0, saver_contributions_spouse - saver_distributions_spouse))", "line": "Form 8880, lines 1-6, column (b)"},
-      {"name": "saver_line10", "expr": "round_cents((saver_line6a + saver_line6b) * saver_rate)", "line": "Form 8880, lines 7 and 10"}
+      {
+        "name": "saver_bucket",
+        "expr": "'mfj' if filing_status == 'mfj' else ('hoh' if filing_status == 'hoh' else 'other')"
+      },
+      {
+        "name": "saver_rate",
+        "expr": "0.5 if agi <= saver_50_max[saver_bucket] else (0.2 if agi <= saver_20_max[saver_bucket] else (0.1 if agi <= saver_10_max[saver_bucket] else 0))",
+        "line": "Form 8880, lines 8-9"
+      },
+      {
+        "name": "saver_line6a",
+        "expr": "0 if saver_rate == 0 or saver_contributions_you == 0 or saver_you_ineligible else min(2000, max(0, saver_contributions_you - saver_distributions_you))",
+        "line": "Form 8880, lines 1-6, column (a)"
+      },
+      {
+        "name": "saver_line6b",
+        "expr": "0 if saver_rate == 0 or filing_status != 'mfj' or saver_contributions_spouse == 0 or saver_spouse_ineligible else min(2000, max(0, saver_contributions_spouse - saver_distributions_spouse))",
+        "line": "Form 8880, lines 1-6, column (b)"
+      },
+      {
+        "name": "saver_line10",
+        "expr": "round_cents((saver_line6a + saver_line6b) * saver_rate)",
+        "line": "Form 8880, lines 7 and 10"
+      }
     ],
-    "outputs": ["saver_line10"]
+    "outputs": [
+      "saver_line10"
+    ]
   },
   {
     "id": "fed.ind.schedule_3_credits",
@@ -145,17 +761,82 @@
     "kind": "calculation",
     "title": "Nonrefundable credits IronTax computes on Schedule 3, in form order, each limited by tax",
     "jurisdiction": "US",
-    "years": [2024, 2026],
-    "authorities": ["f2441-2024", "f2441-2025", "f2441-2026", "f8880-2024", "f8880-2025", "f8880-2026", "i8863-2024", "i8863-2025", "i8863-2026", "f1040-2024", "f1040-2025", "f1040-2026"],
-    "forms": ["Schedule 3 (Form 1040), lines 1-4", "Form 2441, lines 10-11", "Form 8863, line 19", "Form 8880, lines 11-12"],
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "f2441-2024",
+      "f2441-2025",
+      "f2441-2026",
+      "f8880-2024",
+      "f8880-2025",
+      "f8880-2026",
+      "i8863-2024",
+      "i8863-2025",
+      "i8863-2026",
+      "f1040-2024",
+      "f1040-2025",
+      "f1040-2026"
+    ],
+    "forms": [
+      "Schedule 3 (Form 1040), lines 1-4",
+      "Form 2441, lines 10-11",
+      "Form 8863, line 19",
+      "Form 8880, lines 11-12"
+    ],
     "notes": "Credit limits start from Form 1040 line 18 (regular tax; line 17 is not computed and is guarded). Schedule 3 credits given as one stated amount (schedule3_nonrefundable_credits) are taken before the computed ones; guard fed.ind.guard.schedule_3_credit_order flags when that order could change a limit.",
     "steps": [
-      {"name": "s3_tax_after_other_credits", "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - ftc_credit)", "line": "Credit limit worksheets (Form 2441, Form 8880), lines 1-3 (less Schedule 3 line 1, the foreign tax credit)"},
-      {"name": "dependent_care_credit", "expr": "min(dc_line9c, s3_tax_after_other_credits)", "line": "Form 2441, lines 10-11; Schedule 3, line 2", "authority": ["f2441-2024", "f2441-2025", "f2441-2026", "i2441-2024", "i2441-2025", "i2441-2026"]},
-      {"name": "education_credit", "expr": "min(edu_clw3, max(0, s3_tax_after_other_credits - dependent_care_credit))", "line": "Form 8863 Credit Limit Worksheet, lines 4-7; line 19; Schedule 3, line 3", "authority": ["i8863-2024", "i8863-2025", "i8863-2026"]},
-      {"name": "savers_credit", "expr": "min(saver_line10, max(0, s3_tax_after_other_credits - dependent_care_credit - education_credit))", "line": "Form 8880, lines 11-12; Schedule 3, line 4", "authority": ["f8880-2024", "f8880-2025", "f8880-2026"]},
-      {"name": "schedule3_computed_credits", "expr": "ftc_credit + dependent_care_credit + education_credit + savers_credit", "line": "Schedule 3, lines 1-7 computed by IronTax (line 1 from Form 1116)"}
+      {
+        "name": "s3_tax_after_other_credits",
+        "expr": "max(0, tax_line18 - schedule3_nonrefundable_credits - ftc_credit)",
+        "line": "Credit limit worksheets (Form 2441, Form 8880), lines 1-3 (less Schedule 3 line 1, the foreign tax credit)"
+      },
+      {
+        "name": "dependent_care_credit",
+        "expr": "min(dc_line9c, s3_tax_after_other_credits)",
+        "line": "Form 2441, lines 10-11; Schedule 3, line 2",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "i2441-2024",
+          "i2441-2025",
+          "i2441-2026"
+        ]
+      },
+      {
+        "name": "education_credit",
+        "expr": "min(edu_clw3, max(0, s3_tax_after_other_credits - dependent_care_credit))",
+        "line": "Form 8863 Credit Limit Worksheet, lines 4-7; line 19; Schedule 3, line 3",
+        "authority": [
+          "i8863-2024",
+          "i8863-2025",
+          "i8863-2026"
+        ]
+      },
+      {
+        "name": "savers_credit",
+        "expr": "min(saver_line10, max(0, s3_tax_after_other_credits - dependent_care_credit - education_credit))",
+        "line": "Form 8880, lines 11-12; Schedule 3, line 4",
+        "authority": [
+          "f8880-2024",
+          "f8880-2025",
+          "f8880-2026"
+        ]
+      },
+      {
+        "name": "schedule3_computed_credits",
+        "expr": "ftc_credit + dependent_care_credit + education_credit + savers_credit",
+        "line": "Schedule 3, lines 1-7 computed by IronTax (line 1 from Form 1116)"
+      }
     ],
-    "outputs": ["dependent_care_credit", "education_credit", "savers_credit", "schedule3_computed_credits", "s3_tax_after_other_credits"]
+    "outputs": [
+      "dependent_care_credit",
+      "education_credit",
+      "savers_credit",
+      "schedule3_computed_credits",
+      "s3_tax_after_other_credits"
+    ]
   }
 ]

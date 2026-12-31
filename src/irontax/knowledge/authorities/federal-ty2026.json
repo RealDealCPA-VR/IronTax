@@ -1332,7 +1332,8 @@
       "Enter $3,000 ($6,000 if two or more qualifying persons)",
       "Taxable benefits. Subtract line 25 from line 23. If zero or less, enter -0-.",
       "Enter the smallest of line 17, 18, or 19. If zero or less, enter -0-",
-      "Enter $7,500 ($3,750 if married filing separately and you were"
+      "Enter $7,500 ($3,750 if married filing separately and you were",
+      "21 Enter $7,500 ($3,750 if married filing separately and you were required to enter your spouse’s earned income on line 19)."
     ],
     "verification": "verified",
     "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
@@ -1359,7 +1360,10 @@
       "206,000 – No limit .20 103,000 – No limit .20",
       "If you use either optional method to figure self-employment",
       "line 15, from the total of the amounts shown on",
-      "lines 3 and 4b."
+      "lines 3 and 4b.",
+      "Filing Separately, earlier. Are you considered unmarried",
+      "Enter your earned income (from line 18) on line 19.",
+      "Enter your spouse’s earned income on line 19."
     ],
     "verification": "verified",
     "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."

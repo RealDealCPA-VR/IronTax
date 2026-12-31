@@ -122,6 +122,31 @@ def test_mfs_and_unsupported_part_iii(kb):
     assert r.abstained
 
 
+@pytest.mark.parametrize("year, lived_apart, taxable, agi", [
+    # Form 2441 Part III, married filing separately: benefits 5,000, expenses 6,000, your earned income 60,000. Without
+    # the lived-apart exception line 19 is your spouse's earned income (40,000) and line 21 is $2,500 ($3,750 for
+    # 2026): line 25 = 2,500, line 26 = 5,000 - 2,500 = 2,500 taxable (2026: 1,250). With the exception you are
+    # considered unmarried: line 19 is your own 60,000, line 21 is $5,000, and nothing is taxable.
+    (2025, False, 2500, 62500),
+    (2026, False, 1250, 61250),
+    (2025, True, 0, 60000),
+])
+def test_dependent_care_benefits_married_filing_separately(kb, year, lived_apart, taxable, agi):
+    r = dc(kb, year, {"filing_status": "mfs", "wages": 60000, "dependent_care_benefits": 5000,
+                      "dependent_care_expenses": 6000, "dependent_care_qualifying_persons": 1,
+                      "dependent_care_spouse_earned_income": 40000, "dependent_care_taxable_benefits_in_wages": False,
+                      "dependent_care_mfs_lived_apart": lived_apart})
+    assert not r.abstained and r.values["dc_line26"] == taxable and r.values["agi"] == agi
+
+
+def test_spouse_earned_income_limits_line_20_on_a_separate_return(kb):
+    # Spouse's earned income 1,000 on line 19: line 20 = 1,000, line 25 = 1,000, and 4,000 of the 5,000 is taxable.
+    r = dc(kb, 2025, {"filing_status": "mfs", "wages": 60000, "dependent_care_benefits": 5000,
+                      "dependent_care_expenses": 6000, "dependent_care_qualifying_persons": 1,
+                      "dependent_care_spouse_earned_income": 1000, "dependent_care_taxable_benefits_in_wages": False})
+    assert r.values["dc_line26"] == 4000
+
+
 def test_credits_share_the_tax_limit(kb):
     r = run(kb, 2025, {"filing_status": "single", "wages": 20000, "saver_contributions_you": 2000,
                        "dependent_care_expenses": 3000, "dependent_care_qualifying_persons": 1})

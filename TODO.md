@@ -347,9 +347,12 @@ Global acceptance rules (apply to every task):
   bona fide residents of Puerto Rico are not modeled)
 - [x] 12.9 Education credits, dependent care credit, saver's credit, premium tax credit
   (Forms 8880, 2441 with Part III benefits, 8863 with a per-student Part III, and 8962 for 2024–2026, in Schedule 3
-  order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business or married filing
-  separately; Form 8962 Parts IV-V, amounts that change by month, a filer who can be claimed as a dependent, and the
-  2026 income-based special enrollment period)
+  order against Form 1040 line 18. Abstain: Form 2441 Part III for benefits from your own business; Form 8962 Parts
+  IV-V, amounts that change by month, a filer who can be claimed as a dependent, and the 2026 income-based special
+  enrollment period)
+  2026-12-30: Form 2441 Part III for married filing separately (fed.ind.form_2441_benefits 1.4.0): line 19 is your
+  own earned income with the lived-apart exception (considered unmarried) and your spouse's otherwise, when line 21
+  is half the limit ($2,500; $3,750 for 2026). Hand-worked tests in tests/test_credits.py.
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
@@ -2668,6 +2671,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Form 2441 Part III, married filing separately):** dependent care benefits on a separate return are
+  figured (line 19 and the halved line 21 limit) instead of abstaining.
+  Gate: 2,296 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (former passive farm, 13.32 part 16):** a farm with material participation and a prior-year
   unallowed loss now follows the Form 8582 former passive activity rule instead of being refused.
   Gate: 2,292 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
