@@ -2131,6 +2131,13 @@ Global acceptance rules (apply to every task):
   Hand-worked test in tests/test_section_197_sale.py (cost 37,710, depreciation 4,740, gain 7,030). Still open from
   197(f)(1): several intangibles sold in one transaction, and retained intangibles with different periods or earlier
   increases.
+  Part 14 done 2026-12-31: several section 197 intangibles disposed of in one transaction or series of related
+  transactions (disposed.sale, a shared label) are treated as one section 1245 property (26 U.S.C. 1245(b)(8)(A),
+  usc-26-1245-2023): one Form 4797 sale with their prices, costs and amortization added; one whose adjusted basis
+  exceeds its price stays a separate sale (1245(b)(8)(B)). Hand-worked test in tests/test_section_197_sale.py (price
+  33,000, cost 27,000, depreciation 3,150; the covenant sold at a loss apart). Refused by name: such a group held
+  one year or less, sold on different dates or with different net investment income answers. Still open: retained
+  intangibles with different periods or earlier increases.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -2764,6 +2771,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (section 1245(b)(8), 13.30 part 14):** section 197 intangibles sold in one transaction are one section
+  1245 property.
+  Gate: 2,335 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (section 197 sale after a basis increase, 13.30 part 13):** an intangible whose basis was increased
   under section 197(f)(1) can be sold.
   Gate: 2,334 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.

@@ -51,9 +51,27 @@ def test_amortization_must_be_stated(kb):
         form4562.prepare([a], 2025, kb.registry)
 
 
-def test_two_intangibles_sold_together_are_refused(kb):
-    with pytest.raises(ValueError, match="single asset"):
+def test_intangibles_sold_together_need_a_sale_label(kb):
+    with pytest.raises(ValueError, match="disposed.sale"):
         form4562.prepare([goodwill(20000), {**goodwill(1000), "description": "Trade name"}], 2025, kb.registry)
+
+
+def test_intangibles_sold_in_one_transaction_are_one_section_1245_property(kb):
+    # Section 1245(b)(8). Customer list: cost 18,000, amortization 1,800 + 300 = 2,100, sold for 25,000. Trade name:
+    # cost 9,000, 900 + 150 = 1,050, sold for 8,000 (adjusted basis 7,950: a gain of 50). One property: price 33,000,
+    # cost 27,000, depreciation 3,150 (all recaptured: the gain is 9,150). Covenant: cost 9,000, 1,050, sold for
+    # 2,000: adjusted basis 7,950 exceeds the price, so the exception keeps it a separate sale.
+    def sold(desc, cost, price, amort):
+        return {"description": desc, "property_class": "197", "cost": cost, "placed_in_service": "2023-07-01",
+                "disposed": {"date": "2025-04-15", "gross_sales_price": price, "net_investment_income": False,
+                             "amortization": amort, "retained_same_transaction": False, "sale": "S"}}
+    r = form4562.prepare([sold("Customer list", 18000, 25000, 300), sold("Trade name", 9000, 8000, 150),
+                          sold("Covenant", 9000, 2000, 150)], 2025, kb.registry)
+    one = [s for s in r["sales"] if "1245(b)(8)" in s["description"]]
+    other = [s for s in r["sales"] if s["description"] == "Covenant"]
+    assert len(r["sales"]) == 2 and len(one) == 1 and len(other) == 1
+    assert (one[0]["gross_sales_price"], one[0]["cost"], one[0]["depreciation"]) == (33000, 27000, Decimal("3150"))
+    assert (other[0]["gross_sales_price"], other[0]["depreciation"]) == (2000, Decimal("1050"))
 
 
 def test_loss_with_retained_intangibles_increases_their_bases(kb):

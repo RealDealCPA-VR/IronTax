@@ -169,8 +169,11 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
     mid_quarter = total > 0 and q4 > total * Decimal("0.4")
     lines = {k: Decimal(0) for k in ("2", "8", "14", "17", "19", "21", "42", "43")}
     if sum(1 for i in items if i["cls"] == "197" and i["disposed"]) > 1:
-        raise ValueError("more than one section 197 intangible disposed of this year: the recapture of intangibles sold "
-                         "in one transaction is figured as for a single asset, which is not supported (TODO 13.30)")
+        for i in items:   # section 1245(b)(8): intangibles disposed of in one transaction are one section 1245 property
+            if i["cls"] == "197" and i["disposed"] and not isinstance(i["disposed"].get("sale"), str):
+                raise ValueError(f"{i['what']}: more than one section 197 intangible is disposed of this year: give "
+                                 "disposed.sale, a label shared by the intangibles disposed of in one transaction or "
+                                 "series of related transactions (section 1245(b)(8))")
     rows, sales, personal = [], [], []
     for i in items:
         a, cls, basis = i["a"], i["cls"], i["basis"]
@@ -192,7 +195,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 if "loss_not_recognized" in sale:
                     row["loss_not_recognized"] = sale["loss_not_recognized"]
                 else:
-                    sales.append(sale)
+                    sales.append({**sale, "_sale_197": sold.get("sale")})
             row["form_line"] = "42" if i["current"] else "43"
             lines[row["form_line"]] += row["amortization"]
             rows.append(row)
@@ -322,6 +325,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 row["additional_depreciation"] = max(Decimal(0), row["depreciation_to_date"] - straight)
                 sale["additional_depreciation"] = row["additional_depreciation"]
             sales.append(sale)
+    sales = _one_1245_property(sales, year)
     _retained_197(items, rows, lines)
     other = lines["14"] + lines["17"] + lines["19"] + lines["21"]
     amortization = lines["42"] + lines["43"]
@@ -413,6 +417,36 @@ def _retained_197(items: list, rows: list, lines: dict) -> None:
             r["basis_increase"] = {"amount": share, "month": f"{when.year}-{when.month:02d}", "months": months}
             r["amortization"] += this_year
             lines[r["form_line"]] += this_year
+
+
+def _one_1245_property(sales: list, year: int) -> list:
+    """Section 1245(b)(8): section 197 intangibles disposed of in one transaction or series of related transactions
+    (disposed.sale, the same label) are treated as one section 1245 property, except those whose adjusted basis exceeds
+    their fair market value (the selling price): they are combined into one Form 4797 sale."""
+    out, groups = [], {}
+    for sale in sales:
+        label = sale.pop("_sale_197", None)
+        if label is not None and sale["gross_sales_price"] >= sale["cost"] - sale["depreciation"]:
+            groups.setdefault(label, []).append(sale)
+        else:
+            out.append(sale)
+    for label, group in groups.items():
+        if len(group) == 1:
+            out.extend(group)
+            continue
+        if any(holding_term(g["date_acquired"], date.fromisoformat(g["date_sold"])) == "short" for g in group) \
+                or len({g["net_investment_income"] for g in group}) > 1 or len({g["date_sold"] for g in group}) > 1:
+            raise ValueError(f"section 197 intangibles disposed of together ({label}) held one year or less, sold on "
+                             "different dates or with different net_investment_income answers are not supported as one "
+                             "section 1245 property (TODO 13.30)")
+        out.append({"description": f"Section 197 intangibles ({label}), one section 1245 property (section 1245(b)(8))",
+                    "property_type": "1245", "date_acquired": min(g["date_acquired"] for g in group),
+                    "date_sold": group[0]["date_sold"],
+                    "gross_sales_price": sum((g["gross_sales_price"] for g in group), Decimal(0)),
+                    "cost": sum((g["cost"] for g in group), Decimal(0)),
+                    "depreciation": sum((g["depreciation"] for g in group), Decimal(0)),
+                    "net_investment_income": group[0]["net_investment_income"]})
+    return out
 
 
 def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, year: int) -> dict:
