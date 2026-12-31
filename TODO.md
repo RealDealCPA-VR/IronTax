@@ -408,6 +408,11 @@ Global acceptance rules (apply to every task):
   Form 8839 line 30 (fed.ind.ira_deduction 1.4.0). 2026 stays refused until the 2026 Pub. 590-A. Fixed: worksheet
   line 4 (Schedule 1 lines 11 through 19a) left out the HSA deduction, line 13, overstating line 5. Tests in
   tests/test_ira_magi.py (2,100 three ways; 2,800).
+  Done 2026-12-31: social security benefits with traditional IRA contributions while covered by a plan, which was
+  refused: Pub. 590-A Appendix B (2024, 2025) Worksheet 1 adds line 17's taxable benefits to modified AGI, Worksheet 2
+  is the reduced deduction, and Worksheet 3 is the social security worksheet with the deduction subtracted
+  (fed.ind.ira_deduction 1.5.0). 2026 stays refused. Tests: the Appendix B Comprehensive Example's worksheets (7,120;
+  10,200) and 3,850 / 8,500 single.
 - [x] 12.11 Social Security benefits taxability worksheet
   (Form 1040 lines 6a-6b for 2024-2026; Form 8962 Worksheet 1-1 line 4. Abstains where the instructions send the
   filer to Pub. 915 or Pub. 590-A: lump-sum election, Forms 2555/4563/8815, IRA contributions while covered)
@@ -422,7 +427,9 @@ Global acceptance rules (apply to every task):
   were refused (fed.ind.social_security 1.3.0): Pub. 915 Worksheet 1 line 5 adds Form 8839 line 30 (line 28 for 2024),
   Form 2555 lines 45 and 50, and Form 4563 and Puerto Rico income (magi_additions); line 3 uses Schedule B line 2
   with Form 8815 (form_8815_exclusion added back). Hand-worked tests in tests/test_social_security.py (3,000;
-  17,000; 9,600). Still refused: traditional IRA contributions while covered by a plan (Pub. 590-A).
+  17,000; 9,600). IRA contributions while covered by a plan: see 12.10 (Pub. 590-A Appendix B; 2026 refused).
+  Fixed 2026-12-31: Worksheet 1 line 6 (Schedule 1 lines 11 through 20, 23 and 25) now includes the HSA deduction
+  (line 13) and Form 2555 line 50 (line 24j), which were left out (fed.ind.social_security 1.3.1).
 - [x] 12.12 AMT (Form 6251)
   (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
   2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
@@ -3071,6 +3078,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (social security recipients who contribute to a traditional IRA, 12.10-12.11):** Pub. 590-A Appendix B; the social security worksheet's line 6.
+  Gate: 2,397 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,312 authorities, 690 snapshots.
 - **2026-12-31 (IRA deduction modified AGI, 12.10):** Pub. 590-A Worksheet 1-1 add-backs; the HSA deduction on IRA worksheet line 4.
   Gate: 2,395 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,310 authorities, 690 snapshots.
 - **2026-12-31 (social security with Forms 2555, 4563, 8815 and adoption benefits, 12.11):** Pub. 915 Worksheet 1 line 5.

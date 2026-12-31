@@ -46,9 +46,10 @@ def test_adjustments_reduce_line_7(kb):
 
 def test_exceptions(kb):
     base = {"filing_status": "single", "wages": 50000, "social_security_benefits": 20000}
-    for extra, text in [({"ss_lump_sum_election": True, "ss_ls1_year": 1993}, "before 1994"),
-                        ({"ira_contributions_you": 7000, "ira_covered_you": True, "ira_age_50_you": True}, "Pub. 590-A")]:
-        r = run(kb, 2025, {**base, **extra})
+    for year, extra, text in [(2025, {"ss_lump_sum_election": True, "ss_ls1_year": 1993}, "before 1994"),
+                              (2026, {"ira_contributions_you": 7000, "ira_covered_you": True, "ira_age_50_you": True},
+                               "Pub. 590-A")]:
+        r = run(kb, year, {**base, **extra})
         assert r.abstained and text in " ".join(map(str, r.abstained.values()))
     r = run(kb, 2025, {**base, "social_security_benefits": -4000})
     assert r.abstained  # repayments more than $3,000 over benefits
@@ -112,3 +113,16 @@ def test_pub_915_worksheet_1_exclusions(kb):
     # 4,500 + 5,100 = 9,600.
     r = run(kb, 2025, {"filing_status": "single", "social_security_benefits": 20000, "magi_additions": 30000})
     assert r.values["taxable_social_security"] == 9600
+
+
+def test_worksheet_1_line_6_includes_hsa_and_form_2555_line_50(kb):
+    # Line 6 is Schedule 1 lines 11 through 20, 23 and 25: the HSA deduction (line 13) of 3,000 comes off.
+    # Wages 30,000, benefits 12,000: 27,000 + 6,000 = 33,000; 8,000 over 25,000, under 9,000: 4,000.
+    r = run(kb, 2025, {"filing_status": "single", "wages": 30000, "social_security_benefits": 12000,
+                       "hsa_coverage": "self_only", "hsa_age_55": False, "hsa_contributions": 3000})
+    assert r.values["taxable_social_security"] == 4000
+    # Form 2555 line 50 (2,000) is added on line 5 and subtracted on line 6 (line 24j): wages 30,000 less the 20,000
+    # exclusion is 10,000; + 22,000 - 2,000 + 5,000 = 35,000; 1,000 over 9,000: 4,500 + 850 = 5,350.
+    r = run(kb, 2025, {"filing_status": "single", "wages": 30000, "files_form_2555": True, "form_2555_line45": 20000,
+                       "form_2555_line50": 2000, "social_security_benefits": 10000})
+    assert r.values["taxable_social_security"] == 5350

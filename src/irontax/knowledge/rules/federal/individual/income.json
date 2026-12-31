@@ -969,7 +969,7 @@
   },
   {
     "id": "fed.ind.social_security",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Taxable social security benefits (Form 1040 lines 6a-6b, Social Security Benefits Worksheet)",
@@ -1213,8 +1213,8 @@
       },
       {
         "name": "ss_other_income",
-        "expr": "income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14) + adoption_line30 + ((form_2555_line45 + form_2555_line50) if files_form_2555 else 0) + magi_additions + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
-        "line": "Pub. 915 Worksheet 1 lines 3-5 less line 7: the income (with Form 8815 interest, Schedule B line 2), line 5's exclusions (adoption benefits, Form 2555 lines 45 and 50, Form 4563 and Puerto Rico income) and the adjustments",
+        "expr": "income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + f8889_line13 + ira_deduction + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0)) + adoption_line30 + ((form_2555_line45 + form_2555_line50) if files_form_2555 else 0) + magi_additions + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
+        "line": "Pub. 915 Worksheet 1 lines 3-5 less line 7: the income (with Form 8815 interest, Schedule B line 2), line 5's exclusions (adoption benefits, Form 2555 lines 45 and 50, Form 4563 and Puerto Rico income) and the adjustments; line 6 is Schedule 1 lines 11 through 20, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50)",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
@@ -1225,7 +1225,9 @@
           "p915-2026-lumpsum",
           "p915-2024-ws1",
           "p915-2025-ws1",
-          "p915-2026-ws1"
+          "p915-2026-ws1",
+          "p590a-2024-appb",
+          "p590a-2025-appb"
         ]
       },
       {

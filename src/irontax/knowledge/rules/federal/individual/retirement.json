@@ -870,7 +870,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -887,13 +887,15 @@
       "i1040gi-2025-ira-line4",
       "i1040gi-2026-ira-line4",
       "p590a-2024-magi",
-      "p590a-2025-magi"
+      "p590a-2025-magi",
+      "p590a-2024-appb",
+      "p590a-2025-appb"
     ],
     "forms": [
       "Schedule 1 (Form 1040), line 20",
       "IRA Deduction Worksheet"
     ],
-    "notes": "Column (a) is yours, column (b) your spouse's on a joint return. Married filing separately, you are treated as covered when your spouse was, unless you lived apart all year. The cases the instructions send to Pub. 590-A abstain: contributions to both a traditional and a Roth IRA on a joint return, coverage with Form 2555, Form 8815 or excluded adoption benefits, and a joint return whose line 10 is under the two limits. Line 8 takes wages (including taxable dependent care benefits) and nontaxable combat pay, plus alimony on Schedule 1 line 2a when stated. Lines 7a, 7b and 10 are outputs too, so the planner can propose the deductible contribution (TODO 9.6).",
+    "notes": "Column (a) is yours, column (b) your spouse's on a joint return. Married filing separately, you are treated as covered when your spouse was, unless you lived apart all year. The cases the instructions send to Pub. 590-A abstain: contributions to both a traditional and a Roth IRA on a joint return, coverage with Form 2555, Form 8815 or excluded adoption benefits, and a joint return whose line 10 is under the two limits. Line 8 takes wages (including taxable dependent care benefits) and nontaxable combat pay, plus alimony on Schedule 1 line 2a when stated. Lines 7a, 7b and 10 are outputs too, so the planner can propose the deductible contribution (TODO 9.6). With social security benefits and a retirement plan, Pub. 590-A Appendix B Worksheets 1 and 2 (2024-2025); Worksheet 3 is the social security worksheet, which subtracts the IRA deduction.",
     "inputs": {
       "ira_contributions_you": {
         "type": "money",
@@ -948,6 +950,24 @@
       "form_2555_line45": {
         "type": "money",
         "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
+      },
+      "tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest (Form 1040 line 2a)",
+        "description": "Form 1040 line 2a"
+      },
+      "magi_additions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excluded Puerto Rico income or Form 4563 amounts",
+        "description": "Excluded Puerto Rico income and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e from 2025). The Form 2555 lines 45 and 50 are added from form_2555_line45 and form_2555_line50"
+      },
+      "form_2555_line50": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 2555 housing deduction (line 50)",
+        "description": "Form 2555 line 50: the housing deduction (Schedule 1 line 24j)"
       }
     },
     "params": {
@@ -1063,12 +1083,62 @@
         "authority": [
           "p590a-2024-magi",
           "p590a-2025-magi",
-          "i1040gi-2026-ira"
+          "i1040gi-2026-ira",
+          "p590a-2024-appb",
+          "p590a-2025-appb"
         ],
         "by_year": {
           "2024": true,
           "2025": true,
           "2026": false
+        }
+      },
+      "ira_ss_base": {
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "a": 32000,
+            "b": 25000,
+            "c": 0
+          },
+          "2025": {
+            "a": 32000,
+            "b": 25000,
+            "c": 0
+          },
+          "2026": {
+            "a": 32000,
+            "b": 25000,
+            "c": 0
+          }
+        }
+      },
+      "ira_ss_mid": {
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": {
+            "a": 12000,
+            "b": 9000,
+            "c": 0
+          },
+          "2025": {
+            "a": 12000,
+            "b": 9000,
+            "c": 0
+          },
+          "2026": {
+            "a": 12000,
+            "b": 9000,
+            "c": 0
+          }
         }
       }
     },
@@ -1122,8 +1192,8 @@
       },
       {
         "name": "ira_ss_check",
-        "expr": "unsupported('Social security benefits with traditional IRA contributions while you or your spouse were covered by a retirement plan: Pub. 590-A figures both') if social_security_benefits > 0 and ira_any and (ira_any_covered or (filing_status == 'mfs' and ira_covered_spouse)) else True",
-        "line": "Form 1040 lines 6a-6b exception",
+        "expr": "unsupported('Social security benefits with traditional IRA contributions while you or your spouse were covered by a retirement plan, for 2026: Pub. 590-A Appendix B for 2026 is not yet published') if social_security_benefits > 0 and ira_any and (ira_any_covered or (filing_status == 'mfs' and ira_covered_spouse)) and not ira_pub590a_magi else True",
+        "line": "Pub. 590-A Appendix B is stored for 2024 and 2025",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
@@ -1131,9 +1201,9 @@
         ]
       },
       {
-        "name": "ira_line5",
+        "name": "ira_magi_base",
         "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + f8889_line13 + other_adjustments + f7206_line14) + (form_2555_line45 if files_form_2555 else 0) + adoption_line30 + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
-        "line": "Lines 3-5: line 4 is Schedule 1 lines 11 through 19a, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50). With Form 2555, Form 8815 or excluded adoption benefits, Pub. 590-A Worksheet 1-1 adds back Form 2555 line 45, Form 8815 line 14 and Form 8839 line 30 (no taxable social security: with benefits the covered case abstains)",
+        "line": "Lines 3-5: line 4 is Schedule 1 lines 11 through 19a, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50). With Form 2555, Form 8815 or excluded adoption benefits, Pub. 590-A Worksheet 1-1 adds back Form 2555 line 45, Form 8815 line 14 and Form 8839 line 30",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
@@ -1143,6 +1213,73 @@
           "i1040gi-2026-ira-line4",
           "p590a-2024-magi",
           "p590a-2025-magi"
+        ]
+      },
+      {
+        "name": "ira_ss_box",
+        "expr": "('a' if filing_status == 'mfj' else ('c' if filing_status == 'mfs' and not mfs_lived_apart_all_year else 'b'))",
+        "line": "Pub. 590-A Appendix B Worksheet 1 filing status: A married filing jointly; B single, head of household, qualifying surviving spouse, or married filing separately and lived apart all year; C married filing separately and lived together",
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_ss_l3",
+        "expr": "round_cents(social_security_benefits * 0.50)",
+        "line": "Appendix B Worksheet 1 lines 2-3",
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_ss_l6",
+        "expr": "ira_magi_base - (form_2555_line50 if files_form_2555 else 0) + magi_additions + tax_exempt_interest + ira_ss_l3",
+        "line": "Worksheet 1 lines 1, 4, 5 and 6: line 1 (AGI without social security, the IRA and student loan interest deductions and the Form 8815 exclusion) plus line 4 (Form 2555 line 45, territories and Puerto Rico income, adoption benefits) is the modified AGI base less the Form 2555 line 50 deduction",
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_ss_l8",
+        "expr": "max(0, ira_ss_l6 - ira_ss_base[ira_ss_box])",
+        "line": "Worksheet 1 lines 7-8",
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_ss_l17",
+        "expr": "0 if ira_ss_l8 <= 0 else min(min(ira_ss_l3, round_cents(min(ira_ss_l8, ira_ss_mid[ira_ss_box]) * 0.50)) + round_cents(max(0, ira_ss_l8 - ira_ss_mid[ira_ss_box]) * 0.85), round_cents(social_security_benefits * 0.85))",
+        "line": "Worksheet 1 lines 9-17: taxable benefits included in modified AGI",
+        "authority": [
+          "p590a-2024-appb",
+          "p590a-2025-appb",
+          "i1040gi-2026-ira"
+        ]
+      },
+      {
+        "name": "ira_line5",
+        "expr": "ira_magi_base + (ira_ss_l17 if social_security_benefits > 0 else 0)",
+        "line": "Lines 3-5; with social security benefits, Pub. 590-A Appendix B Worksheet 1 line 19 (lines 1, 17 and 18): the same base plus the taxable benefits of line 17",
+        "authority": [
+          "i1040gi-2024-ira",
+          "i1040gi-2025-ira",
+          "i1040gi-2026-ira",
+          "i1040gi-2024-ira-line4",
+          "i1040gi-2025-ira-line4",
+          "i1040gi-2026-ira-line4",
+          "p590a-2024-magi",
+          "p590a-2025-magi",
+          "p590a-2024-appb",
+          "p590a-2025-appb"
         ]
       },
       {
