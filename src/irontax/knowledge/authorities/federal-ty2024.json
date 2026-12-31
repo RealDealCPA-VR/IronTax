@@ -8924,7 +8924,10 @@
     "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
     "excerpts": [
       "the section 382 limitation for any post-change year is an amount equal to— (A) the value of the old loss corporation, multiplied by (B) the long-term tax-exempt rate.",
-      "If the section 382 limitation for any postchange year exceeds the taxable income of the new loss corporation for such year which was offset by pre-change losses, the section 382 limitation for the next post-change year shall be increased by the amount of such excess."
+      "If the section 382 limitation for any postchange year exceeds the taxable income of the new loss corporation for such year which was offset by pre-change losses, the section 382 limitation for the next post-change year shall be increased by the amount of such excess.",
+      "Subsection (a) shall not apply to the portion of the taxable income for such year which is allocable to the period in such year on or before the change date.",
+      "Except as provided in subsection (h)(5) and in regulations, taxable income shall be allocated ratably to each day in the year.",
+      "the section 382 limitation shall be an amount which bears the same ratio to such limitation (determined without regard to this paragraph) as— (i) the number of days in such year after the change date, bears to (ii) the total number of days in such year."
     ],
     "verification": "verified",
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."

@@ -94,8 +94,35 @@ def test_the_section_382_limitation_caps_pre_change_losses(kb, extra, line29a, c
     assert r.values["corp_s382_unused_limitation_out"] == unused_out
 
 
+@pytest.mark.parametrize("extra, line29a, carry_out, unused_out", [
+    # Section 382(b)(3): a change date with 146 of the year's 365 days after it. Taxable income 150,000 is allocated
+    # ratably: 90,000 to the days on or before the change date, which the limitation does not reach; the 35,000
+    # limitation is prorated to 14,000 for the rest. Cap 104,000: pre-2018 50,000, post-2017 54,000 (80% of 100,000 is
+    # 80,000); the 14,000 is used in full (104,000 - 90,000), so none carries; 146,000 of post-2017 NOL carries.
+    ({}, 104000, 146000, 0),
+    # Business continuity not met: the prorated limitation is zero (382(c)(1)); cap 90,000.
+    ({"corp_section_382_continuity_met": False}, 90000, 160000, 0),
+    # Only 20,000 of post-2017 carryovers: all used against the pre-change part; the 14,000 limitation carries out.
+    ({"corp_nol_carryover_pre2018": 0, "corp_nol_carryover_post2017": 20000}, 20000, 0, 14000),
+])
+def test_section_382_in_the_year_that_includes_the_change_date(kb, extra, line29a, carry_out, unused_out):
+    facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_pre2018": 50000,
+             "corp_nol_carryover_post2017": 200000, **S382, "corp_section_382_change_year": True,
+             "corp_section_382_days_after_change": 146, "corp_section_382_days_in_year": 365, **extra}
+    r = calc(kb, 2025, facts, ["corp_line29a", "corp_line30", "corp_nol_carryover_out",
+                               "corp_s382_unused_limitation_out"])
+    assert r.values["corp_line29a"] == line29a and r.values["corp_line30"] == 150000 - line29a
+    assert r.values["corp_nol_carryover_out"] == carry_out
+    assert r.values["corp_s382_unused_limitation_out"] == unused_out
+
+
 @pytest.mark.parametrize("extra, message", [
-    ({"corp_section_382_change_year": True}, "382(b)(3)"),
+    ({"corp_section_382_change_year": True, "corp_section_382_days_after_change": 146,
+      "corp_section_382_days_in_year": 365, "corp_section_382_closing_books": True}, "other than ratably"),
+    ({"corp_section_382_change_year": True, "corp_section_382_days_after_change": 365,
+      "corp_section_382_days_in_year": 365}, "365 or 366"),
+    ({"corp_section_382_change_year": True, "corp_section_382_days_after_change": 146,
+      "corp_section_382_days_in_year": 365, "corp_section_382_unused_limitation_in": 1}, "carried into the year"),
     ({"corp_section_382_built_in_items": True}, "382(h)"),
     ({"corp_nol_all_pre_change": False}, "not all pre-change"),
     ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 1}, "382(c)(2)"),

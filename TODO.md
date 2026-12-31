@@ -1095,6 +1095,14 @@ Global acceptance rules (apply to every task):
   recognized built-in losses (384(c)(3)(B), (d)). Guard fed.corp.guard.section_384 removed. Tests in
   tests/test_section_384.py. Still open from the heading: consolidated returns, insurance companies, RICs, REITs and
   the tonnage tax (fed.corp.guard.consolidated_return).
+  Part 10 done 2026-12-30: section 382 in the year that includes the change date (section 382(b)(3);
+  fed.corp.taxable_income 1.6.0), replacing its refusal. Taxable income is allocated ratably to each day: the part on or
+  before the change date is not limited, and the limitation for the rest is prorated by the days after the change date
+  over the days in the year (corp_section_382_days_after_change, corp_section_382_days_in_year). Pre-change losses
+  offset the pre-change part first; the unused limitation carried out is the prorated limitation less what offset the
+  rest. Hand-worked tests in tests/test_form_1120.py (150,000 of income, 146 of 365 days after: 90,000 unlimited, a
+  14,000 limitation, 104,000 deducted). Refused by name: an allocation other than by day under the regulations, and
+  an unused limitation carried into the change year.
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2699,6 +2707,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382 change year, 13.17 part 10):** a corporation's NOL deduction in the year that includes
+  the ownership change date is figured under section 382(b)(3) instead of refused.
+  Gate: 2,312 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (K-1 box 13 code R, 13.16 part 82):** IRA payments a partnership made for the partner join the IRA
   Deduction Worksheet.
   Gate: 2,307 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
