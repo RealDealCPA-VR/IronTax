@@ -1267,7 +1267,7 @@
   },
   {
     "id": "fed.estate.schedule_r",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Generation-skipping transfer tax on direct skips at death (Schedule R (Form 706) Parts I-III)",
@@ -1282,7 +1282,11 @@
       "f706-2024",
       "i706-2024",
       "i706-2025",
-      "i706-2026"
+      "i706-2026",
+      "irc-2632-e",
+      "i706-2024-deemed-allocation",
+      "i706-2025-deemed-allocation",
+      "i706-2026-deemed-allocation"
     ],
     "forms": [
       "Schedule R (Form 706) Parts I-III"
@@ -1525,16 +1529,53 @@
         ]
       },
       {
+        "name": "estate_sr_unused",
+        "expr": "max(0, estate_sr_line8 - estate_sr_trust_allocations)",
+        "line": "GST exemption left unallocated after Part I lines 7 and 10 (Part I line 11)",
+        "authority": [
+          "irc-2632-e",
+          "i706-2024-deemed-allocation",
+          "i706-2025-deemed-allocation",
+          "i706-2026-deemed-allocation"
+        ]
+      },
+      {
+        "name": "estate_sr_deemed_p2",
+        "expr": "0 if estate_sr_unused == 0 or estate_sr_p2_line8 == 0 else (unsupported('Schedule R: unused GST exemption deemed allocated (section 2632(e)) with Schedules R-1: the trustee\\'s tax on Schedule R-1 would change; allocate it on Schedule R-1 line 7') if estate_sr_r1_taxed > 0 else (estate_sr_p2_line8 if estate_sr_unused >= estate_sr_p2_line8 + estate_sr_p3_line8 else (unsupported('Schedule R: unused GST exemption deemed allocated (section 2632(e)) to direct skips on both Part II and Part III and too small for both: the statute shares it by nonexempt portions, Regulations section 26.2632-1(d) by chapter 11 value; allocate it on Part II and Part III line 7') if estate_sr_p3_line8 > 0 else estate_sr_unused)))",
+        "line": "Section 2632(e): unused GST exemption deemed allocated to the Part II direct skips (it belongs on Part II line 7)",
+        "authority": [
+          "irc-2632-e",
+          "i706-2024-deemed-allocation",
+          "i706-2025-deemed-allocation",
+          "i706-2026-deemed-allocation"
+        ]
+      },
+      {
+        "name": "estate_sr_deemed_p3",
+        "expr": "0 if estate_sr_unused == 0 or estate_sr_p3_line8 == 0 else (unsupported('Schedule R: unused GST exemption deemed allocated (section 2632(e)) with Schedules R-1: the trustee\\'s tax on Schedule R-1 would change; allocate it on Schedule R-1 line 7') if estate_sr_r1_taxed > 0 else (estate_sr_p3_line8 if estate_sr_unused >= estate_sr_p2_line8 + estate_sr_p3_line8 else (unsupported('Schedule R: unused GST exemption deemed allocated (section 2632(e)) to direct skips on both Part II and Part III and too small for both: the statute shares it by nonexempt portions, Regulations section 26.2632-1(d) by chapter 11 value; allocate it on Part II and Part III line 7') if estate_sr_p2_line8 > 0 else estate_sr_unused)))",
+        "line": "Section 2632(e): unused GST exemption deemed allocated to the Part III direct skips (it belongs on Part III line 7)",
+        "authority": [
+          "irc-2632-e",
+          "i706-2024-deemed-allocation",
+          "i706-2025-deemed-allocation",
+          "i706-2026-deemed-allocation"
+        ]
+      },
+      {
         "name": "estate_gst_tax",
-        "expr": "unsupported('Schedule R: unused GST exemption is deemed allocated first to property that is the subject of a direct skip at death (section 2632(e)); allocate it on Part II or Part III line 7 or Schedule R-1 line 7') if estate_sr_line8 - estate_sr_trust_allocations > 0 and estate_sr_p2_line8 + estate_sr_p3_line8 + estate_sr_r1_taxed > 0 else estate_sr_p2_line9 + estate_sr_p3_line9",
-        "line": "Schedule R Part II line 11 (2019 revision: Part 2 line 10): total GST taxes payable by the estate, to Form 706 Part II",
+        "expr": "unsupported('Schedule R: unused GST exemption deemed allocated (section 2632(e)) with Schedules R-1: the trustee\\'s tax on Schedule R-1 would change; allocate it on Schedule R-1 line 7') if estate_sr_unused > 0 and estate_sr_r1_taxed > 0 else (estate_sr_p2_line9 + estate_sr_p3_line9 if estate_sr_deemed_p2 + estate_sr_deemed_p3 == 0 else round_cents((estate_sr_p2_line8 - estate_sr_deemed_p2) / sr_divisor) + round_cents((estate_sr_p3_line8 - estate_sr_deemed_p3) * sr_rate))",
+        "line": "Schedule R Part II line 11 (2019 revision: Part 2 line 10): total GST taxes payable by the estate, to Form 706 Part II; with any unused GST exemption deemed allocated to the direct skips (section 2632(e))",
         "authority": [
           "f706sr-2025",
           "f706sr-2026",
           "f706-2024",
           "i706-2024",
           "i706-2025",
-          "i706-2026"
+          "i706-2026",
+          "irc-2632-e",
+          "i706-2024-deemed-allocation",
+          "i706-2025-deemed-allocation",
+          "i706-2026-deemed-allocation"
         ]
       }
     ],
@@ -1546,7 +1587,9 @@
       "estate_sr_p3_line9",
       "estate_sr_line7",
       "estate_sr_line8",
-      "estate_sr_line11"
+      "estate_sr_line11",
+      "estate_sr_deemed_p2",
+      "estate_sr_deemed_p3"
     ]
   },
   {

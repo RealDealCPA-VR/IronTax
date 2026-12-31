@@ -446,13 +446,27 @@ def test_schedule_r_2024_uses_the_2024_exemption():
 
 @pytest.mark.parametrize("facts, message", [
     ({"estate_sr_p2_value": 100, "estate_sr_p2_exemption": 200}, "may not be more than line 6"),
-    ({"estate_sr_p2_value": 1000000}, "deemed allocated"),
+    ({"estate_sr_p2_value": 1000000, "estate_sr_p3_value": 100000, "estate_sr_decedent_allocated": 13490000},
+     "chapter 11 value"),
     ({"estate_sr_decedent_allocated": 14000000}, "more than the maximum allowable"),
     ({"estate_sr_p3_value": 100, "estate_sr_p3_charges": 200}, "more than the estate tax value"),
 ])
 def test_schedule_r_refusals(facts, message):
     wp = resolve({"tax_year": 2025, "return": "706", "facts": {**SCHED_R, **facts}}, KB)
     assert any(message in str(a) for a in wp.calculation.get("abstained", [])) or message in repr(wp.to_dict())
+
+
+# TODO 13.23 part 11: unused GST exemption deemed allocated to direct skips at death (section 2632(e); Instructions for
+# Form 706, Schedule R line 9), 2025 exemption 13,990,000.
+@pytest.mark.parametrize("facts, tax", [
+    ({"estate_sr_p2_value": 1000000}, 0),                                      # 13,990,000 unused covers it all
+    ({"estate_sr_p2_value": 1000000, "estate_sr_decedent_allocated": 13490000}, Decimal("142857.14")),  # 500,000 / 3.5
+    ({"estate_sr_p3_value": 1000000, "estate_sr_decedent_allocated": 13690000}, 280000),  # 40% x (1,000,000 - 300,000)
+    ({"estate_sr_p2_value": 1000000, "estate_sr_p3_value": 100000, "estate_sr_decedent_allocated": 12000000}, 0),
+])
+def test_schedule_r_deemed_allocation(facts, tax):
+    wp = resolve({"tax_year": 2025, "return": "706", "facts": {**SCHED_R, **facts}}, KB)
+    assert value(wp, "estate_gst_tax") == tax
 
 
 # TODO 13.23 part 10: Schedule R-1 (Form 706), hand-worked from its lines (line 9 = line 8 / 3.5).

@@ -9868,5 +9868,38 @@
       "line 7 of the trust's Form 8960 and combine line 19a of the Form"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "irc-2632-e",
+    "citation": "IRC §2632(e)",
+    "title": "Deemed allocation of the unused GST exemption at death: first to direct skips at death, then to trusts",
+    "type": "statute",
+    "source_id": "usc-26-2632-2023",
+    "url": "https://www.govinfo.gov/link/uscode/26/2632?link-type=pdf&year=2023",
+    "locator": "26 U.S.C. §2632(e)",
+    "verification": "verified",
+    "excerpts": [
+      "(e) Allocation of unused GST exemption",
+      "(A) first, to property which is the subject",
+      "(B) second, to trusts with respect to which such individual is the transferor and from",
+      "in proportion to the respective amounts (at the time of allocation) of the"
+    ],
+    "notes": "The U.S. Code PDF prints two columns whose lines pdftotext interleaves, so subsection (e) is quoted as its consecutive line fragments; read in order they give: unused GST exemption not allocated in time is deemed allocated first to property that is the subject of a direct skip at the individual's death, second to trusts from which a taxable distribution or termination might occur, and within each category in proportion to the nonexempt portions."
+  },
+  {
+    "id": "i706-2024-deemed-allocation",
+    "citation": "Instructions for Form 706 (2024)",
+    "title": "Schedule R Part I line 9: unused GST exemption is deemed allocated first to direct skips at death (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i706-2024",
+    "locator": "Schedule R, Part 1, line 9",
+    "excerpts": [
+      "However, the portion of the exemption that you do not allocate will be allocated by the IRS under the deemed allocation of unused GST exemption rules of section 2632(e).",
+      "If line 9 is not completed, the deemed allocation at death rules will apply to allocate the decedent's remaining unused GST exemption.",
+      "The exemption will first be allocated to property that is the subject of a direct skip occurring at the decedent's death, and then to trusts as to which the decedent is the transferor."
+    ],
+    "verification": "verified"
   }
 ]

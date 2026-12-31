@@ -1519,6 +1519,14 @@ Global acceptance rules (apply to every task):
   350,000 allocated leaves a trustee's tax of 100,000; exemption left over is refused. Still open: ETIPs, R-1 property
   not bearing the tax, QTIP and QDOT elections, sections 2701-2702 and 2032A, Form 706-NA and the schedules behind
   each Form 706 total.
+  Part 11 done 2026-12-31: the section 2632(e) deemed allocation (stored statute; Instructions for Form 706, 2024-2026,
+  Schedule R line 9), which Part 9 refused. GST exemption left unallocated after Part I lines 7 and 10 goes first to
+  the direct skips at death: when it covers Parts II and III both are untaxed, and when only one of them has a direct
+  skip it takes up to its line 8 (fed.estate.schedule_r 1.2.0; estate_sr_deemed_p2 and estate_sr_deemed_p3 report
+  the amounts, which belong on Part II or III line 7). Refused by name: an amount too small for direct skips on both
+  Parts (the statute shares it by nonexempt portions, Regulations section 26.2632-1(d) by chapter 11 value) and
+  unused exemption with Schedules R-1 (the trustee's tax would change). Hand-worked tests in tests/test_gift_estate.py
+  (0; 500,000 / 3.5 = 142,857.14; 40% of 700,000 = 280,000; 0).
 - [ ] 13.24 What 13.12 refuses or takes as stated: charitable contributions with an NOL carryover, a 2024 trust's
   contribution limit (the 2024 Instructions for Form 990-T have no readable text layer), the 2026 corporate limit until
   the final instructions settle the 1% floor, pre-2018 NOLs alongside post-2017 carryovers, Schedule D (Form 1041)
@@ -2852,6 +2860,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Schedule R deemed allocation, 13.23 part 11):** section 2632(e) for direct skips at death.
+  Gate: 2,351 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,199 authorities, 674 snapshots.
 - **2026-12-31 (ESBT net investment income tax, 13.18 part 30):** Form 8960 with the S portion added.
   Gate: 2,347 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,195 authorities, 674 snapshots.
 - **2026-12-31 (Form 1116 Worksheet A, 13.25 part 10):** the U.S. capital loss adjustment to foreign capital gains.
