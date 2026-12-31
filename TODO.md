@@ -365,6 +365,13 @@ Global acceptance rules (apply to every task):
   2026-12-30: Form 2441 Part III for married filing separately (fed.ind.form_2441_benefits 1.4.0): line 19 is your
   own earned income with the lived-apart exception (considered unmarried) and your spouse's otherwise, when line 21
   is half the limit ($2,500; $3,750 for 2026). Hand-worked tests in tests/test_credits.py.
+  2026-12-31: Form 2441 Part III line 22, benefits from your own sole proprietorship or partnership
+  (dependent_care_benefits_own_business, an amount in place of the flag that was refused; Form 2441 and its
+  instructions, 2024-2026; fed.ind.form_2441_benefits 1.5.0, fed.ind.form_2441 1.2.0): line 24 deductible benefits
+  the smallest of lines 20-22, line 25 the smaller of lines 20 and 21 less line 24, line 26 line 15 less line 22
+  less line 25, and line 28 (lines 24 and 25) in lines 27-31. Line 24 is reported (dc_line24) for Schedule C line
+  14, Schedule E or Schedule F; the stated business profit is taken as already reduced by it. Hand-worked tests in
+  tests/test_credits.py (credits 400, 400, 200).
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
@@ -2881,6 +2888,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 2441 line 22, 12.9):** benefits from your own sole proprietorship or partnership.
+  Gate: 2,357 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,217 authorities, 674 snapshots.
 - **2026-12-31 (Form 4972 multiple recipients, 12.16):** the Step 5 worksheet and the trusts-only rule.
   Gate: 2,354 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,211 authorities, 674 snapshots.
 - **2026-12-31 (ATNOLD with disaster losses, 13.20 part 16 and 13.18 part 31):** the two-part limit on Form 6251

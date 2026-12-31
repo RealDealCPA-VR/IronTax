@@ -118,8 +118,31 @@ def test_mfs_and_unsupported_part_iii(kb):
     assert r.values["dc_line9c"] == 660  # .22 (39,000-41,000) x 3,000
     r = dc(kb, 2025, {"filing_status": "single", "wages": 40000, "dependent_care_expenses": 3000,
                       "dependent_care_qualifying_persons": 1, "dependent_care_benefits": 1000,
-                      "dependent_care_benefits_from_own_business": True}, ["dc_line9c"])
-    assert r.abstained
+                      "dependent_care_benefits_own_business": 1500}, ["dc_line9c"])
+    assert "from 0 to Form 2441 lines 12 and 13" in str(r.abstained)
+
+
+@pytest.mark.parametrize("benefits, own, line24, line25, line26, credit", [
+    # TODO 12.9: Form 2441 (2025) Part III with line 22. Single, wages 50,000, two qualifying persons, expenses 9,000.
+    # Benefits 4,000, all from your own sole proprietorship: line 20 4,000, line 21 5,000, line 24 = smallest of
+    # 4,000, 5,000, 4,000 = 4,000; line 25 = 4,000 - 4,000 = 0; line 23 = 0, line 26 0. Line 28 4,000; line 29 =
+    # 6,000 - 4,000 = 2,000; line 30 = 9,000 - 4,000 = 5,000; line 31 2,000 x 20% = 400.
+    (4000, 4000, 4000, 0, 0, 400),
+    # 1,500 of the 4,000 from the business: line 24 1,500, line 25 2,500, line 26 = (4,000 - 1,500) - 2,500 = 0.
+    (4000, 1500, 1500, 2500, 0, 400),
+    # Benefits 7,000, 3,000 from the business: line 20 7,000; line 24 = min(7,000, 5,000, 3,000) = 3,000; line 25 =
+    # 5,000 - 3,000 = 2,000; line 23 4,000, line 26 2,000 taxable (AGI 52,000). Line 28 5,000; line 29 1,000; line 30
+    # 4,000; credit 1,000 x 20% = 200.
+    (7000, 3000, 3000, 2000, 2000, 200),
+])
+def test_benefits_from_your_own_business(kb, benefits, own, line24, line25, line26, credit):
+    r = dc(kb, 2025, {"filing_status": "single", "wages": 50000, "dependent_care_expenses": 9000,
+                      "dependent_care_qualifying_persons": 2, "dependent_care_benefits": benefits,
+                      "dependent_care_benefits_own_business": own, "dependent_care_taxable_benefits_in_wages": False},
+           ["dependent_care_credit", "dc_line24", "dc_line25", "dc_line26"])
+    v = r.values
+    assert (v["dc_line24"], v["dc_line25"], v["dc_line26"], v["dependent_care_credit"]) == (line24, line25, line26,
+                                                                                             credit), (v, r.abstained)
 
 
 @pytest.mark.parametrize("year, lived_apart, taxable, agi", [

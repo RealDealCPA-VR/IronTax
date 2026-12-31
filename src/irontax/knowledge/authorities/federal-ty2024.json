@@ -9981,5 +9981,42 @@
     ],
     "verification": "verified",
     "notes": "The instructions are printed in three columns, so each excerpt is a fragment of one printed line."
+  },
+  {
+    "id": "f2441-2024-line22",
+    "citation": "Form 2441 (2024)",
+    "title": "Form 2441 Part III lines 22-28: benefits from your own sole proprietorship or partnership (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f2441-2024",
+    "locator": "Lines 22-28",
+    "excerpts": [
+      "Is any amount on line 12 or 13 from your sole proprietorship or partnership?",
+      "Subtract line 22 from line 15",
+      "Deductible benefits. Enter the smallest of line 20, 21, or 22.",
+      "Excluded benefits. If you checked “No” on line 22, enter the smaller of line 20 or line 21.",
+      "Otherwise, subtract line 24 from the smaller of line 20 or line 21. If zero or less, enter -0-",
+      "Taxable benefits. Subtract line 25 from line 23.",
+      "Add lines 24 and 25",
+      "Subtract line 28 from line 27."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i2441-2024-line22",
+    "citation": "Instructions for Form 2441 (2024)",
+    "title": "Form 2441 Part III lines 22-28: benefits from your own sole proprietorship or partnership (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i2441-2024",
+    "locator": "Line 24",
+    "excerpts": [
+      "Include your deductible benefits in the total entered on",
+      "Schedule C (Form 1040), line 14; Schedule E (Form 1040),"
+    ],
+    "verification": "verified",
+    "notes": "The instructions are printed in two columns, so each excerpt is a fragment of one printed line."
   }
 ]

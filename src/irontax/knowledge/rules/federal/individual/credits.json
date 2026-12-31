@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2441",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Child and dependent care credit before the tax limit (Form 2441 Part II, lines 3-9c)",
@@ -150,8 +150,8 @@
       },
       {
         "name": "dc_line3",
-        "expr": "min(dc_cap, dependent_care_expenses) if dc_line15 <= 0 else max(0, min(dc_cap - dc_line25, dependent_care_expenses - dc_line25))",
-        "line": "Form 2441, line 3 (lines 27-31 with benefits)",
+        "expr": "min(dc_cap, dependent_care_expenses) if dc_line15 <= 0 else max(0, min(dc_cap - dc_line28, dependent_care_expenses - dc_line28))",
+        "line": "Form 2441, line 3 (lines 27-31 with benefits: line 28 is lines 24 and 25)",
         "authority": [
           "f2441-2024",
           "f2441-2025",
@@ -211,7 +211,7 @@
   },
   {
     "id": "fed.ind.form_2441_benefits",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Dependent care benefits: excluded and taxable amounts (Form 2441 Part III, lines 12-26)",
@@ -226,7 +226,13 @@
       "f2441-2026",
       "i2441-2024",
       "i2441-2025",
-      "i2441-2026"
+      "i2441-2026",
+      "f2441-2024-line22",
+      "i2441-2024-line22",
+      "f2441-2025-line22",
+      "i2441-2025-line22",
+      "f2441-2026-line22",
+      "i2441-2026-line22"
     ],
     "forms": [
       "Form 2441, Part III",
@@ -258,11 +264,11 @@
         "default": 0,
         "assumption": "No dependent care benefits forfeited or carried forward"
       },
-      "dependent_care_benefits_from_own_business": {
-        "type": "bool",
-        "default": false,
-        "assumption": "No dependent care benefits from your own sole proprietorship or partnership",
-        "description": "Any dependent care benefits came from your own sole proprietorship or partnership (Form 2441 line 22)"
+      "dependent_care_benefits_own_business": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No dependent care benefits from your own sole proprietorship or partnership (Form 2441 line 22)",
+        "description": "Form 2441 line 22: the part of lines 12 and 13 from your own sole proprietorship or partnership. Line 24 (deductible benefits, dc_line24) belongs on Schedule C line 14, Schedule E line 19 or 28, or Schedule F line 15: the stated business profit is taken as already reduced by it"
       },
       "dependent_care_spouse_earned_income": {
         "type": "money",
@@ -327,15 +333,6 @@
         "line": "Form 2441, lines 12-15"
       },
       {
-        "name": "dc_part3_supported",
-        "expr": "unsupported('Form 2441 Part III for benefits from your own sole proprietorship or partnership (line 22) is not implemented') if dependent_care_benefits_from_own_business else True",
-        "authority": [
-          "f2441-2024",
-          "f2441-2025",
-          "f2441-2026"
-        ]
-      },
-      {
         "name": "dc_line19",
         "expr": "dc_spouse_earned if filing_status == 'mfj' else ((dc_earned_before_benefits if dependent_care_mfs_lived_apart else dependent_care_spouse_earned_income) if filing_status == 'mfs' else dc_earned_before_benefits)",
         "line": "Form 2441, line 19 (a separate return: your earned income with the lived-apart exception, else your spouse's)",
@@ -350,13 +347,13 @@
       },
       {
         "name": "dc_line20",
-        "expr": "0 if dc_line15 <= 0 or not dc_part3_supported else max(0, min(dc_line15, dependent_care_expenses, dc_earned_before_benefits - dc_spouse_earned, dc_line19))",
+        "expr": "0 if dc_line15 <= 0 else (unsupported('dependent_care_benefits_own_business is from 0 to Form 2441 lines 12 and 13') if dependent_care_benefits_own_business < 0 or dependent_care_benefits_own_business > dependent_care_benefits + dependent_care_benefits_carryover_in else max(0, min(dc_line15, dependent_care_expenses, dc_earned_before_benefits - dc_spouse_earned, dc_line19)))",
         "line": "Form 2441, lines 16-20"
       },
       {
-        "name": "dc_line25",
-        "expr": "min(dc_line20, dc_exclusion_limit_mfs if filing_status == 'mfs' and not dependent_care_mfs_lived_apart else dc_exclusion_limit)",
-        "line": "Form 2441, lines 21 and 25 (excluded benefits)",
+        "name": "dc_line21",
+        "expr": "dc_exclusion_limit_mfs if filing_status == 'mfs' and not dependent_care_mfs_lived_apart else dc_exclusion_limit",
+        "line": "Form 2441, line 21",
         "authority": [
           "f2441-2024",
           "f2441-2025",
@@ -364,13 +361,61 @@
         ]
       },
       {
-        "name": "dc_line26",
-        "expr": "max(0, dc_line15 - dc_line25)",
-        "line": "Form 2441, line 26; Form 1040, line 1e",
+        "name": "dc_line24",
+        "expr": "min(dc_line20, dc_line21, dependent_care_benefits_own_business) if dependent_care_benefits_own_business > 0 else 0",
+        "line": "Form 2441, line 24 (deductible benefits: the smallest of lines 20, 21 and 22)",
+        "authority": [
+          "f2441-2024-line22",
+          "i2441-2024-line22",
+          "f2441-2025-line22",
+          "i2441-2025-line22",
+          "f2441-2026-line22",
+          "i2441-2026-line22"
+        ]
+      },
+      {
+        "name": "dc_line25",
+        "expr": "max(0, min(dc_line20, dc_line21) - dc_line24)",
+        "line": "Form 2441, line 25 (excluded benefits: the smaller of lines 20 and 21, less line 24)",
         "authority": [
           "f2441-2024",
           "f2441-2025",
-          "f2441-2026"
+          "f2441-2026",
+          "f2441-2024-line22",
+          "i2441-2024-line22",
+          "f2441-2025-line22",
+          "i2441-2025-line22",
+          "f2441-2026-line22",
+          "i2441-2026-line22"
+        ]
+      },
+      {
+        "name": "dc_line28",
+        "expr": "dc_line24 + dc_line25",
+        "line": "Form 2441, line 28",
+        "authority": [
+          "f2441-2024-line22",
+          "i2441-2024-line22",
+          "f2441-2025-line22",
+          "i2441-2025-line22",
+          "f2441-2026-line22",
+          "i2441-2026-line22"
+        ]
+      },
+      {
+        "name": "dc_line26",
+        "expr": "max(0, dc_line15 - dependent_care_benefits_own_business - dc_line25)",
+        "line": "Form 2441, lines 23 and 26 (line 15 less line 22, less line 25); Form 1040, line 1e",
+        "authority": [
+          "f2441-2024",
+          "f2441-2025",
+          "f2441-2026",
+          "f2441-2024-line22",
+          "i2441-2024-line22",
+          "f2441-2025-line22",
+          "i2441-2025-line22",
+          "f2441-2026-line22",
+          "i2441-2026-line22"
         ]
       },
       {
@@ -385,7 +430,9 @@
       "dc_line25",
       "dc_line26",
       "dc_earned_before_benefits",
-      "dc_spouse_earned"
+      "dc_spouse_earned",
+      "dc_line24",
+      "dc_line28"
     ]
   },
   {
