@@ -1356,6 +1356,11 @@ Global acceptance rules (apply to every task):
   1.1.0). The S portion's own Form 8960 worksheet amounts are stated. Hand-worked tests in tests/test_form_1041.py
   (1,140, 165.30 and 0). Still open: partly grantor trusts and the other special filers, Schedule J, the ESBT's S
   portion with qualified dividends or capital gain, and the AMT foreign tax credit.
+  Part 31 done 2026-12-31: Schedule I line 22 with an ATNOL attributable to qualified disaster or similar losses,
+  which Part 20 refused (Instructions for Schedule I (Form 1041), 2024-2026, line 22; fed.fid.schedule_i 1.3.0): the
+  limit is the smaller of the other ATNOL or 90% of AMTI without the ATNOLD, plus the smaller of the special ATNOL
+  (fid_si_atnol_disaster_amount, asked only with fid_si_atnol_disaster) or 100% of that AMTI less the first part.
+  Hand-worked tests in tests/test_form_1041.py (line 23 20,000 and 0).
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -1385,6 +1390,12 @@ Global acceptance rules (apply to every task):
   Schedule D (Form 1041) net loss before the $3,000 limit); it replaces the refusal by name. Still open: carrybacks,
   an estate's or trust's NOL deduction in a later year (taken as stated, fid_nol_deduction, without the 80% limit)
   and its carryover.
+  Part 16 done 2026-12-31: Form 6251 line 2f with an ATNOL from the losses outside the 90% limit (pre-2005
+  disaster, GO Zone, recovery assistance, 2008-2009 extended carrybacks), which Part 3 refused (Instructions for Form
+  6251, 2024-2026, line 2f; fed.ind.form_6251 1.16.0): the smaller of the other ATNOL or 90% of AMTI without the
+  ATNOLD, plus the smaller of the special ATNOL (amt_atnol_special_carryover) or 100% of that AMTI less the first
+  part; the carryover to the next year follows. Hand-worked tests in tests/test_carryforward.py (100,000 with 5,000
+  carried; 95,000).
 - [x] 13.21 Credits that carry forward, with their carryforwards: general business credit (Form 3800), residential
   clean energy credit (Form 5695), prior-year minimum tax credit (Form 8801), adoption credit (Form 8839), mortgage
   interest credit (Form 8396) and the foreign tax credit carryover (Form 1116, with 13.13)
@@ -2864,6 +2875,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (ATNOLD with disaster losses, 13.20 part 16 and 13.18 part 31):** the two-part limit on Form 6251
+  line 2f and Schedule I line 22.
+  Gate: 2,353 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,208 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 REMIC floor, 12.12):** line 4 at least Schedule E line 38(c).
   Gate: 2,351 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,202 authorities, 674 snapshots.
 - **2026-12-31 (Schedule R deemed allocation, 13.23 part 11):** section 2632(e) for direct skips at death.

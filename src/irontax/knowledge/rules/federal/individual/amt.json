@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -25,7 +25,10 @@
       "i6251-2026-amtftc",
       "i6251-2024-remic",
       "i6251-2025-remic",
-      "i6251-2026-remic"
+      "i6251-2026-remic",
+      "i6251-2024-atnold-special",
+      "i6251-2025-atnold-special",
+      "i6251-2026-atnold-special"
     ],
     "forms": [
       "Form 6251, Parts I-III",
@@ -135,6 +138,10 @@
       "amt_remic_line38c": {
         "type": "money",
         "description": "Schedule E line 38, column (c): excess inclusion from Schedules Q (Form 1066), the floor for Form 6251 line 4 of a holder of a REMIC residual interest; asked only with amt_remic_residual_interest"
+      },
+      "amt_atnol_special_carryover": {
+        "type": "money",
+        "description": "The part of amt_atnol_carryover attributable to qualified disaster losses before December 19, 2004, qualified Gulf Opportunity Zone losses, qualified recovery assistance or disaster recovery assistance losses, or a 2008 or 2009 loss carried back more than 2 years; not subject to the 90% limit (Instructions for Form 6251, line 2f). Asked only with amt_atnol_special_losses"
       }
     },
     "params": {
@@ -396,12 +403,15 @@
       },
       {
         "name": "amt_atnold_figured",
-        "expr": "unsupported('an ATNOL from qualified disaster, Gulf Opportunity Zone or recovery assistance losses or a 2008 or 2009 loss carried back more than 2 years is not limited to 90% of AMTI, which is not figured (TODO 13.20)') if amt_atnol_special_losses else (amt_atnol_carryover if amt_atnol_carryover <= round_cents(0.9 * max(0, amt_rest_before_atnold)) else min(amt_atnol_carryover, round_cents(0.9 * max(0, amt_rest_before_atnold + amt_atnold_line2a))))",
+        "expr": "((unsupported('amt_atnol_special_carryover is from 0 to amt_atnol_carryover') if amt_atnol_special_carryover < 0 or amt_atnol_special_carryover > amt_atnol_carryover else min(amt_atnol_carryover - amt_atnol_special_carryover, round_cents(0.9 * max(0, amt_rest_before_atnold + amt_atnold_line2a))) + min(amt_atnol_special_carryover, max(0, amt_rest_before_atnold + amt_atnold_line2a) - min(amt_atnol_carryover - amt_atnol_special_carryover, round_cents(0.9 * max(0, amt_rest_before_atnold + amt_atnold_line2a))))) if amt_atnol_special_losses else ((amt_atnol_carryover if amt_atnol_carryover <= round_cents(0.9 * max(0, amt_rest_before_atnold)) else min(amt_atnol_carryover, round_cents(0.9 * max(0, amt_rest_before_atnold + amt_atnold_line2a))))))",
         "line": "Line 2f: the ATNOL carryovers to the year, at most 90% of AMTI figured without the ATNOLD (lines 1-3 with line 2f as zero)",
         "authority": [
           "i6251-2024-atnold",
           "i6251-2025-atnold",
-          "i6251-2026-atnold"
+          "i6251-2026-atnold",
+          "i6251-2024-atnold-special",
+          "i6251-2025-atnold-special",
+          "i6251-2026-atnold-special"
         ]
       },
       {

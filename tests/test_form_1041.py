@@ -220,10 +220,22 @@ def test_schedule_i_part_ii_and_the_exemption(kb):
     assert {e.step: e.result for e in r.trace}["fid_si_line52"] == 21112
 
 
+# TODO 13.18 part 31: Instructions for Schedule I (Form 1041) (2025), line 22. AMTI without the ATNOLD (line 21 total) is
+# 500,000. ATNOL 480,000, 50,000 of it from qualified disaster losses: (1) the smaller of 430,000 or 450,000, plus
+# (2) the smaller of 50,000 or 500,000 - 430,000: 480,000, so line 23 is 20,000 (with the 90% limit alone, 50,000).
+# ATNOL 520,000 with 60,000 special: 450,000 + the smaller of 60,000 or 50,000 = 500,000, line 23 0.
+@pytest.mark.parametrize("carry, special, line23", [(480000, 50000, 20000), (520000, 60000, 0)])
+def test_schedule_i_atnold_with_disaster_losses(kb, carry, special, line23):
+    r = calc(kb, 2025, {**AMT_2025, "fid_si_atnol_carryovers": carry, "fid_si_atnol_disaster": True,
+                        "fid_si_atnol_disaster_amount": special}, ["fid_amt"])
+    assert {e.step: e.result for e in r.trace}["fid_si_line23"] == line23
+
+
 @pytest.mark.parametrize("extra, message", [
     ({"fid_qualified_dividends_estate": 1000, "fid_ordinary_dividends": 1000, "fid_si_capital_gains_differ": True},
      "AMT Schedule D"),
-    ({"fid_si_atnol_carryovers": 5000, "fid_si_atnol_disaster": True}, "qualified disaster"),
+    ({"fid_si_atnol_carryovers": 5000, "fid_si_atnol_disaster": True, "fid_si_atnol_disaster_amount": 6000},
+     "from 0 to fid_si_atnol_carryovers"),
     ({"fid_foreign_tax_credit": 100, "fid_credits": 100}, "AMT foreign tax credit"),
     ({"fid_foreign_tax_credit": 100}, "part of fid_credits"),
 ])

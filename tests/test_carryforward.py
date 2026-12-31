@@ -115,10 +115,21 @@ def test_atnol_carried_to_next_year(kb):
     assert atnold_trace(wp)["amt_line2f"] == 20000
 
 
-def test_atnol_from_losses_outside_the_90_percent_limit_is_refused(kb):
-    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "nol_carryover": 70000,
-                                              "amt_atnol_carryover": 95000, "amt_atnol_special_losses": True}}, kb)
-    assert "not limited to 90% of AMTI" in str(wp.calculation["abstained"])
+def test_atnol_from_losses_outside_the_90_percent_limit(kb):
+    # TODO 13.20 part 16: Instructions for Form 6251 (2025), line 2f. AMTI without the ATNOLD is 100,000 (as above). An ATNOL
+    # of 105,000, 10,000 of it from qualified disaster losses: (1) the smaller of 95,000 or 90,000 = 90,000, plus (2)
+    # the smaller of 10,000 or 100,000 - 90,000 = 10,000: line 2f 100,000 and 5,000 carried to 2026. With 20,000 of
+    # the 95,000 special: 75,000 + the smaller of 20,000 or 25,000 = 95,000, all absorbed.
+    facts = {"filing_status": "single", "wages": 100000, "nol_carryover": 70000, "amt_atnol_carryover": 105000,
+             "amt_atnol_special_losses": True}
+    assert "amt_atnol_special_carryover" in resolve({"tax_year": 2025, "facts": facts}, kb).calculation["missing_facts"]
+    case = {"tax_year": 2025, "facts": {**facts, "amt_atnol_special_carryover": 10000}}
+    assert atnold_trace(resolve(case, kb))["amt_line2f"] == 100000
+    assert carryforward.roll_forward(case, kb)["next_year"]["facts"]["amt_atnol_carryover"] == D("5000.00")
+    case["facts"].update(amt_atnol_carryover=95000, amt_atnol_special_carryover=20000)
+    assert atnold_trace(resolve(case, kb))["amt_line2f"] == 95000
+    case["facts"]["amt_atnol_special_carryover"] = 96000
+    assert "from 0 to amt_atnol_carryover" in str(resolve(case, kb).calculation["abstained"])
 
 
 def test_carryover_with_a_capital_loss_deduction_uses_modified_taxable_income(kb):

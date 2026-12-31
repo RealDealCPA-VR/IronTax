@@ -9917,5 +9917,41 @@
       "include the additional amount that must be added to line 4 (as explained above) before you compare line 4 with the amount on Schedule E, line 38, column (c)."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i6251-2024-atnold-special",
+    "citation": "Instructions for Form 6251 (2024)",
+    "title": "ATNOLD limit with an ATNOL from qualified disaster or similar losses (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i6251-2024",
+    "locator": "Line 2f—Alternative Tax Net Operating Loss Deduction (ATNOLD)",
+    "excerpts": [
+      "the ATNOLD for the tax year is limited to the sum of:",
+      "to the tax year attributable to NOLs other than those losses described in (2a) below, or",
+      "90% of AMTI for the tax year (figured without regard to the ATNOLD); plus",
+      "100% of AMTI for the tax year (figured without regard to the ATNOLD) reduced by the amount determined under (1).",
+      "Enter on line 2f the smaller of the ATNOLD or the ATNOLD limitation."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1041si-2024-atnold-special",
+    "citation": "Instructions for Schedule I (Form 1041) (2024)",
+    "title": "ATNOLD limit with an ATNOL from qualified disaster or similar losses (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1041si-2024",
+    "locator": "Line 22—Alternative Tax Net Operating Loss Deduction (ATNOLD)",
+    "excerpts": [
+      "the ATNOLD for the tax year is limited to the sum of:",
+      "The sum of the ATNOL carrybacks and carryforwards to the tax year attributable to NOLs other than the losses described in 2a below; or",
+      "90% of AMTI for the tax year (figured without regard to the ATNOLD), plus",
+      "100% of AMTI for the tax year (figured without regard to the ATNOLD) reduced by the amount determined under 1 above.",
+      "Enter on line 22 the smaller of the ATNOLD or the ATNOLD limitation."
+    ],
+    "verification": "verified"
   }
 ]
