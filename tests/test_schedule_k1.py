@@ -411,6 +411,21 @@ def test_box_11_code_j_recoveries_of_tax_benefit_items(kb):
     assert values(resolve(case, kb))["agi"] == 101800
 
 
+def test_box_13_code_r_ira_payments_join_the_ira_deduction(kb):
+    # Partner's Instructions, code R: payments to your IRA follow the Schedule 1 line 20 instructions. 7,000 paid to
+    # your traditional IRA, wages 60,000, not covered by a plan at work: the 2025 IRA Deduction Worksheet allows the
+    # 7,000 limit in full. AGI = 60,000 + 10,000 (box 1) - 7,000 = 63,000.
+    r = schedule_k1.prepare([k1(box1=10000, material_participation=True, trading_business=False,
+                                box13r_ira=7000)], 2025)
+    assert r["facts"]["ira_contributions_you"] == 7000 and r["rows"][0]["worksheet"]["line18"] == 20000
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000, "ira_covered_you": False,
+                                        "ira_age_50_you": False},
+            "partnership_k1s": [k1(box1=10000, material_participation=True, trading_business=False, box13r_ira=7000)]}
+    assert values(resolve(case, kb))["agi"] == 63000
+    with pytest.raises(ValueError, match="Schedule 1 line 16"):
+        schedule_k1.prepare([k1(box13r_plan=5000)], 2025)
+
+
 def test_box_11_code_k_gambling_gains_and_losses(kb):
     # Gains 5,000 raise basis (line 4k): 10,000 + 5,000 = 15,000; losses 7,000 allowed; line 18 8,000.
     g = dict(gambling_trade_or_business=False)
