@@ -159,8 +159,60 @@ def test_box_d_withholding_on_its_actual_dates(kb):
     assert "wh_paid_1 to wh_paid_8" in r.abstained["estimated_tax_penalty"]
 
 
+# Schedule AI (box C), 2025. Single; 120,000 of interest for the year (Tax Computation Worksheet 17,867.00, line 9
+# 16,080.30 = 90%); AGI 10,000 / 20,000 / 30,000 by March 31, May 31 and August 31. Line 13 is AGI x 4 / 2.4 / 1.5 less
+# the 15,750 standard deduction: 24,250 / 32,250 / 29,250 (Tax Table 2,675 / 3,635 / 3,275) and 104,250 for the year.
+# Line 21 (22.5% / 45% / 67.5% / 90%): 601.88 / 1,635.75 / 2,210.63 / 16,080.30. Line 24 4,020.08. Line 27: 601.88 /
+# 1,033.87 / 574.88 / 13,869.67. With nothing paid, each runs to April 15, 2026 at 7% / 365: (a) 76 + 92 + 92 + 105
+# days, (b) 15 + 92 + 92 + 105, (c) 15 + 92 + 105, (d) 90. Penalty 365.16 (748.60 by the regular method).
+AI = {"filing_status": "single", "taxable_interest": 120000, "prior_year_tax_2210": 30000,
+      "prior_year_agi_over_150k": False, "form_2210_annualized": True,
+      "f2210_ai_agi_a": 10000, "f2210_ai_agi_b": 20000, "f2210_ai_agi_c": 30000}
+AI27 = ["sai_27a", "sai_27b", "sai_27c", "sai_27d"]
+
+
+def test_schedule_ai_annualized_installments(kb):
+    r = run(kb, 2025, AI, T + AI27)
+    assert [r.values[k] for k in AI27] == [Decimal("601.88"), Decimal("1033.87"), Decimal("574.88"), Decimal("13869.67")]
+    assert r.values["estimated_tax_penalty"] == Decimal("365.16")
+    plain = run(kb, 2025, {k: v for k, v in AI.items() if not k.startswith(("form_2210_annualized", "f2210_ai_"))})
+    assert plain.values["estimated_tax_penalty"] == Decimal("748.60")
+    # dated payments go through the same installments: 600 paid April 15 on its due date either way
+    q = {"estimated_payments": 600, "est_payment_q1": 600, "est_payment_q2": 0, "est_payment_q3": 0, "est_payment_q4": 0}
+    dated = {"estimated_payments": 600, "estimated_payments_on_due_dates": False, "est_paid_1": 600,
+             "est_paid_1_date": "2025-04-15"}
+    assert run(kb, 2025, AI | q).values["estimated_tax_penalty"] == run(kb, 2025, AI | dated).values["estimated_tax_penalty"]
+
+
+def test_schedule_ai_with_self_employment(kb):
+    # Schedule C 80,000 for 2025: net earnings 73,880, SE tax 11,303.64, AGI 74,348.18, QBI deduction 11,719.64,
+    # taxable income 46,878.54 (Tax Table 5,387). Periods: profit 10,000 / 20,000 / 40,000, AGI 9,300 / 18,600 /
+    # 37,200, QBI deduction 1,860 / 3,720 / 7,440 (as stated). Line 13 19,590 / 25,170 / 32,610: Tax Table 2,111 /
+    # 2,783 / 3,677. Part II: line 28 9,235 / 18,470 / 36,940; line 36 = 0.496 x 9,235 + 0.116 x 9,235 = 5,651.82, then
+    # 6,782.18 and 8,477.73; column (d) 11,303.64. Line 21 1,746.63 / 4,304.33 / 8,204.44 / 15,021.58; line 9 15,021.58
+    # (prior-year tax 20,000); line 24 3,755.40. Line 27 1,746.63 / 2,557.70 / 3,900.11 / 6,817.14. Penalty 547.63.
+    facts = {"filing_status": "single", "schedule_c_net_profit": 80000, "prior_year_tax_2210": 20000,
+             "prior_year_agi_over_150k": False, "form_2210_annualized": True,
+             "f2210_ai_agi_a": 9300, "f2210_ai_agi_b": 18600, "f2210_ai_agi_c": 37200}
+    r = run(kb, 2025, facts, T + AI27)
+    assert set(r.missing) == {f"f2210_ai_{k}_{c}" for k in ("qbi", "se_profit") for c in "abc"}
+    r = run(kb, 2025, facts | {"f2210_ai_qbi_a": 1860, "f2210_ai_qbi_b": 3720, "f2210_ai_qbi_c": 7440,
+                               "f2210_ai_se_profit_a": 10000, "f2210_ai_se_profit_b": 20000,
+                               "f2210_ai_se_profit_c": 40000}, T + AI27)
+    assert [r.values[k] for k in AI27] == [Decimal("1746.63"), Decimal("2557.70"), Decimal("3900.11"), Decimal("6817.14")]
+    assert r.values["estimated_tax_penalty"] == Decimal("547.63")
+
+
 @pytest.mark.parametrize("year,extra,needle", [
-    (2025, {"form_2210_annualized": True}, "annualized"),
+    (2025, {"qualified_dividends": 5000, "ordinary_dividends": 5000}, "Schedule AI line 14 with the Qualified"),
+    (2026, {}, "Schedule AI for 2026"),
+])
+def test_schedule_ai_refusals(kb, year, extra, needle):
+    r = run(kb, year, AI | extra)
+    assert needle in r.abstained["estimated_tax_penalty"]
+
+
+@pytest.mark.parametrize("year,extra,needle", [
     (2025, {"other_taxes": 500}, "other_taxes"),
     (2026, {}, "2026 Penalty Worksheet rates"),
 ])

@@ -292,6 +292,8 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
 
         def binop(r, op=op, left=left, right=right):
             a, b = _all([left, right], r)
+            if op is operator.add and isinstance(a, str) and isinstance(b, str):
+                return a + b            # joining text, for a refusal message that names a value
             try:
                 return op(_num(a, "arithmetic"), _num(b, "arithmetic"))
             except (DivisionByZero, InvalidOperation, ZeroDivisionError):

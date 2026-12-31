@@ -116,15 +116,15 @@ def paid_in_column(column, dates, *pairs) -> Decimal:
     return sum((Decimal(a) for d, a in _pairs(pairs) if in_column(d, column, dates["due"])), Decimal(0))
 
 
-def dated_penalty(required, withheld_each, dates, rates, year_days, *pairs) -> Decimal:
-    """The Penalty Worksheet with dated payments: each installment ``required``; withholding ``withheld_each``
+def dated_penalty(req_a, req_b, req_c, req_d, withheld_each, dates, rates, year_days, *pairs) -> Decimal:
+    """The Penalty Worksheet with dated payments: the four required installments (Form 2210 line 10); withholding ``withheld_each``
     paid on each due date; ``dates``, ``rates`` and ``year_days`` are the rule parameters (due dates and period
     ends; each period's rate and year length, keyed p1-p4)."""
     if not dates.get("ends"):
         raise Abstain("unsupported", "the Penalty Worksheet rate periods for this year are not published")
     keys = ["p1", "p2", "p3", "p4"]
     credits = [(d, withheld_each) for d in dates["due"]] + _pairs(pairs)
-    return installment_penalty([required] * 4, credits, dates["due"], dates["ends"],
+    return installment_penalty([req_a, req_b, req_c, req_d], credits, dates["due"], dates["ends"],
                                [rates[k] for k in keys], [year_days[k] for k in keys])
 
 

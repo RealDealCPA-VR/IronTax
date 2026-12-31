@@ -1,10 +1,10 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
-    "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A",
+    "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A with Schedule AI",
     "jurisdiction": "US",
     "years": [
       2024,
@@ -19,13 +19,17 @@
       "i2210-2024-dated-payments",
       "i2210-2025-dated-payments",
       "i2210-2024-box-d",
-      "i2210-2025-box-d"
+      "i2210-2025-box-d",
+      "f2210-2024-schedule-ai",
+      "f2210-2025-schedule-ai",
+      "i2210-2024-schedule-ai",
+      "i2210-2025-schedule-ai"
     ],
     "forms": [
       "Form 2210, Part I",
       "Form 2210, Part III, Section A"
     ],
-    "notes": "The prior-year tax (line 8) is asked only when lines 4 and 7 are both at least $1,000; guard fed.ind.guard.estimated_tax_penalty still reports the open question when the balance is figured without it. Withholding is treated as paid in four equal amounts on the due dates; estimated payments are stated by due date and taken as paid on it. Line 3 takes Form 1040 lines 27-31 refundable credits (other_refundable_credits stands for lines 30-31).",
+    "notes": "The prior-year tax (line 8) is asked only when lines 4 and 7 are both at least $1,000; guard fed.ind.guard.estimated_tax_penalty still reports the open question when the balance is figured without it. Withholding is treated as paid in four equal amounts on the due dates; estimated payments are stated by due date and taken as paid on it. Line 3 takes Form 1040 lines 27-31 refundable credits (other_refundable_credits stands for lines 30-31). Box C (form_2210_annualized): Schedule AI (2024-2025) gives the line 10 installments; Box C: the required installments of Form 2210 line 10 from Schedule AI line 27. Columns (a)-(c) take the period amounts stated (f2210_ai_*); column (d), the whole year, comes from the return. Line 14 uses the Tax Table or Tax Computation Worksheet; qualified dividends and capital gain (each period's Qualified Dividends and Capital Gain Tax Worksheet), Schedule 1-A deductions, Schedule J, two Schedules SE and the other cases in sai_ok are refused by name. Line 21 is rounded to cents.",
     "inputs": {
       "prior_year_tax_2210": {
         "type": "money",
@@ -228,6 +232,130 @@
       "wh_paid_8_date": {
         "type": "date",
         "description": "The date wh_paid_8 was withheld, as YYYY-MM-DD"
+      },
+      "form_2210_annualized": {
+        "type": "bool",
+        "description": "Form 2210 box C: the annualized income installment method (Schedule AI); give each period's adjusted gross income (f2210_ai_agi_a, _b, _c for January 1 through March 31, May 31 and August 31; column (d) is the year's return) and the other period amounts asked",
+        "default": false,
+        "assumption": "The annualized income installment method is not used"
+      },
+      "f2210_ai_agi_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 1, adjusted gross income for the period (total income minus adjustments, with the deductible part of self-employment tax)"
+      },
+      "f2210_ai_itemized_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 4, itemized deductions for the period (asked when you itemize)"
+      },
+      "f2210_ai_qbi_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 9, the qualified business income deduction for the period (asked when the year has one)"
+      },
+      "f2210_ai_se_profit_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: net profit from all trades or businesses for the period, for line 28 (x 0.9235; asked when the year has net earnings from self-employment)"
+      },
+      "f2210_ai_ss_wages_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 30, wages for the period subject to social security tax (asked when there are self-employment earnings and such wages)"
+      },
+      "f2210_ai_other_taxes_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 16, other taxes for the period (Additional Medicare Tax, net investment income tax, AMT figured on annualized income, Form 8814 and 4972 tax, additional tax on distributions; asked when the year has them)"
+      },
+      "f2210_ai_credits_a": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (a), January 1 through March 31: line 18, the credits for the period, figured on annualized amounts (asked when the year has credits)"
+      },
+      "f2210_ai_agi_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 1, adjusted gross income for the period (total income minus adjustments, with the deductible part of self-employment tax)"
+      },
+      "f2210_ai_itemized_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 4, itemized deductions for the period (asked when you itemize)"
+      },
+      "f2210_ai_qbi_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 9, the qualified business income deduction for the period (asked when the year has one)"
+      },
+      "f2210_ai_se_profit_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: net profit from all trades or businesses for the period, for line 28 (x 0.9235; asked when the year has net earnings from self-employment)"
+      },
+      "f2210_ai_ss_wages_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 30, wages for the period subject to social security tax (asked when there are self-employment earnings and such wages)"
+      },
+      "f2210_ai_other_taxes_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 16, other taxes for the period (Additional Medicare Tax, net investment income tax, AMT figured on annualized income, Form 8814 and 4972 tax, additional tax on distributions; asked when the year has them)"
+      },
+      "f2210_ai_credits_b": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (b), January 1 through May 31: line 18, the credits for the period, figured on annualized amounts (asked when the year has credits)"
+      },
+      "f2210_ai_agi_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 1, adjusted gross income for the period (total income minus adjustments, with the deductible part of self-employment tax)"
+      },
+      "f2210_ai_itemized_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 4, itemized deductions for the period (asked when you itemize)"
+      },
+      "f2210_ai_qbi_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 9, the qualified business income deduction for the period (asked when the year has one)"
+      },
+      "f2210_ai_se_profit_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: net profit from all trades or businesses for the period, for line 28 (x 0.9235; asked when the year has net earnings from self-employment)"
+      },
+      "f2210_ai_ss_wages_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 30, wages for the period subject to social security tax (asked when there are self-employment earnings and such wages)"
+      },
+      "f2210_ai_other_taxes_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 16, other taxes for the period (Additional Medicare Tax, net investment income tax, AMT figured on annualized income, Form 8814 and 4972 tax, additional tax on distributions; asked when the year has them)"
+      },
+      "f2210_ai_credits_c": {
+        "type": "money",
+        "description": "Form 2210 Schedule AI, column (c), January 1 through August 31: line 18, the credits for the period, figured on annualized amounts (asked when the year has credits)"
+      },
+      "ss_wages": {
+        "type": "money",
+        "description": "Social security wages and tips of the self-employed individual (with two Schedules SE, the taxpayer's own): W-2 boxes 3 and 7 (Schedule SE line 8a). Asked only when there are wages and self-employment earnings."
+      },
+      "church_employee_income": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No church employee income (Form W-2 wages from a church that elected out of social security and Medicare taxes)",
+        "description": "Schedule SE line 5a: church employee income from Form W-2 (also in wages); with two Schedules SE, the taxpayer's own (the spouse's are spouse_church_employee_income)"
+      },
+      "se_crp_payments": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Conservation Reserve Program payments received while receiving social security retirement or disability benefits",
+        "description": "Schedule SE line 1b, as a positive amount: taxable Conservation Reserve Program payments (Schedule F line 4b or K-1 box 20 code AQ) received while you were receiving social security retirement or disability benefits; subtracted from line 1a; with two Schedules SE, the taxpayer's own (the spouse's are spouse_se_crp_payments)"
+      },
+      "schedule_j_elected": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Schedule J farm income averaging is not elected",
+        "description": "You elect to figure the tax on Schedule J (Form 1040), averaging elected farm or fishing income over the 3 prior years"
+      },
+      "wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No wages (Form 1040 line 1z)",
+        "description": "Form 1040 line 1z: wages, salaries and tips (W-2 box 1 and the other line 1 items)"
+      },
+      "other_refundable_credits": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No other refundable credits (Form 1040 lines 30 and 31)",
+        "description": "Form 1040 lines 30 (from 2025) and 31 (Schedule 3 line 15), already determined by the preparer, less the net premium tax credit (Schedule 3 line 9), which IronTax computes from Form 8962. The refundable American opportunity credit (line 29) is computed from Form 8863 and the refundable adoption credit (line 30) from Form 8839 when its inputs are given; do not include them. Leave out Schedule 3 line 13c (the net elective payment election amount), which IronTax figures from Form 3800. Partnership K-1 box 15 code H and S corporation K-1 box 13 code H (taxes paid on undistributed capital gains by a RIC or REIT, Schedule 3 line 13a) are added from the case's K-1s: leave them out"
       }
     },
     "params": {
@@ -277,6 +405,83 @@
           }
         },
         "note": "2026: the due dates are from the draft Form 2210; the rate periods (ends) wait for the 2026 Instructions for Form 2210 (TODO 12.19)"
+      },
+      "sai": {
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ],
+        "by_year": {
+          "2024": {
+            "ann": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.225,
+              "b": 0.45,
+              "c": 0.675,
+              "d": 0.9
+            },
+            "se_ss": {
+              "a": 0.496,
+              "b": 0.2976,
+              "c": 0.186,
+              "d": 0.124
+            },
+            "se_med": {
+              "a": 0.116,
+              "b": 0.0696,
+              "c": 0.0435,
+              "d": 0.029
+            },
+            "ss_limit": {
+              "a": 42150,
+              "b": 70250,
+              "c": 112400,
+              "d": 168600
+            }
+          },
+          "2025": {
+            "ann": {
+              "a": 4,
+              "b": 2.4,
+              "c": 1.5,
+              "d": 1
+            },
+            "pct": {
+              "a": 0.225,
+              "b": 0.45,
+              "c": 0.675,
+              "d": 0.9
+            },
+            "se_ss": {
+              "a": 0.496,
+              "b": 0.2976,
+              "c": 0.186,
+              "d": 0.124
+            },
+            "se_med": {
+              "a": 0.116,
+              "b": 0.0696,
+              "c": 0.0435,
+              "d": 0.029
+            },
+            "ss_limit": {
+              "a": 44025,
+              "b": 73375,
+              "c": 117400,
+              "d": 176100
+            }
+          },
+          "2026": {}
+        },
+        "note": "2026 is empty until the 2026 Instructions for Form 2210 are published (12.19); Schedule AI then refuses by name."
       }
     },
     "steps": [
@@ -336,6 +541,890 @@
           "f2210-2024",
           "f2210-2025",
           "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_ok",
+        "expr": "unsupported('Schedule AI for 2026 waits for the 2026 Instructions for Form 2210') if 'ann' not in sai else (unsupported('Schedule AI line 14 with the ' + tax_method + ' (the tax on each period\\'s annualized income with qualified dividends, capital gain or that worksheet) is not figured') if tax_method not in ['Tax Table', 'Tax Computation Worksheet'] else (unsupported('Schedule AI with Schedule 1-A deductions (the line 14 instructions let you adjust each period\\'s taxable income for them) is not figured') if schedule_1a_deductions > 0 else (unsupported('Schedule AI with Schedule 2 line 1 taxes (for example, excess advance premium tax credit repayment) or Form 1040 line 16 box 3 taxes, which the line 16 instructions do not list, is not figured') if schedule2_line1z > 0 or line16_box3_taxes > 0 else (unsupported('Schedule AI with Schedule J is not figured') if schedule_j_elected else (unsupported('Schedule AI with a Form 4684 line 15 disaster loss added to the standard deduction is not figured') if f4684_line15 > 0 else (unsupported('Schedule AI Part II with two Schedules SE (a separate Part II for each spouse), a Schedule SE optional method, church employee income or Conservation Reserve Program payments (a separate Schedule SE for each period) is not figured') if se_two_schedules or se_optional_elected or church_employee_income > 0 or se_crp_payments > 0 else True))))))",
+        "line": "Schedule AI: what is figured (Form 1040 filers; line 14 by the Tax Table or Tax Computation Worksheet)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_1d",
+        "expr": "agi if sai_ok else 0",
+        "line": "Schedule AI line 1, column (d): the year's adjusted gross income",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_6d",
+        "expr": "deduction if uses_itemized else 0",
+        "line": "Schedule AI lines 4-6, column (d): itemized deductions (annualization 1)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_9d",
+        "expr": "qbi_deduction",
+        "line": "Schedule AI line 9, column (d): the qualified business income deduction",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_16d",
+        "expr": "additional_medicare_tax + niit + f5329_line4 + f5329_line8 + amt + form_8814_tax + form_4972_tax",
+        "line": "Schedule AI line 16, column (d): the Part I line 2 taxes other than self-employment tax, Form 4972 and 8814 tax and AMT",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_18d",
+        "expr": "(tax_before_credits - income_tax_after_credits) + earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits",
+        "line": "Schedule AI line 18, column (d): the credits used to arrive at Part I lines 1 and 3",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_28d",
+        "expr": "net_earnings_from_se",
+        "line": "Schedule AI line 28, column (d): net earnings from self-employment (Schedule SE line 6)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_30d",
+        "expr": "ss_wages if wages > 0 else 0",
+        "line": "Schedule AI line 30, column (d): wages subject to social security tax",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_1a",
+        "expr": "f2210_ai_agi_a if sai_ok else 0",
+        "line": "Schedule AI line 1, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_6a",
+        "expr": "f2210_ai_itemized_a * sai['ann']['a'] if uses_itemized else 0",
+        "line": "Schedule AI lines 4-6, column (a): itemized deductions for the period x the annualization amount",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_9a",
+        "expr": "f2210_ai_qbi_a if qbi_deduction > 0 else 0",
+        "line": "Schedule AI line 9, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_16a",
+        "expr": "f2210_ai_other_taxes_a if sai_16d > 0 else 0",
+        "line": "Schedule AI line 16, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_18a",
+        "expr": "f2210_ai_credits_a if sai_18d > 0 else 0",
+        "line": "Schedule AI line 18, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_28a",
+        "expr": "(0 if round_cents(f2210_ai_se_profit_a * 0.9235) < 400 else round_cents(f2210_ai_se_profit_a * 0.9235)) if net_earnings_from_se > 0 else 0",
+        "line": "Schedule AI line 28, column (a): net profit for the period x 92.35% (zero under $400)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_30a",
+        "expr": "f2210_ai_ss_wages_a if sai_28a > 0 and sai_30d > 0 else 0",
+        "line": "Schedule AI line 30, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_1b",
+        "expr": "f2210_ai_agi_b if sai_ok else 0",
+        "line": "Schedule AI line 1, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_6b",
+        "expr": "f2210_ai_itemized_b * sai['ann']['b'] if uses_itemized else 0",
+        "line": "Schedule AI lines 4-6, column (b): itemized deductions for the period x the annualization amount",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_9b",
+        "expr": "f2210_ai_qbi_b if qbi_deduction > 0 else 0",
+        "line": "Schedule AI line 9, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_16b",
+        "expr": "f2210_ai_other_taxes_b if sai_16d > 0 else 0",
+        "line": "Schedule AI line 16, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_18b",
+        "expr": "f2210_ai_credits_b if sai_18d > 0 else 0",
+        "line": "Schedule AI line 18, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_28b",
+        "expr": "(0 if round_cents(f2210_ai_se_profit_b * 0.9235) < 400 else round_cents(f2210_ai_se_profit_b * 0.9235)) if net_earnings_from_se > 0 else 0",
+        "line": "Schedule AI line 28, column (b): net profit for the period x 92.35% (zero under $400)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_30b",
+        "expr": "f2210_ai_ss_wages_b if sai_28b > 0 and sai_30d > 0 else 0",
+        "line": "Schedule AI line 30, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_1c",
+        "expr": "f2210_ai_agi_c if sai_ok else 0",
+        "line": "Schedule AI line 1, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_6c",
+        "expr": "f2210_ai_itemized_c * sai['ann']['c'] if uses_itemized else 0",
+        "line": "Schedule AI lines 4-6, column (c): itemized deductions for the period x the annualization amount",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_9c",
+        "expr": "f2210_ai_qbi_c if qbi_deduction > 0 else 0",
+        "line": "Schedule AI line 9, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_16c",
+        "expr": "f2210_ai_other_taxes_c if sai_16d > 0 else 0",
+        "line": "Schedule AI line 16, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_18c",
+        "expr": "f2210_ai_credits_c if sai_18d > 0 else 0",
+        "line": "Schedule AI line 18, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_28c",
+        "expr": "(0 if round_cents(f2210_ai_se_profit_c * 0.9235) < 400 else round_cents(f2210_ai_se_profit_c * 0.9235)) if net_earnings_from_se > 0 else 0",
+        "line": "Schedule AI line 28, column (c): net profit for the period x 92.35% (zero under $400)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_30c",
+        "expr": "f2210_ai_ss_wages_c if sai_28c > 0 and sai_30d > 0 else 0",
+        "line": "Schedule AI line 30, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_3a",
+        "expr": "sai_1a * sai['ann']['a']",
+        "line": "Schedule AI lines 2-3, column (a): annualized income",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_8a",
+        "expr": "max(sai_6a, standard_deduction)",
+        "line": "Schedule AI lines 7-8, column (a): the larger of the annualized itemized deductions or the standard deduction",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_13a",
+        "expr": "max(0, sai_3a - (sai_8a + sai_9a))",
+        "line": "Schedule AI lines 10-13, column (a) (line 12 is zero for Form 1040 filers)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_14a",
+        "expr": "(0 if sai_13a <= 0 else (tax_table(sai_13a, ordinary_rate_schedule) if sai_13a < 100000 else round_cents(bracket_tax(sai_13a, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (a): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_33a",
+        "expr": "round_cents(sai['se_ss']['a'] * min(sai_28a, max(0, sai['ss_limit']['a'] - sai_30a)))",
+        "line": "Schedule AI lines 29, 31-33, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_36a",
+        "expr": "sai_33a + round_cents(sai_28a * sai['se_med']['a'])",
+        "line": "Schedule AI lines 34-36, column (a): annualized self-employment tax (line 15)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_19a",
+        "expr": "max(0, sai_14a + sai_36a + sai_16a - sai_18a)",
+        "line": "Schedule AI lines 15-19, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_21a",
+        "expr": "round_cents(sai_19a * sai['pct']['a'])",
+        "line": "Schedule AI lines 20-21, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_3b",
+        "expr": "sai_1b * sai['ann']['b']",
+        "line": "Schedule AI lines 2-3, column (b): annualized income",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_8b",
+        "expr": "max(sai_6b, standard_deduction)",
+        "line": "Schedule AI lines 7-8, column (b): the larger of the annualized itemized deductions or the standard deduction",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_13b",
+        "expr": "max(0, sai_3b - (sai_8b + sai_9b))",
+        "line": "Schedule AI lines 10-13, column (b) (line 12 is zero for Form 1040 filers)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_14b",
+        "expr": "(0 if sai_13b <= 0 else (tax_table(sai_13b, ordinary_rate_schedule) if sai_13b < 100000 else round_cents(bracket_tax(sai_13b, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (b): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_33b",
+        "expr": "round_cents(sai['se_ss']['b'] * min(sai_28b, max(0, sai['ss_limit']['b'] - sai_30b)))",
+        "line": "Schedule AI lines 29, 31-33, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_36b",
+        "expr": "sai_33b + round_cents(sai_28b * sai['se_med']['b'])",
+        "line": "Schedule AI lines 34-36, column (b): annualized self-employment tax (line 15)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_19b",
+        "expr": "max(0, sai_14b + sai_36b + sai_16b - sai_18b)",
+        "line": "Schedule AI lines 15-19, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_21b",
+        "expr": "round_cents(sai_19b * sai['pct']['b'])",
+        "line": "Schedule AI lines 20-21, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_3c",
+        "expr": "sai_1c * sai['ann']['c']",
+        "line": "Schedule AI lines 2-3, column (c): annualized income",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_8c",
+        "expr": "max(sai_6c, standard_deduction)",
+        "line": "Schedule AI lines 7-8, column (c): the larger of the annualized itemized deductions or the standard deduction",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_13c",
+        "expr": "max(0, sai_3c - (sai_8c + sai_9c))",
+        "line": "Schedule AI lines 10-13, column (c) (line 12 is zero for Form 1040 filers)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_14c",
+        "expr": "(0 if sai_13c <= 0 else (tax_table(sai_13c, ordinary_rate_schedule) if sai_13c < 100000 else round_cents(bracket_tax(sai_13c, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (c): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_33c",
+        "expr": "round_cents(sai['se_ss']['c'] * min(sai_28c, max(0, sai['ss_limit']['c'] - sai_30c)))",
+        "line": "Schedule AI lines 29, 31-33, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_36c",
+        "expr": "sai_33c + round_cents(sai_28c * sai['se_med']['c'])",
+        "line": "Schedule AI lines 34-36, column (c): annualized self-employment tax (line 15)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_19c",
+        "expr": "max(0, sai_14c + sai_36c + sai_16c - sai_18c)",
+        "line": "Schedule AI lines 15-19, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_21c",
+        "expr": "round_cents(sai_19c * sai['pct']['c'])",
+        "line": "Schedule AI lines 20-21, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_3d",
+        "expr": "sai_1d * sai['ann']['d']",
+        "line": "Schedule AI lines 2-3, column (d): annualized income",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_8d",
+        "expr": "max(sai_6d, standard_deduction)",
+        "line": "Schedule AI lines 7-8, column (d): the larger of the annualized itemized deductions or the standard deduction",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_13d",
+        "expr": "max(0, sai_3d - (sai_8d + sai_9d))",
+        "line": "Schedule AI lines 10-13, column (d) (line 12 is zero for Form 1040 filers)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_14d",
+        "expr": "(0 if sai_13d <= 0 else (tax_table(sai_13d, ordinary_rate_schedule) if sai_13d < 100000 else round_cents(bracket_tax(sai_13d, ordinary_rate_schedule))))",
+        "line": "Schedule AI line 14, column (d): the tax on line 13 (Tax Table under $100,000, else the Tax Rate Schedule)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_33d",
+        "expr": "round_cents(sai['se_ss']['d'] * min(sai_28d, max(0, sai['ss_limit']['d'] - sai_30d)))",
+        "line": "Schedule AI lines 29, 31-33, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_36d",
+        "expr": "sai_33d + round_cents(sai_28d * sai['se_med']['d'])",
+        "line": "Schedule AI lines 34-36, column (d): annualized self-employment tax (line 15)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_19d",
+        "expr": "max(0, sai_14d + sai_36d + sai_16d - sai_18d)",
+        "line": "Schedule AI lines 15-19, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_21d",
+        "expr": "round_cents(sai_19d * sai['pct']['d'])",
+        "line": "Schedule AI lines 20-21, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_24",
+        "expr": "round_cents(f2210_line9 * 0.25)",
+        "line": "Schedule AI line 24: 25% of Form 2210 line 9",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_27a",
+        "expr": "min(sai_21a, sai_24)",
+        "line": "Schedule AI lines 22-27, column (a)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_26b",
+        "expr": "sai_24 + (sai_24 - sai_27a)",
+        "line": "Schedule AI lines 24-26, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_27b",
+        "expr": "min(max(0, sai_21b - sai_27a), sai_26b)",
+        "line": "Schedule AI lines 22-27, column (b)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_26c",
+        "expr": "sai_24 + (sai_26b - sai_27b)",
+        "line": "Schedule AI lines 24-26, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_27c",
+        "expr": "min(max(0, sai_21c - (sai_27a + sai_27b)), sai_26c)",
+        "line": "Schedule AI lines 22-27, column (c)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_26d",
+        "expr": "sai_24 + (sai_26c - sai_27c)",
+        "line": "Schedule AI lines 24-26, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "sai_27d",
+        "expr": "min(max(0, sai_21d - (sai_27a + sai_27b + sai_27c)), sai_26d)",
+        "line": "Schedule AI lines 22-27, column (d)",
+        "authority": [
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai",
+          "f2210-2026"
+        ]
+      },
+      {
+        "name": "f2210_req_a",
+        "expr": "sai_27a if form_2210_annualized else f2210_req",
+        "line": "Form 2210 line 10, column (a): 25% of line 9, or (box C) Schedule AI line 27",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai"
+        ]
+      },
+      {
+        "name": "f2210_req_b",
+        "expr": "sai_27b if form_2210_annualized else f2210_req",
+        "line": "Form 2210 line 10, column (b): 25% of line 9, or (box C) Schedule AI line 27",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai"
+        ]
+      },
+      {
+        "name": "f2210_req_c",
+        "expr": "sai_27c if form_2210_annualized else f2210_req",
+        "line": "Form 2210 line 10, column (c): 25% of line 9, or (box C) Schedule AI line 27",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai"
+        ]
+      },
+      {
+        "name": "f2210_req_d",
+        "expr": "sai_27d if form_2210_annualized else f2210_req",
+        "line": "Form 2210 line 10, column (d): 25% of line 9, or (box C) Schedule AI line 27",
+        "authority": [
+          "f2210-2024",
+          "f2210-2025",
+          "f2210-2026",
+          "f2210-2024-schedule-ai",
+          "f2210-2025-schedule-ai",
+          "i2210-2024-schedule-ai",
+          "i2210-2025-schedule-ai"
         ]
       },
       {
@@ -473,7 +1562,7 @@
       },
       {
         "name": "f2210_l17a",
-        "expr": "max(0, f2210_req - f2210_l15a)",
+        "expr": "max(0, f2210_req_a - f2210_l15a)",
         "line": "Line 17, column (a)",
         "authority": [
           "f2210-2024",
@@ -483,7 +1572,7 @@
       },
       {
         "name": "f2210_l18a",
-        "expr": "max(0, f2210_l15a - f2210_req)",
+        "expr": "max(0, f2210_l15a - f2210_req_a)",
         "line": "Line 18, column (a)"
       },
       {
@@ -531,7 +1620,7 @@
       },
       {
         "name": "f2210_l17b",
-        "expr": "max(0, f2210_req - f2210_l15b)",
+        "expr": "max(0, f2210_req_b - f2210_l15b)",
         "line": "Line 17, column (b)",
         "authority": [
           "f2210-2024",
@@ -541,7 +1630,7 @@
       },
       {
         "name": "f2210_l18b",
-        "expr": "max(0, f2210_l15b - f2210_req)",
+        "expr": "max(0, f2210_l15b - f2210_req_b)",
         "line": "Line 18, column (b)"
       },
       {
@@ -589,7 +1678,7 @@
       },
       {
         "name": "f2210_l17c",
-        "expr": "max(0, f2210_req - f2210_l15c)",
+        "expr": "max(0, f2210_req_c - f2210_l15c)",
         "line": "Line 17, column (c)",
         "authority": [
           "f2210-2024",
@@ -599,7 +1688,7 @@
       },
       {
         "name": "f2210_l18c",
-        "expr": "max(0, f2210_l15c - f2210_req)",
+        "expr": "max(0, f2210_l15c - f2210_req_c)",
         "line": "Line 18, column (c)"
       },
       {
@@ -647,7 +1736,7 @@
       },
       {
         "name": "f2210_l17d",
-        "expr": "max(0, f2210_req - f2210_l15d)",
+        "expr": "max(0, f2210_req_d - f2210_l15d)",
         "line": "Line 17, column (d)",
         "authority": [
           "f2210-2024",
@@ -657,7 +1746,7 @@
       },
       {
         "name": "f2210_l18d",
-        "expr": "max(0, f2210_l15d - f2210_req)",
+        "expr": "max(0, f2210_l15d - f2210_req_d)",
         "line": "Line 18, column (d)"
       }
     ],
@@ -672,12 +1761,21 @@
       "f2210_payd",
       "f2210_line4",
       "f2210_line6",
-      "f2210_req"
+      "f2210_req",
+      "f2210_req_a",
+      "f2210_req_b",
+      "f2210_req_c",
+      "f2210_req_d",
+      "f2210_line9",
+      "sai_27a",
+      "sai_27b",
+      "sai_27c",
+      "sai_27d"
     ]
   },
   {
     "id": "fed.ind.form_2210_penalty",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 2210 Part III Section B: the Penalty Worksheet",
@@ -887,7 +1985,7 @@
       },
       {
         "name": "penalty_worksheet_total",
-        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d if estimated_payments_on_due_dates and not form_2210_actual_withholding_dates else dated_penalty(f2210_req, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, on_due(0, pen_dates), (est_payment_q1 if estimated_payments > 0 else 0), on_due(1, pen_dates), (est_payment_q2 if estimated_payments > 0 else 0), on_due(2, pen_dates), (est_payment_q3 if estimated_payments > 0 else 0), on_due(3, pen_dates), (est_payment_q4 if estimated_payments > 0 else 0)) if estimated_payments_on_due_dates else dated_penalty(f2210_req, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
+        "expr": "pen_col_a + pen_col_b + pen_col_c + pen_col_d if estimated_payments_on_due_dates and not form_2210_actual_withholding_dates else dated_penalty(f2210_req_a, f2210_req_b, f2210_req_c, f2210_req_d, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, on_due(0, pen_dates), (est_payment_q1 if estimated_payments > 0 else 0), on_due(1, pen_dates), (est_payment_q2 if estimated_payments > 0 else 0), on_due(2, pen_dates), (est_payment_q3 if estimated_payments > 0 else 0), on_due(3, pen_dates), (est_payment_q4 if estimated_payments > 0 else 0)) if estimated_payments_on_due_dates else dated_penalty(f2210_req_a, f2210_req_b, f2210_req_c, f2210_req_d, 0 if form_2210_actual_withholding_dates else f2210_line6 * 0.25, pen_dates, pen_rate, pen_days, (wh_paid_1_date if wh_paid_1 > 0 else ''), wh_paid_1, (wh_paid_2_date if wh_paid_2 > 0 else ''), wh_paid_2, (wh_paid_3_date if wh_paid_3 > 0 else ''), wh_paid_3, (wh_paid_4_date if wh_paid_4 > 0 else ''), wh_paid_4, (wh_paid_5_date if wh_paid_5 > 0 else ''), wh_paid_5, (wh_paid_6_date if wh_paid_6 > 0 else ''), wh_paid_6, (wh_paid_7_date if wh_paid_7 > 0 else ''), wh_paid_7, (wh_paid_8_date if wh_paid_8 > 0 else ''), wh_paid_8, (est_paid_1_date if est_paid_1 > 0 else ''), est_paid_1, (est_paid_2_date if est_paid_2 > 0 else ''), est_paid_2, (est_paid_3_date if est_paid_3 > 0 else ''), est_paid_3, (est_paid_4_date if est_paid_4 > 0 else ''), est_paid_4, (est_paid_5_date if est_paid_5 > 0 else ''), est_paid_5, (est_paid_6_date if est_paid_6 > 0 else ''), est_paid_6, (est_paid_7_date if est_paid_7 > 0 else ''), est_paid_7, (est_paid_8_date if est_paid_8 > 0 else ''), est_paid_8)",
         "line": "Penalty Worksheet, line 14 (Form 2210 line 19); with payments on their actual dates, each part of an underpayment runs from its due date to the day it was paid (payments go first to the earliest underpayment)",
         "authority": [
           "i2210-2024",
@@ -1063,7 +2161,7 @@
   },
   {
     "id": "fed.ind.estimated_tax_penalty",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Estimated tax penalty (Form 1040 line 38) and the balance with it",
@@ -1086,7 +2184,7 @@
     "forms": [
       "Form 1040, lines 35a, 37 and 38"
     ],
-    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Estimated payments made on other dates than the due dates (est_paid_1..8 with their dates) and withholding on the dates it was actually withheld (box D, wh_paid_1..8) go in the line 11 column for their period, and the Penalty Worksheet runs each part of an underpayment from its due date to the day paid, earliest underpayment first. Abstains for the annualized income installment method (box C) and a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
+    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Estimated payments made on other dates than the due dates (est_paid_1..8 with their dates) and withholding on the dates it was actually withheld (box D, wh_paid_1..8) go in the line 11 column for their period, and the Penalty Worksheet runs each part of an underpayment from its due date to the day paid, earliest underpayment first. Box C uses Schedule AI (fed.ind.form_2210_schedule_ai) for the line 10 required installments. Abstains for a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
     "inputs": {
       "form_2210_waiver": {
         "type": "bool",
@@ -1096,7 +2194,7 @@
       },
       "form_2210_annualized": {
         "type": "bool",
-        "description": "You use the annualized income installment method (Form 2210 Part II, box C; Schedule AI)",
+        "description": "Form 2210 box C: the annualized income installment method (Schedule AI); give each period's adjusted gross income (f2210_ai_agi_a, _b, _c for January 1 through March 31, May 31 and August 31; column (d) is the year's return) and the other period amounts asked",
         "default": false,
         "assumption": "The annualized income installment method is not used"
       },
@@ -1146,7 +2244,7 @@
     "steps": [
       {
         "name": "etp_supported",
-        "expr": "unsupported('The annualized income installment method (Schedule AI) is not implemented') if form_2210_annualized else (((unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))",
+        "expr": "(((unsupported('Other Schedule 2 taxes (other_taxes) mix amounts Form 2210 line 2 includes and excludes; the penalty is not computed with them') if other_taxes > 0 else True)))",
         "authority": [
           "f2210-2024",
           "f2210-2025",

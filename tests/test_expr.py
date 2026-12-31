@@ -83,3 +83,11 @@ def test_whitelisted_functions():
     assert ev("ceil_to(x, 1000)", x=Decimal(1025)) == 2000
     assert ev("round_dollar(x)", x=Decimal("2.5")) == 3
     assert ev("max(0, x - 5)", x=Decimal(3)) == 0
+
+
+def test_plus_joins_text_for_a_message_and_nothing_else():
+    assert ev("'line 4 with the ' + m", m="Form 8615") == "line 4 with the Form 8615"
+    with pytest.raises(ExprError):
+        ev("'a' + x", x=Decimal(1))
+    with pytest.raises(ExprError):
+        ev("m - 'a'", m="b")

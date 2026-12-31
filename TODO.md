@@ -425,7 +425,18 @@ Global acceptance rules (apply to every task):
   "unless you can show otherwise"; fed.ind.form_2210 1.6.0, fed.ind.form_2210_penalty 1.2.0). With
   form_2210_actual_withholding_dates, each amount withheld and its date (wh_paid_1 and wh_paid_1_date, up to eight,
   adding up to line 6) goes in its line 11 column and the Penalty Worksheet runs by date. Hand-worked test: 20,000
-  withheld April 15, 2025 gives 335.52 (605.23 by default). Still refused: Schedule AI (box C) and 2026.
+  withheld April 15, 2025 gives 335.52 (605.23 by default). Still refused: 2026.
+  Done 2026-12-31: Schedule AI, the annualized income installment method (box C), 2024-2025 (Form 2210 Schedule AI
+  and its instructions; fed.ind.form_2210 1.7.0). Line 27 gives each column's line 10 installment. Columns (a)-(c) take
+  the period amounts stated (f2210_ai_agi_a and the like: AGI, itemized deductions, QBI deduction, self-employment
+  profit, social security wages, other taxes and credits, each asked only when the year has it); column (d) is the
+  year's return. Part II figures the annualized self-employment tax. Refused by name: line 14 with qualified
+  dividends or capital gain (each period's worksheet) or another tax method, Schedule 1-A deductions (2025), Schedule
+  2 line 1 and line 16 box 3 taxes, Schedule J, a Form 4684 line 15 standard deduction, and Part II with two
+  Schedules SE, an optional method, church employee income or CRP payments; 2026 waits for its instructions. The
+  dated-payment ledger now takes the four installments. Hand-worked tests: 120,000 of interest earned late, 365.16
+  (748.60 by the regular method); Schedule C 80,000, 547.63. The expression language now joins text with + for
+  refusal messages that name a value (Schedule J's line 4 refusal raised an error before).
 - [x] 12.14 Kiddie tax (Form 8615)
   (lines 1-18 for 2024-2026 with the itemizing child's line 2, other children's line 7 and the 12b share; lines 9,
   10 and 15 use the Tax Table, the Tax Computation Worksheet or the Qualified Dividends and Capital Gain Tax
@@ -2963,6 +2974,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 2210 Schedule AI, box C, 12.13):** the annualized income installment method.
+  Gate: 2,371 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,261 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Part III line 10 with FTB 3803 tax, 14.4 part 21):** the child's tax in each annualized column.
   Gate: 2,367 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,257 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Worksheet II with payments off their due dates, 14.4 part 20):** the California subsequent-payment computations.
