@@ -1085,6 +1085,14 @@ Global acceptance rules (apply to every task):
   Partner's Instructions for code K say (k1_gambling_business_winnings, k1_gambling_business_losses). Hand-worked
   tests in tests/test_schedule_k1.py (2025: 5,000 of winnings with 3,000 or 7,000 of losses, AGI 102,000 or
   100,000; 2026: 102,300 or 100,000). A passive gambling business is refused by name.
+  Part 86 done 2026-12-31: box 15 code AX, carbon oxide sequestration credit recapture ("Report this amount on Form
+  8933, Part III", line 7 for 2024 and line 10 from 2025; Form 8933 sends it to Form 4255 line 2a column (h)). The
+  part that recaptures credit applied against tax (column (j)) is Schedule 2 line 1y "NEPE8933" (f4255_8933_recapture,
+  also stated), added in the new rule fed.ind.schedule_2_line_1z to line 1z, which Form 1040 line 18, Forms 3800,
+  6251, 8801, 8912 and 1116 line 20 now read; Form 1062 still refuses any line 1z amount. The part that reduces a
+  credit carryover (column (i), box15ax_carryover) is asked and refused by name when not 0. Sources stored: the
+  Instructions for Forms 8933 and 4255 for 2024-2026. Hand-worked test in tests/test_schedule_k1.py (total tax up
+  900). Still refused by name in 13.16: codes AN (reserved) and ZZ.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2783,6 +2791,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (K-1 box 15 code AX, 13.16 part 86):** carbon oxide sequestration credit recapture on Schedule 2
+  line 1y.
+  Gate: 2,338 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,168 authorities, 674 snapshots.
 - **2026-12-31 (retained section 197 intangibles with different periods, 13.30 part 15):** the unrecognized loss
   goes by each retained intangible's adjusted basis on the date of the disposition.
   Gate: 2,337 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.

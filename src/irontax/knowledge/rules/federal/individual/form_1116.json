@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -522,7 +522,7 @@
       },
       {
         "name": "ftc_line20",
-        "expr": "unsupported('Form 1116 line 20 with other Form 1040 line 16 taxes (section 962, Form 8621, Form 8978 or section 965) is not figured (TODO 13.25)') if has_other_line16_taxes else max(0, tax_line16 + excess_aptc_repayment - form_4972_tax)",
+        "expr": "unsupported('Form 1116 line 20 with other Form 1040 line 16 taxes (section 962, Form 8621, Form 8978 or section 965) is not figured (TODO 13.25)') if has_other_line16_taxes else max(0, tax_line16 + schedule2_line1z - form_4972_tax)",
         "line": "Form 1116 line 20: Form 1040 line 16 plus Schedule 2 line 1z, less any Form 4972 tax",
         "authority": [
           "f1116-2024",

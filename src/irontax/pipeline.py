@@ -718,7 +718,7 @@ def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str
 
 
 # K-1 amounts that are added to a stated line (which must leave them out), and those that conflict with one.
-_K1_ADDED = ("taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
+_K1_ADDED = ("f4255_8933_recapture", "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
              "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1",
              "eic_ws1_royalty_rental_income", "charity_cash_50pct_org", "charity_other_non_50pct_org",
              "charity_noncash_50pct_org", "charity_cg_property_50pct_org_fmv", "charity_cg_property_non_50pct_org",

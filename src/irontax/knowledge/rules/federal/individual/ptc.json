@@ -53,7 +53,7 @@
   },
   {
     "id": "fed.ind.form_1040_line_18",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Tax before credits: Form 1040 lines 16-18",
@@ -61,10 +61,29 @@
     "years": [2024, 2026],
     "authorities": ["f8962-2024", "f8962-2025", "f8962-2026"],
     "forms": ["Form 1040, lines 16-18", "Schedule 2 (Form 1040), lines 1a and 3"],
-    "notes": "Line 17 is Schedule 2 line 3: the excess advance premium tax credit repayment (computed) plus the alternative minimum tax (not computed; a coverage guard flags it). The credit limit worksheets start from line 18.",
+    "notes": "Line 17 is Schedule 2 line 3: line 1z (rule fed.ind.schedule_2_line_1z) plus the alternative minimum tax. The credit limit worksheets start from line 18.",
     "steps": [
-      {"name": "tax_line18", "expr": "tax_line16 + excess_aptc_repayment + amt", "line": "Form 1040, line 18", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]}
+      {"name": "tax_line18", "expr": "tax_line16 + schedule2_line1z + amt", "line": "Form 1040, line 18", "authority": ["f8962-2024", "f8962-2025", "f8962-2026"]}
     ],
     "outputs": ["tax_line18"]
+  },
+  {
+    "id": "fed.ind.schedule_2_line_1z",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Schedule 2 (Form 1040) line 1z: additions to tax",
+    "jurisdiction": "US",
+    "years": [2024, 2026],
+    "authorities": ["f8962-2024", "f8962-2025", "f8962-2026", "i1040gi-2024-s2-1y-nepe8933", "i1040gi-2025-s2-1y-nepe8933", "i1040gi-2026-s2-1y-nepe8933"],
+    "forms": ["Schedule 2 (Form 1040), lines 1a, 1y and 1z"],
+    "notes": "Line 1z adds line 1a, the excess advance premium tax credit repayment (computed), and line 1y item 3, the recapture of non-EPE credit from Form 8933 on Form 4255 line 2a column (j) (NEPE8933), from Schedule K-1 (Form 1065) box 15 code AX less the part that reduces a carryover (column (i)), or stated. Other line 1b-1y additions are not figured.",
+    "inputs": {
+      "f4255_8933_recapture": {"type": "money", "default": 0, "assumption": "No Form 8933 credit recapture (Schedule 2 line 1y, NEPE8933)", "description": "Schedule 2 line 1y, item 3: recapture of non-EPE credit from Form 8933 reported on Form 4255, line 2a, column (j) (Schedule K-1 box 15 code AX less the part reducing a carryover, or stated)"}
+    },
+    "steps": [
+      {"name": "schedule2_line1z", "expr": "excess_aptc_repayment + f4255_8933_recapture", "line": "Schedule 2, line 1z: line 1a plus line 1y (NEPE8933)", "authority": ["f8962-2024", "f8962-2025", "f8962-2026", "i1040gi-2024-s2-1y-nepe8933", "i1040gi-2025-s2-1y-nepe8933", "i1040gi-2026-s2-1y-nepe8933"]}
+    ],
+    "outputs": ["schedule2_line1z"]
   }
 ]

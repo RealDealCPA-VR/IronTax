@@ -8104,5 +8104,77 @@
   "text_sha256": "1f490568de342749b1bd10ff755911a61471ac53bd28ab4aa417f19ef279f6a2",
   "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
   "publisher": "Office of the Federal Register (govinfo)"
+ },
+ {
+  "id": "irs-i8933-2024",
+  "title": "Instructions for Form 8933 (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8933--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "63f90e476bcbf6f99abfeed9dc6ba756cc3b1ae07f0aac8876f7500bafacd586",
+  "original_bytes": 233520,
+  "file": "irs-i8933-2024.txt",
+  "text_sha256": "021451fc583fd3f4c1baf8d7e45fb2d82b1103bc3ca9c6f967a843b1e2f9bb4b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8933-2025",
+  "title": "Instructions for Form 8933 (Rev. December 2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8933--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "c2a63c5a702109df3f1156a2e62d713d1d866fa7870c11cf5b9553d0e353d186",
+  "original_bytes": 229489,
+  "file": "irs-i8933-2025.txt",
+  "text_sha256": "ef15e91ab5ac8549440111f92c699f5ab05f03ef6ee4081bf60fa87335837b5d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8933-2026",
+  "title": "Instructions for Form 8933 (Rev. December 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8933.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "75db379f88ec88481a5c41824f3f838444723f24c545c5342316ed8b113bf687",
+  "original_bytes": 295635,
+  "file": "irs-i8933-2026.txt",
+  "text_sha256": "d1785df11899acc4d376e3eb468476538f0eeea7f0fdcbc0e178093a700a6704",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i4255-2024",
+  "title": "Instructions for Form 4255 (Rev. December 2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i4255--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "b7ab913c399ce8abd7702abcd090796b7e9abae3f4854bc138fffb34e52182c6",
+  "original_bytes": 209923,
+  "file": "irs-i4255-2024.txt",
+  "text_sha256": "514352c546483589f6e548b61dd26939edcafb015e3da7d11aebe8cbd227df5d",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i4255-2025",
+  "title": "Instructions for Form 4255 (Rev. December 2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i4255--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "16ae22860c6d604652d7b038b024bd162affa8b66ebccf80b77e390179bfde19",
+  "original_bytes": 212812,
+  "file": "irs-i4255-2025.txt",
+  "text_sha256": "fe69e5ca76ad7a03891f88119b493f51a0c53cb9a897e8941d684df995edf0c9",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i4255-2026",
+  "title": "Instructions for Form 4255 (Rev. December 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i4255.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "0674de97d6945072d22dcc04fc30cfab9dd1f93be53b4ce0fee8a2d070a03a89",
+  "original_bytes": 226935,
+  "file": "irs-i4255-2026.txt",
+  "text_sha256": "4b8cbef26e9a554aaaf13e8054ebf6aaf32a3854bd81ebd6e85e6542b3b0fb5b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

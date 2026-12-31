@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1062",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Section 1062 installment election for the tax on a sale of qualified farmland to a qualified farmer (Form 1062)",
@@ -216,7 +216,7 @@
       },
       {
         "name": "f1062_method_ok",
-        "expr": "unsupported('Form 1062 line 9 with the ' + tax_method + ' (refiguring that method without the section 1062 gain) is not implemented') if tax_method not in ('Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet') else (unsupported('Form 1062 line 2 (additions to regular tax, section 26(b)(2)) with alternative minimum tax or an excess advance premium tax credit repayment on Schedule 2 is not implemented') if amt > 0 or excess_aptc_repayment > 0 else (unsupported('Form 1062 lines 4 and 12 with Schedule 3 credits stated as a total (foreign tax, general business, prior-year minimum tax or other credits that must be refigured) are not implemented') if schedule3_nonrefundable_credits > 0 else True))",
+        "expr": "unsupported('Form 1062 line 9 with the ' + tax_method + ' (refiguring that method without the section 1062 gain) is not implemented') if tax_method not in ('Tax Table', 'Tax Computation Worksheet', 'Qualified Dividends and Capital Gain Tax Worksheet') else (unsupported('Form 1062 line 2 (additions to regular tax, section 26(b)(2)) with alternative minimum tax or an excess advance premium tax credit repayment on Schedule 2 is not implemented') if amt > 0 or schedule2_line1z > 0 else (unsupported('Form 1062 lines 4 and 12 with Schedule 3 credits stated as a total (foreign tax, general business, prior-year minimum tax or other credits that must be refigured) are not implemented') if schedule3_nonrefundable_credits > 0 else True))",
         "line": "Form 1062: methods IronTax can refigure",
         "authority": [
           "f1062-2026",

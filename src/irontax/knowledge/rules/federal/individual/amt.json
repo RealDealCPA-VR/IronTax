@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.13.1",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -346,7 +346,7 @@
       },
       {
         "name": "amt_line10",
-        "expr": "max(0, tax_line16_without_schedule_j - form_4972_tax + excess_aptc_repayment - foreign_tax_credit - ftc_credit)",
+        "expr": "max(0, tax_line16_without_schedule_j - form_4972_tax + schedule2_line1z - foreign_tax_credit - ftc_credit)",
         "line": "Line 10 (Form 1040 line 16 minus any tax from Form 4972)",
         "authority": [
           "f6251-2024",

@@ -164,7 +164,10 @@ conservation reserve program payments: a partner who received social security re
 otherwise they are information. Code X (box20x), payment obligations such as guarantees and deficit restoration
 obligations, shows "a payment obligation with respect to the partnership's liabilities" (the liability share is item
 K); code AA (box20aa), section 704(c) information, covers items "included elsewhere in other income or deduction items
-on Schedule K-1"; code AX (box20ax), corporate alternative minimum tax, is for a corporate partner's adjusted
+on Schedule K-1"; code AX (box20ax; box 15 code AX, box15ax, is the carbon oxide sequestration credit recapture:
+"Report this amount on Form 8933, Part III", then Form 4255 line 2a column (h); box15ax_carryover, the part that
+reduces a carryover (column (i)), is asked and refused by name when not 0, and the rest, column (j), is Schedule 2
+line 1y "NEPE8933", f4255_8933_recapture), corporate alternative minimum tax, is for a corporate partner's adjusted
 financial statement income. All three are information on an individual's return. Code AI (box20ai), interest and
 additional tax on deferred compensation that fails section 409A, is reported "on Schedule 2 (Form 1040), Part II,
 line 17h" (2026: line 13h); the income itself is already in box 4a or 4b. It is added to other_taxes. Code AJ
@@ -251,7 +254,7 @@ MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "bo
          "box20x", "box20aa", "box20ax", "box20ai", "box20aj",
          "box20s", "ccf_tax_and_interest", "box21", "box12", "box15a", "box15b", "box15c", "box15d", "box15i", "box15j",
          "box15k", "box15m", "box15n", "box15o", "box15h", "box15ac", "box15f", "box15g", "box15ap", "box15aq", "box15ar",
-         "box15as", "box15at", "box15au", "box15bc", "box15e", "box20d", "contributions",
+         "box15as", "box15at", "box15au", "box15bc", "box15e", "box15ax", "box15ax_carryover", "box20d", "contributions",
          "liabilities_begin",
          "liabilities_end", "beginning_basis")
 BOOLS = ("material_participation", "trading_business", "box4b_net_investment_income", "all_at_risk",
@@ -531,7 +534,8 @@ FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k
          "gbc_specified_current", "f8582cr_line4a_other", "f8582cr_line4a_specified", "f8582cr_line1a_other",
          "f8582cr_line1a_specified", "f8582cr_line3a_other", "f8582cr_line3a_specified", "f8582cr_line2a_other",
          "f8582cr_line2a_specified", "federal_withholding",
-         "other_refundable_credits", "ez_passthrough", "other_taxes", "other_adjustments", "f8912_k1_credits",
+         "other_refundable_credits", "ez_passthrough", "other_taxes", "f4255_8933_recapture", "other_adjustments",
+         "f8912_k1_credits",
          "f8912_k1_qzab", *(f"f8912_creb{n}_{x}" for n in range(1, CREB_SLOTS + 1) for x in ("credit", "taxable_income")),
          "other_itemized_deductions", "f7206_premiums", "ira_contributions_you")
 
@@ -1023,6 +1027,18 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what, year)
         ccf(t, k1, a["box20s"], a["ccf_tax_and_interest"], "box 20 code S", what)
+        if a["box15ax"] or a["box15ax_carryover"]:   # box 15 code AX: Form 8933 recapture through Form 4255
+            if a["box15ax"] < 0 or not 0 <= a["box15ax_carryover"] <= a["box15ax"]:
+                raise ValueError(f"{what}: box15ax (carbon oxide sequestration credit recapture) can't be negative, and "
+                                 "box15ax_carryover is from 0 to box15ax")
+            if "box15ax_carryover" not in k1:
+                raise ValueError(f"{what}: box 15 code AX goes on Form 4255 line 2a column (h): give box15ax_carryover, "
+                                 "the part that reduces your Form 8933 credit carryover (column (i)); the rest recaptures "
+                                 "credit applied against tax (column (j), Schedule 2 line 1y)")
+            if a["box15ax_carryover"]:
+                raise ValueError(f"{what}: box15ax_carryover reduces a general business credit carryover, which is not "
+                                 f"tracked here: reduce the carryover yourself and state Form 4255 column (j) ({TODO})")
+            t["facts"]["f4255_8933_recapture"] += a["box15ax"] - a["box15ax_carryover"]
         if a["box20ai"]:   # box 20 code AI: section 409A interest and additional tax, Schedule 2 line 17h
             if a["box20ai"] < 0:
                 raise ValueError(f"{what}: box20ai (section 409A interest and additional tax) can't be negative")

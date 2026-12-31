@@ -3800,7 +3800,7 @@
   },
   {
     "id": "fed.ind.form_3800",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "General business credit allowed (Form 3800 Part II, Schedule 3 line 6a)",
@@ -3891,7 +3891,7 @@
     "steps": [
       {
         "name": "gbc_line7",
-        "expr": "tax_line16 + excess_aptc_repayment",
+        "expr": "tax_line16 + schedule2_line1z",
         "line": "Line 7: Form 1040 line 16 plus Schedule 2 line 1z",
         "authority": [
           "f3800-2024",
@@ -6293,7 +6293,7 @@
   },
   {
     "id": "fed.ind.form_8801",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Credit for prior year minimum tax and its carryforward (Form 8801 lines 22-26)",
@@ -6326,7 +6326,7 @@
     "steps": [
       {
         "name": "mtc_line22",
-        "expr": "max(0, tax_line16 + excess_aptc_repayment - (ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit))",
+        "expr": "max(0, tax_line16 + schedule2_line1z - (ctc_odc_nonrefundable + schedule3_nonrefundable_credits - mtc_schedule3_line6k + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit))",
         "line": "Line 22: Form 1040 line 16 plus Schedule 2 line 1z, less Form 1040 line 19 and Schedule 3 lines 1-6z other than 6b and 6k",
         "authority": [
           "f8801-2024",
@@ -6371,7 +6371,7 @@
   },
   {
     "id": "fed.ind.form_8912",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 8912: credit to holders of tax credit bonds from Schedules K-1 (Schedule 3 line 6k)",
@@ -6519,7 +6519,7 @@
       },
       {
         "name": "f8912_line9",
-        "expr": "tax_line16 + excess_aptc_repayment + amt",
+        "expr": "tax_line16 + schedule2_line1z + amt",
         "line": "Form 8912 lines 7-9: Form 1040 line 16 and Schedule 2 line 1z, plus the AMT",
         "authority": [
           "f8912-2024",

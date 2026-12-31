@@ -927,3 +927,23 @@ def test_box_15_codes_f_and_g_on_the_stated_form_3800_line():
     with pytest.raises(ValueError, match="rental_credit_g_form_3800_line"):
         schedule_k1.prepare([k1(box1=20000, box15g=300, credits_from_passive_activity=False,
                                 rental_credit_g_form_3800_line="3")], 2025)
+
+
+# TODO 13.16 part 86: box 15 code AX, carbon oxide sequestration credit recapture: Form 8933, Form 4255 line 2a
+# column (h); the part recapturing credit applied against tax (column (j)) is Schedule 2 line 1y (NEPE8933), in line
+# 1z and Form 1040 line 17, before the nonrefundable credits.
+def test_box_15_code_ax_is_a_schedule_2_line_1y_addition(kb):
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 60000},
+            "partnership_k1s": [k1(box1=20000)]}
+    base = values(resolve(case, kb))
+    case["partnership_k1s"] = [k1(box1=20000, box15ax=900, box15ax_carryover=0)]
+    v = values(resolve(case, kb))
+    assert v["agi"] == base["agi"]
+    assert v["total_tax"] == base["total_tax"] + 900
+    case["partnership_k1s"] = [k1(box1=20000)]   # the same amount stated as Form 4255 column (j)
+    case["facts"]["f4255_8933_recapture"] = 900
+    assert values(resolve(case, kb))["total_tax"] == v["total_tax"]
+    with pytest.raises(ValueError, match="box15ax_carryover"):
+        schedule_k1.prepare([k1(box1=20000, box15ax=900)], 2025)
+    with pytest.raises(ValueError, match="not tracked"):
+        schedule_k1.prepare([k1(box1=20000, box15ax=900, box15ax_carryover=300)], 2025)

@@ -8002,5 +8002,64 @@
       "You may be able to report any nonexcludable gain on an installment basis."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065sk1-2025-box15ax",
+    "citation": "Partner's Instructions for Schedule K-1 (Form 1065) (2025)",
+    "title": "Box 15 code AX: carbon oxide sequestration credit recapture (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1065sk1-2025",
+    "locator": "Box 15, code AX",
+    "excerpts": [
+      "Code AX. Carbon oxide sequestration credit recapture. Report this amount on Form 8933, Part III, line 10."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8933-2025-recapture",
+    "citation": "Instructions for Form 8933 (2025)",
+    "title": "Form 8933 credit recapture: Form 4255 line 2a, column (h) (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8933-2025",
+    "locator": "Part III, line 10",
+    "excerpts": [
+      "Enter the credit recaptured. Attach Schedule D (Form 8933) to Form 8933. Report the credit recapture amount in Form 4255, Part I, line 2a, column (h)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i4255-2025-columns-h-j",
+    "citation": "Instructions for Form 4255 (2025)",
+    "title": "Form 4255 columns (h)-(j): recapture, carryover reduction and credit applied against tax (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i4255-2025",
+    "locator": "Part I, columns (h), (i) and (j)",
+    "excerpts": [
+      "Column (h). Enter amount of column (a) recaptured, including reduction of carryover.",
+      "Column (i). Enter portion of column (h) reducing credit carryover in column (f).",
+      "Column (j). Enter portion of column (h) recapturing non-EPE credit applied against regular tax in column (e)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2025-s2-1y-nepe8933",
+    "citation": "Instructions for Form 1040 (2025)",
+    "title": "Schedule 2 line 1y: Form 8933 non-EPE credit recapture, NEPE8933 (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025-raw",
+    "locator": "Schedule 2, line 1y, item 3",
+    "excerpts": [
+      "Line 1y. Other additions to tax.",
+      "3. Recapture of any non-EPE credit from Form 8933 reported on Form 4255, line 2a, column (j). Also, any section 6418(g)(3) amounts attributable to re- capture from Form 8933 reported on Form 4255, line 2a, column (m)(3). Identify as “NEPE8933.”"
+    ],
+    "verification": "verified"
   }
 ]
