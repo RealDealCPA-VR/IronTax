@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.23.0",
+    "version": "2.24.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -68,7 +68,9 @@
       "ftb-540-ca-instructions-2024-charity",
       "ftb-540-ca-instructions-2025-charity",
       "ftb-5805-2024-dated-payments",
-      "ftb-5805-2025-dated-payments"
+      "ftb-5805-2025-dated-payments",
+      "ftb-5805-2024-part3-line10-3803",
+      "ftb-5805-2025-part3-line10-3803"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -8593,8 +8595,8 @@
       },
       {
         "name": "ca_5805ai_tax_ok",
-        "line": "Form FTB 5805 Part III line 10 (the tax from form FTB 3803)",
-        "expr": "unsupported('form FTB 5805 Part III line 10 with the FTB 3800 or FTB 3803 tax of a child is not figured (TODO 14.4)') if ca_3803_tax > 0 or ca_3800_line5 > 0 else True"
+        "line": "Form FTB 5805 Part III line 10 (a child's own return with form FTB 3800 is not figured)",
+        "expr": "unsupported('form FTB 5805 Part III line 10 for a child who files form FTB 3800 is not figured (the form says only to include the tax from form FTB 3803)') if ca_3800_line5 > 0 else True"
       },
       {
         "name": "ca_5805ai_3a",
@@ -8631,13 +8633,15 @@
       },
       {
         "name": "ca_5805ai_10a",
-        "line": "Form FTB 5805 Part III line 10, column (a)",
-        "expr": "ca_tax(ca_5805ai_9a, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III line 10, column (a): the tax on line 9, plus any tax from form FTB 3803",
+        "expr": "ca_tax(ca_5805ai_9a, ca_rates[ca_schedule]) + ca_3803_tax if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
           "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025"
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-2024-part3-line10-3803",
+          "ftb-5805-2025-part3-line10-3803"
         ]
       },
       {
@@ -8730,13 +8734,15 @@
       },
       {
         "name": "ca_5805ai_10b",
-        "line": "Form FTB 5805 Part III line 10, column (b)",
-        "expr": "ca_tax(ca_5805ai_9b, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III line 10, column (b): the tax on line 9, plus any tax from form FTB 3803",
+        "expr": "ca_tax(ca_5805ai_9b, ca_rates[ca_schedule]) + ca_3803_tax if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
           "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025"
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-2024-part3-line10-3803",
+          "ftb-5805-2025-part3-line10-3803"
         ]
       },
       {
@@ -8829,13 +8835,15 @@
       },
       {
         "name": "ca_5805ai_10c",
-        "line": "Form FTB 5805 Part III line 10, column (c)",
-        "expr": "ca_tax(ca_5805ai_9c, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III line 10, column (c): the tax on line 9, plus any tax from form FTB 3803",
+        "expr": "ca_tax(ca_5805ai_9c, ca_rates[ca_schedule]) + ca_3803_tax if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
           "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025"
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-2024-part3-line10-3803",
+          "ftb-5805-2025-part3-line10-3803"
         ]
       },
       {
@@ -8928,13 +8936,15 @@
       },
       {
         "name": "ca_5805ai_10d",
-        "line": "Form FTB 5805 Part III line 10, column (d)",
-        "expr": "ca_tax(ca_5805ai_9d, ca_rates[ca_schedule]) if ca_5805ai_tax_ok else 0",
+        "line": "Form FTB 5805 Part III line 10, column (d): the tax on line 9, plus any tax from form FTB 3803",
+        "expr": "ca_tax(ca_5805ai_9d, ca_rates[ca_schedule]) + ca_3803_tax if ca_5805ai_tax_ok else 0",
         "authority": [
           "ftb-5805-annualized-2024",
           "ftb-5805-annualized-2025",
           "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025"
+          "ftb-5805-annualized-instructions-2025",
+          "ftb-5805-2024-part3-line10-3803",
+          "ftb-5805-2025-part3-line10-3803"
         ]
       },
       {

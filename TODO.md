@@ -2772,6 +2772,10 @@ Global acceptance rules (apply to every task):
   filed before February 1. Tests in tests/test_ca_540.py (1,000 paid December 1 instead of January 15: 36.88; dated
   on the due dates: 44.28, 59.81 and 5.92 as before; Form 540NR, 300 paid July 31: 3.66). The short method's
   late-payment refusal now points to the regular method with dates.
+  Part 21 done 2026-12-31: form FTB 5805 Part III line 10 with a child's FTB 3803 tax (2024 and 2025 forms: "Also,
+  include any tax from form FTB 3803"): the tax goes in each column's line 10 (ca.ind.form_540 2.24.0). A child's own
+  return with FTB 3800 stays refused by name in Part III (the form gives no rule for it). Hand-worked test in
+  tests/test_ca_540.py (line 23a 161.19; penalty 4.07).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2959,6 +2963,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (FTB 5805 Part III line 10 with FTB 3803 tax, 14.4 part 21):** the child's tax in each annualized column.
+  Gate: 2,367 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,257 authorities, 674 snapshots.
 - **2026-12-31 (FTB 5805 Worksheet II with payments off their due dates, 14.4 part 20):** the California subsequent-payment computations.
   Gate: 2,366 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,255 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 box D, withholding on its actual dates, 12.13):** the Penalty Worksheet by withholding date.

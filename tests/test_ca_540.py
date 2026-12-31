@@ -876,6 +876,19 @@ def test_form_ftb_5805_annualized_method_column_c_underpayment():
     assert v["ca_line113"] == Decimal("77.25")
 
 
+def test_form_ftb_5805_annualized_method_with_ftb_3803_tax():
+    # Part III line 10: "Also, include any tax from form FTB 3803" (here 14, as above), in each column. The same AGI
+    # (wages 118,700 plus the 1,300 from the child): line 10 750 / 1,087 / 4,293 / 7,081.98; line 23 (750 - 153) x 27%
+    # = 161.19, then 427.23 and 2,019.78; column (d) the regular 6,236.07 cumulative less 2,608.20 = 3,627.87 against
+    # 891.80 carried and 2,500 paid: 236.07 short for 90 days at 7% = 4.07.
+    wp, v, _ = _run(2025, **{**ANNUAL, "wages": 118700, **KID})
+    t = {e["step"]: Decimal(str(e["result"])) for e in wp.calculation["trace"] if e["step"][:12] in ("ca_5805ai_10", "ca_5805ai_23")}
+    assert [t[f"ca_5805ai_10{c}"] for c in "abcd"] == [750, 1087, 4293, Decimal("7081.98")]
+    assert [t[f"ca_5805ai_23{c}"] for c in "abcd"] == [Decimal("161.19"), Decimal("427.23"), Decimal("2019.78"),
+                                                       Decimal("3627.87")]
+    assert v["ca_line113"] == Decimal("4.07")
+
+
 @pytest.mark.parametrize("extra, words", [
     ({"ca_5805_regular_method": False, "ca_5805_short_method": True, "ca_5805_payments_on_time": True},
      "works through Worksheet II"),

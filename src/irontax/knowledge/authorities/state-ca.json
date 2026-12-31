@@ -2222,5 +2222,37 @@
       "Rate Period 2: July 1, 2025 – April 15, 2026"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-2024-part3-line10-3803",
+    "citation": "FTB, 2024 Form FTB 5805, Underpayment of Estimated Tax by Individuals and Fiduciaries",
+    "title": "Form FTB 5805 Part III line 10: the tax in each column includes the tax from form FTB 3803, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-5805-2024",
+    "locator": "Side 3, Part III line 10",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-5805.pdf",
+    "excerpts": [
+      "Figure the tax on the amount in each column of line 9 using the tax table or the tax rate schedule in the instructions for Form 540, Form 540NR, or Form 541. Also, include any tax from form FTB 3803."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-2025-part3-line10-3803",
+    "citation": "FTB, 2025 Form FTB 5805, Underpayment of Estimated Tax by Individuals and Fiduciaries",
+    "title": "Form FTB 5805 Part III line 10: the tax in each column includes the tax from form FTB 3803, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-5805-2025",
+    "locator": "Side 3, Part III line 10",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-5805.pdf",
+    "excerpts": [
+      "Figure the tax on the amount in each column of line 9 using the tax table or the tax rate schedule in the instructions for Form 540, Form 540NR, or Form 541. Also, include any tax from form FTB 3803."
+    ],
+    "verification": "verified"
   }
 ]
