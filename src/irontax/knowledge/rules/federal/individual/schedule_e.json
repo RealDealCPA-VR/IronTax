@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.schedule_e_partnerships",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen",
@@ -89,7 +89,11 @@
       "f1041sk1-2026",
       "i1041sk1-2024",
       "i1041sk1-2025",
-      "i1041sk1-2026"
+      "i1041sk1-2026",
+      "i1040sca-2024-16-gambling",
+      "i1040sca-2025-16-gambling",
+      "i1040sca-2026-17a",
+      "pl-119-21-70114"
     ],
     "forms": [
       "Schedule E (Form 1040) lines 4, 21-26, 28-33, 37 and 41",
@@ -157,6 +161,18 @@
         "default": 0,
         "assumption": "No educational assistance benefits on a partnership K-1 (box 13 code N)",
         "description": "Partnership K-1 box 13 code N, educational assistance benefits, as basis allows (worksheet line 15p), from the case's partnership K-1s"
+      },
+      "k1_gambling_business_winnings": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gambling winnings from a partnership or S corporation in the trade or business of gambling",
+        "description": "Schedule E line 28 column (k): gambling winnings (partnership box 11 code K, S corporation box 10 code K) of a partnership or S corporation in the trade or business of gambling, nonpassive"
+      },
+      "k1_gambling_business_losses": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gambling losses from a partnership or S corporation in the trade or business of gambling",
+        "description": "The gambling losses of that business that basis allows (box 11 code K, S corporation box 10 code K), before the limit to the winnings"
       }
     },
     "params": {
@@ -191,6 +207,19 @@
           "2024": 5250,
           "2025": 5250,
           "2026": 5250
+        }
+      },
+      "gambling_loss_rate": {
+        "authority": [
+          "i1040sca-2024-16-gambling",
+          "i1040sca-2025-16-gambling",
+          "i1040sca-2026-17a",
+          "pl-119-21-70114"
+        ],
+        "by_year": {
+          "2024": 1,
+          "2025": 1,
+          "2026": 0.9
         }
       }
     },
@@ -261,8 +290,19 @@
         ]
       },
       {
+        "name": "k1_gambling_business_deduction",
+        "expr": "round_cents(min(max(0, k1_gambling_business_losses) * gambling_loss_rate, max(0, k1_gambling_business_winnings)))",
+        "line": "Schedule E line 28 column (i): gambling losses of a gambling business to the extent of its winnings (2026: allowable losses, 90%)",
+        "authority": [
+          "i1065sk1-2024",
+          "i1065sk1-2025",
+          "i1065sk1-2026",
+          "pl-119-21-70114"
+        ]
+      },
+      {
         "name": "schedule_e_nonpassive",
-        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income - k1_educational_assistance_deduction + estate_trust_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
+        "expr": "k1_royalties + rental_royalty_income + rental_nonpassive_income + k1_nonpassive_income + k1_gambling_business_winnings - k1_gambling_business_deduction - k1_educational_assistance_deduction + estate_trust_income if f461_business_losses <= f461_line15 else unsupported('Form 461 (the excess business loss limitation, section 461(l)) is not implemented, and the business losses could exceed the Form 461 line 15 threshold')",
         "line": "Schedule E lines 26, 28 columns (i) and (k) and 33 column (f): the amounts that are not passive (royalties and nonpassive K-1 amounts)",
         "authority": [
           "i1065sk1-2024",
@@ -298,7 +338,8 @@
     "outputs": [
       "schedule_e_nonpassive",
       "schedule_e_line26",
-      "k1_educational_assistance_deduction"
+      "k1_educational_assistance_deduction",
+      "k1_gambling_business_deduction"
     ]
   },
   {

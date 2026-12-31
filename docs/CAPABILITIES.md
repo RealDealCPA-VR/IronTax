@@ -166,7 +166,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ind.schedule_a_selection` | Whether Schedule A is computed from its lines or taken as a stated total | 2024–2026 | validated | 3 / 0 |
 | `fed.ind.schedule_a_total` | Total itemized deductions (Schedule A line 17; 2026 line 18) | 2024–2026 | validated | 5 / 0 |
 | `fed.ind.schedule_d` | Schedule D (Form 1040): net short-term and long-term gain or loss, line 16, and the line 21 loss limit | 2024–2026 | validated | 14 / 0 |
-| `fed.ind.schedule_e_partnerships` | Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen | 2024–2026 | validated | 79 / 0 |
+| `fed.ind.schedule_e_partnerships` | Rental real estate, royalties, partnership and S corporation income on Schedule E (Parts I and II) and Schedule 1 line 5, with the Form 461 excess business loss screen | 2024–2026 | validated | 83 / 0 |
 | `fed.ind.schedule_f` | Schedule F: net farm profit or loss to Schedule 1 line 6 and Schedule SE line 1a | 2024–2026 | validated | 15 / 0 |
 | `fed.ind.schedule_h` | Household employment taxes (Schedule H, Parts I-III, Sections A and B) | 2024–2026 | validated | 6 / 0 |
 | `fed.ind.schedule_h_employee` | One household employee's cash wages on Schedule H | 2024–2026 | validated | 12 / 0 |

@@ -434,13 +434,29 @@ def test_box_11_code_k_gambling_gains_and_losses(kb):
     assert (f["gambling_winnings"], f["gambling_losses"], r["rows"][0]["worksheet"]["line18"]) == (5000, 7000, 8000)
     with pytest.raises(ValueError, match="gambling_trade_or_business must be given"):
         schedule_k1.prepare([k1(box11k_gains=5000)], 2025)
-    with pytest.raises(ValueError, match="Schedule E"):
-        schedule_k1.prepare([k1(box11k_gains=5000, gambling_trade_or_business=True)], 2025)
+    with pytest.raises(ValueError, match="Form 8582"):
+        schedule_k1.prepare([k1(box11k_gains=5000, gambling_trade_or_business=True, material_participation=False)],
+                            2025)
     # On the return: AGI 100,000 + 5,000; Schedule A 12,000 taxes + 5,000 losses (held to the winnings) = 17,000.
     case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000, "salt_real_estate_taxes": 12000},
             "partnership_k1s": [k1(box11k_gains=5000, box11k_losses=7000, **g)]}
     v = values(resolve(case, kb))
     assert (v["agi"], v["deduction"]) == (105000, 17000)
+
+
+
+@pytest.mark.parametrize("year, losses, agi", [
+    # A partnership in the trade or business of gambling: Schedule E line 28 column (k) 5,000, column (i) the losses to
+    # the extent of the winnings: 3,000 -> AGI 100,000 + 2,000; 7,000 -> 5,000, AGI 100,000.
+    (2025, 3000, 102000), (2025, 7000, 100000),
+    # 2026, "allowable gambling losses": 90% of 3,000 = 2,700 -> AGI 102,300; 90% of 7,000 = 6,300, held to 5,000.
+    (2026, 3000, 102300), (2026, 7000, 100000),
+])
+def test_box_11_code_k_from_a_gambling_business_goes_on_schedule_e(kb, year, losses, agi):
+    case = {"tax_year": year, "facts": {"filing_status": "single", "wages": 100000},
+            "partnership_k1s": [k1(box11k_gains=5000, box11k_losses=losses, gambling_trade_or_business=True)]}
+    v = values(resolve(case, kb))
+    assert v["agi"] == agi
 
 
 def test_form_6198_refuses_other_income_boxes():

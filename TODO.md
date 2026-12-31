@@ -1073,6 +1073,12 @@ Global acceptance rules (apply to every task):
   Hand-worked tests in tests/test_schedule_se_two.py (the spouse's line 17 4,000, SE tax 2,024.96, AGI 9,987.52; an
   ineligible spouse election refused by name). Refused by name: two Schedules SE with an optional method and
   partnership box 14 earnings, and the Schedule 8812 line 2d with two Schedules SE and the farm method.
+  Part 85 done 2026-12-30: box 11 code K (S corporation box 10 code K) from a partnership or corporation in the trade
+  or business of gambling (fed.ind.schedule_e_partnerships 1.16.0): the winnings go in Schedule E line 28 column (k)
+  and the losses basis allows, to the extent of the winnings (2026: "allowable" losses, 90%), in column (i), as the
+  Partner's Instructions for code K say (k1_gambling_business_winnings, k1_gambling_business_losses). Hand-worked
+  tests in tests/test_schedule_k1.py (2025: 5,000 of winnings with 3,000 or 7,000 of losses, AGI 102,000 or
+  100,000; 2026: 102,300 or 100,000). A passive gambling business is refused by name.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2752,6 +2758,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (gambling business K-1s, 13.16 part 85):** box 11 code K from a gambling business goes on Schedule E
+  line 28 instead of being refused.
+  Gate: 2,333 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (optional methods with two Schedules SE, 13.16 part 84):** each spouse may use the Schedule SE
   optional methods on the spouse's own schedule.
   Gate: 2,329 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.

@@ -98,11 +98,14 @@ passive activity deduction (Form 8582) is refused by name.
 
 Box 11 code K, gambling gains and losses, is given as box11k_gains and box11k_losses (positive amounts, from the
 partnership's statement). When the partnership was not in the trade or business of gambling (asked:
-gambling_trade_or_business; true is refused by name, since the gains and losses then go on Schedule E line 28), the
+gambling_trade_or_business), the
 gains go on Schedule 1 line 8b and the losses on Schedule A (Partner's Instructions, code K; added to
 gambling_winnings and gambling_losses, which fed.ind.schedule_a holds to the winnings and, from 2026, to 90%). The
 gains increase basis (worksheet line 4k); the losses are limited by basis with the other box 11 losses (line 15h,
-suspended as gambling_losses).
+suspended as gambling_losses). When it was (and you materially participate), the gains go in Schedule E line 28
+column (k) and the losses, to the extent of the gains (from 2026, "allowable" losses: 90%), in column (i):
+k1_gambling_business_winnings and k1_gambling_business_losses, which fed.ind.schedule_e_partnerships nets; a passive
+gambling business is refused by name.
 
 Box 11 code B, involuntary conversions due to casualty or theft, is given as the partnership statement's amounts for
 Form 4684 Part II line 34 (Partner's Instructions, code B): box11b_business_loss (column (b)(i), trade or business,
@@ -515,7 +518,7 @@ def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
     return [dict(r, allowed=r["loss"] + r["prior"] - r["unallowed"]) for r in rows]
 
 
-FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_se_farm_earnings", "se_gross_farm_income", "se_gross_nonfarm_income", "k1_qbi", "f8960_line4_k1",
+FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_se_farm_earnings", "se_gross_farm_income", "se_gross_nonfarm_income", "k1_gambling_business_winnings", "k1_gambling_business_losses", "k1_qbi", "f8960_line4_k1",
          "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
          "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1", "f4797_section_1231",
          "f4797_ordinary", "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
@@ -692,12 +695,16 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
                              f"8582, which is not supported ({TODO})")
         f["other_income"] += a["box11j_taxable"]
     if a["box11k_gains"] or col_c.get("gambling_losses"):   # box 11 code K: Schedule 1 line 8b and Schedule A
-        if _flag(k1, "gambling_trade_or_business", what):
-            raise ValueError(f"{what}: gambling gains and losses (partnership box 11 code K, S corporation box 10 code "
-                             f"K) of a partnership or corporation in the trade or business of gambling go on Schedule E "
-                             f"line 28, which is not supported ({TODO})")
-        f["gambling_winnings"] += a["box11k_gains"]
-        f["gambling_losses"] += allowed["gambling_losses"]
+        if _flag(k1, "gambling_trade_or_business", what):   # Schedule E line 28, columns (k) and (i)
+            if not _flag(k1, "material_participation", what):
+                raise ValueError(f"{what}: gambling gains and losses (partnership box 11 code K, S corporation box 10 "
+                                 f"code K) of a gambling business in which you don't materially participate go through "
+                                 f"Form 8582, which is not supported ({TODO})")
+            f["k1_gambling_business_winnings"] += a["box11k_gains"]
+            f["k1_gambling_business_losses"] += allowed["gambling_losses"]
+        else:
+            f["gambling_winnings"] += a["box11k_gains"]
+            f["gambling_losses"] += allowed["gambling_losses"]
     casualty_losses = col_c.get("casualty_business_loss", Decimal(0)) + col_c.get("casualty_income_loss", Decimal(0))
     if a["box11b_gain"] or casualty_losses:   # box 11 code B (S corporation box 10 code B): Form 4684 line 34
         if _flag(k1, "involuntary_conversion_passive", what):
