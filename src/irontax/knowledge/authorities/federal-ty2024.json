@@ -8958,7 +8958,9 @@
     "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
     "excerpts": [
       "The term ‘‘pre-change loss’’ means— (A) any net operating loss carryforward of the old loss corporation to the taxable year ending with the ownership change or in which the change date occurs",
-      "the value of the old loss corporation is the value of the stock of such corporation (including any stock described in section 1504(a)(4)) immediately before the ownership change."
+      "the value of the old loss corporation is the value of the stock of such corporation (including any stock described in section 1504(a)(4)) immediately before the ownership change.",
+      "(B) the net operating loss of the old loss corporation for the taxable year in which the ownership change occurs to the extent such loss is allocable to the period in such year on or before the change date.",
+      "the net operating loss shall, for purposes of subparagraph (B), be allocated ratably to each day in the year."
     ],
     "verification": "verified",
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."

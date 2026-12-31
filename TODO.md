@@ -1127,6 +1127,12 @@ Global acceptance rules (apply to every task):
   (corp_s382_rbil_carryover_out), and the NOLs get what is left. Hand-worked tests: 30,000 recognized against a
   35,000 limitation leaves 5,000 for NOLs; a 20,000 limitation deducts 20,000 and carries 10,000. Refused by name:
   recognized built-in capital losses, a disallowed built-in loss carried in, and the change year (382(h)(5)).
+  Part 15 done 2026-12-30: NOL carryovers that are not all pre-change losses (section 382(d)(1);
+  fed.corp.taxable_income 1.11.0): the post-2017 carryovers that arose after the change date (corp_nol_post_change)
+  are not limited; carried to the earliest year first (section 172(b)(2)), the older pre-change losses are used
+  first and absorb the limitation. Hand-worked tests: 60,000 post-change with a 35,000 limitation deducts 95,000; with
+  a 150,000 limitation the 80% cap is filled by pre-change losses and 20,000 of limitation carries. Refused by name:
+  a post-change carryover into the change year.
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2731,6 +2737,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (post-change NOLs, 13.17 part 15):** NOL carryovers that arose after the ownership change are no
+  longer refused; only the pre-change losses absorb the section 382 limitation.
+  Gate: 2,323 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (section 382(h)(1)(B), 13.17 part 14):** a net unrealized built-in loss: recognized built-in losses
   absorb the section 382 limitation before NOL carryovers (26 CFR 1.383-1(d)(2)), the rest carried forward.
   Gate: 2,321 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.

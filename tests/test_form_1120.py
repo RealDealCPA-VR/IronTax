@@ -81,6 +81,13 @@ S382 = {"corp_section_382_ownership_change": True, "corp_nol_all_pre_change": Tr
     # A limitation above what the 80% rule allows: 1,000,000 x 15% = 150,000 -> pre-2018 50,000 and post-2017 80,000
     # (80% of 100,000), 20,000 of the limitation unused and carried forward.
     ({"corp_section_382_rate": 0.15}, 130000, 120000, 20000),
+    # Section 382(d)(1): 60,000 of the post-2017 carryovers arose after the change date and are not limited. Pre-2018
+    # 35,000 (the whole limitation); then post-2017, oldest (pre-change) first: the limitation is used up, so only the
+    # 60,000 post-change part (within 80% of 100,000): line 29a 95,000.
+    ({"corp_nol_all_pre_change": False, "corp_nol_post_change": 60000}, 95000, 155000, 0),
+    # With a 150,000 limitation: pre-2018 50,000; post-2017 limited by 80% of 100,000 = 80,000, all of it pre-change
+    # (oldest first), so 20,000 of the limitation carries; the post-change 60,000 waits.
+    ({"corp_nol_all_pre_change": False, "corp_nol_post_change": 60000, "corp_section_382_rate": 0.15}, 130000, 120000, 20000),
     # Section 382(c)(1): the business enterprise not continued -> limitation zero.
     ({"corp_section_382_continuity_met": False}, 0, 250000, 0),
     # Section 382(h)(1)(A): a net unrealized built-in gain of 60,000, 45,000 recognized in earlier years of the
@@ -170,7 +177,7 @@ def test_a_recognized_built_in_loss_absorbs_the_limitation_first(kb, extra, line
       "corp_section_382_rbil": 5, "corp_section_382_rbil_carryover_in": 1}, "382(h)(4)"),
     ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubig", "corp_section_382_change_year": True,
       "corp_section_382_days_after_change": 100, "corp_section_382_days_in_year": 365}, "382(h)(5)"),
-    ({"corp_nol_all_pre_change": False}, "not all pre-change"),
+    ({"corp_nol_all_pre_change": False, "corp_nol_post_change": 200001}, "from 0 up to corp_nol_carryover_post2017"),
     ({"corp_section_382_continuity_met": False, "corp_section_382_unused_limitation_in": 1,
       "corp_section_382_unused_builtin_in": 2}, "from 0 up to"),
 ])
