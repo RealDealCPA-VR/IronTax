@@ -2223,6 +2223,14 @@ Global acceptance rules (apply to every task):
   it go on Form 8582; the rest of the income, or a current-year loss, is not passive (fed.ind.schedule_f 1.4.0).
   Hand-worked tests with a 5,000 prior loss: net income 3,000 (line 34 0, 2,000 carries), 8,000 (line 34 3,000) and a
   2,000 loss (line 34 -2,000, 5,000 carries). The part 15 refusal is lifted.
+  Part 17 done 2026-12-30: the self-employed retirement plan worksheet with a Schedule SE optional method, for SEP and
+  defined contribution plans (fed.ind.self_employed_plan 1.3.0). Pub. 560's Deduction Worksheet does not change: step
+  1 is the net profit and step 2 the Schedule 1 line 15 deduction, which the optional method sets ("Allowable
+  deductions include ... the deductible part of your self-employment tax"). Hand-worked test: Schedule C 2,000 with the
+  nonfarm optional method, step 3 1,770, step 7 354, AGI 1,416.50. Still refused by name: a SIMPLE IRA's compensation
+  (Pub. 560: "line 4 of Schedule SE"; the form now has lines 4a-4c) and IRA compensation (Pub. 590-A is not stored)
+  with an optional method; the plan worksheet with both Schedule C and Schedule F earnings (Pub. 560 says only that
+  the earned income of the business with the plan counts, not how step 2's deduction is split).
 
 ## Phase 14 — State and local
 
@@ -2680,6 +2688,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (self-employed plan with an optional method, 13.32 part 17):** the Pub. 560 Deduction Worksheet is
+  figured with a Schedule SE optional method for SEP and defined contribution plans.
+  Gate: 2,304 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (reduced stated maximum, 13.30 part 12):** a contingent payment sale whose stated maximum is reduced
   after the year of sale recomputes the gross profit ratio (Treas. Reg. 15a.453-1(c)(2)) instead of refusing.
   Gate: 2,303 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.

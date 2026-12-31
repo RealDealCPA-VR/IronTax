@@ -92,8 +92,21 @@ def test_form_7206_with_the_nonfarm_optional_method(kb):
                 ss_wages=20000, f7206_premiums=2000, f7206_line4=3000, f7206_line5=3000)
     assert (v["f7206_line7"], v["f7206_line10"], v["f7206_line14"]) == (Decimal("229.5"), Decimal("2770.5"), Decimal("2000"))
     assert v["agi"] == Decimal("19770.5")
-    # The self-employed plan worksheet stays refused with an optional method.
+
+
+def test_self_employed_plan_with_the_nonfarm_optional_method(kb):
+    # Pub. 560 Deduction Worksheet for Self-Employed: step 1 is the Schedule C net profit (2,000, not the optional
+    # amount) and step 2 the Schedule 1 line 15 deduction the optional method gives (229.50, as above), in whole
+    # dollars: step 3 = 2,000 - 230 = 1,770. Plan rate 25%: Rate Table 0.20; step 7 = 354. A 500 contribution is
+    # limited to 354. AGI 2,000 - 229.50 - 354 = 1,416.50.
+    wp, v = run(kb, schedule_c_net_profit=2000, se_nonfarm_optional_method=True, se_gross_nonfarm_income=4500,
+                se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0, se_plan_type="sep",
+                se_plan_rate=0.25, se_plan_employer_contributions=500)
+    assert not wp.calculation["abstained"]
+    assert (v["sep_step3"], v["sep_step7"], v["self_employed_plan_deduction"]) == (Decimal("1770"), Decimal("354"), Decimal("354"))
+    assert v["agi"] == Decimal("1416.5")
+    # A SIMPLE IRA's compensation (Schedule SE line 4) with an optional method stays refused.
     wp, _ = run(kb, schedule_c_net_profit=2000, se_nonfarm_optional_method=True, se_gross_nonfarm_income=4500,
-                se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0, se_plan_type="sep", se_plan_rate=0.25,
-                se_plan_employer_contributions=300)
-    assert "plan worksheet with a Schedule SE optional method" in str(wp.calculation["abstained"])
+                se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0, se_plan_type="simple_ira",
+                se_plan_elective_deferrals=500, se_plan_employer_contributions=0)
+    assert "plan compensation is not figured" in str(wp.calculation["abstained"])
