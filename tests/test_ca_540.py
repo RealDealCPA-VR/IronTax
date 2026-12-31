@@ -273,9 +273,27 @@ def test_foster_youth_tax_credit_for_both_spouses():
     assert v["ca_line78"] == v["ca_line75"] + 2128
 
 
-def test_yctc_with_no_earned_income_is_refused():
-    _, v, _ = _run(2025, wages=0, taxable_interest=500, ca_yctc_zero_earned_income_claim=True)
-    assert "ca_line76" not in v and "ca_line78" not in v
+@pytest.mark.parametrize("line23a, net_loss, agi_interest, credit", [
+    # TODO 14.4 part 18: FTB 3514 (2025) Step 8 and lines 23a-23b. No earned income (line 19 is 0), otherwise allowed the
+    # California EITC with a child under six: wages (line 23a) and total net loss at most $35,640 and federal AGI at
+    # most $32,900 give the full $1,189 on line 28 (Form 540 line 76).
+    (0, 0, 500, 1189),
+    (35640, 35640, 500, 1189),
+    (35641, 0, 500, 0),       # line 23a over $35,640
+    (0, 35641, 500, 0),       # total net loss over $35,640
+    (0, 0, 5000, 0),          # investment income over the $4,814 EITC limit: not otherwise allowed the EITC
+])
+def test_yctc_with_no_earned_income(line23a, net_loss, agi_interest, credit):
+    facts = dict(wages=0, taxable_interest=agi_interest, ca_yctc_zero_earned_income_claim=True, ca_eitc_qualifies=True,
+                 ca_eitc_qualifying_children=1, ca_yctc_child_under_6=True)
+    wp, _, _ = _run(2025, **facts)
+    # Line 23a is asked only when the EITC tests pass (with too much investment income nothing more is needed).
+    assert wp.calculation["missing_facts"] == ([] if agi_interest > 4814 else ["ca_yctc_line23a"])
+    _, v, ab = _run(2025, **facts, ca_yctc_line23a=line23a, ca_yctc_total_net_loss=net_loss)
+    assert v["ca_line76"] == credit, ab
+    # A claim with California earned income above zero is refused by name.
+    _, _, ab = _run(2025, wages=1000, ca_yctc_zero_earned_income_claim=True, ca_eitc_qualifies=True)
+    assert "zero or less" in ab["ca_line76"]
 
 
 ITEMIZER = {"filing_status": "mfj", "wages": 150000, "salt_income_or_sales_taxes": 9000, "salt_real_estate_taxes": 7000,

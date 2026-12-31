@@ -1982,5 +1982,85 @@
       "California part-year residents: Follow the instructions for residents for the part of the year that you were a California resident. Follow the instructions for nonresidents for the part of the year that you were a nonresident."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-3514-booklet-2024-yctc-zero",
+    "citation": "FTB, 2024 FTB 3514 Booklet, California Earned Income Tax Credit",
+    "title": "Young Child Tax Credit with California earned income of zero or less, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3514-booklet-2024",
+    "locator": "Step 8, Qualifications for Young Child Tax Credit; lines 23a and 23b",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html",
+    "verification": "verified",
+    "excerpts": [
+      "You have been allowed the California EITC on this form if your California earned income is greater than zero or you would otherwise have been allowed the California EITC but you have earned income of zero dollars or less",
+      "You do not have total net losses in excess of $34,602 in the taxable year",
+      "You do not have total wages, salaries, tips, and other employee compensation in excess of $34,602 in the taxable year",
+      "Nontaxable combat pay that is not elected to be treated as earned income for purposes of EITC and which was not reported on form FTB 3514, line 17",
+      "Wages not subject to California withholding (e.g. out of state wages)",
+      "For purposes of this line, total net loss means the amounts by which total losses generated during the year exceeds total income, without regard to utilization limitations.",
+      "Do not include carryover losses from a prior year within the total net loss calculation.",
+      "If your federal AGI exceeds $31,950, check the box on line 23b and stop here, you do not qualify for the credit."
+    ]
+  },
+  {
+    "id": "ftb-3514-2024-yctc-zero",
+    "citation": "FTB, 2024 Form FTB 3514, California Earned Income Tax Credit",
+    "title": "FTB 3514 lines 23a and 23b, tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-3514-2024",
+    "locator": "Part VII, lines 23-24",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-3514.pdf",
+    "verification": "verified",
+    "excerpts": [
+      "If your total net loss exceeds $34,602 or your federal AGI exceeds $31,950,",
+      "is greater than $0, do not complete line 23a or line 23b and continue on to line 24"
+    ]
+  },
+  {
+    "id": "ftb-3514-booklet-2025-yctc-zero",
+    "citation": "FTB, 2025 FTB 3514 Booklet, California Earned Income Tax Credit",
+    "title": "Young Child Tax Credit with California earned income of zero or less, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3514-booklet-2025",
+    "locator": "Step 8, Qualifications for Young Child Tax Credit; lines 23a and 23b",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+    "verification": "verified",
+    "excerpts": [
+      "You have been allowed the California EITC on this form if your California earned income is greater than zero or you would otherwise have been allowed the California EITC but you have earned income of zero dollars or less",
+      "You do not have total net losses in excess of $35,640 in the taxable year",
+      "You do not have total wages, salaries, tips, and other employee compensation in excess of $35,640 in the taxable year",
+      "Nontaxable combat pay that is not elected to be treated as earned income for purposes of EITC and which was not reported on form FTB 3514, line 17",
+      "Wages not subject to California withholding (e.g. out of state wages)",
+      "For purposes of this line, total net loss means the amounts by which total losses generated during the year exceeds total income, without regard to utilization limitations.",
+      "Do not include carryover losses from a prior year within the total net loss calculation.",
+      "If your federal AGI exceeds $32,900, check the box on line 23b and stop here, you do not qualify for the credit."
+    ]
+  },
+  {
+    "id": "ftb-3514-2025-yctc-zero",
+    "citation": "FTB, 2025 Form FTB 3514, California Earned Income Tax Credit",
+    "title": "FTB 3514 lines 23a and 23b, tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-3514-2025",
+    "locator": "Part VII, lines 23-24",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-3514.pdf",
+    "verification": "verified",
+    "excerpts": [
+      "If your total net loss exceeds $35,640 or your federal AGI exceeds $32,900,",
+      "is greater than $0, do not complete line 23a or line 23b and continue on to line 24"
+    ]
   }
 ]

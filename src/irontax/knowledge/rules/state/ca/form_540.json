@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.19.0",
+    "version": "2.20.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -56,7 +56,11 @@
       "ftb-540-s-more-than-one-state-2024",
       "ftb-540-s-more-than-one-state-2025",
       "ftb-5805-regular-2024",
-      "ftb-5805-regular-2025"
+      "ftb-5805-regular-2025",
+      "ftb-3514-booklet-2024-yctc-zero",
+      "ftb-3514-2024-yctc-zero",
+      "ftb-3514-booklet-2025-yctc-zero",
+      "ftb-3514-2025-yctc-zero"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -300,7 +304,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No Young Child Tax Credit claimed with California earned income of zero or less",
-        "description": "You claim the YCTC with California earned income of zero or less (FTB 3514 lines 23a and 23b)"
+        "description": "You claim the YCTC with California earned income (FTB 3514 line 19) of zero or less: you would otherwise be allowed the California EITC and have a qualifying child younger than six (FTB 3514 Step 8, lines 23a and 23b)"
       },
       "ca_eitc_earned_income_adjustment": {
         "type": "money",
@@ -1230,6 +1234,14 @@
       "ca_5805_ai_sch_a_excluded_d": {
         "type": "money",
         "description": "Form FTB 5805 Part III line 6 worksheet line 2, column (d): federal Schedule A (Form 1040) lines 4, 9 and 15 plus gambling losses included on line 16, for the year; asked only when the return itemizes and federal annualized income for the period is over the line 6 threshold"
+      },
+      "ca_yctc_line23a": {
+        "type": "money",
+        "description": "FTB 3514 line 23a: total wages, salaries, tips and other employee compensation (FTB 3514 lines 13 and 17, nontaxable combat pay not elected and not on line 17, and wages not subject to California withholding); asked only with ca_yctc_zero_earned_income_claim"
+      },
+      "ca_yctc_total_net_loss": {
+        "type": "money",
+        "description": "FTB 3514 line 23b: the total net loss, the amount by which the year's total losses exceed total income on Form 540 or 540NR line 17 without utilization limitations, including casualty, theft and disaster losses (Schedule CA line 15) and without carryover losses from a prior year; 0 if none; asked only with ca_yctc_zero_earned_income_claim"
       }
     },
     "params": {
@@ -6990,18 +7002,26 @@
       "ca_yctc": {
         "authority": [
           "ftb-3514-2024",
-          "ftb-3514-2025"
+          "ftb-3514-2025",
+          "ftb-3514-booklet-2024-yctc-zero",
+          "ftb-3514-2024-yctc-zero",
+          "ftb-3514-booklet-2025-yctc-zero",
+          "ftb-3514-2025-yctc-zero"
         ],
         "by_year": {
           "2024": {
             "credit": 1154,
             "threshold": 26626,
-            "per_100": 21.67
+            "per_100": 21.67,
+            "zero_ei_limit": 34602,
+            "zero_ei_agi_limit": 31950
           },
           "2025": {
             "credit": 1189,
             "threshold": 27425,
-            "per_100": 21.71
+            "per_100": 21.71,
+            "zero_ei_limit": 35640,
+            "zero_ei_agi_limit": 32900
           }
         }
       },
@@ -7946,8 +7966,14 @@
       {
         "name": "ca_line76",
         "line": "Form 540 line 76 (FTB 3514 line 28)",
-        "expr": "(unsupported('the Young Child Tax Credit with California earned income of zero or less is not figured (TODO 14.2)') if ca_yctc_zero_earned_income_claim else (0 if not ca_eitc_allowed or ca_eitc_qualifying_children == 0 or not ca_yctc_child_under_6 else (ca_yctc['credit'] if ca_3514_line19 <= ca_yctc['threshold'] else max(1, round_dollar(ca_yctc['credit'] - floor_to(floor_to((ca_3514_line19 - ca_yctc['threshold']) / 100, 0.01) * ca_yctc['per_100'], 0.01))))))",
-        "note": "Lines 24-28: the reduction is truncated to cents; a credit between $0 and $1 is $1."
+        "expr": "((unsupported('ca_yctc_zero_earned_income_claim is for California earned income (FTB 3514 line 19) of zero or less') if ca_3514_line19 > 0 else (ca_yctc['credit'] if ca_eitc_qualifies and agi < ca_eitc['limit'] and ca_3514_line4 <= ca_eitc['investment_limit'] and ca_eitc_qualifying_children > 0 and ca_yctc_child_under_6 and ca_yctc_line23a <= ca_yctc['zero_ei_limit'] and ca_yctc_total_net_loss <= ca_yctc['zero_ei_limit'] and agi <= ca_yctc['zero_ei_agi_limit'] else 0)) if ca_yctc_zero_earned_income_claim else (0 if not ca_eitc_allowed or ca_eitc_qualifying_children == 0 or not ca_yctc_child_under_6 else (ca_yctc['credit'] if ca_3514_line19 <= ca_yctc['threshold'] else max(1, round_dollar(ca_yctc['credit'] - floor_to(floor_to((ca_3514_line19 - ca_yctc['threshold']) / 100, 0.01) * ca_yctc['per_100'], 0.01))))))",
+        "note": "Lines 24-28: the reduction is truncated to cents; a credit between $0 and $1 is $1.",
+        "authority": [
+          "ftb-3514-booklet-2024-yctc-zero",
+          "ftb-3514-2024-yctc-zero",
+          "ftb-3514-booklet-2025-yctc-zero",
+          "ftb-3514-2025-yctc-zero"
+        ]
       },
       {
         "name": "ca_line77",

@@ -2701,6 +2701,12 @@ Global acceptance rules (apply to every task):
   (ca_5805_ai_sch_a_excluded_a to _d, asked only for such a period) or 6% of the excess (ca.ind.form_540 2.19.0); a
   period under the threshold is unchanged. More excluded than Part III line 4 is refused by name. Hand-worked test in
   tests/test_ca_540.py (column (a): line 6 6,332.18, Tax Table 712, line 23 150.93).
+  Part 18 done 2026-12-31: the Young Child Tax Credit with California earned income of zero or less, which 14.2
+  left refused (FTB 3514 and its booklet, 2024-2025, Step 8 and lines 23a-23b; ca.ind.form_540 2.20.0). Otherwise
+  allowed the CalEITC (the qualifications, the investment income and AGI limits) with a qualifying child under six,
+  line 23a wages (ca_yctc_line23a) and the total net loss (ca_yctc_total_net_loss) at most $34,602 / $35,640 and
+  federal AGI at most $31,950 / $32,900: line 28 is the full $1,154 / $1,189. A claim with earned income above zero
+  is refused by name. Hand-worked tests in tests/test_ca_540.py.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2888,6 +2894,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (YCTC with no earned income, 14.4 part 18):** FTB 3514 lines 23a-23b.
+  Gate: 2,361 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,221 authorities, 674 snapshots.
 - **2026-12-31 (Form 2441 line 22, 12.9):** benefits from your own sole proprietorship or partnership.
   Gate: 2,357 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,217 authorities, 674 snapshots.
 - **2026-12-31 (Form 4972 multiple recipients, 12.16):** the Step 5 worksheet and the trusts-only rule.
