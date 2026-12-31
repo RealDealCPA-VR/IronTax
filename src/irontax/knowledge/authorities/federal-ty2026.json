@@ -8122,5 +8122,26 @@
       "If you did not complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the amount from line 13. Otherwise, add lines 13 and 14, and enter the smaller of that result or the amount from line 10 of the Schedule D Tax Worksheet (as refigured for the AMT, if necessary)."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8962-2026-monthly",
+    "citation": "Instructions for Form 8962 (2026)",
+    "title": "Form 8962 lines 12-23, the monthly calculation; QSEHRA (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8962-2026-draft",
+    "locator": "Lines 12 Through 23—Monthly Calculation, columns (a)-(e); Qualified small employer health reimbursement arrangement (QSEHRA)",
+    "excerpts": [
+      "Enter on lines 12 through 23, column (a), the amount of the monthly premiums reported on Form 1095-A, lines 21 through 32, column A, for the corresponding month.",
+      "Enter on lines 12 through 23, column (b), the amount of the monthly applicable SLCSP premium reported on Form 1095-A, lines 21 through 32, column B, for the corresponding month.",
+      "in column (c) of lines 12 through 23 your monthly contribution amount from line 8b.",
+      "If columns (a) and (b) of any of lines 12 through 23 are blank, leave column (c) of the corresponding line blank.",
+      "Column (d). Subtract the amount in column (c) from the amount in column (b). If the result is zero or less, enter -0-.",
+      "Column (e). Enter for each month the lesser of the amount in column (a) or the amount in column (d) for that month.",
+      "If the QSEHRA is affordable for a month, no PTC is allowed for the month."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

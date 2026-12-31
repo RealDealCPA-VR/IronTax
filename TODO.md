@@ -372,6 +372,11 @@ Global acceptance rules (apply to every task):
   less line 25, and line 28 (lines 24 and 25) in lines 27-31. Line 24 is reported (dc_line24) for Schedule C line
   14, Schedule E or Schedule F; the stated business profit is taken as already reduced by it. Hand-worked tests in
   tests/test_credits.py (credits 400, 400, 200).
+  2026-12-31: Form 8962 lines 12-23 with amounts that change from month to month (Instructions for Form 8962,
+  2024-2026, Lines 12 Through 23; fed.ind.form_8962 1.2.0): each month's column (e) is the lesser of the premium
+  (ptc_jan_premium ...) or the SLCSP (ptc_jan_slcsp ...) less line 8b, a month with both blank left blank, and line
+  24 is their sum. A QSEHRA (Form W-2 box 12 code FF), which no rule handled, is now refused by name (affordability
+  follows Pub. 974, not stored). Hand-worked test in tests/test_ptc.py (net PTC 955 and 253).
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
@@ -2912,6 +2917,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8962 monthly calculation, 12.9):** lines 12-23; a QSEHRA refused by name.
+  Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,236 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 Part III with refigured gains, 12.12):** lines 13-15 from the AMT worksheet.
   Gate: 2,364 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,233 authorities, 674 snapshots.
 - **2026-12-31 (Form 1041 capital loss limit, 13.18 part 32):** Schedule D Part IV line 20 on Form 1041 line 4.

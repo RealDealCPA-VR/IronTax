@@ -115,8 +115,28 @@ def test_not_an_applicable_taxpayer(kb):
     assert r.values["net_ptc"] == 3500  # applicable figure 0: PTC = premiums 6,000; APTC 2,500
 
 
+def test_monthly_calculation_lines_12_to_23(kb):
+    # TODO 12.9: Instructions for Form 8962 (2025), Lines 12 Through 23 (compare Example 3: the SLCSP changes in
+    # August). Single, wages 30,000: 199% of 15,060, applicable figure (199 - 150) / 50 x .02 = .0196; line 8a 588, line
+    # 8b 49. Premium 600 every month; SLCSP 850 January-July, 400 August-December. Column (e): January-July the lesser
+    # of 600 or 850 - 49 = 801, 600 x 7 = 4,200; August-December the lesser of 600 or 351, 351 x 5 = 1,755. Line 24
+    # 5,955; APTC 5,000: net PTC 955. Covered only January-October (November and December blank): 4,200 + 351 x 3 =
+    # 5,253, net PTC 253.
+    months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    f = {"filing_status": "single", "wages": 30000, **M, "ptc_tax_family_size": 1, "ptc_annual_aptc": 5000,
+         "ptc_same_every_month": False}
+    for i, m in enumerate(months):
+        f[f"ptc_{m}_premium"] = 600
+        f[f"ptc_{m}_slcsp"] = 850 if i < 7 else 400
+    r = run(kb, 2025, f)
+    assert r.values["net_ptc"] == 955 and trace(r)["ptc_line8b"] == 49
+    for m in ("nov", "dec"):
+        f[f"ptc_{m}_premium"] = f[f"ptc_{m}_slcsp"] = 0
+    assert run(kb, 2025, f).values["net_ptc"] == 253
+
+
 @pytest.mark.parametrize("extra,msg", [({"ptc_allocation_or_marriage": True}, "Parts IV-V"),
-                                       ({"ptc_same_every_month": False}, "month to month"),
+                                       ({"ptc_qsehra": True}, "QSEHRA"),
                                        ({"can_be_claimed_as_dependent": True}, "dependent")])
 def test_abstains_where_not_implemented(kb, extra, msg):
     r = run(kb, 2025, {"filing_status": "single", "wages": 40000, **M, "ptc_tax_family_size": 1,
