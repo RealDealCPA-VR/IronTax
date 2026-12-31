@@ -286,7 +286,8 @@ def test_schedule_i_atnold_and_its_90_percent_limit(kb):
 
 
 ESBT_2025 = {"fid_entity": "complex_trust", "fid_interest": 10000, "fid_esbt": True, "esbt_line1": 100000,
-             "esbt_line7": 2000, "esbt_line8": 3000, "fid_nii": 0, "fid_nii_deductions": 0, "fid_agi": 10000}
+             "esbt_line7": 2000, "esbt_line8": 3000, "fid_nii": 0, "fid_nii_deductions": 0, "fid_agi": 10000,
+             "esbt_s_agi": 95000, "esbt_s_undistributed_nii": 0}
 
 
 def test_esbt_s_portion(kb):
@@ -300,9 +301,21 @@ def test_esbt_s_portion(kb):
     assert r.values["fid_esbt_tax"] == 3700
 
 
+# TODO 13.18 part 30: Form 8960 for an ESBT (Instructions for Form 8960, 2025). Non-S portion: interest 10,000 (NII
+# 10,000), AGI 10,000. The S portion's net income 95,000 goes on line 19a (105,000; less 15,650 = 89,350) and its
+# undistributed NII 20,000 on line 7 (30,000): 3.8% x 30,000 = 1,140. With S portion net income of 10,000 instead,
+# line 19a is 20,000, over by 4,350: 3.8% x 4,350 = 165.30. Below the threshold (S portion 5,000: 15,000) nothing.
+@pytest.mark.parametrize("s_agi, niit", [(95000, "1140"), (10000, "165.30"), (5000, "0")])
+def test_esbt_net_investment_income_tax(kb, s_agi, niit):
+    facts = {**ESBT_2025, "fid_nii": 10000, "esbt_s_agi": s_agi, "esbt_s_undistributed_nii": 20000}
+    r = calc(kb, 2025, facts, ["fid_niit"])
+    assert not r.missing and r.values["fid_niit"] == D(niit)
+    assert "esbt_s_undistributed_nii" in calc(kb, 2025, {k: v for k, v in facts.items() if k != "esbt_s_undistributed_nii"},
+                                              ["fid_niit"]).missing or s_agi == 5000
+
+
 @pytest.mark.parametrize("extra, message", [
     ({"esbt_line2a": 100, "esbt_line2b": 100}, "maximum tax"),
-    ({"fid_nii": 1000}, "Form 8960"),
 ])
 def test_esbt_refusals(kb, extra, message):
     r = calc(kb, 2025, {**ESBT_2025, **extra}, ["fid_esbt_tax"])

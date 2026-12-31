@@ -482,7 +482,7 @@
   },
   {
     "id": "fed.fid.tax",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Schedule G: the tax on taxable income (rate schedule and Schedule D Part V), the net investment income tax, payments, and the amount owed or overpaid (Form 1041 lines 24-29)",
@@ -515,7 +515,10 @@
       "f1041si-2026",
       "i1041si-2024",
       "i1041si-2025",
-      "i1041si-2026"
+      "i1041si-2026",
+      "i8960-2024-esbt",
+      "i8960-2025-esbt",
+      "i8960-2026-esbt"
     ],
     "forms": [
       "Schedule G (Form 1041) Parts I-II",
@@ -642,6 +645,20 @@
         "default": 0,
         "assumption": "No foreign tax credit (Schedule G line 2a)",
         "description": "Schedule G line 2a: foreign tax credit (part of fid_credits)"
+      },
+      "fid_esbt": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not an electing small business trust (ESBT)",
+        "description": "The trust is an electing small business trust (ESBT): its S portion's tax is figured on the ESBT Tax Worksheet (Schedule G line 4)"
+      },
+      "esbt_s_agi": {
+        "type": "money",
+        "description": "ESBT: the S portion's net income or net loss as a single item, line 19a of its Form 8960 worksheet, added to the non-S portion's AGI for Form 8960 line 19a (Instructions for Form 8960, special computational rules for ESBTs); asked for an ESBT"
+      },
+      "esbt_s_undistributed_nii": {
+        "type": "money",
+        "description": "ESBT: the S portion's undistributed net investment income from its Form 8960 worksheet, added to net investment income on Form 8960 line 7; asked for an ESBT whose AGI (with the S portion) is over the threshold"
       }
     },
     "params": {
@@ -1237,15 +1254,18 @@
       },
       {
         "name": "fid_niit",
-        "expr": "0 if fid_line9 - fid_sch_b_line15 - fid_line21 <= niit_threshold else round_cents(min(max(0, fid_nii - fid_nii_deductions), max(0, fid_agi - niit_threshold)) * 0.038)",
-        "line": "Form 8960 lines 18a-21; Schedule G line 5",
+        "expr": "0 if fid_line9 - fid_sch_b_line15 - fid_line21 + (esbt_s_agi if fid_esbt else 0) <= niit_threshold else round_cents(min(max(0, fid_nii + (esbt_s_undistributed_nii if fid_esbt else 0) - fid_nii_deductions), max(0, fid_agi + (esbt_s_agi if fid_esbt else 0) - niit_threshold)) * 0.038)",
+        "line": "Form 8960 lines 18a-21 (an ESBT adds the S portion's undistributed NII on line 7 and its net income on line 19a); Schedule G line 5",
         "authority": [
           "f8960-2024-estates",
           "f8960-2025-estates",
           "f8960-2026-estates",
           "rp-2023-34-3.01-t5",
           "rp-2024-40-3.01-t5",
-          "rp-2025-32-4.01-t5"
+          "rp-2025-32-4.01-t5",
+          "i8960-2024-esbt",
+          "i8960-2025-esbt",
+          "i8960-2026-esbt"
         ]
       },
       {
@@ -1912,7 +1932,7 @@
   },
   {
     "id": "fed.fid.esbt",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Tax on the S portion of an electing small business trust (ESBT Tax Worksheet; Schedule G line 4)",
@@ -1930,7 +1950,7 @@
     "forms": [
       "ESBT Tax Worksheet (Instructions for Form 1041)"
     ],
-    "notes": "The S portion is a separate trust (section 641(c)): only the S corporation items, gain or loss on its stock, allocated state and local taxes and administrative expenses, interest to acquire the stock and the charitable deduction; no exemption, no income distribution deduction and no capital loss beyond capital gains (line 3 is taken as at least zero). The tax is 37% of taxable income (the highest rate in section 1(e)). The return's other items are the non-S portion, figured as usual. Refused by name: qualified dividends or a capital gain in the S portion (the maximum tax under section 1(h)) and an ESBT with net investment income (the ESBT computation of Form 8960). Line 14b, the S portion's AMT, is stated.",
+    "notes": "The S portion is a separate trust (section 641(c)): only the S corporation items, gain or loss on its stock, allocated state and local taxes and administrative expenses, interest to acquire the stock and the charitable deduction; no exemption, no income distribution deduction and no capital loss beyond capital gains (line 3 is taken as at least zero). The tax is 37% of taxable income (the highest rate in section 1(e)). The return's other items are the non-S portion, figured as usual. Refused by name: qualified dividends or a capital gain in the S portion (the maximum tax under section 1(h)). Line 14b, the S portion's AMT, is stated. The net investment income tax of an ESBT is rule fed.fid.tax (Form 8960 with the S portion's undistributed NII and net income added).",
     "inputs": {
       "fid_esbt": {
         "type": "bool",
@@ -2063,7 +2083,7 @@
       },
       {
         "name": "fid_esbt_tax",
-        "expr": "0 if not fid_esbt else (unsupported('an ESBT with net investment income figures Form 8960 with the ESBT rules (Instructions for Form 8960), which are not figured') if fid_nii > 0 else max(0, esbt_line14a + esbt_line14b - esbt_line15e) + esbt_line16)",
+        "expr": "0 if not fid_esbt else max(0, esbt_line14a + esbt_line14b - esbt_line15e) + esbt_line16",
         "line": "ESBT Tax Worksheet line 17 and Schedule G line 4: total ESBT tax",
         "authority": [
           "i1041-2024",

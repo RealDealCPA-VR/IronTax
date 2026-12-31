@@ -8197,5 +8197,25 @@
       "For each separate category, subtract line 7 from line 1. Enter the result here and include the result on line 1a of the applicable Form 1116."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8960-2025-esbt",
+    "citation": "Instructions for Form 8960 (2025)",
+    "title": "Form 8960 for an electing small business trust: the S portion's undistributed NII on line 7 and its net income in AGI on line 19a (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8960-2025",
+    "locator": "General Instructions, Special computational rules for electing small business trusts (ESBTs)",
+    "excerpts": [
+      "ESBTs compute their NIIT in 3 steps.",
+      "undistributed NII of the S portion to NII on line 7.",
+      "by adding the net income or net loss from the S portion to the",
+      "the excess of its AGI over the section 1(e) threshold.",
+      "the ESBT compares the combined undistributed NII with",
+      "and combine line 19a of the Form 8960 worksheet with the non-S portion’s AGI to arrive at the amount on",
+      "enter the S portion’s NII on line 7 of the trust’s Form 8960"
+    ],
+    "verification": "verified"
   }
 ]

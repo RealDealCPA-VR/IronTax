@@ -7899,5 +7899,24 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8960-2026-esbt",
+    "citation": "Instructions for Form 8960 (2026)",
+    "title": "Form 8960 for an electing small business trust: the S portion's undistributed NII on line 7 and its net income in AGI on line 19a (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8960-2026-draft",
+    "locator": "General Instructions, Special computational rules for electing small business trusts (ESBTs)",
+    "excerpts": [
+      "In general, ESBTs compute their NIIT",
+      "undistributed NII of the S portion to NII on line 7.",
+      "of NIIT, by adding the net income or net loss from the S",
+      "the excess of its AGI over the section 1(e) threshold.",
+      "the ESBT compares the combined undistributed NII with"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

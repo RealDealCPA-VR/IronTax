@@ -1344,6 +1344,14 @@ Global acceptance rules (apply to every task):
   fed.fid.guard.distribution_rules 1.2.0 now covers only Schedule J. Hand-worked test in tests/test_form_1041.py (line
   15 19,500). Still open: partly grantor trusts and the other special filers, Schedule J, the ESBT's S portion with
   qualified dividends or capital gain, and the AMT foreign tax credit.
+  Part 30 done 2026-12-31: the net investment income tax of an ESBT (Instructions for Form 8960, 2024-2026, special
+  computational rules for ESBTs), which Part 24 refused when the non-S portion had net investment income and missed
+  when only the S portion had it. Form 8960 takes the non-S portion's items, adds the S portion's undistributed NII on
+  line 7 (esbt_s_undistributed_nii) and its net income or loss on line 19a (esbt_s_agi), and compares the combined
+  undistributed NII with the excess of that AGI over the section 1(e) threshold (fed.fid.tax 1.6.0, fed.fid.esbt
+  1.1.0). The S portion's own Form 8960 worksheet amounts are stated. Hand-worked tests in tests/test_form_1041.py
+  (1,140, 165.30 and 0). Still open: partly grantor trusts and the other special filers, Schedule J, the ESBT's S
+  portion with qualified dividends or capital gain, and the AMT foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -2844,6 +2852,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (ESBT net investment income tax, 13.18 part 30):** Form 8960 with the S portion added.
+  Gate: 2,347 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,195 authorities, 674 snapshots.
 - **2026-12-31 (Form 1116 Worksheet A, 13.25 part 10):** the U.S. capital loss adjustment to foreign capital gains.
   Gate: 2,345 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,192 authorities, 674 snapshots.
 - **2026-12-31 (Schedule 8812 line 21 with tier 1 RRTA taxes, 12.8):** worksheet lines 8-15.
