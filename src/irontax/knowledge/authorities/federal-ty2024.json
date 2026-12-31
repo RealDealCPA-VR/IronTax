@@ -10567,5 +10567,38 @@
       "on line 3 of this worksheet. Instead, include the amount from Schedule B (Form 1040), line 2."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p590a-2024-magi",
+    "citation": "Publication 590-A (2024)",
+    "type": "publication",
+    "title": "Worksheet 1-1, modified AGI for traditional IRA purposes, and Worksheet 1-2 (2024)",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p590a-2024",
+    "locator": "Chapter 1, Worksheet 1-1, Figuring Your Modified AGI; How To Figure Your Reduced IRA Deduction",
+    "excerpts": [
+      "Use this worksheet to figure your modified AGI for traditional IRA purposes.",
+      "3. Enter any foreign earned income exclusion and/or housing exclusion from Form 2555,",
+      "4. Enter any foreign housing deduction from Form 2555, line 50",
+      "5. Enter any excludable savings bond interest from Form 8815, line 14",
+      "6. Enter any excluded employer-provided adoption benefits from Form 8839, line 28",
+      "The Instructions for Form 1040 include a similar worksheet that you can use instead of the worksheet in this publication."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2024-ira-line4",
+    "citation": "2024 Instructions for Form 1040, Schedule 1, line 20",
+    "type": "form_instructions",
+    "title": "IRA Deduction Worksheet line 4: Schedule 1 lines 11 through 19a, 23 and 25 (2024)",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024",
+    "locator": "IRA Deduction Worksheet—Schedule 1, Line 20, line 4",
+    "excerpts": [
+      "lines 11 through 19a, plus 23 and 25"
+    ],
+    "verification": "verified"
   }
 ]

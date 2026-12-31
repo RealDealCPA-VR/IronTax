@@ -8479,5 +8479,20 @@
       "on line 3 of this worksheet. Instead, include the amount from Schedule B (Form 1040), line 2."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2026-ira-line4",
+    "citation": "2026 Instructions for Form 1040, Schedule 1, line 20",
+    "type": "form_draft",
+    "title": "IRA Deduction Worksheet line 4: Schedule 1 lines 11 through 19a, 23 and 25 (2026)",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1040gi-2026-draft",
+    "locator": "IRA Deduction Worksheet—Schedule 1, Line 20, line 4",
+    "excerpts": [
+      "lines 11 through 19a, plus 23 and 25"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

@@ -403,6 +403,11 @@ Global acceptance rules (apply to every task):
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
   basis and the other Form 5329 parts are 12.22)
+  Done 2026-12-31: Pub. 590-A (2024, 2025) stored. Covered by a plan with Form 2555, Form 8815 or excluded adoption
+  benefits, which was refused, now follows Worksheet 1-1: line 5 adds back Form 2555 line 45, Form 8815 line 14 and
+  Form 8839 line 30 (fed.ind.ira_deduction 1.4.0). 2026 stays refused until the 2026 Pub. 590-A. Fixed: worksheet
+  line 4 (Schedule 1 lines 11 through 19a) left out the HSA deduction, line 13, overstating line 5. Tests in
+  tests/test_ira_magi.py (2,100 three ways; 2,800).
 - [x] 12.11 Social Security benefits taxability worksheet
   (Form 1040 lines 6a-6b for 2024-2026; Form 8962 Worksheet 1-1 line 4. Abstains where the instructions send the
   filer to Pub. 915 or Pub. 590-A: lump-sum election, Forms 2555/4563/8815, IRA contributions while covered)
@@ -3066,6 +3071,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (IRA deduction modified AGI, 12.10):** Pub. 590-A Worksheet 1-1 add-backs; the HSA deduction on IRA worksheet line 4.
+  Gate: 2,395 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,310 authorities, 690 snapshots.
 - **2026-12-31 (social security with Forms 2555, 4563, 8815 and adoption benefits, 12.11):** Pub. 915 Worksheet 1 line 5.
   Gate: 2,393 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,305 authorities, 688 snapshots.
 - **2026-12-31 (social security lump-sum election, 12.11):** Pub. 915 Worksheets 2 and 4.

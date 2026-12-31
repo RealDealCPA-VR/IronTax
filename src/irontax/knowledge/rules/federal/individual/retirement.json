@@ -870,7 +870,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -882,7 +882,12 @@
     "authorities": [
       "i1040gi-2024-ira",
       "i1040gi-2025-ira",
-      "i1040gi-2026-ira"
+      "i1040gi-2026-ira",
+      "i1040gi-2024-ira-line4",
+      "i1040gi-2025-ira-line4",
+      "i1040gi-2026-ira-line4",
+      "p590a-2024-magi",
+      "p590a-2025-magi"
     ],
     "forms": [
       "Schedule 1 (Form 1040), line 20",
@@ -935,6 +940,14 @@
         "description": "Alimony and separate maintenance reported on Schedule 1 line 2a (included in other income): compensation for the IRA Deduction Worksheet line 8",
         "default": 0,
         "assumption": "No alimony on Schedule 1 line 2a"
+      },
+      "form_8815_exclusion": {
+        "type": "money",
+        "description": "Form 8815 line 14: the excluded interest on series EE and I U.S. savings bonds (Schedule B line 3); 0 if you exclude only adoption benefits. Asked when you file Form 8815 or exclude adoption benefits and a worksheet needs it (Pub. 915 Worksheet 1 line 3, Pub. 590-A Worksheet 1-1 line 5)"
+      },
+      "form_2555_line45": {
+        "type": "money",
+        "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
       }
     },
     "params": {
@@ -1045,6 +1058,18 @@
             }
           }
         }
+      },
+      "ira_pub590a_magi": {
+        "authority": [
+          "p590a-2024-magi",
+          "p590a-2025-magi",
+          "i1040gi-2026-ira"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
       }
     },
     "steps": [
@@ -1087,12 +1112,13 @@
       },
       {
         "name": "ira_cov_check",
-        "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits: the IRA deduction comes from Pub. 590-A') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0) else True",
+        "expr": "unsupported('Covered by a retirement plan with Form 2555, Form 8815 or excluded adoption benefits for 2026: the IRA deduction comes from the 2026 Pub. 590-A, not yet published') if ira_any_covered and (files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0) and not ira_pub590a_magi else True",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
           "i1040gi-2026-ira"
-        ]
+        ],
+        "line": "Pub. 590-A Worksheet 1-1 is stored for 2024 and 2025"
       },
       {
         "name": "ira_ss_check",
@@ -1106,12 +1132,17 @@
       },
       {
         "name": "ira_line5",
-        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + other_adjustments + f7206_line14)",
-        "line": "Lines 3-5 (no taxable social security: with benefits the covered case abstains)",
+        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + f8889_line13 + other_adjustments + f7206_line14) + (form_2555_line45 if files_form_2555 else 0) + adoption_line30 + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
+        "line": "Lines 3-5: line 4 is Schedule 1 lines 11 through 19a, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50). With Form 2555, Form 8815 or excluded adoption benefits, Pub. 590-A Worksheet 1-1 adds back Form 2555 line 45, Form 8815 line 14 and Form 8839 line 30 (no taxable social security: with benefits the covered case abstains)",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
-          "i1040gi-2026-ira"
+          "i1040gi-2026-ira",
+          "i1040gi-2024-ira-line4",
+          "i1040gi-2025-ira-line4",
+          "i1040gi-2026-ira-line4",
+          "p590a-2024-magi",
+          "p590a-2025-magi"
         ]
       },
       {

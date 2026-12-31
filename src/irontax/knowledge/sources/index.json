@@ -8344,5 +8344,29 @@
   "text_sha256": "40517e8309fa21d3e431c105fd319efd7d7a9f932685e6e57b5b050b54421880",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p590a-2024",
+  "title": "Publication 590-A (2024), Contributions to Individual Retirement Arrangements (IRAs)",
+  "url": "https://www.irs.gov/pub/irs-prior/p590a--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "9e947620cc24541ae618d609612c76a665e1ced30ff2562642bb1d227182eea0",
+  "original_bytes": 1760181,
+  "file": "irs-p590a-2024.txt",
+  "text_sha256": "8c2875ab9da74bd228d5cade31e0c9662959ca318523186c525ee4db21383977",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p590a-2025",
+  "title": "Publication 590-A (2025), Contributions to Individual Retirement Arrangements (IRAs)",
+  "url": "https://www.irs.gov/pub/irs-prior/p590a--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "ca0e42873cfd66d2d9bfd082125d381f8a0c2f3b0a441d7d65ab5ccc06a0e1c7",
+  "original_bytes": 1817459,
+  "file": "irs-p590a-2025.txt",
+  "text_sha256": "a3aa00ece6c7a27850c7513b0d950358bb10bf7cd9d57a4cd5791d7443aba8f9",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

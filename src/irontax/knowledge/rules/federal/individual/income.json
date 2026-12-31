@@ -1124,7 +1124,7 @@
       },
       "form_8815_exclusion": {
         "type": "money",
-        "description": "Form 8815 line 14: the excluded interest on series EE and I U.S. savings bonds (Schedule B line 3); 0 if you exclude only adoption benefits. Asked when you file Form 8815 or exclude adoption benefits and have social security benefits (Pub. 915 Worksheet 1 line 3 uses Schedule B line 2)"
+        "description": "Form 8815 line 14: the excluded interest on series EE and I U.S. savings bonds (Schedule B line 3); 0 if you exclude only adoption benefits. Asked when you file Form 8815 or exclude adoption benefits and a worksheet needs it (Pub. 915 Worksheet 1 line 3, Pub. 590-A Worksheet 1-1 line 5)"
       },
       "form_2555_line45": {
         "type": "money",
