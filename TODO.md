@@ -408,6 +408,12 @@ Global acceptance rules (apply to every task):
   preparer figure on other forms or statements (section 962 net of Form 1118, education credit recapture, Form 8621
   line 16e, Form 8978 line 14, section 965(i)) are taken as stated behind one question and added to line 16; a
   negative Form 8978 line 14 (Schedule 3 line 6l) abstains)
+  Done 2026-12-31: Form 4972 for multiple recipients (Form 4972 instructions, 2024-2026, Multiple recipients of a
+  lump-sum distribution; fed.ind.form_4972 1.1.0). With a recipient that is not a trust, lines 8 and 11 are the
+  whole-distribution amounts (box 2a, or box 2a less box 3, and box 8 divided by the percentages) and line 29 is the
+  Step 5 worksheet, line 25 less line 28 times the box 9a percentage (form_4972_box9a_percent); trusts sharing only
+  with trusts figure the tax on the total lump sum and take their percentage of it
+  (form_4972_all_recipients_trusts). Hand-worked tests in tests/test_form_4972.py (2,349.60 and 3,149.60).
 - [x] 12.17 Pub. 596 Worksheet 1 (EIC investment income with rents, royalties, passive activities, Form 8814, Form 4797)
   (lines 1-14 for 2024-2026, with Form 8814 lines 1b, 9, 10 and 12 taken from the computed Form 8814 and Worksheet 2
   for a child's Alaska Permanent Fund dividend; the royalty, rental, passive activity and Form 4797 lines are asked
@@ -2875,6 +2881,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 4972 multiple recipients, 12.16):** the Step 5 worksheet and the trusts-only rule.
+  Gate: 2,354 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,211 authorities, 674 snapshots.
 - **2026-12-31 (ATNOLD with disaster losses, 13.20 part 16 and 13.18 part 31):** the two-part limit on Form 6251
   line 2f and Schedule I line 22.
   Gate: 2,353 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,208 authorities, 674 snapshots.

@@ -9953,5 +9953,33 @@
       "Enter on line 22 the smaller of the ATNOLD or the ATNOLD limitation."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f4972-2024-multiple-recipients",
+    "citation": "Form 4972 (2024), instructions",
+    "title": "Form 4972: multiple recipients of a lump-sum distribution (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f4972-2024",
+    "locator": "Instructions, Multiple recipients of a lump-sum distribution (Steps 1-5 and the line 29 worksheet)",
+    "excerpts": [
+      "figure the tax on the total lump sum first. The",
+      "trusts then share the tax in the same",
+      "proportion that they shared the distribution.",
+      "from a qualified retirement plan when not all",
+      "recipients were trusts (a percentage will be",
+      "1099-R, box 2a, by your percentage of",
+      "distribution in box 9a. Enter this amount on",
+      "Step 5. Complete the following worksheet",
+      "to figure the entry for Form 4972, line 29.",
+      "A. Subtract line 28 from line 25",
+      "B. Enter your percentage of the",
+      "distribution from box 9a",
+      "C. Multiply line A by line B. Enter",
+      "here and on Form 4972, line 29."
+    ],
+    "verification": "verified",
+    "notes": "The instructions are printed in three columns, so each excerpt is a fragment of one printed line."
   }
 ]

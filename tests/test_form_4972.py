@@ -56,7 +56,23 @@ def test_amt_line_10_excludes_form_4972(kb):
 def test_asks_and_abstains(kb):
     assert run(kb, 2025, S).missing == ["form_4972_line6", "form_4972_line8"]
     r = run(kb, 2025, S | {"form_4972_line6": 0, "form_4972_line8": 50000, "form_4972_multiple_recipients": True})
-    assert "multiple recipients" in r.abstained["tax_line16"]
+    assert r.missing == ["form_4972_box9a_percent"]
+    r = run(kb, 2025, S | {"form_4972_line6": 0, "form_4972_line8": 50000, "form_4972_multiple_recipients": True,
+                           "form_4972_box9a_percent": 120})
+    assert "at most 100" in r.abstained["tax_line16"]
+
+
+def test_multiple_recipients(kb):
+    # TODO 12.16: Form 4972 (2025) instructions, Multiple recipients of a lump-sum distribution. Box 2a 20,000 at 40%
+    # (box 9a): line 8 = 20,000 / 40% = 50,000, so lines 12-25 are as for a 50,000 lump sum: allowance 10,000 - 20% x
+    # 30,000 = 4,000; line 19 46,000; line 23 4,600: 576.90 + 15% x 70 = 587.40; line 25 5,874. Step 5: line 29 =
+    # 40% x 5,874 = 2,349.60 ("MRD"). Two trusts sharing 50,000 only with each other, one with 40% and a capital gain
+    # of 10,000 on the total: (2,000 + 5,874) x 40% = 3,149.60.
+    f = S | {"form_4972_line6": 0, "form_4972_line8": 50000, "form_4972_multiple_recipients": True,
+             "form_4972_box9a_percent": 40}
+    assert run(kb, 2025, f).values["form_4972_tax"] == Decimal("2349.60")
+    f |= {"form_4972_all_recipients_trusts": True, "form_4972_line6": 10000}
+    assert run(kb, 2025, f).values["form_4972_tax"] == Decimal("3149.60")
 
 
 def test_no_form_4972_no_questions(kb):

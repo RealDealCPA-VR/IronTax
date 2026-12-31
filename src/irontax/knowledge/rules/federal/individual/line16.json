@@ -352,7 +352,7 @@
   },
   {
     "id": "fed.ind.form_4972",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Tax on a lump-sum distribution (Form 4972): the 20% capital gain election and the 10-year tax option",
@@ -364,7 +364,10 @@
     "authorities": [
       "f4972-2024",
       "f4972-2025",
-      "f4972-2026"
+      "f4972-2026",
+      "f4972-2024-multiple-recipients",
+      "f4972-2025-multiple-recipients",
+      "f4972-2026-multiple-recipients"
     ],
     "forms": [
       "Form 4972"
@@ -407,7 +410,17 @@
         "type": "bool",
         "default": false,
         "assumption": "One recipient of the lump-sum distribution",
-        "description": "The distribution was paid to more than one recipient (Form 1099-R box 9a)"
+        "description": "The distribution was paid to more than one recipient (Form 1099-R box 9a shows your percentage): with a recipient that is not a trust, lines 8 and 11 are the whole-distribution amounts (box 2a, less box 3 with the 20% election, divided by the box 9a percentage; box 8 divided by its percentage) and line 29 is your percentage of line 25 less line 28; when every recipient is a trust, lines 6-28 are figured on the total lump sum and the tax is shared by the percentage"
+      },
+      "form_4972_box9a_percent": {
+        "type": "number",
+        "description": "Form 1099-R box 9a: your percentage of the total distribution, as a percent (40 for 40%); asked only with form_4972_multiple_recipients"
+      },
+      "form_4972_all_recipients_trusts": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not every recipient of the lump-sum distribution is a trust",
+        "description": "Every recipient of the lump-sum distribution is a trust: the tax on the total lump sum is shared in the proportion the trusts shared the distribution"
       }
     },
     "params": {
@@ -610,12 +623,12 @@
     "steps": [
       {
         "name": "f4972_supported",
-        "expr": "unsupported('Form 4972 for multiple recipients of a lump-sum distribution is not implemented') if form_4972_multiple_recipients else True",
-        "line": "Form 4972, line 29 (multiple recipients)",
+        "expr": "(unsupported('form_4972_box9a_percent is more than 0 and at most 100') if form_4972_box9a_percent <= 0 or form_4972_box9a_percent > 100 else True) if form_4972_multiple_recipients else True",
+        "line": "Form 4972, multiple recipients: Form 1099-R box 9a",
         "authority": [
-          "f4972-2024",
-          "f4972-2025",
-          "f4972-2026"
+          "f4972-2024-multiple-recipients",
+          "f4972-2025-multiple-recipients",
+          "f4972-2026-multiple-recipients"
         ]
       },
       {
@@ -690,22 +703,28 @@
       },
       {
         "name": "f4972_line29",
-        "expr": "max(0, f4972_line25 - f4972_line28) if f4972_line12 > 0 else 0",
-        "line": "Form 4972, line 29",
+        "expr": "(round_cents(max(0, f4972_line25 - f4972_line28) * form_4972_box9a_percent / 100) if form_4972_multiple_recipients and not form_4972_all_recipients_trusts else max(0, f4972_line25 - f4972_line28)) if f4972_line12 > 0 else 0",
+        "line": "Form 4972, line 29 (multiple recipients not all trusts: the Step 5 worksheet, line 25 less line 28 times the box 9a percentage, \"MRD\")",
         "authority": [
           "f4972-2024",
           "f4972-2025",
-          "f4972-2026"
+          "f4972-2026",
+          "f4972-2024-multiple-recipients",
+          "f4972-2025-multiple-recipients",
+          "f4972-2026-multiple-recipients"
         ]
       },
       {
         "name": "form_4972_tax",
-        "expr": "(f4972_line7 + f4972_line29 if f4972_supported else 0) if files_form_4972 else 0",
-        "line": "Form 4972, line 30 (Form 1040 line 16, box 2)",
+        "expr": "((round_cents((f4972_line7 + f4972_line29) * form_4972_box9a_percent / 100) if form_4972_multiple_recipients and form_4972_all_recipients_trusts else f4972_line7 + f4972_line29) if f4972_supported else 0) if files_form_4972 else 0",
+        "line": "Form 4972, line 30 (Form 1040 line 16, box 2); trusts sharing only with trusts: the tax on the total lump sum times the trust's share",
         "authority": [
           "f4972-2024",
           "f4972-2025",
-          "f4972-2026"
+          "f4972-2026",
+          "f4972-2024-multiple-recipients",
+          "f4972-2025-multiple-recipients",
+          "f4972-2026-multiple-recipients"
         ]
       }
     ],
