@@ -969,7 +969,7 @@
   },
   {
     "id": "fed.ind.social_security",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Taxable social security benefits (Form 1040 lines 6a-6b, Social Security Benefits Worksheet)",
@@ -985,13 +985,16 @@
       "irc-86",
       "p915-2024-lumpsum",
       "p915-2025-lumpsum",
-      "p915-2026-lumpsum"
+      "p915-2026-lumpsum",
+      "p915-2024-ws1",
+      "p915-2025-ws1",
+      "p915-2026-ws1"
     ],
     "forms": [
       "Form 1040, lines 6a-6b",
       "Social Security Benefits Worksheet"
     ],
-    "notes": "Line 3 is Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (total income before line 6b); line 6 is Schedule 1 lines 11-20, 23 and 25 (every adjustment but line 21). The instructions' exceptions abstain: traditional IRA contributions while you or your spouse were covered by a plan (Pub. 590-A, checked in the IRA rule), Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income (Pub. 915), and repayments more than $3,000 over benefits. Repayments up to that leave nothing taxable. The lump-sum election (Form 1040 line 6c) follows Pub. 915 Worksheets 2 and 4 for one or two earlier years after 1993, and is used when it gives smaller taxable benefits.",
+    "notes": "Line 3 is Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (total income before line 6b); line 6 is Schedule 1 lines 11-20, 23 and 25 (every adjustment but line 21). The instructions' exceptions abstain: traditional IRA contributions while you or your spouse were covered by a plan (Pub. 590-A, checked in the IRA rule), and repayments more than $3,000 over benefits. Repayments up to that leave nothing taxable. The lump-sum election (Form 1040 line 6c) follows Pub. 915 Worksheets 2 and 4 for one or two earlier years after 1993, and is used when it gives smaller taxable benefits. Form 2555, 4563 and 8815, excluded adoption benefits and Puerto Rico income follow Pub. 915 Worksheet 1 lines 3 and 5.",
     "inputs": {
       "social_security_benefits": {
         "type": "money",
@@ -1106,6 +1109,38 @@
           "mfs_together"
         ],
         "description": "Pub. 915 Worksheet 2 lines 9 and 11: your filing status for the second earlier year: mfj, other (single, head of household, qualifying surviving spouse, or married filing separately and lived apart all year), or mfs_together (married filing separately and lived with your spouse at any time)"
+      },
+      "ira_8815_or_adoption_exclusion": {
+        "type": "bool",
+        "description": "You file Form 8815 or exclude employer-provided adoption benefits",
+        "default": false,
+        "assumption": "No Form 8815 and no excluded employer-provided adoption benefits"
+      },
+      "magi_additions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excluded Puerto Rico income or Form 4563 amounts",
+        "description": "Excluded Puerto Rico income and Form 4563 line 15 (Schedule 8812 line 2d; Schedule 1-A line 2e from 2025). The Form 2555 lines 45 and 50 are added from form_2555_line45 and form_2555_line50"
+      },
+      "form_8815_exclusion": {
+        "type": "money",
+        "description": "Form 8815 line 14: the excluded interest on series EE and I U.S. savings bonds (Schedule B line 3); 0 if you exclude only adoption benefits. Asked when you file Form 8815 or exclude adoption benefits and have social security benefits (Pub. 915 Worksheet 1 line 3 uses Schedule B line 2)"
+      },
+      "form_2555_line45": {
+        "type": "money",
+        "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
+      },
+      "form_2555_line50": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 2555 housing deduction (line 50)",
+        "description": "Form 2555 line 50: the housing deduction (Schedule 1 line 24j)"
+      },
+      "files_form_2555": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 2555 (foreign earned income)",
+        "description": "Filing Form 2555"
       }
     },
     "params": {
@@ -1157,7 +1192,7 @@
     "steps": [
       {
         "name": "ss_supported",
-        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for more than two earlier years, or for a year before 1994 (Pub. 915 Worksheet 3), is not figured') if ss_lump_sum_election and (ss_lump_sum_more_years or ss_ls1_year < 1994 or (ss_lump_sum_two_years and ss_ls2_year < 1994)) else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0 or magi_additions > 0 else True)))",
+        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for more than two earlier years, or for a year before 1994 (Pub. 915 Worksheet 3), is not figured') if ss_lump_sum_election and (ss_lump_sum_more_years or ss_ls1_year < 1994 or (ss_lump_sum_two_years and ss_ls2_year < 1994)) else True))",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
@@ -1178,8 +1213,8 @@
       },
       {
         "name": "ss_other_income",
-        "expr": "income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14)",
-        "line": "Worksheet lines 3-6 less line 7 (Pub. 915 Worksheet 1 lines 3-5 and 7): the income and adjustments other than benefits",
+        "expr": "income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14) + adoption_line30 + ((form_2555_line45 + form_2555_line50) if files_form_2555 else 0) + magi_additions + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
+        "line": "Pub. 915 Worksheet 1 lines 3-5 less line 7: the income (with Form 8815 interest, Schedule B line 2), line 5's exclusions (adoption benefits, Form 2555 lines 45 and 50, Form 4563 and Puerto Rico income) and the adjustments",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
@@ -1187,7 +1222,10 @@
           "irc-86",
           "p915-2024-lumpsum",
           "p915-2025-lumpsum",
-          "p915-2026-lumpsum"
+          "p915-2026-lumpsum",
+          "p915-2024-ws1",
+          "p915-2025-ws1",
+          "p915-2026-ws1"
         ]
       },
       {

@@ -8884,5 +8884,23 @@
       "Taxable benefits under lump-sum election method. Add lines 19 and 20"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p915-2025-ws1",
+    "citation": "Publication 915 (2025)",
+    "type": "publication",
+    "title": "Worksheet 1 line 5 exclusions (adoption benefits, Form 2555, Form 4563, Puerto Rico) and Form 8815 interest on line 3 (2025)",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p915-2025",
+    "locator": "Worksheet 1, Figuring Your Taxable Benefits: Before you begin; lines 3 and 5",
+    "excerpts": [
+      "Enter the total of any exclusions/adjustments for:",
+      "Adoption benefits (Form 8839, line 30),",
+      "Foreign earned income or housing (Form 2555, lines 45 and 50), and",
+      "Certain income of bona fide residents of American Samoa (Form 4563, line 15) or Puerto",
+      "on line 3 of this worksheet. Instead, include the amount from Schedule B (Form 1040), line 2."
+    ],
+    "verification": "verified"
   }
 ]

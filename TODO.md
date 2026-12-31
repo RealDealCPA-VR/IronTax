@@ -413,6 +413,11 @@ Global acceptance rules (apply to every task):
   Terry Jackson example is a source-proven benchmark case (2,500 against 3,000); hand-worked tests in
   tests/test_social_security.py (7,100; 9,100 with two earlier years; 5,350 when the election is not lower).
   Refused by name: a year before 1994 (Worksheet 3) and more than two earlier years.
+  Done 2026-12-31: Forms 2555, 4563 and 8815, excluded adoption benefits and Puerto Rico income with benefits, which
+  were refused (fed.ind.social_security 1.3.0): Pub. 915 Worksheet 1 line 5 adds Form 8839 line 30 (line 28 for 2024),
+  Form 2555 lines 45 and 50, and Form 4563 and Puerto Rico income (magi_additions); line 3 uses Schedule B line 2
+  with Form 8815 (form_8815_exclusion added back). Hand-worked tests in tests/test_social_security.py (3,000;
+  17,000; 9,600). Still refused: traditional IRA contributions while covered by a plan (Pub. 590-A).
 - [x] 12.12 AMT (Form 6251)
   (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
   2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
@@ -3061,6 +3066,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (social security with Forms 2555, 4563, 8815 and adoption benefits, 12.11):** Pub. 915 Worksheet 1 line 5.
+  Gate: 2,393 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,305 authorities, 688 snapshots.
 - **2026-12-31 (social security lump-sum election, 12.11):** Pub. 915 Worksheets 2 and 4.
   Gate: 2,392 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,302 authorities, 688 snapshots.
 - **2026-12-31 (Form 8962 Part IV, 12.9):** one allocation of policy amounts with another taxpayer.

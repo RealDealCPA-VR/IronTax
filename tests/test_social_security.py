@@ -47,7 +47,6 @@ def test_adjustments_reduce_line_7(kb):
 def test_exceptions(kb):
     base = {"filing_status": "single", "wages": 50000, "social_security_benefits": 20000}
     for extra, text in [({"ss_lump_sum_election": True, "ss_ls1_year": 1993}, "before 1994"),
-                        ({"files_form_2555": True}, "Pub. 915"),
                         ({"ira_contributions_you": 7000, "ira_covered_you": True, "ira_age_50_you": True}, "Pub. 590-A")]:
         r = run(kb, 2025, {**base, **extra})
         assert r.abstained and text in " ".join(map(str, r.abstained.values()))
@@ -95,3 +94,21 @@ def test_lump_sum_election_for_one_and_two_earlier_years(kb):
              "ss_lump_sum_earlier": 10000, "ss_ls1_year": 2024, "ss_ls1_benefits": 10000, "ss_ls1_agi": 40000,
              "ss_ls1_prior_taxable": 0, "ss_ls1_status": "other"}
     assert run(kb, 2025, worse).values["taxable_social_security"] == 5350
+
+
+def test_pub_915_worksheet_1_exclusions(kb):
+    # Form 8815: line 3 uses Schedule B line 2 (2,000 taxable + 3,000 excluded). Single, wages 20,000, benefits
+    # 12,000: line 8 6,000 + 25,000 = 31,000, line 10 6,000, line 14 3,000; taxable 3,000 (1,500 without the add-back).
+    f = {"filing_status": "single", "wages": 20000, "taxable_interest": 2000, "social_security_benefits": 12000,
+         "ira_8815_or_adoption_exclusion": True}
+    assert "form_8815_exclusion" in run(kb, 2025, f).missing
+    assert run(kb, 2025, f | {"form_8815_exclusion": 3000}).values["taxable_social_security"] == 3000
+    # Form 2555 lines 45 and 50 on line 5: 100,000 excluded wages, benefits 20,000: line 8 110,000, line 12 76,000;
+    # 4,500 + 64,600 = 69,100, held to 85% of benefits, 17,000.
+    r = run(kb, 2025, {"filing_status": "single", "wages": 100000, "files_form_2555": True, "form_2555_line45": 100000,
+                       "social_security_benefits": 20000})
+    assert r.values["taxable_social_security"] == 17000
+    # Excluded Puerto Rico income 30,000 and benefits 20,000: line 8 40,000, line 10 15,000, line 12 6,000;
+    # 4,500 + 5,100 = 9,600.
+    r = run(kb, 2025, {"filing_status": "single", "social_security_benefits": 20000, "magi_additions": 30000})
+    assert r.values["taxable_social_security"] == 9600

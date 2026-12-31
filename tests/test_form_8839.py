@@ -142,9 +142,12 @@ def test_part_iii_refusals_by_name(kb):
     # The children's line 22 must add up to line 23.
     wp = resolve(case(adoption_employer_benefits=9000, adoption_child1_benefits=4000), kb)
     assert "must add up" in str(wp.calculation["abstained"])
-    # Social security benefits with excluded adoption benefits (Pub. 915).
-    wp = resolve(case(adoption_employer_benefits=4000, adoption_child1_benefits=4000, social_security_benefits=10000), kb)
-    assert "excluded adoption benefits" in str(wp.calculation["abstained"])
+    # Social security benefits with excluded adoption benefits: Pub. 915 Worksheet 1 line 5 adds line 30 (4,000).
+    # Wages 20,000, benefits 10,000: line 8 5,000 + 20,000 + 4,000 = 29,000; line 10 4,000; taxable 2,000.
+    wp = resolve(case(wages=20000, adoption_employer_benefits=4000, adoption_child1_benefits=4000,
+                      social_security_benefits=10000), kb)
+    assert not wp.calculation["abstained"] and trace(wp)["adoption_line30"] == 4000
+    assert wp.calculation["values"]["taxable_social_security"] == 2000
 
 
 def test_part_iii_taxable_benefits_are_earned_income_for_form_2441(kb):
