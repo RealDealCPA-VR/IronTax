@@ -121,8 +121,19 @@ def test_schedule_d_tax_worksheet(kb):
     assert "fid_sch_g_line1a" in r.values and r.missing == []
 
 
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_net_capital_loss_limited_to_3000(kb, year):
+    # TODO 13.18 part 32: Schedule D (Form 1041) Part IV line 20, the smaller of the line 19 column (3) loss or $3,000, goes on
+    # Form 1041 line 4. Estate: interest 10,000, net capital loss 8,000: line 4 (3,000), line 9 7,000, exemption 600,
+    # line 23 6,400. A 2,000 loss is taken in full.
+    r = calc(kb, year, {"fid_entity": "estate", "fid_interest": 10000, "fid_capital_gain": -8000},
+             ["fid_line4", "fid_line9", "fid_line23"])
+    assert (r.values["fid_line4"], r.values["fid_line9"], r.values["fid_line23"]) == (-3000, 7000, 6400)
+    r = calc(kb, year, {"fid_entity": "estate", "fid_interest": 10000, "fid_capital_gain": -2000}, ["fid_line9"])
+    assert r.values["fid_line9"] == 8000
+
+
 @pytest.mark.parametrize("year, facts, target, message", [
-    (2025, {"fid_entity": "estate", "fid_capital_gain": -4000}, "fid_line9", "$3,000"),
     (2025, {"fid_entity": "simple_trust", "fid_charity_paid": 100}, "fid_sch_a_line7", "simple trust"),
     (2025, {"fid_entity": "simple_trust", "fid_other_distributions": 100}, "fid_sch_b_line11", "simple trust"),
     (2026, {"fid_entity": "estate", "fid_interest": 50000, "fid_capital_gain": 1000, "fid_sch_d_line18a_col2": 1000,

@@ -1383,6 +1383,10 @@ Global acceptance rules (apply to every task):
   limit is the smaller of the other ATNOL or 90% of AMTI without the ATNOLD, plus the smaller of the special ATNOL
   (fid_si_atnol_disaster_amount, asked only with fid_si_atnol_disaster) or 100% of that AMTI less the first part.
   Hand-worked tests in tests/test_form_1041.py (line 23 20,000 and 0).
+  Part 32 done 2026-12-31: the $3,000 capital loss limitation (Schedule D (Form 1041), 2024-2026, Part IV line 20):
+  fid_capital_gain is Schedule D line 19 column (3) and Form 1041 line 4 (fid_line4) is a loss limited to $3,000, used
+  by line 9, Schedule B lines 1 and 7, Form 172 line 16 and Schedule I lines 28 and 35 (fed.fid.income 1.2.0). It
+  replaces the refusal asking for the limited loss. Hand-worked tests in tests/test_form_1041.py (line 9 7,000).
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -2903,6 +2907,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 1041 capital loss limit, 13.18 part 32):** Schedule D Part IV line 20 on Form 1041 line 4.
+  Gate: 2,364 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,227 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 line 7 with Form 2555, 12.12):** the AMT Foreign Earned Income Tax Worksheet.
   Gate: 2,362 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,224 authorities, 674 snapshots.
 - **2026-12-31 (two Schedules SE with CRP or church income, 13.16 part 87):** lines 1b and 5a per spouse.

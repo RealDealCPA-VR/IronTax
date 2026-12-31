@@ -10040,5 +10040,21 @@
       "If you are filing Form 2555 and you have an AMT capital gain excess, you must complete Part III of Form 6251 with certain modifications."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f1041sd-2024-part-iv",
+    "citation": "Schedule D (Form 1041) (2024)",
+    "title": "Schedule D (Form 1041) Part IV: the capital loss limitation (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f1041sd-2024",
+    "locator": "Part IV, line 20",
+    "excerpts": [
+      "Enter here and enter as a (loss) on Form 1041, line 4",
+      "the smaller of:",
+      "The loss on line 19, column (3); or b $3,000"
+    ],
+    "verification": "verified"
   }
 ]

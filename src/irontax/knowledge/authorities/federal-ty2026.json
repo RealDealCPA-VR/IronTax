@@ -8076,5 +8076,21 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f1041sd-2026-part-iv",
+    "citation": "Schedule D (Form 1041) (2026)",
+    "title": "Schedule D (Form 1041) Part IV: the capital loss limitation (2026)",
+    "type": "form",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f1041sd-2026",
+    "locator": "Part IV, line 20",
+    "excerpts": [
+      "Enter here and enter as a (loss) on Form 1041, line 4",
+      "the smaller of:",
+      "The loss on line 19, column (3); or b $3,000"
+    ],
+    "verification": "verified"
   }
 ]

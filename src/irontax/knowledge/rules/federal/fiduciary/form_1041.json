@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.fid.income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income, deductions and adjusted total income (Form 1041 lines 1-17) and the charitable deduction (Schedule A)",
@@ -16,7 +16,10 @@
       "f1041-2026",
       "f1041sd-2024",
       "f1041sd-2025",
-      "f1041sd-2026"
+      "f1041sd-2026",
+      "f1041sd-2024-part-iv",
+      "f1041sd-2025-part-iv",
+      "f1041sd-2026-part-iv"
     ],
     "forms": [
       "Form 1041 lines 1-17",
@@ -66,7 +69,7 @@
       },
       "fid_capital_gain": {
         "type": "money",
-        "description": "Form 1041 line 4: capital gain or (loss) from Schedule D (Form 1041), line 19 column (3) or the Part IV loss",
+        "description": "Schedule D (Form 1041) line 19, column (3): the total net capital gain or (loss); a net loss goes on Form 1041 line 4 limited to $3,000 (Part IV, fid_line4)",
         "default": 0,
         "assumption": "No capital gain or loss"
       },
@@ -163,8 +166,18 @@
     },
     "steps": [
       {
+        "name": "fid_line4",
+        "expr": "max(fid_capital_gain, -3000)",
+        "line": "Form 1041 line 4: Schedule D line 19, column (3), a loss limited to the smaller of the loss or $3,000 (Part IV line 20)",
+        "authority": [
+          "f1041sd-2024-part-iv",
+          "f1041sd-2025-part-iv",
+          "f1041sd-2026-part-iv"
+        ]
+      },
+      {
         "name": "fid_line9",
-        "expr": "unsupported('Form 1041 line 4: a net capital loss is limited to $3,000 (Schedule D Part IV); state the limited loss') if fid_capital_gain < -3000 else (unsupported('Form 1041 line 2b: qualified dividends cannot exceed ordinary dividends') if fid_qualified_dividends_beneficiaries + fid_qualified_dividends_estate > fid_ordinary_dividends else fid_interest + fid_ordinary_dividends + fid_business_income + fid_capital_gain + fid_rents_royalties + fid_farm_income + fid_ordinary_gain + fid_other_income)",
+        "expr": "(unsupported('Form 1041 line 2b: qualified dividends cannot exceed ordinary dividends') if fid_qualified_dividends_beneficiaries + fid_qualified_dividends_estate > fid_ordinary_dividends else fid_interest + fid_ordinary_dividends + fid_business_income + fid_line4 + fid_rents_royalties + fid_farm_income + fid_ordinary_gain + fid_other_income)",
         "line": "Form 1041 line 9",
         "authority": [
           "f1041-2024",
@@ -210,12 +223,13 @@
     "outputs": [
       "fid_line9",
       "fid_sch_a_line7",
-      "fid_line17"
+      "fid_line17",
+      "fid_line4"
     ]
   },
   {
     "id": "fed.fid.distribution_deduction",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Distributable net income and the income distribution deduction (Schedule B (Form 1041))",
@@ -316,7 +330,7 @@
     "steps": [
       {
         "name": "fid_sch_b_line1",
-        "expr": "(max(fid_line17, fid_capital_gain) if fid_capital_gain < 0 else 0) if fid_line17 < 0 else fid_line17 - (fid_corpus_dividends if fid_entity == 'simple_trust' else 0)",
+        "expr": "(max(fid_line17, fid_line4) if fid_line4 < 0 else 0) if fid_line17 < 0 else fid_line17 - (fid_corpus_dividends if fid_entity == 'simple_trust' else 0)",
         "line": "Schedule B line 1",
         "authority": [
           "i1041-2024",
@@ -326,7 +340,7 @@
       },
       {
         "name": "fid_sch_b_line7",
-        "expr": "max(0, fid_sch_b_line1 + fid_adjusted_tax_exempt_interest + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - fid_capital_gain)",
+        "expr": "max(0, fid_sch_b_line1 + fid_adjusted_tax_exempt_interest + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - fid_line4)",
         "line": "Schedule B lines 2-7: distributable net income",
         "authority": [
           "f1041-2024",
@@ -1403,7 +1417,7 @@
   },
   {
     "id": "fed.fid.form_172",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "An estate's or trust's net operating loss for the year (Form 172, Part I)",
@@ -1553,7 +1567,7 @@
       },
       {
         "name": "fid_f172_line16",
-        "expr": "fid_f172_schedule_d_loss if fid_capital_gain < 0 else 0",
+        "expr": "fid_f172_schedule_d_loss if fid_line4 < 0 else 0",
         "line": "Form 172 line 16: the Schedule D (Form 1041) net loss",
         "authority": [
           "f172-2024",
@@ -1611,7 +1625,7 @@
   },
   {
     "id": "fed.fid.schedule_i",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum taxable income of an estate or trust (Schedule I (Form 1041), Parts I-III through line 49)",
@@ -1829,7 +1843,7 @@
       },
       {
         "name": "fid_si_line28",
-        "expr": "(max(fid_si_line23 + fid_qbi_deduction, fid_capital_gain) if fid_capital_gain < 0 else 0) if fid_si_line23 + fid_qbi_deduction < 0 else fid_si_line23 + fid_qbi_deduction",
+        "expr": "(max(fid_si_line23 + fid_qbi_deduction, fid_line4) if fid_line4 < 0 else 0) if fid_si_line23 + fid_qbi_deduction < 0 else fid_si_line23 + fid_qbi_deduction",
         "line": "Schedule I line 28: line 23 plus the section 199A deduction; if it and Form 1041 line 4 are losses, the smaller loss; zero if only it is a loss",
         "authority": [
           "i1041si-2024",
@@ -1852,7 +1866,7 @@
       },
       {
         "name": "fid_si_line35",
-        "expr": "max(0, fid_si_line28 + fid_si_line29 + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - (unsupported('Schedule I lines 33-34 must take the line 11 disposition adjustment or other AMT differences into account for capital gains and losses (an AMT Schedule D), which is not figured') if (fid_si_disposition != 0 or fid_si_capital_gains_differ) and fid_capital_gain != 0 else max(0, fid_capital_gain)) + max(0, -fid_capital_gain))",
+        "expr": "max(0, fid_si_line28 + fid_si_line29 + max(0, fid_sch_d_line19_col1) + fid_charity_corpus_gains - fid_charity_1202 - fid_sch_b_line5 - (unsupported('Schedule I lines 33-34 must take the line 11 disposition adjustment or other AMT differences into account for capital gains and losses (an AMT Schedule D), which is not figured') if (fid_si_disposition != 0 or fid_si_capital_gains_differ) and fid_line4 != 0 else max(0, fid_line4)) + max(0, -fid_line4))",
         "line": "Schedule I lines 30-35: distributable net alternative minimum taxable income (line 30 the Schedule D line 19 column (1) gain, line 31 Schedule A line 4 less the section 1202 exclusion, line 32 the capital gains in Schedule A line 1, lines 33-34 the Form 1041 line 4 gain or loss)",
         "authority": [
           "f1041si-2024",
