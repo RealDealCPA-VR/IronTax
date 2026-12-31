@@ -808,13 +808,34 @@ def test_form_ftb_5805_annualized_method_column_c_underpayment():
     ({"ca_5805_regular_method": False, "ca_5805_short_method": True, "ca_5805_payments_on_time": True},
      "works through Worksheet II"),
     ({"ca_5805_regular_method": False}, "works through Worksheet II"),
-    ({"ca_itemized_deductions": 20000, "ca_5805_ai_itemized_a": 2000, "ca_5805_ai_itemized_b": 4000,
-      "ca_5805_ai_itemized_c": 9000, "ca_5805_ai_fed_agi_a": 70000, "ca_5805_ai_fed_agi_b": 80000,
-      "ca_5805_ai_fed_agi_c": 90000}, "itemized deductions are limited"),
 ])
 def test_form_ftb_5805_annualized_refusals(extra, words):
     _, _, abstained = _run(2025, **{**ANNUAL, **extra})
     assert words in abstained["ca_line113"]
+
+
+# TODO 14.4 part 17: the form FTB 5805 Part III line 6 worksheet (2025). Itemized 10,000 for the year (2,000 / 4,000
+# / 9,000 by period); federal AGI 70,000 / 80,000 / 90,000 / 120,000 against California AGI 10,000 / 20,000 / 60,000 /
+# 120,000. Column (a): federal annualized income 280,000 is over 252,203 (single). Worksheet: line 1 2,000, line 2
+# 500, line 3 1,500, line 5 8,000, line 6 6,000, line 7 4,800, line 10 27,797, line 11 1,667.82, line 12 1,667.82,
+# line 13 6,332.18 (more than the 5,706 standard deduction). Line 9 = 40,000 - 6,332.18 = 33,667.82: Tax Table 712,
+# less 153 = 559, times 27% = 150.93, less than the regular installment (30% of 90% of 6,515.64), so line 23 is
+# 150.93. Columns (b)-(d) (192,000 / 135,000 / 120,000) are not limited and ask nothing more.
+FTB5805_LIMIT = {"ca_itemized_deductions": 10000, "ca_5805_ai_itemized_a": 2000, "ca_5805_ai_itemized_b": 4000,
+                 "ca_5805_ai_itemized_c": 9000, "ca_5805_ai_fed_agi_a": 70000, "ca_5805_ai_fed_agi_b": 80000,
+                 "ca_5805_ai_fed_agi_c": 90000, "ca_amt_itemized_addbacks": 0}
+
+
+def test_form_ftb_5805_annualized_itemized_deduction_limit():
+    wp, _, _ = _run(2025, **ANNUAL, **FTB5805_LIMIT)
+    assert "ca_5805_ai_sch_a_excluded_a" in wp.calculation["missing_facts"]
+    assert not {"ca_5805_ai_sch_a_excluded_b", "ca_5805_ai_sch_a_excluded_d"} & set(wp.calculation["missing_facts"])
+    wp, _, _ = _run(2025, **ANNUAL, **FTB5805_LIMIT, ca_5805_ai_sch_a_excluded_a=500)
+    step = {t["step"]: t["result"] for t in wp.calculation["trace"] if t.get("rule") == "ca.ind.form_540"}
+    assert (step["ca_5805ai_8a"], step["ca_5805ai_9a"]) == (6332.18, 33667.82)
+    assert (step["ca_5805ai_21a"], step["ca_5805ai_23a"]) == (1759.22, 150.93)
+    _, _, abstained = _run(2025, **ANNUAL, **FTB5805_LIMIT, ca_5805_ai_sch_a_excluded_a=2500)
+    assert "more than the itemized deductions" in abstained["ca_line113"]
 
 
 # TODO 14.4 part 7: the annualized method on Form 540NR (2025), Worksheet I. Total AGI 20,000 / 40,000 / 70,000 /

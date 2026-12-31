@@ -2635,6 +2635,13 @@ Global acceptance rules (apply to every task):
   them California: line 40 109,152, line 43 4,420.66, Form 540NR line 71 484.66). Still open in 14.4: a California
   filing status that differs from the federal one for reasons other than registered domestic partnership, 2026 (no
   FTB 2026 booklet stored), and the refusals named in the parts above (the FTB 3870 election and the rest).
+  Part 17 done 2026-12-31: the form FTB 5805 Part III line 6 worksheet (2024 and 2025 instructions), which Part 6
+  refused. In a period whose federal annualized income (Federal Annualized Income Worksheet line 3) is over the
+  threshold for the filing status, line 6 is line 5 (Part III line 4 times line 5) less the smaller of 80% of the
+  annualized itemized deductions other than federal Schedule A lines 4, 9 and 15 and gambling losses
+  (ca_5805_ai_sch_a_excluded_a to _d, asked only for such a period) or 6% of the excess (ca.ind.form_540 2.19.0); a
+  period under the threshold is unchanged. More excluded than Part III line 4 is refused by name. Hand-worked test in
+  tests/test_ca_540.py (column (a): line 6 6,332.18, Tax Table 712, line 23 150.93).
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2822,6 +2829,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (FTB 5805 Part III line 6 worksheet, 14.4 part 17):** the annualized itemized deduction limit.
+  Gate: 2,340 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.
 - **2026-12-31 (FTB 3514 Worksheet 4, 14.3 part 12):** the part-year CalEITC, YCTC and FYTC with negative total
   taxable income.
   Gate: 2,340 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.

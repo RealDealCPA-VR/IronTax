@@ -1835,7 +1835,16 @@
       "Your annualized itemized deductions are limited if, in any quarter, federal annualized income (use Federal Annualized Income Worksheet below) is greater than: $489,719 (married/RDP filing jointly or qualifying surviving spouse/RDP). $244,857 (single or married/RDP filing separately). $367,291 (head of household).",
       "For column (d), enter the amounts from your 2024 Form 540, line 61 and line 62",
       "Line 13 – Enter the special credits you are entitled to because of events that occurred during the months shown in the column headings.",
-      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90"
+      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90",
+      "Use the following worksheet to figure the amount to enter on Part III, line 6 for each period federal annualized income reaches the above amounts.",
+      "Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16",
+      "Multiply the amount on line 1 by line 4. If the amount on line 3 is zero, stop here and enter the amount from line 5 on Part III, line 6.",
+      "Multiply the amount on line 3 by the number on line 4",
+      "Multiply the amount on line 6 by 80% (.80)",
+      "Enter the amount from Federal Annualized Income Worksheet, line 3",
+      "Multiply the amount on line 10 by 6% (.06)",
+      "Enter the smaller of line 7 or line 11",
+      "Subtract line 12 from line 5. Enter the result here and on Part III, line 6"
     ],
     "verification": "verified"
   },
@@ -1887,7 +1896,16 @@
       "Your annualized itemized deductions are limited if, in any quarter, federal annualized income (use Federal Annualized Income Worksheet below) is greater than: $504,411 (married/RDP filing jointly or qualifying surviving spouse/RDP). $252,203 (single or married/RDP filing separately). $378,310 (head of household).",
       "For column (d), enter the amounts from your 2025 Form 540, line 61 and line 62",
       "Line 13 – Enter the special credits you are entitled to because of events that occurred during the months shown in the column headings.",
-      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90"
+      "Maximum days in a rate period per quarter: Installment Days in Rate Period 1 Period 2 1 76 289 2 15 289 3 212 4 90",
+      "Use the following worksheet to figure the amount to enter on Part III, line 6 for each period federal annualized income reaches the above amounts.",
+      "Add the amounts on federal Schedule A (Form 1040), line 4, line 9, and line 15 plus any gambling losses included on line 16",
+      "Multiply the amount on line 1 by line 4. If the amount on line 3 is zero, stop here and enter the amount from line 5 on Part III, line 6.",
+      "Multiply the amount on line 3 by the number on line 4",
+      "Multiply the amount on line 6 by 80% (.80)",
+      "Enter the amount from Federal Annualized Income Worksheet, line 3",
+      "Multiply the amount on line 10 by 6% (.06)",
+      "Enter the smaller of line 7 or line 11",
+      "Subtract line 12 from line 5. Enter the result here and on Part III, line 6"
     ],
     "verification": "verified"
   },
