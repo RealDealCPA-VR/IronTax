@@ -198,3 +198,29 @@ def test_part_iv_allocation_of_policy_amounts(kb):
     r = run(kb, 2025, f | pct(0.5) | {"ptc_same_every_month": True, "ptc_annual_premiums": 7000, "ptc_annual_slcsp": 7700})
     assert "month by month" in r.abstained["net_ptc"]
     assert "from 0 to 1" in run(kb, 2025, f | pct(0.5) | {"ptc_alloc_aptc_pct": 50}).abstained["net_ptc"]
+
+
+def test_qsehra_pub_974_worksheets_n_and_q(kb):
+    # Single, wages 20,000: 132% of 15,060 (2025), applicable figure 0, so line 8b is 0 and column (e) is the smaller
+    # of the 500 premium or the 450 SLCSP: 450 x 12 = 5,400 without a QSEHRA.
+    months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+    f = {"filing_status": "single", "wages": 20000, **M, "ptc_tax_family_size": 1, "ptc_annual_aptc": 0,
+         "ptc_same_every_month": False}
+    for m in months:
+        f[f"ptc_{m}_premium"], f[f"ptc_{m}_slcsp"] = 500, 450
+    assert run(kb, 2025, f).values["net_ptc"] == 5400
+    # QSEHRA all year, 2,400 self-only (box 12 code FF 2,400). Worksheet N: line 4 = 20,000 x .0902 / 12 = 150.33;
+    # line 8 = 450 - 2,400 / 12 = 250; 150.33 < 250, not affordable. Worksheet Q: 450 - 200 = 250 a month, 3,000.
+    q = {"ptc_qsehra": True, "ptc_qsehra_start": 1, "ptc_qsehra_stop": 12, "ptc_qsehra_box12ff": 2400,
+         "ptc_qsehra_self_only_benefit": 2400, "ptc_qsehra_slcsp_self": 450}
+    assert run(kb, 2025, f | q).values["net_ptc"] == 3000
+    # 2024 (rate .0839, 14,580 poverty line, figure 0): line 4 = 139.83 < 250, the same 3,000.
+    assert run(kb, 2024, f | q).values["net_ptc"] == 3000
+    # 4,200 permitted benefit: line 8 = 450 - 350 = 100 <= 150.33, affordable: no PTC for the QSEHRA months.
+    assert run(kb, 2025, f | q | {"ptc_qsehra_box12ff": 4200, "ptc_qsehra_self_only_benefit": 4200}).values["net_ptc"] == 0
+    # July-December only, 1,200 for those months: 200 a month, line 8 250, not affordable; 450 x 6 + 250 x 6 = 4,200.
+    r = run(kb, 2025, f | q | {"ptc_qsehra_start": 7, "ptc_qsehra_box12ff": 1200, "ptc_qsehra_self_only_benefit": 1200})
+    assert r.values["net_ptc"] == 4200
+    # Refused by name: 2026 (no 2026 Pub. 974), and a change in SLCSP or employer during the QSEHRA months.
+    assert "2026" in " ".join(run(kb, 2026, f | q).abstained.values())
+    assert "separate Worksheet N" in " ".join(run(kb, 2025, f | q | {"ptc_qsehra_changes": True}).abstained.values())

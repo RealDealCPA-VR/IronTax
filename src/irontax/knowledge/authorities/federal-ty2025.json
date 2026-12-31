@@ -8974,5 +8974,27 @@
       "If you are filing a joint return and your compensation is less than your spouse's, include your spouse's compensation reduced by their traditional IRA and Roth IRA contributions for this year."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p974-2025-qsehra",
+    "citation": "Publication 974 (2025)",
+    "type": "publication",
+    "title": "Qualified Small Employer Health Reimbursement Arrangement: Worksheets N and Q (2025)",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p974-2025",
+    "locator": "Qualified Small Employer Health Reimbursement Arrangement (QSEHRA); Worksheet N; Worksheet Q Parts I and III",
+    "excerpts": [
+      "If you are provided a QSEHRA, and it is considered af- fordable coverage for a month, no PTC is allowed for that month.",
+      "If you are eligible for the PTC for any month for which you are provided a QSEHRA, you must reduce your PTC (but not below -0-) for that month by the monthly QSEHRA permitted benefit amount.",
+      "2. Multiply line 1 by 0.0902",
+      "4. Divide line 2 by 12.0",
+      "7. Divide line 6 by line 3",
+      "8. Subtract line 7 from line 5",
+      "If line 4 is less than line 8, the QSEHRA is not considered affordable.",
+      "3. Divide line 1 by line 2.",
+      "C. Subtract col. B from col. A. If less than zero, enter -0-."
+    ],
+    "verification": "verified"
   }
 ]

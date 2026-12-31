@@ -8368,5 +8368,29 @@
   "text_sha256": "a3aa00ece6c7a27850c7513b0d950358bb10bf7cd9d57a4cd5791d7443aba8f9",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p974-2024",
+  "title": "Publication 974 (2024), Premium Tax Credit (PTC)",
+  "url": "https://www.irs.gov/pub/irs-prior/p974--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "c1705d7a78ed8fc794ad3ce3006353abacd41f0e4baf936616ca038be923f939",
+  "original_bytes": 1862057,
+  "file": "irs-p974-2024.txt",
+  "text_sha256": "09b5ff5a0d8773bbe76d2f0ccec61713b046f7c21345f7bbb683bbf45a8eb141",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p974-2025",
+  "title": "Publication 974 (2025), Premium Tax Credit (PTC)",
+  "url": "https://www.irs.gov/pub/irs-prior/p974--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "e17265a7ff82e0b2541dbf7bd90797bdaa1eb5678c3d23d059f42939274f0845",
+  "original_bytes": 1861233,
+  "file": "irs-p974-2025.txt",
+  "text_sha256": "552793fef5e3609b72cbbdf21559591b72b7a8c0a3d72fe11761b03b6cb3f1c0",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

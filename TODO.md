@@ -393,6 +393,12 @@ Global acceptance rules (apply to every task):
   required (line 10 No). Married filing separately without an exception repays the allocated APTC up to the line 28
   limit. Refused by name: more than one allocation line, and Part V (the alternative calculation for year of
   marriage). Hand-worked tests in tests/test_ptc.py (net PTC 469 and 350; repayment 750).
+  2026-12-31: the QSEHRA, which was refused (fed.ind.form_8962 1.5.0; Pub. 974 for 2024-2025 stored): Worksheet N
+  decides affordability (Form 8962 line 3 times .0839 / .0902, over 12, against the self-only SLCSP premium less the
+  monthly self-only permitted benefit), and Worksheet Q Part III gives each QSEHRA month -0- when affordable or
+  column (e) less the monthly permitted benefit (box 12 code FF over the months). Monthly amounts (lines 12-23) are
+  required. Refused by name: 2026 (no 2026 Pub. 974), and a changed SLCSP, a second employer or mixed self-only and
+  family benefits (separate Worksheets N). Hand-worked tests in tests/test_ptc.py (3,000; 0; 4,200).
   Added 2026-12-31: Schedule 1 line 21, the Student Loan Interest Deduction Worksheet for 2024-2026 (2026 from the
   draft; fed.ind.agi 1.5.0). student_loan_interest_paid (capped at $2,500) is phased out over $80,000 / $85,000
   ($165,000 / $170,000 / $175,000 joint) of worksheet line 4 by $15,000 ($30,000 joint), line 7 to three places; none
@@ -3083,6 +3089,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (QSEHRA, 12.9):** Pub. 974 Worksheets N and Q on Form 8962.
+  Gate: 2,399 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,316 authorities, 692 snapshots.
 - **2026-12-31 (spousal IRA limit, 12.10):** Pub. 590-A per-spouse compensation on joint returns.
   Gate: 2,398 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,314 authorities, 690 snapshots.
 - **2026-12-31 (Form 8582 line 6 fix):** modified AGI now takes the HSA deduction (Schedule 1 line 13) into account, as the instructions' "combine all the amounts used to figure adjusted gross income" requires (fed.ind.form_8582 1.2.1; test in tests/test_rentals.py, 114,000). An audit found no other step rebuilding AGI without it.
