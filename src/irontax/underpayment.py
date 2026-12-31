@@ -42,22 +42,31 @@ def in_column(text, column, due_dates) -> bool:
     return (k == 0 or day > due[k - 1]) and day <= due[k]
 
 
-def installment_penalty(required, credits, due_dates, period_ends, rates, year_days) -> Decimal:
+def installment_penalty(required, credits, due_dates, period_ends, rates, year_days, round_each=True) -> Decimal:
     """The Penalty Worksheet total. ``required``: the four required installments (Form 2210 line 10); ``credits``:
     (date, amount) pairs, withholding included; ``due_dates``: the four due dates; ``period_ends``: the last day of
     each rate period, the last being the day the penalty stops (April 15 of the next year); ``rates`` and
-    ``year_days``: each period's rate and days in its year."""
+    ``year_days``: each period's rate and days in its year. ``round_each``: round each part of an underpayment (Form
+    2210, one row per payment); otherwise each column's amount in each rate period is rounded once (FTB 5805 lines 11
+    and 13)."""
     due = [iso(d) for d in due_dates]
     ends = [iso(d) for d in period_ends]
     starts = [due[0]] + ends[:-1]
     stop = ends[-1]
 
+    column_period: dict = {}        # (installment, period) -> unrounded penalty, when not round_each
+
     def piece(amount: Decimal, frm: date, to: date) -> Decimal:
         total = Decimal(0)
-        for lo, hi, rate, days in zip(starts, ends, rates, year_days):
+        for p, (lo, hi, rate, days) in enumerate(zip(starts, ends, rates, year_days)):
             n = (min(to, stop, hi) - max(frm, lo)).days
             if n > 0:
-                total += round_half_up(amount * n / Decimal(days) * Decimal(rate), 2)
+                raw = amount * n / Decimal(days) * Decimal(rate)
+                if round_each:
+                    total += round_half_up(raw, 2)
+                else:
+                    key = (due.index(frm), p)
+                    column_period[key] = column_period.get(key, Decimal(0)) + raw
         return total
 
     events = sorted(((_deemed_due(iso(d), due), Decimal(a)) for d, a in credits if Decimal(a) > 0),
@@ -92,7 +101,7 @@ def installment_penalty(required, credits, due_dates, period_ends, rates, year_d
     fall_due(stop)
     for d, owed in open_:
         penalty += piece(owed, d, stop)
-    return penalty
+    return penalty + sum((round_half_up(v, 2) for v in column_period.values()), Decimal(0))
 
 
 def _pairs(pairs) -> list[tuple]:
@@ -122,3 +131,12 @@ def dated_penalty(required, withheld_each, dates, rates, year_days, *pairs) -> D
 def on_due(column, dates) -> str:
     """The due date of ``column`` (0-3) from the rule parameter, for a payment made on it."""
     return dates["due"][int(column)]
+
+
+def ca_dated_penalty(dates, rates, req_a, req_b, req_c, req_d, wh_a, wh_b, wh_c, wh_d, *pairs) -> Decimal:
+    """Form FTB 5805 Worksheet II line 14 with estimated payments on their actual dates: the required installments
+    (line 1), the withholding taken as paid on each due date (line 2), and the dated payments (date, amount, ...).
+    ``dates``: the due dates and the two rate periods' ends; ``rates``: the rule parameter with r1, y1, r2, y2."""
+    credits = list(zip(dates["due"], [wh_a, wh_b, wh_c, wh_d])) + _pairs(pairs)
+    return installment_penalty([req_a, req_b, req_c, req_d], credits, dates["due"], dates["ends"],
+                               [rates["r1"], rates["r2"]], [rates["y1"], rates["y2"]], round_each=False)

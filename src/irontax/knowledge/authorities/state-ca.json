@@ -2172,5 +2172,55 @@
     "excerpts": [
       "Qualified charitable contributions – Your California deduction may be different from your federal deduction. California limits the amount of your deduction to 50% of your federal AGI. Figure the difference between the amount allowed using federal law and the amount allowed using California law. Enter the difference on line 11, column B."
     ]
+  },
+  {
+    "id": "ftb-5805-2024-dated-payments",
+    "citation": "FTB, 2024 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Worksheet II with estimated payments made on other dates than the due dates (subsequent payments), tax year 2024",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "ftb-5805-instructions-2024",
+    "locator": "Due date note; Instructions for Worksheet II, line 2, Payment Application and Subsequent Payments; Worksheet II Part II rate periods",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-5805-instructions.html",
+    "excerpts": [
+      "Line 2 – Enter the estimate payments made by the date at the top of each column.",
+      "Payment Due Dates (a) 4/15/24 (b) 6/15/24 (c) 9/15/24 (d) 1/15/25",
+      "When the estimate due date falls on a weekend or holiday, the deadline to file and pay without penalty is extended to the next business day.",
+      "Payment Application. Your payments are applied to any underpayment balance on an earlier installment. It does not matter if you designate a payment for a later period.",
+      "If a subsequent payment does not reduce the underpayment to zero, you will need to make an additional computation in the column.",
+      "First, count the number of days from the due date to the date paid and use the underpayment amount from Worksheet II, line 8.",
+      "Second, count the number of days from the payment date to the end of the rate period, and subtract the amount of the subsequent payment from the underpayment amount from Worksheet II, line 8.",
+      "Third, apply the rate for the applicable period.",
+      "Rate Period 1: April 15, 2024 – June 30, 2024",
+      "Rate Period 2: July 1, 2024 – April 15, 2025"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-5805-2025-dated-payments",
+    "citation": "FTB, 2025 Instructions for Form FTB 5805",
+    "title": "Form FTB 5805 Worksheet II with estimated payments made on other dates than the due dates (subsequent payments), tax year 2025",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "ftb-5805-instructions-2025",
+    "locator": "Due date note; Instructions for Worksheet II, line 2, Payment Application and Subsequent Payments; Worksheet II Part II rate periods",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-5805-instructions.html",
+    "excerpts": [
+      "Line 2 – Enter the estimate payments made by the date at the top of each column.",
+      "Payment Due Dates (a) 4/15/25 (b) 6/15/25 (c) 9/15/25 (d) 1/15/26",
+      "When the estimate due date falls on a weekend or holiday, the deadline to file and pay without penalty is extended to the next business day.",
+      "Payment Application. Your payments are applied to any underpayment balance on an earlier installment. It does not matter if you designate a payment for a later period.",
+      "If a subsequent payment does not reduce the underpayment to zero, you will need to make an additional computation in the column.",
+      "First, count the number of days from the due date to the date paid and use the underpayment amount from Worksheet II, line 8.",
+      "Second, count the number of days from the payment date to the end of the rate period, and subtract the amount of the subsequent payment from the underpayment amount from Worksheet II, line 8.",
+      "Third, apply the rate for the applicable period.",
+      "Rate Period 1: April 15, 2025 – June 30, 2025",
+      "Rate Period 2: July 1, 2025 – April 15, 2026"
+    ],
+    "verification": "verified"
   }
 ]

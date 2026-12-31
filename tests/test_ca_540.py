@@ -792,6 +792,35 @@ def test_form_ftb_5805_regular_method_2024_rates():
     assert v["ca_line113"] == Decimal("5.92")
 
 
+def _dated(*payments):
+    facts = {"ca_5805_paid_on_due_dates": False}
+    for k, (d, a) in enumerate(payments, 1):
+        facts |= {f"ca_est_paid_{k}": a, f"ca_est_paid_{k}_date": d}
+    return facts
+
+
+def test_form_ftb_5805_regular_method_with_payments_on_their_dates():
+    # Subsequent payments (Worksheet II instructions): the 1,000 estimate paid December 1, 2025 instead of January 15.
+    # Column (a) 367.04 paid June 15 (61 days at 8%: 4.91). Column (b) 856.43 paid December 1: 15 days at 8% (2.82) and
+    # 154 days at 7% (25.29); the other 143.57 is ahead for column (d), whose 1,867.04 less 143.57 less the 1,500
+    # withheld leaves 223.47 unpaid for 90 days (3.86). Line 14 36.88.
+    _, v, _ = _run(2025, **{**REG, **_dated(("2025-12-01", 1000))})
+    assert v["ca_line113"] == Decimal("36.88")
+    # The same payments dated on their due dates give the answers above; June 15, 2025 and June 15, 2024 fell on a
+    # weekend, so payments the next Monday count as on time.
+    _, v, _ = _run(2025, **{**REG, **_dated(("2026-01-15", 1000))})
+    assert v["ca_line113"] == Decimal("44.28")
+    _, v, _ = _run(2025, **{**REG, **_dated(("2025-04-15", 250), ("2025-06-16", 250), ("2025-09-15", 250),
+                                           ("2026-01-15", 250))}, ca_5805_uneven_withholding=True,
+                   ca_5805_withheld_q1=1000, ca_5805_withheld_q2=1000, ca_5805_withheld_q3=1000, ca_5805_withheld_q4=2000)
+    assert v["ca_line113"] == Decimal("59.81")
+    _, v, _ = _run(2024, **{**REG, "ca_prior_year_tax": 6000, "ca_estimated_payments": 700,
+                            **_dated(("2024-04-15", 300), ("2024-06-17", 400))})
+    assert v["ca_line113"] == Decimal("5.92")
+    _, _, abstained = _run(2025, **{**REG, **_dated(("2025-12-01", 900))})
+    assert "ca_est_paid_1 to ca_est_paid_8" in abstained["ca_line113"]
+
+
 def test_form_540nr_ftb_5805_regular_method():
     # Form 540NR (2025): line 1 2,020.81, required annual payment 90% = 1,818.73 (the 2024 tax 3,000 is larger);
     # 545.62 / 727.49 / 0 / 545.62 against withholding 450 / 600 / 0 / 450: column (a) 95.62 paid June 15 (1.28),
@@ -800,9 +829,17 @@ def test_form_540nr_ftb_5805_regular_method():
     assert v["ca_nr_line123"] == Decimal("16.02") and v["ca_nr_line124"] == Decimal("536.83")
 
 
+def test_form_540nr_ftb_5805_regular_method_with_a_dated_payment():
+    # The case above with a 300 estimate paid July 31, 2025: column (a) 95.62 paid June 15 (1.28); column (b) 223.11
+    # paid July 31, 15 days at 8% (0.73) and 31 days at 7% (1.33), the other 76.89 ahead for column (d), which is
+    # 545.62 less 76.89 less 450 withheld = 18.73 unpaid for 90 days (0.32). Total 3.66.
+    _, v, _ = _nr(2025, ca_5805_regular_method=True, ca_prior_year_tax=3000, ca_prior_year_ca_agi=80000,
+                  ca_estimated_payments=300, **_dated(("2025-07-31", 300)))
+    assert v["ca_nr_line123"] == Decimal("3.66")
+
+
 @pytest.mark.parametrize("extra, words", [
     ({"ca_5805_short_method": True}, "not both"),
-    ({"ca_5805_paid_on_due_dates": False}, "subsequent-payment"),
     ({"ca_5805_paid_before_feb_1": True, "ca_5805_return_payment": 0, "ca_5805_return_days": 5}, "February 1"),
     ({"ca_5805_est_q4": 900}, "must add up"),
 ])

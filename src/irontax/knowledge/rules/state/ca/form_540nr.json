@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.16.0",
+    "version": "2.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -46,7 +46,9 @@
       "ftb-540nr-ostc-2025",
       "ftb-540nr-p-ostc-2025",
       "ftb-5805-regular-2024",
-      "ftb-5805-regular-2025"
+      "ftb-5805-regular-2025",
+      "ftb-5805-2024-dated-payments",
+      "ftb-5805-2025-dated-payments"
     ],
     "forms": [
       "Form 540NR (California Nonresident or Part-Year Resident Income Tax Return)",
@@ -287,7 +289,7 @@
       },
       "ca_5805_paid_on_due_dates": {
         "type": "bool",
-        "description": "Each California estimated payment was made on its due date (Worksheet II takes it as paid that day; one paid earlier or later needs the subsequent-payment computations)"
+        "description": "Each California estimated payment was made on its due date; when false, give each payment and its date (ca_est_paid_1 and ca_est_paid_1_date, up to ca_est_paid_8) and Worksheet II applies them on those dates (the subsequent-payment computations)"
       },
       "ca_5805_paid_before_feb_1": {
         "type": "bool",
@@ -386,6 +388,86 @@
       "ca_nr_p_itemized_adjustments": {
         "type": "money",
         "description": "The part of ca_amt_adjustments on Schedule P Part I lines 4 and 7 (home equity interest not used for the home, the investment interest expense adjustment), which Schedule P (540NR) line 34 takes out of the itemized deductions (lines 2, 3 and 5 are figured). Asked only with stated Part I adjustments"
+      },
+      "ca_est_paid_1": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No first dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the first California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_1_date"
+      },
+      "ca_est_paid_1_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_1, as YYYY-MM-DD"
+      },
+      "ca_est_paid_2": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No second dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the second California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_2_date"
+      },
+      "ca_est_paid_2_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_2, as YYYY-MM-DD"
+      },
+      "ca_est_paid_3": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No third dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the third California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_3_date"
+      },
+      "ca_est_paid_3_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_3, as YYYY-MM-DD"
+      },
+      "ca_est_paid_4": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fourth dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the fourth California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_4_date"
+      },
+      "ca_est_paid_4_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_4, as YYYY-MM-DD"
+      },
+      "ca_est_paid_5": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No fifth dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the fifth California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_5_date"
+      },
+      "ca_est_paid_5_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_5, as YYYY-MM-DD"
+      },
+      "ca_est_paid_6": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No sixth dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the sixth California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_6_date"
+      },
+      "ca_est_paid_6_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_6, as YYYY-MM-DD"
+      },
+      "ca_est_paid_7": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No seventh dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the seventh California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_7_date"
+      },
+      "ca_est_paid_7_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_7, as YYYY-MM-DD"
+      },
+      "ca_est_paid_8": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No eighth dated California estimated payment",
+        "description": "With ca_5805_paid_on_due_dates false: the eighth California estimated tax payment for the year (a prior-year overpayment applied counts as paid April 15); its date is ca_est_paid_8_date"
+      },
+      "ca_est_paid_8_date": {
+        "type": "date",
+        "description": "The date of ca_est_paid_8, as YYYY-MM-DD"
       }
     },
     "params": {
@@ -706,6 +788,38 @@
               "TN": 1,
               "VA": 1
             }
+          }
+        }
+      },
+      "ca_nr_5805_dates": {
+        "authority": [
+          "ftb-5805-2024-dated-payments",
+          "ftb-5805-2025-dated-payments"
+        ],
+        "by_year": {
+          "2024": {
+            "due": [
+              "2024-04-15",
+              "2024-06-15",
+              "2024-09-15",
+              "2025-01-15"
+            ],
+            "ends": [
+              "2024-06-30",
+              "2025-04-15"
+            ]
+          },
+          "2025": {
+            "due": [
+              "2025-04-15",
+              "2025-06-15",
+              "2025-09-15",
+              "2026-01-15"
+            ],
+            "ends": [
+              "2025-06-30",
+              "2026-04-15"
+            ]
           }
         }
       }
@@ -1068,7 +1182,27 @@
       {
         "name": "ca_nr_5805w_ok",
         "line": "Worksheet II line 2 inputs",
-        "expr": "((ca_5805_est_q1 + ca_5805_est_q2 + ca_5805_est_q3 + ca_5805_est_q4 == ca_nr_5805w_est or unsupported('the four estimated payments (ca_5805_est_q1 to ca_5805_est_q4) must add up to the estimated tax payments stated')) if ca_nr_5805w_est > 0 else True) and ((ca_5805_withheld_q1 + ca_5805_withheld_q2 + ca_5805_withheld_q3 + ca_5805_withheld_q4 == ca_nr_5805w_wh or unsupported('the four amounts withheld (ca_5805_withheld_q1 to ca_5805_withheld_q4) must add up to the withholding (Form FTB 5805 Part I question 3)')) if ca_5805_uneven_withholding else True)"
+        "expr": "(((ca_5805_est_q1 + ca_5805_est_q2 + ca_5805_est_q3 + ca_5805_est_q4 == ca_nr_5805w_est or unsupported('the four estimated payments (ca_5805_est_q1 to ca_5805_est_q4) must add up to the estimated tax payments stated')) if ca_5805_paid_on_due_dates else (ca_est_paid_1 + ca_est_paid_2 + ca_est_paid_3 + ca_est_paid_4 + ca_est_paid_5 + ca_est_paid_6 + ca_est_paid_7 + ca_est_paid_8 == ca_nr_5805w_est or unsupported('the dated estimated payments (ca_est_paid_1 to ca_est_paid_8) must add up to the estimated tax payments stated'))) if ca_nr_5805w_est > 0 else True) and ((ca_5805_withheld_q1 + ca_5805_withheld_q2 + ca_5805_withheld_q3 + ca_5805_withheld_q4 == ca_nr_5805w_wh or unsupported('the four amounts withheld (ca_5805_withheld_q1 to ca_5805_withheld_q4) must add up to the withholding (Form FTB 5805 Part I question 3)')) if ca_5805_uneven_withholding else True)"
+      },
+      {
+        "name": "ca_nr_5805w_wha",
+        "expr": "ca_5805_withheld_q1 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_a'])",
+        "line": "Form FTB 5805 Worksheet II line 2, column (a): the withholding (the required shares, or the uneven amounts of Part I question 3)"
+      },
+      {
+        "name": "ca_nr_5805w_whb",
+        "expr": "ca_5805_withheld_q2 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_b'])",
+        "line": "Form FTB 5805 Worksheet II line 2, column (b): the withholding (the required shares, or the uneven amounts of Part I question 3)"
+      },
+      {
+        "name": "ca_nr_5805w_whc",
+        "expr": "ca_5805_withheld_q3 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_c'])",
+        "line": "Form FTB 5805 Worksheet II line 2, column (c): the withholding (the required shares, or the uneven amounts of Part I question 3)"
+      },
+      {
+        "name": "ca_nr_5805w_whd",
+        "expr": "ca_5805_withheld_q4 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_d'])",
+        "line": "Form FTB 5805 Worksheet II line 2, column (d): the withholding (the required shares, or the uneven amounts of Part I question 3)"
       },
       {
         "name": "ca_nr_5805w_1a",
@@ -1078,7 +1212,7 @@
       {
         "name": "ca_nr_5805w_2a",
         "line": "Worksheet II line 2, column (a)",
-        "expr": "((ca_5805_withheld_q1 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_a'])) + (ca_5805_est_q1 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+        "expr": "ca_nr_5805w_wha + ca_nr_5805w_esta if ca_nr_5805w_ok else 0"
       },
       {
         "name": "ca_nr_5805w_1b",
@@ -1086,14 +1220,50 @@
         "expr": "ca_nr_5805ai_23b if ca_5805_annualized else round_cents(ca_nr_5805_line6 * ca_nr_5805w['share_b'])"
       },
       {
+        "name": "ca_nr_5805w_estd",
+        "expr": "(ca_5805_est_q4 if ca_5805_paid_on_due_dates else paid_in_column(3, ca_nr_5805_dates, (ca_est_paid_1_date if ca_est_paid_1 > 0 else ''), ca_est_paid_1, (ca_est_paid_2_date if ca_est_paid_2 > 0 else ''), ca_est_paid_2, (ca_est_paid_3_date if ca_est_paid_3 > 0 else ''), ca_est_paid_3, (ca_est_paid_4_date if ca_est_paid_4 > 0 else ''), ca_est_paid_4, (ca_est_paid_5_date if ca_est_paid_5 > 0 else ''), ca_est_paid_5, (ca_est_paid_6_date if ca_est_paid_6 > 0 else ''), ca_est_paid_6, (ca_est_paid_7_date if ca_est_paid_7 > 0 else ''), ca_est_paid_7, (ca_est_paid_8_date if ca_est_paid_8 > 0 else ''), ca_est_paid_8)) if ca_nr_5805w_est > 0 else 0",
+        "line": "Form FTB 5805 Worksheet II line 2, column (d): the estimated payments made by the date at the top of the column (after the previous one)",
+        "authority": [
+          "ftb-5805-2024-dated-payments",
+          "ftb-5805-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "ca_nr_5805w_estc",
+        "expr": "(ca_5805_est_q3 if ca_5805_paid_on_due_dates else paid_in_column(2, ca_nr_5805_dates, (ca_est_paid_1_date if ca_est_paid_1 > 0 else ''), ca_est_paid_1, (ca_est_paid_2_date if ca_est_paid_2 > 0 else ''), ca_est_paid_2, (ca_est_paid_3_date if ca_est_paid_3 > 0 else ''), ca_est_paid_3, (ca_est_paid_4_date if ca_est_paid_4 > 0 else ''), ca_est_paid_4, (ca_est_paid_5_date if ca_est_paid_5 > 0 else ''), ca_est_paid_5, (ca_est_paid_6_date if ca_est_paid_6 > 0 else ''), ca_est_paid_6, (ca_est_paid_7_date if ca_est_paid_7 > 0 else ''), ca_est_paid_7, (ca_est_paid_8_date if ca_est_paid_8 > 0 else ''), ca_est_paid_8)) if ca_nr_5805w_est > 0 else 0",
+        "line": "Form FTB 5805 Worksheet II line 2, column (c): the estimated payments made by the date at the top of the column (after the previous one)",
+        "authority": [
+          "ftb-5805-2024-dated-payments",
+          "ftb-5805-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "ca_nr_5805w_estb",
+        "expr": "(ca_5805_est_q2 if ca_5805_paid_on_due_dates else paid_in_column(1, ca_nr_5805_dates, (ca_est_paid_1_date if ca_est_paid_1 > 0 else ''), ca_est_paid_1, (ca_est_paid_2_date if ca_est_paid_2 > 0 else ''), ca_est_paid_2, (ca_est_paid_3_date if ca_est_paid_3 > 0 else ''), ca_est_paid_3, (ca_est_paid_4_date if ca_est_paid_4 > 0 else ''), ca_est_paid_4, (ca_est_paid_5_date if ca_est_paid_5 > 0 else ''), ca_est_paid_5, (ca_est_paid_6_date if ca_est_paid_6 > 0 else ''), ca_est_paid_6, (ca_est_paid_7_date if ca_est_paid_7 > 0 else ''), ca_est_paid_7, (ca_est_paid_8_date if ca_est_paid_8 > 0 else ''), ca_est_paid_8)) if ca_nr_5805w_est > 0 else 0",
+        "line": "Form FTB 5805 Worksheet II line 2, column (b): the estimated payments made by the date at the top of the column (after the previous one)",
+        "authority": [
+          "ftb-5805-2024-dated-payments",
+          "ftb-5805-2025-dated-payments"
+        ]
+      },
+      {
+        "name": "ca_nr_5805w_esta",
+        "expr": "(ca_5805_est_q1 if ca_5805_paid_on_due_dates else paid_in_column(0, ca_nr_5805_dates, (ca_est_paid_1_date if ca_est_paid_1 > 0 else ''), ca_est_paid_1, (ca_est_paid_2_date if ca_est_paid_2 > 0 else ''), ca_est_paid_2, (ca_est_paid_3_date if ca_est_paid_3 > 0 else ''), ca_est_paid_3, (ca_est_paid_4_date if ca_est_paid_4 > 0 else ''), ca_est_paid_4, (ca_est_paid_5_date if ca_est_paid_5 > 0 else ''), ca_est_paid_5, (ca_est_paid_6_date if ca_est_paid_6 > 0 else ''), ca_est_paid_6, (ca_est_paid_7_date if ca_est_paid_7 > 0 else ''), ca_est_paid_7, (ca_est_paid_8_date if ca_est_paid_8 > 0 else ''), ca_est_paid_8)) if ca_nr_5805w_est > 0 else 0",
+        "line": "Form FTB 5805 Worksheet II line 2, column (a): the estimated payments made by the date at the top of the column (after the previous one)",
+        "authority": [
+          "ftb-5805-2024-dated-payments",
+          "ftb-5805-2025-dated-payments"
+        ]
+      },
+      {
         "name": "ca_nr_5805w_2b",
         "line": "Worksheet II line 2, column (b)",
-        "expr": "((ca_5805_withheld_q2 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_b'])) + (ca_5805_est_q2 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+        "expr": "ca_nr_5805w_whb + ca_nr_5805w_estb if ca_nr_5805w_ok else 0"
       },
       {
         "name": "ca_nr_5805w_2c",
         "line": "Worksheet II line 2, column (c)",
-        "expr": "((ca_5805_withheld_q3 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_c'])) + (ca_5805_est_q3 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+        "expr": "ca_nr_5805w_whc + ca_nr_5805w_estc if ca_nr_5805w_ok else 0"
       },
       {
         "name": "ca_nr_5805w_1d",
@@ -1103,7 +1273,7 @@
       {
         "name": "ca_nr_5805w_2d",
         "line": "Worksheet II line 2, column (d)",
-        "expr": "((ca_5805_withheld_q4 if ca_5805_uneven_withholding else round_cents(ca_nr_5805w_wh * ca_nr_5805w['share_d'])) + (ca_5805_est_q4 if ca_nr_5805w_est > 0 else 0)) if ca_nr_5805w_ok else 0"
+        "expr": "ca_nr_5805w_whd + ca_nr_5805w_estd if ca_nr_5805w_ok else 0"
       },
       {
         "name": "ca_nr_5805w_8a",
@@ -1228,13 +1398,13 @@
       {
         "name": "ca_nr_5805w_line14",
         "line": "Form FTB 5805 Worksheet II line 14 (Part II line 13)",
-        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8c + ca_nr_5805w_8d <= 0 else (unsupported('with a return filed before February 1 the tax paid with it must pay the balance: Worksheet II line 8 column (d) is still short') if ca_5805_paid_before_feb_1 and ca_nr_5805w_8d > 0 else (unsupported('an estimated payment made before or after its due date needs the Worksheet II subsequent-payment computations, which are not figured (TODO 14.4)') if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13c + ca_nr_5805w_13d))",
+        "expr": "0 if ca_nr_5805w_8a + ca_nr_5805w_8b + ca_nr_5805w_8c + ca_nr_5805w_8d <= 0 else (unsupported('with a return filed before February 1 the tax paid with it must pay the balance: Worksheet II line 8 column (d) is still short') if ca_5805_paid_before_feb_1 and ca_nr_5805w_8d > 0 else ((unsupported('the tax paid with a return filed before February 1 together with estimated payments on other dates than the due dates is not figured') if ca_5805_paid_before_feb_1 else ca_dated_penalty(ca_nr_5805_dates, ca_nr_5805w, ca_nr_5805w_1a, ca_nr_5805w_1b, ca_nr_5805w_1c, ca_nr_5805w_1d, ca_nr_5805w_wha, ca_nr_5805w_whb, ca_nr_5805w_whc, ca_nr_5805w_whd, (ca_est_paid_1_date if ca_est_paid_1 > 0 else ''), ca_est_paid_1, (ca_est_paid_2_date if ca_est_paid_2 > 0 else ''), ca_est_paid_2, (ca_est_paid_3_date if ca_est_paid_3 > 0 else ''), ca_est_paid_3, (ca_est_paid_4_date if ca_est_paid_4 > 0 else ''), ca_est_paid_4, (ca_est_paid_5_date if ca_est_paid_5 > 0 else ''), ca_est_paid_5, (ca_est_paid_6_date if ca_est_paid_6 > 0 else ''), ca_est_paid_6, (ca_est_paid_7_date if ca_est_paid_7 > 0 else ''), ca_est_paid_7, (ca_est_paid_8_date if ca_est_paid_8 > 0 else ''), ca_est_paid_8)) if ca_nr_5805w_est > 0 and not ca_5805_paid_on_due_dates else ca_nr_5805w_11a + ca_nr_5805w_13a + ca_nr_5805w_11b + ca_nr_5805w_13b + ca_nr_5805w_13c + ca_nr_5805w_13d))",
         "note": "Form FTB 5805 Worksheet II (regular method): line 1 is Part II line 6 times 30%, 40%, 0% and 30%; line 2 the estimated payments made by each due date plus withholding (Part II line 3) in the same shares, or the actual uneven amounts. Lines 3-9 apply each payment to earlier underpayments first. The penalty runs on each underpayment from its due date to the due date of the payment that pays it, or to April 15 of the next year, at each period's rate (2024: 7% over 366 days to June 30, 8% over 365 after; 2025: 8% then 7%, over 365). Days are counted as the FTB's maximum-days table counts them (76 and 289 for the first installment, 15 and 289 for the second, 212 for the third, 90 for the fourth): after the due date through the day paid, so an underpayment paid on June 15 runs 61 days, and rate period 2 runs 77 days to September 15 and 199 to January 15. Each payment is taken as made on its due date; payments made on other dates and tax paid with a return filed before February 1 are refused."
       },
       {
         "name": "ca_nr_line123",
         "line": "Form 540NR line 123 (form FTB 5805 Part II line 13)",
-        "expr": "unsupported('the annualized income installment method (form FTB 5805 Part III) works through Worksheet II: give ca_5805_regular_method true, not the short method') if ca_5805_annualized and (ca_5805_short_method or not ca_5805_regular_method) else (ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (ca_nr_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late, and a late payment needs the regular method subsequent-payment computations, which are not figured (TODO 14.4)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily']))))))))"
+        "expr": "unsupported('the annualized income installment method (form FTB 5805 Part III) works through Worksheet II: give ca_5805_regular_method true, not the short method') if ca_5805_annualized and (ca_5805_short_method or not ca_5805_regular_method) else (ca_estimated_tax_penalty if not (ca_5805_short_method or ca_5805_regular_method) else (unsupported('choose the form FTB 5805 short method or the regular method, not both') if ca_5805_short_method and ca_5805_regular_method else (ca_nr_5805w_line14 if ca_5805_regular_method else (unsupported('the form FTB 5805 short method takes withholding as paid evenly: with actual uneven withholding use the regular method (ca_5805_regular_method)') if ca_5805_uneven_withholding else (0 if ca_nr_5805_line10 <= 0 else (unsupported('the form FTB 5805 short method cannot be used when an estimated payment was late: use the regular method (ca_5805_regular_method) with each payment and its date (ca_5805_paid_on_due_dates false, ca_est_paid_1 and ca_est_paid_1_date)') if ca_estimated_payments - ca_extension_payment > 0 and not ca_5805_payments_on_time else max(0, round_cents(ca_nr_5805_line10 * ca_nr_5805['factor']) - round_cents(ca_nr_5805_line10 * ca_5805_days_paid_early * ca_nr_5805['daily']))))))))"
       },
       {
         "name": "ca_nr_line121",

@@ -2763,6 +2763,15 @@ Global acceptance rules (apply to every task):
   (ca_part2_line11_column_b); the check now counts gifts by Pub. 526 category too, and noncash gifts, a carryover
   or category gifts over the limit stay refused by name (ca.ind.form_540 2.22.0). Tests in tests/test_ca_540.py
   (credit 172; line 18 94,000).
+  Part 20 done 2026-12-31: form FTB 5805 Worksheet II with estimated payments made off their due dates (2024-2025
+  instructions: line 2, Payment Application, Subsequent Payments; the weekend due-date note). With
+  ca_5805_paid_on_due_dates false, each payment and its date (ca_est_paid_1 and ca_est_paid_1_date, up to eight) goes
+  in the line 2 column for its period (Form 540 and Form 540NR), and line 14 runs each part of an underpayment from its due date to the day
+  paid over the two rate periods, earliest underpayment first, each column's line 11 and line 13 rounded once (the
+  ledger irontax.underpayment shares with Form 2210). Still refused with dated payments: tax paid with a return
+  filed before February 1. Tests in tests/test_ca_540.py (1,000 paid December 1 instead of January 15: 36.88; dated
+  on the due dates: 44.28, 59.81 and 5.92 as before; Form 540NR, 300 paid July 31: 3.66). The short method's
+  late-payment refusal now points to the regular method with dates.
 
 ## Phase 15 — Integrations (versioned, optional; IronTax stays usable alone)
 
@@ -2950,6 +2959,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (FTB 5805 Worksheet II with payments off their due dates, 14.4 part 20):** the California subsequent-payment computations.
+  Gate: 2,366 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,255 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 box D, withholding on its actual dates, 12.13):** the Penalty Worksheet by withholding date.
   Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,253 authorities, 674 snapshots.
 - **2026-12-31 (Form 2210 estimated payments on their actual dates, 12.13):** the Penalty Worksheet by date.
