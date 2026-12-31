@@ -41,7 +41,8 @@ automobiles with section 179, a 100% allowance or past the recovery period, and 
 year. A loss on a section 197 intangible sold while others from the same transaction (asset key transaction, a
 label) are kept is not recognized: it increases their bases by their adjusted bases (Regulations section
 1.197-2(g)(1)(i)(A)), amortized over the rest of the 15-year period from the month of the sale (basis_increases,
-carried to next year). A passenger
+carried to next year); when such an intangible is sold, its increases are in its cost and their amortization in its
+depreciation. A passenger
 automobile sold this year takes its depreciation allowed before this year as stated (disposed.prior_depreciation,
 after the limits), and this year's reduced amount is capped by the limit (Pub. 463, Depreciation deduction for the
 year of disposition).
@@ -366,10 +367,19 @@ def _increases_this_year(i: dict, year: int) -> Decimal:
             raise ValueError(f"{what}: a basis increase of a section 197 intangible runs to the end of its 180 months")
         used = max(0, min(start + months, year * 12 + 12) - max(start, year * 12))
         total += _cents(_d(inc["amount"], f"{what} amount") * used / months)
-    if total and i["disposed"]:
-        raise ValueError(f"{i['what']}: the sale of a section 197 intangible whose basis was increased under section "
-                         "197(f)(1) is not supported (TODO 13.30)")
     return total
+
+
+def _increases_before(a: dict, year: int, what: str) -> tuple[Decimal, Decimal]:
+    """The basis increases (section 197(f)(1)) of an intangible and their amortization before this year, ratably by
+    month from the first day of each increase's month (Regulations section 1.197-2(f)(2)(i))."""
+    amount = prior = Decimal(0)
+    for n, inc in enumerate(a.get("basis_increases") or [], 1):
+        start, months = _months(_date(f"{inc['month']}-01", f"{what} basis_increases {n} month")), int(inc["months"])
+        value = _d(inc["amount"], f"{what} basis_increases {n} amount")
+        amount += value
+        prior += _cents(value * max(0, min(start + months, year * 12) - start) / months)
+    return amount, prior
 
 
 def _retained_197(items: list, rows: list, lines: dict) -> None:
@@ -411,10 +421,11 @@ def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, 
     is not recognized (section 197(f)(1)): it is returned as loss_not_recognized for _retained_197."""
     placed = i["placed"]
     months_before = (year - placed.year) * 12 - (placed.month - 1)
+    increased, increases_prior = _increases_before(a, year, i["what"])   # section 197(f)(1) basis increases
     prior = _d(sold["prior_amortization"], f"{i['what']} prior_amortization") if "prior_amortization" in sold else \
-        _cents(basis * min(180, max(0, months_before)) / 180)
+        _cents(basis * min(180, max(0, months_before)) / 180) + increases_prior
     price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
-    cost = basis + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+    cost = basis + increased + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
     total = prior + this_year
     if sold["retained_same_transaction"] and price < cost - total:   # section 197(f)(1)(A)
         return {"loss_not_recognized": cost - total - price}

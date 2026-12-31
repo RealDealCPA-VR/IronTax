@@ -84,3 +84,16 @@ def test_retained_intangibles_with_different_periods_are_refused(kb):
             for d, p in (("Trade name", "2023-07-01"), ("Covenant", "2023-09-01"))]
     with pytest.raises(ValueError, match="different amortization periods"):
         form4562.prepare([sold, *kept], 2025, kb.registry)
+
+
+def test_an_intangible_with_a_basis_increase_is_sold(kb):
+    # The trade name (36,000, placed July 2023) took a 1,710 basis increase in April 2024 over 171 months (10 a month).
+    # Sold June 10, 2025 for 40,000 with 1,050 of 2025 amortization stated (January-May: 1,000 + 50). Amortization
+    # before 2025: 18 months x 200 = 3,600 plus the increase's 9 months x 10 = 90. Cost 36,000 + 1,710 = 37,710;
+    # depreciation 3,600 + 90 + 1,050 = 4,740: section 1245 property, gain 40,000 - 32,970 = 7,030.
+    a = {"description": "Trade name", "property_class": "197", "cost": 36000, "placed_in_service": "2023-07-01",
+         "basis_increases": [{"amount": "1710", "month": "2024-04", "months": 171}],
+         "disposed": {"date": "2025-06-10", "gross_sales_price": 40000, "net_investment_income": False,
+                      "amortization": 1050, "retained_same_transaction": False}}
+    sale = form4562.prepare([a], 2025, kb.registry)["sales"][0]
+    assert (sale["cost"], sale["depreciation"], sale["property_type"]) == (Decimal("37710"), Decimal("4740"), "1245")

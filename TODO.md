@@ -2125,6 +2125,12 @@ Global acceptance rules (apply to every task):
   home exclusion, a like-kind exchange, the pledge rule, section 453A interest and line 25 recapture. Still open: the
   price-interest recomputation rule ((c)(2)(ii), section 483 interest components), the other contingent refusals
   above, section 197(f)(1) and Form 8824 with depreciation.
+  Part 13 done 2026-12-30: the sale of a section 197 intangible whose basis was increased under section 197(f)(1)
+  (irontax.form4562): its basis increases are in its cost and their amortization before this year (ratably by month
+  from each increase's month, Regulations section 1.197-2(f)(2)(i)) in its depreciation, as section 1245 property.
+  Hand-worked test in tests/test_section_197_sale.py (cost 37,710, depreciation 4,740, gain 7,030). Still open from
+  197(f)(1): several intangibles sold in one transaction, and retained intangibles with different periods or earlier
+  increases.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -2758,6 +2764,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 197 sale after a basis increase, 13.30 part 13):** an intangible whose basis was increased
+  under section 197(f)(1) can be sold.
+  Gate: 2,334 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (gambling business K-1s, 13.16 part 85):** box 11 code K from a gambling business goes on Schedule E
   line 28 instead of being refused.
   Gate: 2,333 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
