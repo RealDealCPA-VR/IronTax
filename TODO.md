@@ -577,6 +577,14 @@ Global acceptance rules (apply to every task):
   self-only; 8,550 by agreement; 4,275 filing separately; the spouse's distributions. Still open: a married filer 55
   or older with both self-only and family months, line 6 for a partial year, and Form 5329 Part VII line 47 figured
   from Form 8889.
+  Part 3 done 2026-12-31: Form 5329 Part VII from Form 8889 (fed.ind.form_5329 1.5.0, fed.ind.form_8889 1.2.0):
+  lines 43, 44 and 47 are figured from your Form 8889 unless stated (line 47: line 2 over line 12, less excess
+  withdrawn by the due date, hsa_excess_withdrawn, plus excess employer contributions), Part VII applies by itself when
+  there is an excess, and last year's excess deductible this year (the smaller of line 43 or line 42 over line 44)
+  is added to Form 8889 line 13, as the Form 5329 line 43 instructions direct. The guard now flags only a spouse's
+  excess (the spouse's own Form 5329) and excess employer contributions (other income unless on Form W-2). Tests:
+  42.00; none when withdrawn; 1,000 of last year's excess deducted; 102.00. Still open: a married filer 55 or older
+  with both self-only and family months, and line 6 for spouses sharing family coverage for part of the year.
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -3017,6 +3025,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 5329 Part VII from Form 8889, 12.25 part 3):** excess HSA contributions figured.
+  Gate: 2,383 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,284 authorities, 682 snapshots.
 - **2026-12-31 (Form 8889 for both spouses, 12.25 part 2):** a Form 8889 for each spouse and the line 6 split.
   Gate: 2,382 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,281 authorities, 682 snapshots.
 - **2026-12-31 (Form 8889 health savings accounts, 12.25 part 1):** HSA deduction, distributions and additional taxes.

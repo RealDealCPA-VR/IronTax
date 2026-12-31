@@ -33,13 +33,13 @@ def test_full_year_deduction(kb):
 
 def test_married_family_coverage_at_55_uses_line_7(kb):
     # Joint, family all year, 55: line 3 8,550 (no $1,000 there), line 7 1,000, line 8 9,550; employer 2,000:
-    # line 12 7,550; 8,000 contributed: deduction 7,550, excess 450 (Form 5329 Part VII, guarded).
+    # line 12 7,550; 8,000 contributed: deduction 7,550, excess 450 (Form 5329 Part VII, which asks the HSA's value).
     facts = {"filing_status": "mfj", "wages": 80000, "hsa_coverage": "family", "hsa_age_55": True,
              "hsa_contributions": 8000, "hsa_employer_contributions": 2000}
     r = run(kb, 2025, facts)
     assert r.values["f8889_line13"] == 7550 and r.values["f8889_excess"] == 450
     wp = resolve({"tax_year": 2025, "facts": facts})
-    assert "fed.ind.guard.hsa_excess" in str(wp.to_dict())
+    assert "f5329_hsa_value" in wp.calculation["missing_facts"]
     # Unmarried and 55: the $1,000 is on line 3 (family 9,550).
     r = run(kb, 2025, facts | {"filing_status": "single", "hsa_employer_contributions": 0, "hsa_contributions": 10000})
     assert r.values["f8889_line13"] == 9550
@@ -122,3 +122,28 @@ def test_california_adds_the_deduction_back_and_takes_the_distributions_out():
     v = wp.calculation["values"]
     assert Decimal(str(v["agi"])) == 80000 - 3000 + 1000
     assert Decimal(str(v["ca_line14"])) == 1000 - 3000 and Decimal(str(v["ca_line17"])) == 80000
+
+
+def test_form_5329_part_vii_from_form_8889(kb):
+    # Form 5329 lines 43, 44 and 47 come from Form 8889; 6% of the excess, up to the HSA's value.
+    t = ["f8889_line13", "f5329_excess_contribution_tax", "total_tax", "f8889_employer_excess"]
+    base = {"filing_status": "single", "wages": 80000, "hsa_coverage": "self_only", "hsa_age_55": False,
+            "f5329_hsa_value": 10000}
+    plain = run(kb, 2025, base | {"hsa_contributions": 4300}, t)
+    # 5,000 contributed against 4,300: line 47 700, tax 42.00.
+    r = run(kb, 2025, base | {"hsa_contributions": 5000}, t)
+    assert r.values["f5329_excess_contribution_tax"] == Decimal("42.00")
+    assert r.values["total_tax"] == plain.values["total_tax"] + 42
+    # Withdrawn by the due date: no excess, and the HSA's value is not asked.
+    r = run(kb, 2025, {k: v for k, v in base.items() if k != "f5329_hsa_value"} | {"hsa_contributions": 5000,
+                                                                                  "hsa_excess_withdrawn": 700}, t)
+    assert not r.missing and r.values["f5329_excess_contribution_tax"] == 0
+    # Last year's excess 1,000 with 3,000 contributed (line 43 1,300): 1,000 more on line 13, no tax.
+    r = run(kb, 2025, base | {"hsa_contributions": 3000, "f5329_part7": True, "f5329_line42": 1000}, t)
+    assert r.values["f8889_line13"] == 4000 and r.values["f5329_excess_contribution_tax"] == 0
+    # Last year's 2,000 with 4,000 contributed (line 43 300): 300 deducted, line 46 1,700, tax 102.00.
+    r = run(kb, 2025, base | {"hsa_contributions": 4000, "f5329_part7": True, "f5329_line42": 2000}, t)
+    assert r.values["f8889_line13"] == 4300 and r.values["f5329_excess_contribution_tax"] == Decimal("102.00")
+    # Employer contributions of 5,000: 700 excess on line 47 (42.00), and flagged as possible other income.
+    r = run(kb, 2025, base | {"hsa_employer_contributions": 5000}, t)
+    assert r.values["f5329_excess_contribution_tax"] == Decimal("42.00") and r.values["f8889_employer_excess"] == 700

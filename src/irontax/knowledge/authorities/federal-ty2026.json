@@ -8317,5 +8317,25 @@
       "If you are not treated as having family coverage for each month, use the following steps to determine the amount to enter on line 6."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i5329-2026-part7-8889",
+    "citation": "Instructions for Form 5329 (2026)",
+    "title": "Form 5329 Part VII lines 43 and 47 from Form 8889, and the prior-year excess deducted on Form 8889 line 13 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i5329-2026",
+    "locator": "Part VII, Lines 43 and 47",
+    "excerpts": [
+      "If contributions to your HSAs for 2026 (line 2 of Form 8889, Health Savings Accounts (HSAs)) were less than your contribution limit for HSAs, enter the difference on line 43.",
+      "Your contribution limit for HSAs is the amount on line 12 of Form 8889.",
+      "Also include on your 2026 Form 8889, line 13, the smaller of:",
+      "Form 5329, line 43; or",
+      "The excess, if any, of Form 5329, line 42, over Form 5329, line 44.",
+      "Enter the excess of your contributions (made by you or on your behalf) to your HSAs for 2026 from Form 8889, line 2 (unless withdrawn—discussed next), over your contribution limit (Form 8889, line 12).",
+      "Also include on line 47 any excess contributions your employer made."
+    ],
+    "verification": "verified"
   }
 ]

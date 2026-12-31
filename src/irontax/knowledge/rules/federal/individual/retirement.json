@@ -298,7 +298,7 @@
   },
   {
     "id": "fed.ind.form_5329",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI)",
@@ -321,7 +321,10 @@
       "f5329-2025-other",
       "f5329-2026-other",
       "f1040s2-2026-20",
-      "f5329-2026-trump"
+      "f5329-2026-trump",
+      "i5329-2024-part7-8889",
+      "i5329-2025-part7-8889",
+      "i5329-2026-part7-8889"
     ],
     "forms": [
       "Form 5329, Parts I-XI (Parts X and XI from 2026)",
@@ -541,19 +544,15 @@
       },
       "f5329_line43": {
         "type": "money",
-        "default": 0,
-        "assumption": "Contributions to HSAs for the year were not less than the maximum allowable (Form 5329 line 43 is 0)",
-        "description": "Form 5329 line 43: if your contributions to HSAs for the year are less than the maximum allowable, the difference (see instructions)"
+        "description": "Form 5329 line 43: if your contributions to HSAs for the year are less than the maximum allowable, the difference; figured from Form 8889 (line 12 less line 2) unless stated"
       },
       "f5329_line44": {
         "type": "money",
-        "default": 0,
-        "assumption": "Nothing on Form 5329 line 44",
-        "description": "Form 5329 line 44: distributions from your HSAs (Form 8889 line 16)"
+        "description": "Form 5329 line 44: distributions from your HSAs (Form 8889 line 16); figured from Form 8889 unless stated"
       },
       "f5329_line47": {
         "type": "money",
-        "description": "Form 5329 line 47: excess contributions to HSAs for the year (see instructions)"
+        "description": "Form 5329 line 47: excess contributions to HSAs for the year; figured from Form 8889 (line 2 over line 12, less excess withdrawn by the due date, plus excess employer contributions) unless stated"
       },
       "f5329_hsa_value": {
         "type": "money",
@@ -717,13 +716,68 @@
         ]
       },
       {
+        "name": "f5329_hsa43",
+        "expr": "f5329_line43 if supplied(f5329_line43) else f8889a_line43",
+        "line": "Line 43 (from Form 8889 lines 2 and 12 unless stated)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
+        ]
+      },
+      {
+        "name": "f5329_hsa44",
+        "expr": "f5329_line44 if supplied(f5329_line44) else f8889a_line16",
+        "line": "Line 44 (Form 8889 line 16 unless stated)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
+        ]
+      },
+      {
+        "name": "f5329_hsa47",
+        "expr": "f5329_line47 if supplied(f5329_line47) else f8889a_line47",
+        "line": "Line 47 (from Form 8889 unless stated)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
+        ]
+      },
+      {
+        "name": "f5329_hsa_part7",
+        "expr": "f5329_part7 or f5329_hsa47 > 0",
+        "line": "Part VII applies with last year's excess or this year's (Form 8889)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
+        ]
+      },
+      {
         "name": "f5329_line49",
-        "expr": "0 if not f5329_part7 else round_cents(min(max(0, f5329_line42 - (f5329_line43 + f5329_line44)) + f5329_line47, max(0, f5329_hsa_value)) * 0.06)",
+        "expr": "0 if not f5329_hsa_part7 else (0 if f5329_line42 + f5329_hsa47 <= 0 else round_cents(min(max(0, f5329_line42 - (f5329_hsa43 + f5329_hsa44)) + f5329_hsa47, max(0, f5329_hsa_value)) * 0.06))",
         "line": "Form 5329, lines 42-49 (Schedule 2 line 8; 2026: line 18)",
         "authority": [
           "f5329-2024-other",
           "f5329-2025-other",
-          "f5329-2026-other"
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
         ]
       },
       {
