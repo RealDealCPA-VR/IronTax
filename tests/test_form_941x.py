@@ -23,6 +23,12 @@ def test_instructions_examples():
     # Xavier Black, a prior-year administrative error: 27,000 x 0.009 = 243 owed.
     wp = x(2025, f941x_line13=27000)
     assert val(wp, "f941x_line13_tax") == 243 and val(wp, "f941x_amount_owed") == 243
+    # Sophie Rose, a prior-year nonadministrative error: the wages are corrected (20,000) and column 4 is left blank.
+    wp = x(2025, f941x_line13=20000, f941x_line13_prior_year_nonadministrative=True)
+    assert val(wp, "f941x_line13_tax") == 0 and val(wp, "f941x_amount_owed") == 0
+    # Both: column 3 is 50,000 - 3,000 = 47,000, of which 20,000 is nonadministrative: 27,000 x 0.009 = 243.
+    wp = x(2025, f941x_line13=47000, f941x_line13_nonadministrative=20000)
+    assert val(wp, "f941x_line13_tax") == 243
 
 
 def test_employer_share_only_and_copied_lines():
@@ -35,8 +41,8 @@ def test_employer_share_only_and_copied_lines():
 
 
 def test_refusals_and_guard():
-    wp = x(2025, f941x_line13=1000, f941x_line13_prior_year_nonadministrative=True)
-    assert "nonadministrative" in str(wp.calculation["abstained"].get("f941x_line13_tax"))
+    wp = x(2025, f941x_line13=1000, f941x_line13_nonadministrative=-200)
+    assert "same sign" in str(wp.calculation["abstained"].get("f941x_line13_tax"))
     wp = x(2026, f941x_line7=100, f941x_other_lines=True)
     assert any(g["rule"] == "fed.f941x.guard.other" for g in wp.unsupported)
 

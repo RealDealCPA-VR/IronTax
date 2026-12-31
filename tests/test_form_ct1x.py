@@ -37,7 +37,9 @@ def test_other_rates_and_copied_line():
 def test_refusals_and_guards():
     for n in (11, 17):
         wp = x(2025, **{f"ct1x_line{n}": 1000, f"ct1x_line{n}_prior_year_nonadministrative": True})
-        assert "nonadministrative" in str(wp.calculation["abstained"].get(f"ct1x_line{n}_tax"))
+        assert val(wp, f"ct1x_line{n}_tax") == 0
+        wp = x(2025, **{f"ct1x_line{n}": 47000, f"ct1x_line{n}_nonadministrative": 20000})   # 27,000 x 0.009
+        assert val(wp, f"ct1x_line{n}_tax") == 243
     wp = x(2025, ct1x_line6=100, ct1x_other_lines=True)
     assert any(g["rule"] == "fed.ct1x.guard.other" for g in wp.unsupported)
     # The Form CT-1 X guard does not run on a Form CT-1 return.

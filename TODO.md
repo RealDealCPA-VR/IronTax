@@ -1962,6 +1962,14 @@ Global acceptance rules (apply to every task):
   pay also for service in a State, or a case that does not say. The Instructions for Form 940 and Pub. 15 do not
   say how payments for service in these territories go on Form 940 or which unemployment fund (if any) earns the
   credit; Pub. 80, the territory guide, is no longer published. That part is blocked on IRS guidance.
+  Part 9 done 2026-12-31: prior-year nonadministrative errors in Additional Medicare Tax corrections (Forms 941-X and
+  944-X line 13, 943-X line 10, CT-1 X lines 11 and 17; instructions stored for each): column 3 still corrects the
+  wages, but only the part related to administrative errors is multiplied by 0.009 ("Don't multiply any wages and
+  tips reported in column 3 that are related to nonadministrative errors"). All of column 3 nonadministrative
+  (*_prior_year_nonadministrative) leaves column 4 blank; a mix gives the nonadministrative part
+  (*_nonadministrative), which must have column 3's sign and not exceed it. Hand-worked tests from the 941-X
+  examples (Xavier Black 243; Sophie Rose 0; both 47,000 less 20,000, 243) in tests/test_form_941x.py and the 943-X,
+  944-X and CT-1 X tests. This replaces the refusals by name.
 - [ ] 13.29 What 13.26 leaves stated or refuses by name: Form 720 IRS No. 79 (other fuels), Nos. 51 and 117 (credit
   recaptures at the rate used for the credit), No. 142 (designated drugs) and No. 150 (stock repurchases, Form 7208);
   Schedule A (the semimonthly liability record), Schedule C claims and Schedule T (two-party exchange gallons); Form
@@ -2799,6 +2807,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Additional Medicare Tax corrections with nonadministrative errors, 13.28 part 9):** Forms 941-X,
+  943-X, 944-X and CT-1 X.
+  Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,183 authorities, 674 snapshots.
 - **2026-12-31 (trust distributions with other tax-exempt income, 13.18 part 29):** Schedule B line 12 when line 11
   includes tax-exempt income other than interest.
   Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,171 authorities, 674 snapshots.

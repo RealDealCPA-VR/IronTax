@@ -31,5 +31,7 @@ def test_employer_share_only_refusals_and_guard():
     wp = x(2024, f944x_line11=1000, f944x_employer_share_only=True)
     assert "decrease" in str(wp.calculation["abstained"].get("f944x_line11_tax"))
     wp = x(2025, f944x_line13=5000, f944x_line13_prior_year_nonadministrative=True)
-    assert "nonadministrative" in str(wp.calculation["abstained"].get("f944x_line13_tax"))
+    assert val(wp, "f944x_line13_tax") == 0
+    wp = x(2025, f944x_line13=-5000, f944x_line13_nonadministrative=-1000)   # -4,000 x 0.009 = -36
+    assert val(wp, "f944x_line13_tax") == -36
     assert any(g["rule"] == "fed.f944x.guard.other" for g in x(2026, f944x_other_lines=True).unsupported)

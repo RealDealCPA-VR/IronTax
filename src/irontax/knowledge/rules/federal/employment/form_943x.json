@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.f943x.return",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted employer's annual federal tax return for agricultural employees (Form 943-X Part 3, lines 6-25)",
@@ -129,7 +129,13 @@
         "type": "bool",
         "default": false,
         "assumption": "A line 10 correction is of a prior-year administrative error",
-        "description": "Form 943-X line 10: the correction is of a prior-year nonadministrative error (only the wages, not the tax, may be corrected)"
+        "description": "Form 943-X line 10: all of column 3 corrects prior-year nonadministrative errors (only the wages, not the tax, may be corrected: column 4 is left blank)"
+      },
+      "f943x_line10_nonadministrative": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No part of Form 943-X line 10 column 3 is a prior-year nonadministrative error",
+        "description": "Form 943-X line 10: with both prior-year administrative and nonadministrative errors, the part of column 3 related to nonadministrative errors (same sign as column 3), which is not multiplied by 0.009"
       }
     },
     "steps": [
@@ -161,7 +167,7 @@
       },
       {
         "name": "f943x_line10_tax",
-        "expr": "0 if f943x_line10 == 0 else (unsupported('Form 943-X line 10: a prior-year nonadministrative error corrects only the wages, not the tax (TODO 13.28)') if f943x_line10_prior_year_nonadministrative else round_cents(f943x_line10 * 0.009))",
+        "expr": "0 if f943x_line10 == 0 or f943x_line10_prior_year_nonadministrative else (unsupported('Form 943-X line 10: the nonadministrative part of column 3 (f943x_line10_nonadministrative) has the same sign as column 3 and is not larger') if f943x_line10_nonadministrative * f943x_line10 < 0 or abs(f943x_line10_nonadministrative) > abs(f943x_line10) else round_cents((f943x_line10 - f943x_line10_nonadministrative) * 0.009))",
         "line": "Form 943-X line 10 column 4 (column 3 x 0.009)",
         "authority": [
           "f943x-2024",
@@ -169,7 +175,10 @@
           "f943x-2026",
           "i943x-2024",
           "i943x-2025",
-          "i943x-2026"
+          "i943x-2026",
+          "i943x-2024-amt-nonadministrative",
+          "i943x-2025-amt-nonadministrative",
+          "i943x-2026-amt-nonadministrative"
         ]
       },
       {

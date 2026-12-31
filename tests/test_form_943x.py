@@ -48,7 +48,11 @@ def test_section_3509_rates_for_reclassified_workers():
 
 def test_refusals_and_guards():
     wp = x(2025, f943x_line10=1000, f943x_line10_prior_year_nonadministrative=True)
-    assert "nonadministrative" in str(wp.calculation["abstained"].get("f943x_line10_tax"))
+    assert val(wp, "f943x_line10_tax") == 0
+    wp = x(2025, f943x_line10=1000, f943x_line10_nonadministrative=400)   # 600 x 0.009 = 5.40
+    assert val(wp, "f943x_line10_tax") == Decimal("5.40")
+    wp = x(2025, f943x_line10=1000, f943x_line10_nonadministrative=1200)
+    assert "not larger" in str(wp.calculation["abstained"].get("f943x_line10_tax"))
     wp = x(2026, f943x_line11=100, f943x_other_lines=True)
     assert any(g["rule"] == "fed.f943x.guard.other" for g in wp.unsupported)
     # A Form 943 return with corrections points to Form 943-X; the Form 943-X guard does not run on Form 943.

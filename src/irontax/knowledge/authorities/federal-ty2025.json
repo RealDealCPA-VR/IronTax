@@ -8077,5 +8077,67 @@
       "2. Expenses allocable to tax-exempt income."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i941x-2025-amt-nonadministrative",
+    "citation": "Instructions for Form 941-X (Rev. April 2026)",
+    "title": "Additional Medicare Tax: only administrative errors take the 0.9% (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i941x-2026-04",
+    "locator": "Line 13, prior-year nonadministrative errors",
+    "excerpts": [
+      "However, multiply only the amount of wages and tips reported in column 3 that are related to administrative errors by 0.009 (0.9% tax rate).",
+      "Don’t multiply any wages and tips reported in column 3 that are related to nonadministrative errors by 0.009 (0.9% tax rate).",
+      "Don’t multiply the amount in column 3 by 0.009 (0.9% tax rate). Leave column 4 blank"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i944x-2025-amt-nonadministrative",
+    "citation": "Instructions for Form 944-X (Rev. February 2026)",
+    "title": "Additional Medicare Tax: only administrative errors take the 0.9% (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i944x-2026-02",
+    "locator": "Line 13, prior-year nonadministrative errors",
+    "excerpts": [
+      "However, multiply only the amount of wages and tips reported in column 3 that are related to administrative errors by 0.009 (0.9% tax rate).",
+      "Don’t multiply any wages and tips reported in column 3 that are related to nonadministrative errors by 0.009 (0.9% tax rate)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i943x-2025-amt-nonadministrative",
+    "citation": "Instructions for Form 943-X (Rev. February 2026)",
+    "title": "Additional Medicare Tax: only administrative errors take the 0.9% (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i943x-2026-02",
+    "locator": "Line 10, prior-year nonadministrative errors",
+    "excerpts": [
+      "However, multiply only the amount of wages reported in column 3 that are related to administrative errors by 0.009 (0.9% tax rate).",
+      "Don’t multiply any wages reported in column 3 that are related to nonadministrative errors by 0.009 (0.9% tax rate)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ict1x-2025-amt-nonadministrative",
+    "citation": "Instructions for Form CT-1 X (Rev. April 2025)",
+    "title": "Additional Medicare Tax: only administrative errors take the 0.9% (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-ict1x-2025-04",
+    "locator": "Lines 11 and 17, prior-year nonadministrative errors",
+    "excerpts": [
+      "Don’t multiply any compensation reported in column",
+      "3 that was related to nonadministrative errors by 0.009",
+      "corrected on line 17, see the detailed examples in the"
+    ],
+    "verification": "verified"
   }
 ]

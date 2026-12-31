@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ct1x.return",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted employer's annual railroad retirement tax return (Form CT-1 X Part 3, lines 6-26)",
@@ -63,7 +63,7 @@
         "type": "bool",
         "default": false,
         "assumption": "A line 11 correction is of a prior-year administrative error",
-        "description": "Form CT-1 X line 11: the correction is of a prior-year nonadministrative error (only the compensation, not the tax, may be corrected)"
+        "description": "Form CT-1 X line 11: all of column 3 corrects prior-year nonadministrative errors (only the compensation, not the tax, may be corrected: column 4 is left blank)"
       },
       "ct1x_line12": {
         "type": "money",
@@ -105,13 +105,25 @@
         "type": "bool",
         "default": false,
         "assumption": "A line 17 correction is of a prior-year administrative error",
-        "description": "Form CT-1 X line 17: the correction is of a prior-year nonadministrative error (only the sick pay, not the tax, may be corrected)"
+        "description": "Form CT-1 X line 17: all of column 3 corrects prior-year nonadministrative errors (only the sick pay, not the tax, may be corrected: column 4 is left blank)"
       },
       "ct1x_line18": {
         "type": "money",
         "default": 0,
         "assumption": "Line 18 not corrected",
         "description": "Form CT-1 X line 18 column 3: current year tax adjustments (Form CT-1 line 14) as corrected (column 1) less the amount originally reported or as previously corrected (column 2); negative for a decrease"
+      },
+      "ct1x_line11_nonadministrative": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No part of Form CT-1 X line 11 column 3 is a prior-year nonadministrative error",
+        "description": "Form CT-1 X line 11: with both prior-year administrative and nonadministrative errors, the part of column 3 related to nonadministrative errors (same sign as column 3), which is not multiplied by 0.009"
+      },
+      "ct1x_line17_nonadministrative": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No part of Form CT-1 X line 17 column 3 is a prior-year nonadministrative error",
+        "description": "Form CT-1 X line 17: with both prior-year administrative and nonadministrative errors, the part of column 3 related to nonadministrative errors (same sign as column 3), which is not multiplied by 0.009"
       }
     },
     "steps": [
@@ -185,7 +197,7 @@
       },
       {
         "name": "ct1x_line11_tax",
-        "expr": "0 if ct1x_line11 == 0 else (unsupported('Form CT-1 X line 11: a prior-year nonadministrative error corrects only the compensation, not the tax (TODO 13.28)') if ct1x_line11_prior_year_nonadministrative else round_cents(ct1x_line11 * 0.009))",
+        "expr": "0 if ct1x_line11 == 0 or ct1x_line11_prior_year_nonadministrative else (unsupported('Form CT-1 X line 11: the nonadministrative part of column 3 (ct1x_line11_nonadministrative) has the same sign as column 3 and is not larger') if ct1x_line11_nonadministrative * ct1x_line11 < 0 or abs(ct1x_line11_nonadministrative) > abs(ct1x_line11) else round_cents((ct1x_line11 - ct1x_line11_nonadministrative) * 0.009))",
         "line": "Form CT-1 X line 11 column 4 (column 3 x 0.009)",
         "authority": [
           "fct1x-2024",
@@ -193,7 +205,10 @@
           "fct1x-2026",
           "ict1x-2024",
           "ict1x-2025",
-          "ict1x-2026"
+          "ict1x-2026",
+          "ict1x-2024-amt-nonadministrative",
+          "ict1x-2025-amt-nonadministrative",
+          "ict1x-2026-amt-nonadministrative"
         ]
       },
       {
@@ -266,7 +281,7 @@
       },
       {
         "name": "ct1x_line17_tax",
-        "expr": "0 if ct1x_line17 == 0 else (unsupported('Form CT-1 X line 17: a prior-year nonadministrative error corrects only the compensation, not the tax (TODO 13.28)') if ct1x_line17_prior_year_nonadministrative else round_cents(ct1x_line17 * 0.009))",
+        "expr": "0 if ct1x_line17 == 0 or ct1x_line17_prior_year_nonadministrative else (unsupported('Form CT-1 X line 17: the nonadministrative part of column 3 (ct1x_line17_nonadministrative) has the same sign as column 3 and is not larger') if ct1x_line17_nonadministrative * ct1x_line17 < 0 or abs(ct1x_line17_nonadministrative) > abs(ct1x_line17) else round_cents((ct1x_line17 - ct1x_line17_nonadministrative) * 0.009))",
         "line": "Form CT-1 X line 17 column 4 (column 3 x 0.009)",
         "authority": [
           "fct1x-2024",
@@ -274,7 +289,10 @@
           "fct1x-2026",
           "ict1x-2024",
           "ict1x-2025",
-          "ict1x-2026"
+          "ict1x-2026",
+          "ict1x-2024-amt-nonadministrative",
+          "ict1x-2025-amt-nonadministrative",
+          "ict1x-2026-amt-nonadministrative"
         ]
       },
       {
