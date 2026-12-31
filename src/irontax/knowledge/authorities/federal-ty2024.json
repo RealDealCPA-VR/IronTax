@@ -10056,5 +10056,34 @@
       "The loss on line 19, column (3); or b $3,000"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i6251-2024-part3-refigured",
+    "citation": "Instructions for Form 6251 (2024)",
+    "title": "Form 6251 Part III lines 13-15 with gains refigured for the AMT (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i6251-2024",
+    "locator": "Part III, Lines 13, 14, and 15",
+    "excerpts": [
+      "The gain or loss from any transaction reported on Form 8949 or Schedule D is different for the AMT",
+      "Use amounts from the AMT Qualified Dividends and Capital Gain Tax Worksheet or AMT Schedule D Tax Worksheet, whichever applies, and the AMT Schedule D to complete lines 13, 14, and 15."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "f6251-2024-part3-refigured",
+    "citation": "Form 6251 (2024)",
+    "title": "Form 6251 Part III lines 13-15 with gains refigured for the AMT (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f6251-2024",
+    "locator": "Lines 13-16",
+    "excerpts": [
+      "If you did not complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the amount from line 13. Otherwise, add lines 13 and 14, and enter the smaller of that result or the amount from line 10 of the Schedule D Tax Worksheet (as refigured for the AMT, if necessary)."
+    ],
+    "verification": "verified"
   }
 ]

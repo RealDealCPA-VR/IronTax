@@ -303,9 +303,11 @@ def test_amt_capital_gain_parts_refigure_part_iii(kb):
     # No AMT: the refigured capital gains do not matter, and the return is figured (taxable income 54,250, tax 6,855).
     v = values(run(60000, box1=10000, box12a=500, box12d=500))
     assert (v["taxable_income"], v["total_tax"]) == (54250, 6855)
-    # In AMT territory, Form 6251 Part III with refigured gains is reported as not implemented, not guessed.
-    v = values(run(200000, box4a=10000, box12a=100000, box12d=1000))
+    # In AMT territory, Form 6251 Part III takes lines 13-15 from the AMT worksheet (statement 3), which is asked.
+    wp = run(200000, box4a=10000, box12a=100000, box12d=1000)
+    v = values(wp)
     assert v.get("amt") is None and v.get("total_tax") is None
+    assert "amt_refigured_line13" in wp.calculation["missing_facts"]
     from irontax.pipeline import _prepare_estate_trust_k1s
     facts = {}
     _prepare_estate_trust_k1s({"estate_trust_k1s": [_k1(box12a=-200, box12c=-200)]}, 2025, facts)

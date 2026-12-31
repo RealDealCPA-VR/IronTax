@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -31,7 +31,13 @@
       "i6251-2026-atnold-special",
       "i6251-2024-fe-worksheet",
       "i6251-2025-fe-worksheet",
-      "i6251-2026-fe-worksheet"
+      "i6251-2026-fe-worksheet",
+      "i6251-2024-part3-refigured",
+      "f6251-2024-part3-refigured",
+      "i6251-2025-part3-refigured",
+      "f6251-2025-part3-refigured",
+      "i6251-2026-part3-refigured",
+      "f6251-2026-part3-refigured"
     ],
     "forms": [
       "Form 6251, Parts I-III",
@@ -100,7 +106,7 @@
         "type": "bool",
         "default": false,
         "assumption": "Capital gains and losses are the same for the AMT",
-        "description": "Capital gains or losses are different for the AMT (Form 6251 Part III lines 13-15 and 2k 'as refigured for the AMT')"
+        "description": "Capital gains or losses are different for the AMT (statement 1 or 3 of the Form 6251 instructions for lines 13-15, or statement 2, no regular worksheet because Form 1040 line 15 is zero): lines 13-15 are taken from the AMT worksheet and AMT Schedule D (amt_refigured_line13, amt_refigured_line14, amt_refigured_sdtw, amt_refigured_sdtw_line10)"
       },
       "amt_remic_residual_interest": {
         "type": "bool",
@@ -145,6 +151,22 @@
       "amt_atnol_special_carryover": {
         "type": "money",
         "description": "The part of amt_atnol_carryover attributable to qualified disaster losses before December 19, 2004, qualified Gulf Opportunity Zone losses, qualified recovery assistance or disaster recovery assistance losses, or a 2008 or 2009 loss carried back more than 2 years; not subject to the 90% limit (Instructions for Form 6251, line 2f). Asked only with amt_atnol_special_losses"
+      },
+      "amt_refigured_line13": {
+        "type": "money",
+        "description": "Form 6251 line 13 as refigured for the AMT: line 4 of the AMT Qualified Dividends and Capital Gain Tax Worksheet or line 13 of the AMT Schedule D Tax Worksheet, whichever applies; asked only with amt_gains_refigured"
+      },
+      "amt_refigured_line14": {
+        "type": "money",
+        "description": "Form 6251 line 14 as refigured for the AMT: line 19 of the AMT Schedule D (unrecaptured section 1250 gain), 0 if none; asked only with amt_gains_refigured"
+      },
+      "amt_refigured_sdtw": {
+        "type": "bool",
+        "description": "An AMT Schedule D Tax Worksheet was completed (Form 6251 line 15); asked only with amt_gains_refigured when no Schedule D Tax Worksheet was completed for the regular tax"
+      },
+      "amt_refigured_sdtw_line10": {
+        "type": "money",
+        "description": "Line 10 of the Schedule D Tax Worksheet as refigured for the AMT (Form 6251 line 15); asked only with amt_gains_refigured and a Schedule D Tax Worksheet for the regular tax or the AMT"
       }
     },
     "params": {
@@ -534,7 +556,7 @@
       },
       {
         "name": "amt_screen",
-        "expr": "False if amt_remic_residual_interest or not amt_lump_itemized or mtc_line21 > 0 or gbc_needed else (round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.26) if max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) <= amt_rate_break[amt_mfs_key] else round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.28 - amt_rate_subtract[amt_mfs_key])) <= amt_line10",
+        "expr": "False if amt_gains_refigured or amt_remic_residual_interest or not amt_lump_itemized or mtc_line21 > 0 or gbc_needed else (round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.26) if max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) <= amt_rate_break[amt_mfs_key] else round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.28 - amt_rate_subtract[amt_mfs_key])) <= amt_line10",
         "line": "Upper bound: line 2a is at most the SALT limit plus Schedule A line 6, and at most twice the itemized total",
         "authority": [
           "f1040sa-2024",
@@ -586,7 +608,7 @@
       },
       {
         "name": "amt_supported",
-        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True))",
+        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -609,32 +631,50 @@
       },
       {
         "name": "amt_l13",
-        "expr": "sdtw_line13 if amt_sdtw else (qdcgtw_line4 if amt_qdcg else 0)",
-        "line": "Part III line 13",
+        "expr": "amt_refigured_line13 if amt_gains_refigured else (sdtw_line13 if amt_sdtw else (qdcgtw_line4 if amt_qdcg else 0))",
+        "line": "Part III line 13 (as refigured for the AMT: the AMT worksheet, amt_refigured_line13)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
-          "f6251-2026"
+          "f6251-2026",
+          "i6251-2024-part3-refigured",
+          "f6251-2024-part3-refigured",
+          "i6251-2025-part3-refigured",
+          "f6251-2025-part3-refigured",
+          "i6251-2026-part3-refigured",
+          "f6251-2026-part3-refigured"
         ]
       },
       {
         "name": "amt_l14",
-        "expr": "schedule_d_line19 if amt_sdtw else 0",
-        "line": "Line 14",
+        "expr": "amt_refigured_line14 if amt_gains_refigured else (schedule_d_line19 if amt_sdtw else 0)",
+        "line": "Line 14 (as refigured for the AMT: the AMT Schedule D line 19, amt_refigured_line14)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
-          "f6251-2026"
+          "f6251-2026",
+          "i6251-2024-part3-refigured",
+          "f6251-2024-part3-refigured",
+          "i6251-2025-part3-refigured",
+          "f6251-2025-part3-refigured",
+          "i6251-2026-part3-refigured",
+          "f6251-2026-part3-refigured"
         ]
       },
       {
         "name": "amt_l16",
-        "expr": "min(amt_line6, min(amt_l13 + amt_l14, sdtw_line10) if amt_sdtw else amt_l13)",
-        "line": "Lines 15-16",
+        "expr": "min(amt_line6, (min(amt_l13 + amt_l14, amt_refigured_sdtw_line10) if amt_sdtw or amt_refigured_sdtw else amt_l13) if amt_gains_refigured else (min(amt_l13 + amt_l14, sdtw_line10) if amt_sdtw else amt_l13))",
+        "line": "Lines 15-16 (with gains refigured for the AMT: lines 13 and 14, limited to the AMT Schedule D Tax Worksheet line 10 when a Schedule D Tax Worksheet was completed for the regular tax or the AMT)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
-          "f6251-2026"
+          "f6251-2026",
+          "i6251-2024-part3-refigured",
+          "f6251-2024-part3-refigured",
+          "i6251-2025-part3-refigured",
+          "f6251-2025-part3-refigured",
+          "i6251-2026-part3-refigured",
+          "f6251-2026-part3-refigured"
         ]
       },
       {

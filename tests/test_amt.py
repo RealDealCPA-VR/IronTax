@@ -88,8 +88,28 @@ def test_remic_residual_interest_floor_on_line_4(kb):
     assert run(kb, 2025, {**f, "amt_remic_line38c": 1000}).values["amt"] == 0
 
 
-@pytest.mark.parametrize("extra,text", [({"foreign_tax_credit": 100}, "foreign tax credit"),
-                                        ({"amt_gains_refigured": True}, "refigured")])
+def test_part_iii_with_gains_refigured_for_the_amt(kb):
+    # TODO 12.12: Instructions for Form 6251 (2025), lines 13-15 (statement 1: a gain different for the AMT). Single,
+    # wages 200,000, no regular capital gain: taxable income 184,250, regular tax 17,651 + 24% x 80,900 = 37,067. AMT:
+    # line 4 = 184,250 + 15,750 + ISO 100,000 + line 2k 50,000 = 350,000; line 6 = 350,000 - 88,100 = 261,900. The AMT
+    # Qualified Dividends and Capital Gain Tax Worksheet line 4 is 50,000 (line 13); no Schedule D Tax Worksheet, so line
+    # 15 is line 13. Line 17 = 211,900 x 26% = 55,094. Line 20 is regular taxable income 184,250 (no regular
+    # worksheet), so line 21 is 0 and line 30 is 50,000 at 15% = 7,500. Line 38 62,594 < line 39 68,550: line 7
+    # 62,594, AMT 25,527.
+    f = {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 100000, "amt_other_adjustments": 50000,
+         "amt_gains_refigured": True}
+    assert run(kb, 2025, f).missing == ["amt_refigured_line13", "amt_refigured_sdtw"]
+    r = run(kb, 2025, {**f, "amt_refigured_line13": 50000, "amt_refigured_line14": 0, "amt_refigured_sdtw": False})
+    t = trace(r)
+    assert (t["amt_l16"], t["amt_l30"], t["amt_l38"], t["amt_line7"]) == (50000, 50000, 62594, 62594)
+    assert (r.values["regular_tax"], r.values["amt"]) == (37067, 25527)
+    # With an AMT Schedule D Tax Worksheet, line 15 is lines 13 and 14 limited to its line 10.
+    r = run(kb, 2025, {**f, "amt_refigured_line13": 50000, "amt_refigured_line14": 10000, "amt_refigured_sdtw": True,
+                       "amt_refigured_sdtw_line10": 55000})
+    assert trace(r)["amt_l16"] == 55000
+
+
+@pytest.mark.parametrize("extra,text", [({"foreign_tax_credit": 100}, "foreign tax credit")])
 def test_abstains(kb, extra, text):
     r = run(kb, 2025, {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 200000, **extra})
     assert r.abstained and text in " ".join(map(str, r.abstained.values()))

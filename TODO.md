@@ -391,6 +391,11 @@ Global acceptance rules (apply to every task):
   the 26%/28% tax on line 3 less the tax on line 2c. With qualified dividends or a net capital gain (Part III with
   the Form 2555 modifications) it is refused by name. Hand-worked test in tests/test_foreign_earned_income.py (AMT
   52,762.25).
+  Done 2026-12-31: Part III with gains refigured for the AMT (Form 6251 and its instructions, 2024-2026, lines 13-15;
+  fed.ind.form_6251 1.18.0): lines 13 and 14 are the AMT worksheet line 4 or 13 and the AMT Schedule D line 19
+  (amt_refigured_line13 and amt_refigured_line14), and line 15 is limited to the AMT Schedule D Tax Worksheet line 10
+  when one was completed for the regular tax or the AMT; lines 20 and 27 keep the regular amounts. It replaces the
+  refusal (and covers Schedule K-1 (Form 1041) box 12 codes B-F). Hand-worked test in tests/test_amt.py (AMT 25,527).
 - [x] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (Part I with the $1,000 tests, 90% / 100% / 110% safe harbors and the no-prior-return rule; Part III Section A; the
   Penalty Worksheet for 2024 and 2025 with each rate period. Withholding is spread over the four due dates and payments
@@ -2907,6 +2912,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 6251 Part III with refigured gains, 12.12):** lines 13-15 from the AMT worksheet.
+  Gate: 2,364 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,233 authorities, 674 snapshots.
 - **2026-12-31 (Form 1041 capital loss limit, 13.18 part 32):** Schedule D Part IV line 20 on Form 1041 line 4.
   Gate: 2,364 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,227 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 line 7 with Form 2555, 12.12):** the AMT Foreign Earned Income Tax Worksheet.
