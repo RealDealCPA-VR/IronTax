@@ -73,9 +73,23 @@ def test_seniors_deduction_is_added_back(kb):
     assert t["amt_line1"] == r.values["taxable_income"] + r.values["senior_deduction"]
 
 
+def test_remic_residual_interest_floor_on_line_4(kb):
+    # TODO 12.12: Instructions for Form 6251 (2025), line 4 special rule for REMIC residual interests. Single,
+    # wages 50,000: line 1 34,250 + line 2a 15,750 = 50,000, but Schedule E line 38(c) is 200,000, so line 4 is
+    # 200,000. Line 6 = 200,000 - 88,100 = 111,900; line 7 = 26% = 29,094; regular tax (Tax Table, 34,250-34,300)
+    # 3,875; AMT 25,219.
+    f = {"filing_status": "single", "wages": 50000, "amt_remic_residual_interest": True}
+    assert run(kb, 2025, f).missing == ["amt_remic_line38c"]
+    r = run(kb, 2025, {**f, "amt_remic_line38c": 200000})
+    t = trace(r)
+    assert (t["amt_line4"], t["amt_line6"], t["amt_line7"]) == (200000, 111900, 29094)
+    assert r.values["amt"] == 25219
+    # Below line 4 the floor changes nothing.
+    assert run(kb, 2025, {**f, "amt_remic_line38c": 1000}).values["amt"] == 0
+
+
 @pytest.mark.parametrize("extra,text", [({"foreign_tax_credit": 100}, "foreign tax credit"),
-                                        ({"amt_gains_refigured": True}, "refigured"),
-                                        ({"amt_remic_residual_interest": True}, "REMIC")])
+                                        ({"amt_gains_refigured": True}, "refigured")])
 def test_abstains(kb, extra, text):
     r = run(kb, 2025, {"filing_status": "single", "wages": 200000, "amt_iso_adjustment": 200000, **extra})
     assert r.abstained and text in " ".join(map(str, r.abstained.values()))

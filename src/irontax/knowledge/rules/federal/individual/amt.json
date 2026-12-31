@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -22,7 +22,10 @@
       "f8801-2026",
       "i6251-2024-amtftc",
       "i6251-2025-amtftc",
-      "i6251-2026-amtftc"
+      "i6251-2026-amtftc",
+      "i6251-2024-remic",
+      "i6251-2025-remic",
+      "i6251-2026-remic"
     ],
     "forms": [
       "Form 6251, Parts I-III",
@@ -97,7 +100,7 @@
         "type": "bool",
         "default": false,
         "assumption": "No REMIC residual interest",
-        "description": "You held a residual interest in a REMIC (the line 4 floor at Schedule E line 38, column (c))"
+        "description": "You held a residual interest in a REMIC: Form 6251 line 4 is at least Schedule E line 38, column (c) (amt_remic_line38c)"
       },
       "has_foreign_taxes": {
         "type": "bool",
@@ -128,6 +131,10 @@
         "default": 0,
         "assumption": "No general AMTFTC carryover",
         "description": "AMT Form 1116 line 10, general category: the AMTFTC carryover from earlier years"
+      },
+      "amt_remic_line38c": {
+        "type": "money",
+        "description": "Schedule E line 38, column (c): excess inclusion from Schedules Q (Form 1066), the floor for Form 6251 line 4 of a holder of a REMIC residual interest; asked only with amt_remic_residual_interest"
       }
     },
     "params": {
@@ -514,7 +521,7 @@
       },
       {
         "name": "amt_screen",
-        "expr": "False if not amt_lump_itemized or mtc_line21 > 0 or gbc_needed else (round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.26) if max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) <= amt_rate_break[amt_mfs_key] else round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.28 - amt_rate_subtract[amt_mfs_key])) <= amt_line10",
+        "expr": "False if amt_remic_residual_interest or not amt_lump_itemized or mtc_line21 > 0 or gbc_needed else (round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.26) if max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) <= amt_rate_break[amt_mfs_key] else round_cents(max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - max(0, amt_exemption[amt_bucket] - round_cents(amt_phaseout_rate * max(0, ((amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + min(2 * deduction, (amt_salt_cap / 2 if filing_status == 'mfs' else amt_salt_cap) + other_deductible_taxes)) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)) - amt_phaseout_start[amt_bucket])))) * 0.28 - amt_rate_subtract[amt_mfs_key])) <= amt_line10",
         "line": "Upper bound: line 2a is at most the SALT limit plus Schedule A line 6, and at most twice the itemized total",
         "authority": [
           "f1040sa-2024",
@@ -537,15 +544,18 @@
       },
       {
         "name": "amt_line4",
-        "expr": "((amt_rest + amt_line2a) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + amt_line2a) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0))",
-        "line": "Line 4 (married filing separately: plus the instructions' additional amount)",
+        "expr": "max(((amt_rest + amt_line2a) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + amt_line2a) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0)), amt_remic_line38c) if amt_remic_residual_interest else ((amt_rest + amt_line2a) + (min(amt_exemption['mfs'], round_cents(amt_phaseout_rate * max(0, (amt_rest + amt_line2a) - amt_mfs_addback_start))) if filing_status == 'mfs' else 0))",
+        "line": "Line 4 (married filing separately: plus the instructions' additional amount); a REMIC residual interest holder enters at least Schedule E line 38, column (c)",
         "authority": [
           "f6251-2024",
           "f6251-2025",
           "f6251-2026",
           "i6251-2024",
           "i6251-2025",
-          "i6251-2026"
+          "i6251-2026",
+          "i6251-2024-remic",
+          "i6251-2025-remic",
+          "i6251-2026-remic"
         ]
       },
       {
@@ -563,7 +573,7 @@
       },
       {
         "name": "amt_supported",
-        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('A REMIC residual interest (Form 6251 line 4 floor) is not implemented') if amt_remic_residual_interest else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True))))",
+        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True)))",
         "authority": [
           "f6251-2024",
           "f6251-2025",

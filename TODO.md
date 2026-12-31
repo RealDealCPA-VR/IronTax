@@ -375,6 +375,10 @@ Global acceptance rules (apply to every task):
 - [x] 12.12 AMT (Form 6251)
   (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
   2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
+  Done 2026-12-31: the REMIC residual interest floor (Instructions for Form 6251, 2024-2026, line 4 special rule;
+  fed.ind.form_6251 1.15.0): line 4 is at least Schedule E line 38, column (c) (amt_remic_line38c, asked only with
+  amt_remic_residual_interest), compared after the married-filing-separately addition; the no-AMT screen is skipped.
+  Hand-worked test in tests/test_amt.py (line 4 200,000, AMT 25,219).
 - [x] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (Part I with the $1,000 tests, 90% / 100% / 110% safe harbors and the no-prior-return rule; Part III Section A; the
   Penalty Worksheet for 2024 and 2025 with each rate period. Withholding is spread over the four due dates and payments
@@ -2860,6 +2864,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 6251 REMIC floor, 12.12):** line 4 at least Schedule E line 38(c).
+  Gate: 2,351 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,202 authorities, 674 snapshots.
 - **2026-12-31 (Schedule R deemed allocation, 13.23 part 11):** section 2632(e) for direct skips at death.
   Gate: 2,351 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,199 authorities, 674 snapshots.
 - **2026-12-31 (ESBT net investment income tax, 13.18 part 30):** Form 8960 with the S portion added.

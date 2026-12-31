@@ -8233,5 +8233,21 @@
       "The exemption will first be allocated to property that is the subject of a direct skip occurring at the decedent’s death, and then to trusts as to which the decedent is the transferor."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i6251-2025-remic",
+    "citation": "Instructions for Form 6251 (2025)",
+    "title": "Form 6251 line 4: the floor for a holder of a REMIC residual interest (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i6251-2025",
+    "locator": "Line 4, Special Rule for Holders of a Residual Interest in a Real Estate Mortgage Investment Conduit (REMIC)",
+    "excerpts": [
+      "you enter on line 4 may not be less than the amount on Schedule E, line 38, column (c).",
+      "enter the amount from column (c) instead and enter “Sch. Q” on the dotted line next to line 4.",
+      "include the additional amount that must be added to line 4 (as explained above) before you compare line 4 with the amount on Schedule E, line 38, column (c)."
+    ],
+    "verification": "verified"
   }
 ]
