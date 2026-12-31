@@ -251,4 +251,4 @@ def test_w2g_1099misc_and_1098e(tmp_path):
     assert out["facts"]["federal_withholding"].ref == "W-2G box 4, fw2g.pdf; 1099-MISC box 4, f1099msc.pdf"
     left = {(x["form"], x["box"]): x["why"] for x in out["not_placed"]}
     assert set(left) == {("W-2G", "7"), ("1099-MISC", "1"), ("1099-MISC", "3"), ("1098-E", "1")}
-    assert "student_loan_interest_deduction" in left[("1098-E", "1")] and "Schedule E" in left[("1099-MISC", "1")]
+    assert "student_loan_interest_paid" in left[("1098-E", "1")] and "Schedule E" in left[("1099-MISC", "1")]

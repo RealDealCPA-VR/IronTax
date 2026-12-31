@@ -187,6 +187,9 @@ Global acceptance rules (apply to every task):
   or C with expenses) and 3 (other income or Schedule C), 1098-E box 1 (the Schedule 1 line 21 worksheet limits it:
   state student_loan_interest_deduction). Test in tests/test_documents.py. Still open: images (OCR), SSA-1099 and
   substitute statements printed by payers.
+  Part 7 done 2026-12-31: Form 1098-E box 1 now points to student_loan_interest_paid, which the new Student Loan
+  Interest Deduction Worksheet figures (12.9); box 1 is what the lender received, and whether a loan is qualified is the
+  taxpayer's to state. Still open: images (OCR), SSA-1099 and substitute statements printed by payers.
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -377,6 +380,12 @@ Global acceptance rules (apply to every task):
   (ptc_jan_premium ...) or the SLCSP (ptc_jan_slcsp ...) less line 8b, a month with both blank left blank, and line
   24 is their sum. A QSEHRA (Form W-2 box 12 code FF), which no rule handled, is now refused by name (affordability
   follows Pub. 974, not stored). Hand-worked test in tests/test_ptc.py (net PTC 955 and 253).
+  Added 2026-12-31: Schedule 1 line 21, the Student Loan Interest Deduction Worksheet for 2024-2026 (2026 from the
+  draft; fed.ind.agi 1.5.0). student_loan_interest_paid (capped at $2,500) is phased out over $80,000 / $85,000
+  ($165,000 / $170,000 / $175,000 joint) of worksheet line 4 by $15,000 ($30,000 joint), line 7 to three places; none
+  when married filing separately or claimed as a dependent; refused by name with Form 2555, Form 4563 or excluded
+  Puerto Rico income (the instructions send those to Pub. 970); a deduction already figured is still taken as stated.
+  Tests tests/test_student_loan_interest.py (1,334.00; 1,667.50 joint; 666.00 for 2024; 1,250.00 for 2026).
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
@@ -2986,6 +2995,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Student Loan Interest Deduction Worksheet, 12.9 and 7.6 part 7):** Schedule 1 line 21 figured.
+  Gate: 2,376 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,270 authorities, 676 snapshots.
 - **2026-12-31 (Form 2210 Schedule AI line 14 with qualified dividends, 12.13):** the annualized QDCG Worksheet.
   Gate: 2,373 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,267 authorities, 676 snapshots.
 - **2026-12-31 (Form 2210 line 2 with household employment taxes, 12.13 fix):** Schedule H on line 2.

@@ -8635,5 +8635,30 @@
       "To compute the tax, see the instructions for your tax return for the applicable Tax Table or worksheet to use."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1040gi-2025-sliw",
+    "citation": "2025 Instructions for Form 1040, Schedule 1, line 21",
+    "title": "Student Loan Interest Deduction Worksheet and who may take the deduction (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1040gi-2025-raw",
+    "locator": "Schedule 1, Line 21 (Student Loan Interest Deduction) and its worksheet",
+    "excerpts": [
+      "Student Loan Interest Deduction Worksheet—Schedule 1, Line 21",
+      "Don’t enter more than $2,500",
+      "Enter the amount from Form 1040 or 1040-SR, line 9",
+      "Enter the total of the amounts from Schedule 1, lines 11 through 20, and 23 and",
+      "surviving spouse—$85,000",
+      "Married filing jointly—$170,000",
+      "Divide line 6 by $15,000 ($30,000 if married filing jointly). Enter the result as a decimal (rounded to at",
+      "least three places). If the result is 1.000 or more, enter 1.000",
+      "Multiply line 1 by line 7",
+      "Student loan interest deduction. Subtract line 8 from line 1.",
+      "cept married filing separately.",
+      "Exception. Use Pub. 970 instead of the"
+    ],
+    "verification": "verified"
   }
 ]

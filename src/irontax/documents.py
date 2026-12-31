@@ -73,8 +73,8 @@ WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a
        ("1099-MISC", "2"): "royalties go on Schedule E (or Schedule C) with their expenses: state the net amount",
        ("1099-MISC", "3"): "other income is Schedule 1 other income or, from a trade or business, Schedule C income: "
                            "state other_income or schedule_c_net_profit",
-       ("1098-E", "1"): "the student loan interest deduction (Schedule 1 line 21) is limited by its worksheet: state "
-                        "student_loan_interest_deduction",
+       ("1098-E", "1"): "interest the lender received; only interest you paid on a qualified student loan counts "
+                        "(the Schedule 1 line 21 instructions): state student_loan_interest_paid",
        ("1099-B", "13"): "bartering income is Schedule C or other income: state it",
        ("1099-B", "1256"): "regulated futures, foreign currency contracts and section 1256 options (boxes 8-11) go "
                            "on Form 6781, which this reading does not prepare: state them",
