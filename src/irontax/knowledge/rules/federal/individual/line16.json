@@ -734,7 +734,7 @@
   },
   {
     "id": "fed.ind.form_1040_line_16",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Form 1040 line 16: the tax on taxable income plus the other line 16 taxes",
@@ -749,7 +749,10 @@
       "i1040gi-2026-16",
       "f1040sj-2024",
       "f1040sj-2025",
-      "f1040sj-2026"
+      "f1040sj-2026",
+      "i1040gi-2024-8978-negative",
+      "i1040gi-2025-8978-negative",
+      "i1040gi-2026-8978-negative"
     ],
     "forms": [
       "Form 1040"
@@ -776,7 +779,7 @@
       },
       "form_8978_line14": {
         "type": "money",
-        "description": "Form 8978 line 14: partner's additional reporting year tax (a negative amount is a Schedule 3 line 6l credit)"
+        "description": "Form 8978 line 14: partner's additional reporting year tax (a positive amount is on line 16; a negative amount is the Schedule 3 line 6l credit and any excess the Schedule 2 line 17z adjustment, 13z for 2026)"
       },
       "section_965i_tax": {
         "type": "money",
@@ -786,12 +789,22 @@
     "steps": [
       {
         "name": "line16_box3_taxes",
-        "expr": "0 if not has_other_line16_taxes else section_962_tax + education_credit_recapture + form_8621_line16e_tax + form_8978_line14 + section_965i_tax + (0 if form_8978_line14 >= 0 else unsupported('A negative Form 8978 line 14 (a Schedule 3 line 6l credit) is not implemented'))",
+        "expr": "0 if not has_other_line16_taxes else section_962_tax + education_credit_recapture + form_8621_line16e_tax + max(0, form_8978_line14) + section_965i_tax",
         "line": "Form 1040, line 16, box 3 (962, ECR, 1291TAX, Form 8978, 965INC)",
         "authority": [
           "i1040gi-2024-16",
           "i1040gi-2025-16",
           "i1040gi-2026-16"
+        ]
+      },
+      {
+        "name": "form_8978_negative",
+        "expr": "0 if not has_other_line16_taxes else max(0, -form_8978_line14)",
+        "line": "Negative Form 8978 Adjustment Worksheet—Schedule 3 (Line 6l), line 2: the negative amount from Form 8978 line 14, as a positive number",
+        "authority": [
+          "i1040gi-2024-8978-negative",
+          "i1040gi-2025-8978-negative",
+          "i1040gi-2026-8978-negative"
         ]
       },
       {
@@ -818,7 +831,8 @@
     "outputs": [
       "tax_line16",
       "line16_box3_taxes",
-      "tax_line16_without_schedule_j"
+      "tax_line16_without_schedule_j",
+      "form_8978_negative"
     ]
   }
 ]

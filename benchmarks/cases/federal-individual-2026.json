@@ -1528,7 +1528,7 @@
       }
     },
     {
-      "id": "other-line16-negative-8978-abstains-2026",
+      "id": "other-line16-negative-8978-credit-2026",
       "category": "edge",
       "tax_year": 2026,
       "facts": {
@@ -1542,14 +1542,14 @@
         "section_965i_tax": 0
       },
       "expect": {
-        "abstain": [
-          "tax_line16",
-          "total_tax"
-        ]
+        "values": {
+          "tax_line16": 4423,
+          "total_tax": 4223
+        }
       },
       "evidence": {
         "kind": "worked",
-        "derivation": "Form 1040 (2026 draft) line 16 instructions: if the amount on Form 8978 line 14 is negative, see the instructions for Schedule 3 line 6l; that credit is not implemented."
+        "derivation": "Rev. Proc. 2025-32: 2026 standard deduction for a single filer $16,100; 10% up to $12,400, then $1,240 plus 12%. Taxable income 40,000 - 16,100 = 23,900; Tax Table row 23,900-23,950 at its midpoint 23,925: 1,240 + 12% x 11,525 = 2,623. 2026 Instructions for Form 1040 (draft): line 16 box 3 includes Form 8978 line 14 only when it is a tax; if negative, see the instructions for Schedule 3 line 6l. Box 3 is 1,000 (section 962) + 500 (education credit recapture) + 300 (Form 8621) + 0 (section 965(i)) = 1,800, so line 16 = 4,423 = line 18. Negative Form 8978 Adjustment Worksheet—Schedule 3 (Line 6l): line 1 (4,423) is at least line 2 (200), so line 6l is 200; line 22 = 4,223 = total tax (no Schedule 2 taxes)."
       }
     },
     {

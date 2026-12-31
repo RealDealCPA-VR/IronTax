@@ -6675,7 +6675,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -6717,7 +6717,10 @@
       "f3800-2026",
       "i3800-2024",
       "i3800-2025",
-      "i3800-2026"
+      "i3800-2026",
+      "i1040gi-2024-8978-negative",
+      "i1040gi-2025-8978-negative",
+      "i1040gi-2026-8978-negative"
     ],
     "forms": [
       "Form 1040"
@@ -6732,6 +6735,10 @@
         "default": 0,
         "assumption": "No Schedule 2 taxes other than those IronTax computes",
         "description": "Schedule 2 taxes other than self-employment tax, Additional Medicare Tax, NIIT, the Form 5329 Part I and Part IX taxes and Schedule H household employment taxes stated by its lines (sch_h_*), which IronTax computes: e.g. Form 5329 Parts II-VIII, or household employment taxes when the Schedule H lines are not stated"
+      },
+      "form_8978_sch2_chapter1_taxes": {
+        "type": "money",
+        "description": "Negative Form 8978 Adjustment Worksheet—Schedule 2 line 1: the chapter 1 taxes (sections 1 through 1400Z-2, other than the Form 8978 adjustment) reported in Part II of Schedule 2 (2026: Section A), such as the additional tax on distributions on line 8 or chapter 1 taxes in other_taxes; asked only when the negative Form 8978 amount is more than Form 1040 line 18"
       }
     },
     "steps": [
@@ -6741,8 +6748,18 @@
         "line": "Form 1040, line 18"
       },
       {
+        "name": "f8978_sch3_line6l",
+        "expr": "min(tax_before_credits, form_8978_negative)",
+        "line": "Schedule 3 line 6l (Negative Form 8978 Adjustment Worksheet—Schedule 3, line 3): the negative Form 8978 line 14 amount, but not more than Form 1040 line 18",
+        "authority": [
+          "i1040gi-2024-8978-negative",
+          "i1040gi-2025-8978-negative",
+          "i1040gi-2026-8978-negative"
+        ]
+      },
+      {
         "name": "nonrefundable_credits",
-        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit + bond_credit",
+        "expr": "ctc_odc_nonrefundable + schedule3_nonrefundable_credits + schedule3_computed_credits + residential_energy_credit + mortgage_interest_credit + adoption_credit + general_business_credit + minimum_tax_credit + bond_credit + f8978_sch3_line6l",
         "line": "Form 1040, line 21",
         "authority": [
           "f8912-2024",
@@ -6759,8 +6776,18 @@
         "line": "Form 1040, line 22"
       },
       {
+        "name": "f8978_sch2_adjustment",
+        "expr": "0 if form_8978_negative - f8978_sch3_line6l <= 0 else (min(form_8978_sch2_chapter1_taxes, form_8978_negative - f8978_sch3_line6l) if 0 <= form_8978_sch2_chapter1_taxes <= retirement_additional_tax + other_taxes else unsupported('The chapter 1 taxes in Schedule 2 Part II (form_8978_sch2_chapter1_taxes) must be zero or more and not more than the Form 5329 additional taxes and other_taxes stated'))",
+        "line": "Schedule 2 line 17z (2026: line 13z), Form 8978 ADJ (Negative Form 8978 Adjustment Worksheet—Schedule 2): the smaller of the chapter 1 taxes in Part II or the amount line 6l could not use, entered as a negative number",
+        "authority": [
+          "i1040gi-2024-8978-negative",
+          "i1040gi-2025-8978-negative",
+          "i1040gi-2026-8978-negative"
+        ]
+      },
+      {
         "name": "other_taxes_total",
-        "expr": "se_tax + additional_medicare_tax + niit + retirement_additional_tax + schedule_h_tax + other_taxes",
+        "expr": "se_tax + additional_medicare_tax + niit + retirement_additional_tax + schedule_h_tax + other_taxes - f8978_sch2_adjustment",
         "line": "Form 1040, line 23 (Schedule 2, line 21)",
         "authority": [
           "f1040-2024",
@@ -6786,7 +6813,9 @@
     "outputs": [
       "tax_before_credits",
       "income_tax_after_credits",
-      "total_tax"
+      "total_tax",
+      "f8978_sch3_line6l",
+      "f8978_sch2_adjustment"
     ]
   },
   {

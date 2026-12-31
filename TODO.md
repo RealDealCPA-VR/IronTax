@@ -430,6 +430,12 @@ Global acceptance rules (apply to every task):
   preparer figure on other forms or statements (section 962 net of Form 1118, education credit recapture, Form 8621
   line 16e, Form 8978 line 14, section 965(i)) are taken as stated behind one question and added to line 16; a
   negative Form 8978 line 14 (Schedule 3 line 6l) abstains)
+  Done 2026-12-31: a negative Form 8978 line 14 (Instructions for Form 1040, 2024-2026, Negative Form 8978
+  Adjustment Worksheets): kept off line 16; Schedule 3 line 6l is the negative amount but not more than Form 1040
+  line 18 (f8978_sch3_line6l, a nonrefundable credit), and what it cannot use reduces Schedule 2 line 17z (13z for
+  2026) by up to the chapter 1 taxes in Part II, stated as form_8978_sch2_chapter1_taxes (fed.ind.form_1040_line_16
+  1.5.0, fed.ind.total_tax 1.14.0). Form 2210 line 2 with that Schedule 2 adjustment is refused by name. Hand-worked
+  test in tests/test_line16_other.py; bench case other-line16-negative-8978-credit-2026 replaces the abstention.
   Done 2026-12-31: Form 4972 for multiple recipients (Form 4972 instructions, 2024-2026, Multiple recipients of a
   lump-sum distribution; fed.ind.form_4972 1.1.0). With a recipient that is not a trust, lines 8 and 11 are the
   whole-distribution amounts (box 2a, or box 2a less box 3, and box 8 divided by the percentages) and line 29 is the
@@ -2917,6 +2923,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Negative Form 8978 line 14, 12.16):** Schedule 3 line 6l and the Schedule 2 adjustment.
+  Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,239 authorities, 674 snapshots.
 - **2026-12-31 (Form 8962 monthly calculation, 12.9):** lines 12-23; a QSEHRA refused by name.
   Gate: 2,365 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,236 authorities, 674 snapshots.
 - **2026-12-31 (Form 6251 Part III with refigured gains, 12.12):** lines 13-15 from the AMT worksheet.
