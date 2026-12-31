@@ -239,3 +239,16 @@ def test_1099b_sales_not_placed_say_why(tmp_path):
     f = fill(tmp_path, "f1099b.pdf", {"11.": "1,250"}, part=None, name="futures.pdf")
     out = documents.facts_from([{"path": f}])
     assert out["transactions"] == [] and "Form 6781" in out["not_placed"][0]["why"]
+
+
+def test_w2g_1099misc_and_1098e(tmp_path):
+    w = fill(tmp_path, "fw2g.pdf", {"1.": "3,500.00", "4.": "840.00", "7.": "100"}, part=None)
+    m = fill(tmp_path, "f1099msc.pdf", {"1.": "12,000", "3.": "600", "4.": "150"}, part=None)
+    e = fill(tmp_path, "f1098e.pdf", {"1.": "1,800.00"}, part=None)
+    out = documents.facts_from([{"path": w}, {"path": m}, {"path": e}])
+    f = {k: v.value for k, v in out["facts"].items()}
+    assert f == {"gambling_winnings": Decimal("3500.00"), "federal_withholding": Decimal("990.00")}
+    assert out["facts"]["federal_withholding"].ref == "W-2G box 4, fw2g.pdf; 1099-MISC box 4, f1099msc.pdf"
+    left = {(x["form"], x["box"]): x["why"] for x in out["not_placed"]}
+    assert set(left) == {("W-2G", "7"), ("1099-MISC", "1"), ("1099-MISC", "3"), ("1098-E", "1")}
+    assert "student_loan_interest_deduction" in left[("1098-E", "1")] and "Schedule E" in left[("1099-MISC", "1")]

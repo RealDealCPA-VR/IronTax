@@ -1,4 +1,5 @@
-"""Facts from tax documents: Forms W-2, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC and 1098 (TODO 7.6), and
+"""Facts from tax documents: Forms W-2, W-2G, 1099-INT, 1099-DIV, 1099-R, 1099-G, 1099-NEC, 1099-MISC, 1098 and
+1098-E (TODO 7.6), and
 the sale on a Form 1099-B as a Form 8949 transaction.
 
 A fillable IRS PDF (the form the IRS publishes, filled in by a payroll system, a payer or by hand) is read without any
@@ -45,6 +46,10 @@ FORMS = {
     "1099-B": {"marker": "Cost or other basis", "boxes": {"4": "federal_withholding"}},
     "1098": {"marker": "Mortgage interest received from payer", "boxes": {
         "1": "mortgage_interest_form_1098", "6": "mortgage_interest_form_1098"}},
+    # Form W-2G: box 1 reportable winnings (Schedule 1 line 8b), box 4 federal income tax withheld.
+    "W-2G": {"marker": "Reportable winnings", "boxes": {"1": "gambling_winnings", "4": "federal_withholding"}},
+    "1099-MISC": {"marker": "Fishing boat proceeds", "boxes": {"4": "federal_withholding"}},
+    "1098-E": {"marker": "Student loan interest received by lender", "boxes": {}},
 }
 # A spouse's own amounts go to the spouse's fact where the engine keeps one.
 SPOUSE = {"ss_wages": "spouse_ss_wages"}
@@ -63,6 +68,13 @@ WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a
        ("1098", "5"): "mortgage insurance premiums are deductible from 2026 only: state mortgage_insurance_premiums "
                       "for a 2026 return",
        ("1098", "2"): "the outstanding principal is for the Pub. 936 limits, which IronTax flags",
+       ("W-2G", "7"): "winnings from identical wagers: add any that box 1 does not include to gambling_winnings",
+       ("1099-MISC", "1"): "rents go on Schedule E (or Schedule C) with their expenses: state the net amount",
+       ("1099-MISC", "2"): "royalties go on Schedule E (or Schedule C) with their expenses: state the net amount",
+       ("1099-MISC", "3"): "other income is Schedule 1 other income or, from a trade or business, Schedule C income: "
+                           "state other_income or schedule_c_net_profit",
+       ("1098-E", "1"): "the student loan interest deduction (Schedule 1 line 21) is limited by its worksheet: state "
+                        "student_loan_interest_deduction",
        ("1099-B", "13"): "bartering income is Schedule C or other income: state it",
        ("1099-B", "1256"): "regulated futures, foreign currency contracts and section 1256 options (boxes 8-11) go "
                            "on Form 6781, which this reading does not prepare: state them",
@@ -138,8 +150,8 @@ def read_fields(path: str | Path) -> dict[str, Any]:
                             "text, or state the amounts")
     form = next((f for f, spec in FORMS.items() if any(spec["marker"] in c for c in caps.values())), None)
     if form is None:
-        raise DocumentError(f"{path}: not a Form W-2, 1098, 1099-B, 1099-DIV, 1099-G, 1099-INT, 1099-NEC or 1099-R "
-                            f"({TODO})")
+        raise DocumentError(f"{path}: not a Form W-2, W-2G, 1098, 1098-E, 1099-B, 1099-DIV, 1099-G, 1099-INT, "
+                            f"1099-MISC, 1099-NEC or 1099-R ({TODO})")
     copies: dict[str, dict] = {}
     for full, field in fields.items():
         short = full.rsplit(".", 1)[-1].split("[")[0]

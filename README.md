@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **525 / 525**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,156 / 1,156**, 0 unverified |
 | Official source snapshots, hash-checked | **668** |
-| Tests | **2,335** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,336** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -344,7 +344,7 @@ irontax mcp                                       # MCP server over stdio
 Exit codes: `0` ok · `1` error · `2` validation problem or failed benchmark · `3` work product not releasable.
 
 Facts can be plain values or `{"value": ..., "source": "document|client_statement|assumption|computed|user", "ref": "..."}`.
-`irontax extract` reads Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R filled in on the IRS's own fillable PDFs. It takes each
+`irontax extract` reads Forms W-2, W-2G, 1098, 1098-E, 1099-INT, 1099-DIV, 1099-G, 1099-MISC, 1099-NEC and 1099-R filled in on the IRS's own fillable PDFs. It takes each
 box from the caption the form itself carries, adds documents together, and gives every fact the source `document` with
 its form, box and file. It lists boxes it does not place (a W-2 box 12 code D, a 1099-R box 2a) rather than dropping
 them. A scan or flattened PDF has no fields: with `--model` its text is read by the language model, and a value is kept

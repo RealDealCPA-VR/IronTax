@@ -67,8 +67,8 @@ TOOLS = {
                                                        "rejected"},
             "calendar": {"type": "object", "description": "due dates that differ from the defaults (an extension)"}}}},
     "irontax_extract": {
-        "description": "Facts from Forms W-2, 1098, 1099-INT, 1099-DIV, 1099-G, 1099-NEC and 1099-R, and the sale on a Form "
-                       "1099-B as a transaction (pass transactions to irontax_resolve for Form 8949), filled in on the "
+        "description": "Facts from Forms W-2, W-2G, 1098, 1098-E, 1099-INT, 1099-DIV, 1099-G, 1099-MISC, 1099-NEC "
+                       "and 1099-R, and the sale on a Form 1099-B as a transaction (pass transactions to irontax_resolve for Form 8949), filled in on the "
                        "IRS's fillable PDFs (local "
                        "files the user names; needs pypdf). Each box is read from the caption the form itself carries; "
                        "each fact comes back as {value, source: document, ref: form, box and file}, ready for "

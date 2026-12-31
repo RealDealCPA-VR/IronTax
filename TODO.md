@@ -181,6 +181,12 @@ Global acceptance rules (apply to every task):
   (Form 6781), box 13 bartering. Checked end to end: an extracted long-term sale of 10,000 less 6,000 with wages 60,000
   for 2025 gives taxable income 48,250 and total tax 5,075 (the 4,000 gain at 0%). Still open: images (OCR), SSA-1099,
   substitute statements printed by payers (a broker's composite statement).
+  Part 6 done 2026-12-31: Forms W-2G (box 1 reportable winnings as gambling_winnings, box 4 withholding), 1099-MISC
+  (box 4 withholding) and 1098-E, from the IRS's fillable PDFs (fixtures with URLs and SHA-256), through extract, MCP,
+  REST and the GUI. Listed as not placed, with why: W-2G box 7 (identical wagers), 1099-MISC boxes 1 and 2 (Schedule E
+  or C with expenses) and 3 (other income or Schedule C), 1098-E box 1 (the Schedule 1 line 21 worksheet limits it:
+  state student_loan_interest_deduction). Test in tests/test_documents.py. Still open: images (OCR), SSA-1099 and
+  substitute statements printed by payers.
 - [ ] 7.7 Package the MCP server for others to install: a one-command install (`pip install irontax` / `uvx irontax mcp`), a
   config snippet for Claude Desktop and Claude Code, tool descriptions that walk an agent through asking for missing
   facts, a listing in the MCP registry, and a test that drives the server over stdio exactly as a client would
@@ -2771,6 +2777,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Forms W-2G, 1099-MISC and 1098-E, 7.6 part 6):** three more documents read box by box.
+  Gate: 2,336 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-31 (section 1245(b)(8), 13.30 part 14):** section 197 intangibles sold in one transaction are one section
   1245 property.
   Gate: 2,335 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
