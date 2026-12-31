@@ -9615,18 +9615,37 @@
   },
   {
     "id": "irc-382-h",
-    "citation": "IRC §382(h)(1)(A), (C)",
-    "title": "26 U.S.C. 382(h)(1)(A) and (C): net unrealized built-in gain and section 338 gain",
+    "citation": "IRC §382(h)(1), (4)",
+    "title": "26 U.S.C. 382(h)(1) and (4): built-in gains and losses, section 338 gain, disallowed built-in loss carried forward",
     "type": "statute",
     "source_id": "usc-26-382-2023",
-    "locator": "26 U.S.C. §382(h)(1)(A), (C)",
+    "locator": "26 U.S.C. §382(h)(1), (4)",
     "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
     "excerpts": [
       "If the old loss corporation has a net unrealized built-in gain, the section 382 limitation for any recognition period taxable year shall be increased by the recognized built-in gains for such taxable year.",
       "The increase under clause (i) for any recognition period taxable year shall not exceed— (I) the net unrealized built-in gain, reduced by (II) recognized built-in gains for prior years ending in the recognition period.",
-      "the section 382 limitation for the post-change year in which gain is recognized by reason of such election shall be increased by the lesser of— (i) the recognized built-in gains by reason of such election, or (ii) the net unrealized built-in gain (determined without regard to paragraph (3)(B))."
+      "the section 382 limitation for the post-change year in which gain is recognized by reason of such election shall be increased by the lesser of— (i) the recognized built-in gains by reason of such election, or (ii) the net unrealized built-in gain (determined without regard to paragraph (3)(B)).",
+      "If the old loss corporation has a net unrealized built-in loss, the recognized builtin loss for any recognition period taxable year shall be subject to limitation under this section in the same manner as if such loss were a pre-change loss.",
+      "(I) the net unrealized built-in loss, reduced by (II) recognized built-in losses for prior taxable years ending in the recognition period.",
+      "If a deduction for any portion of a recognized built-in loss is disallowed for any postchange year, such portion—"
     ],
     "verification": "verified",
     "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
+  },
+  {
+    "id": "reg-1.383-1-d",
+    "citation": "26 CFR 1.383-1(d)(2)",
+    "title": "Order in which pre-change losses absorb the section 382 limitation",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol5/pdf/CFR-2024-title26-vol5-sec1-383-1.pdf",
+    "source_id": "cfr-26-1.383-1-2024",
+    "locator": "Section 1.383-1(d)(2)",
+    "excerpts": [
+      "Prechange losses described in any subdivision of this paragraph (d)(2) can offset taxable income in a post-change year only to the extent that the section 382 limitation for that year has not been absorbed by pre-change losses described in any lower-numbered subdivisions.",
+      "The section 382 limitation is absorbed by one dollar for each dollar of pre-change loss that is used to offset taxable income.",
+      "(v) Pre-change losses not described in paragraphs (d)(2)(i) through (iv) of this section;"
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo). Recognized built-in losses that are not capital losses (subdivision (iii), losses described in 1.382-2(a)(2)(iii)) absorb the limitation before NOL carryovers (subdivision (v))."
   }
 ]

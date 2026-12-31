@@ -1119,6 +1119,14 @@ Global acceptance rules (apply to every task):
   unrealized built-in gain zero only by the 382(h)(3)(B) threshold, the limitation for the year the election's gain is
   recognized increases by the lesser of that gain and the net unrealized built-in gain figured without the threshold.
   Hand-worked test: 40,000 of gain, 25,000 NUBIG, increase 25,000, limitation 60,000.
+  Part 14 done 2026-12-30: a net unrealized built-in loss (section 382(h)(1)(B) and (4); new rule
+  fed.corp.section_382_built_in_loss 1.0.0, fed.corp.income 1.2.0, fed.corp.taxable_income 1.10.0; new source
+  cfr-26-1.383-1-2024 and record reg-1.383-1-d). Recognized built-in losses that are not capital losses, up to the net
+  unrealized built-in loss less earlier years', absorb the section 382 limitation before the NOL carryovers (26 CFR
+  1.383-1(d)(2)(iii) before (v)); the allowed part is deducted on line 27, the rest carries forward
+  (corp_s382_rbil_carryover_out), and the NOLs get what is left. Hand-worked tests: 30,000 recognized against a
+  35,000 limitation leaves 5,000 for NOLs; a 20,000 limitation deducts 20,000 and carries 10,000. Refused by name:
+  recognized built-in capital losses, a disallowed built-in loss carried in, and the change year (382(h)(5)).
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2723,6 +2731,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382(h)(1)(B), 13.17 part 14):** a net unrealized built-in loss: recognized built-in losses
+  absorb the section 382 limitation before NOL carryovers (26 CFR 1.383-1(d)(2)), the rest carried forward.
+  Gate: 2,321 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (section 382(h)(1)(C), 13.17 part 13):** section 338 gain increases the section 382 limitation.
   Gate: 2,317 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,155 authorities, 667 snapshots.
 - **2026-12-30 (section 382(h) built-in gain, 13.17 part 12):** a net unrealized built-in gain raises the section 382

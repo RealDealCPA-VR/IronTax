@@ -132,6 +132,31 @@ def test_section_382_in_the_year_that_includes_the_change_date(kb, extra, line29
     assert r.values["corp_s382_unused_limitation_out"] == unused_out
 
 
+@pytest.mark.parametrize("extra, line28, line29a, carry_out, rbil_out, unused_out", [
+    # Section 382(h)(1)(B) and 26 CFR 1.383-1(d)(2): a net unrealized built-in loss of 50,000, 30,000 recognized this
+    # year (all within the 50,000). The 35,000 limitation is absorbed first by the built-in loss: 30,000 is deducted
+    # (line 28 120,000), leaving 5,000 for the NOL carryovers: pre-2018 5,000; 245,000 carries; no built-in loss carries.
+    ({}, 120000, 5000, 245000, 0, 0),
+    # A 20,000 limitation (rate 2%): the whole 30,000 is subject; 20,000 is deducted (line 28 130,000) and 10,000
+    # carries under 382(h)(4); nothing is left for the NOL carryovers.
+    ({"corp_section_382_rate": 0.02}, 130000, 0, 250000, 10000, 0),
+    # 40,000 recognized in earlier years: only 10,000 of this year's 30,000 is subject; the other 20,000 is deducted
+    # in full. Line 28 120,000; the 10,000 absorbs 10,000 of the 35,000; NOLs 25,000 (pre-2018).
+    ({"corp_section_382_prior_rbil": 40000}, 120000, 25000, 225000, 0, 0),
+])
+def test_a_recognized_built_in_loss_absorbs_the_limitation_first(kb, extra, line28, line29a, carry_out, rbil_out, unused_out):
+    facts = {"corp_gross_receipts": 400000, "corp_deductions": 250000, "corp_nol_carryover_pre2018": 50000,
+             "corp_nol_carryover_post2017": 200000, **S382, "corp_section_382_built_in_items": True,
+             "corp_section_382_built_in_kind": "nubil", "corp_section_382_nubil": 50000, "corp_section_382_rbil": 30000,
+             **extra}
+    r = calc(kb, 2025, facts, ["corp_line28", "corp_line29a", "corp_nol_carryover_out", "corp_s382_rbil_carryover_out",
+                               "corp_s382_unused_limitation_out"])
+    assert r.values["corp_line28"] == line28 and r.values["corp_line29a"] == line29a
+    assert r.values["corp_nol_carryover_out"] == carry_out
+    assert r.values["corp_s382_rbil_carryover_out"] == rbil_out
+    assert r.values["corp_s382_unused_limitation_out"] == unused_out
+
+
 @pytest.mark.parametrize("extra, message", [
     ({"corp_section_382_change_year": True, "corp_section_382_days_after_change": 146,
       "corp_section_382_days_in_year": 365, "corp_section_382_closing_books": True}, "other than ratably"),
@@ -139,7 +164,10 @@ def test_section_382_in_the_year_that_includes_the_change_date(kb, extra, line29
       "corp_section_382_days_in_year": 365}, "365 or 366"),
     ({"corp_section_382_change_year": True, "corp_section_382_days_after_change": 146,
       "corp_section_382_days_in_year": 365, "corp_section_382_unused_limitation_in": 1}, "carried into the year"),
-    ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubil"}, "382(h)(1)(B)"),
+    ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubil", "corp_section_382_nubil": 10,
+      "corp_section_382_rbil": 5, "corp_section_382_rbil_capital": 1}, "built-in capital loss"),
+    ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubil", "corp_section_382_nubil": 10,
+      "corp_section_382_rbil": 5, "corp_section_382_rbil_carryover_in": 1}, "382(h)(4)"),
     ({"corp_section_382_built_in_items": True, "corp_section_382_built_in_kind": "nubig", "corp_section_382_change_year": True,
       "corp_section_382_days_after_change": 100, "corp_section_382_days_in_year": 365}, "382(h)(5)"),
     ({"corp_nol_all_pre_change": False}, "not all pre-change"),

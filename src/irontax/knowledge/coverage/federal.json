@@ -285,6 +285,7 @@
             "fed.corp.income",
             "fed.corp.special_deductions",
             "fed.corp.taxable_income",
+            "fed.corp.section_382_built_in_loss",
             "fed.corp.tax",
             "fed.corp.earnings_and_profits",
             "fed.corp.distributions"

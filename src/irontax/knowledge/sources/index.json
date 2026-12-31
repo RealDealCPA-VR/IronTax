@@ -8092,5 +8092,17 @@
   "text_sha256": "d2b96704a9a039df68a9b464469f3a20960243b38f5565134f21a8b293809423",
   "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "cfr-26-1.383-1-2024",
+  "title": "26 CFR 1.383-1, Special limitations on certain capital losses and excess credits (2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol5/pdf/CFR-2024-title26-vol5-sec1-383-1.pdf",
+  "retrieved": "2026-12-30",
+  "original_sha256": "f8f19489c5323147ef199d8575bb79b44e67fd914574747bccfb7f892ddf66ab",
+  "original_bytes": 247778,
+  "file": "cfr-26-1.383-1-2024.txt",
+  "text_sha256": "1f490568de342749b1bd10ff755911a61471ac53bd28ab4aa417f19ef279f6a2",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Office of the Federal Register (govinfo)"
  }
 ]

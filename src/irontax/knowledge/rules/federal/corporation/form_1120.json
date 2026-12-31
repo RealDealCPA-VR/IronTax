@@ -384,8 +384,162 @@
     ]
   },
   {
+    "id": "fed.corp.section_382_built_in_loss",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "calculation",
+    "title": "Section 382(h)(1)(B): recognized built-in loss allowed against the section 382 limitation",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "authorities": [
+      "irc-382-a",
+      "irc-382-b",
+      "irc-382-c",
+      "irc-382-h",
+      "reg-1.383-1-d"
+    ],
+    "forms": [
+      "Form 1120 line 27 (deductions)"
+    ],
+    "notes": "After an ownership change, when the old loss corporation had a net unrealized built-in loss, the recognized built-in losses of a recognition-period year (up to the net unrealized built-in loss less earlier years') are limited as pre-change losses (section 382(h)(1)(B)). They absorb the section 382 limitation before NOL carryovers (26 CFR 1.383-1(d)(2)(iii) before (v)); the part the limitation allows is deducted on line 27 and the rest carries forward (382(h)(4)). fed.corp.taxable_income gives the NOL carryovers only what is left. Refused by name: recognized built-in capital losses, a disallowed built-in loss carried in, and the change year (382(h)(5)).",
+    "inputs": {
+      "corp_section_382_rbil": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recognized built-in loss this year",
+        "description": "Section 382(h)(2)(B): recognized built-in losses for this year that are not capital losses (ordinary deductions and losses), left out of corp_deductions"
+      },
+      "corp_section_382_rbil_capital": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recognized built-in capital loss this year",
+        "description": "Recognized built-in losses for this year that are capital losses (26 CFR 1.383-1(d)(2)(i))"
+      },
+      "corp_section_382_nubil": {
+        "type": "money",
+        "description": "Section 382(h)(1)(B)(ii)(I): the net unrealized built-in loss"
+      },
+      "corp_section_382_prior_rbil": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recognized built-in losses in earlier years of the recognition period",
+        "description": "Section 382(h)(1)(B)(ii)(II): recognized built-in losses for prior taxable years ending in the recognition period"
+      },
+      "corp_section_382_rbil_carryover_in": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No recognized built-in loss disallowed in an earlier year and carried forward",
+        "description": "Section 382(h)(4): recognized built-in losses disallowed in earlier post-change years and carried forward to this year"
+      },
+      "corp_section_382_ownership_change": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No ownership change under section 382(g) limiting the NOL carryovers",
+        "description": "An ownership change (section 382(g)) occurred before or during this tax year, so this is a post-change year and the NOL carryovers are limited by the section 382 limitation"
+      },
+      "corp_section_382_built_in_items": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No net unrealized built-in gain or loss (section 382(h))",
+        "description": "The old loss corporation had a net unrealized built-in gain or loss (section 382(h)), or a section 338 election was made"
+      },
+      "corp_section_382_built_in_kind": {
+        "type": "enum",
+        "values": [
+          "nubig",
+          "nubil",
+          "section_338"
+        ],
+        "description": "Section 382(h): nubig if the old loss corporation had a net unrealized built-in gain (after the threshold of 382(h)(3)(B)), nubil if a net unrealized built-in loss, section_338 for gain recognized by reason of a section 338 election. Asked only when corp_section_382_built_in_items. For section_338 (the net unrealized built-in gain is zero only because of the threshold of 382(h)(3)(B)), give corp_section_382_rbig as this year's gain recognized by reason of the election and corp_section_382_nubig as the net unrealized built-in gain figured without the threshold"
+      },
+      "corp_section_382_change_year": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The change date is not in this tax year",
+        "description": "This tax year includes the change date (section 382(b)(3))"
+      },
+      "corp_section_382_old_loss_corp_value": {
+        "type": "money",
+        "description": "Section 382(e): the value of the stock of the old loss corporation immediately before the ownership change (after any redemption or contraction in connection with it, section 382(e)(2))"
+      },
+      "corp_section_382_rate": {
+        "type": "number",
+        "description": "Section 382(f): the long-term tax-exempt rate for the change date, as a decimal (for example 0.0335)"
+      },
+      "corp_section_382_unused_limitation_in": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No unused section 382 limitation carried from the prior post-change year",
+        "description": "Section 382(b)(2): the section 382 limitation of the prior post-change year that exceeded the taxable income pre-change losses offset"
+      },
+      "corp_section_382_continuity_met": {
+        "type": "bool",
+        "default": true,
+        "assumption": "The new loss corporation continued the old loss corporation's business enterprise for 2 years from the change date (section 382(c))",
+        "description": "The new loss corporation continued the business enterprise of the old loss corporation at all times during the 2-year period beginning on the change date"
+      },
+      "corp_section_382_unused_builtin_in": {
+        "type": "money",
+        "description": "Section 382(c)(2)(B): the part of the unused limitation carried in (corp_section_382_unused_limitation_in) that came from increases for recognized built-in gains (382(h)(1)(A)) or section 338 gain (382(h)(1)(C)). Asked only when the business enterprise was not continued"
+      }
+    },
+    "steps": [
+      {
+        "name": "corp_s382_rbil_subject",
+        "expr": "0 if not (corp_section_382_ownership_change and corp_section_382_built_in_items and corp_section_382_built_in_kind == 'nubil') else (unsupported('section 382(h) in the year that includes the change date (section 382(h)(5))') if corp_section_382_change_year else (unsupported('a recognized built-in capital loss (26 CFR 1.383-1(d)(2)(i)): it absorbs the limitation first, and a corporation deducts capital losses only against capital gains') if corp_section_382_rbil_capital > 0 else (unsupported('a recognized built-in loss disallowed in an earlier year and carried forward (section 382(h)(4))') if corp_section_382_rbil_carryover_in > 0 else (unsupported('corp_section_382_rbil, corp_section_382_nubil and corp_section_382_prior_rbil are not below zero') if corp_section_382_rbil < 0 or corp_section_382_nubil < 0 or corp_section_382_prior_rbil < 0 else min(corp_section_382_rbil, max(0, corp_section_382_nubil - corp_section_382_prior_rbil))))))",
+        "line": "Section 382(h)(1)(B): the recognized built-in loss subject to the limitation, at most the net unrealized built-in loss less earlier years' recognized built-in losses",
+        "authority": [
+          "irc-382-h"
+        ]
+      },
+      {
+        "name": "corp_s382_rbil_limit",
+        "expr": "(round_cents(corp_section_382_old_loss_corp_value * corp_section_382_rate) + corp_section_382_unused_limitation_in) if corp_section_382_continuity_met else ((corp_section_382_unused_builtin_in if corp_section_382_unused_builtin_in >= 0 and corp_section_382_unused_builtin_in <= corp_section_382_unused_limitation_in else unsupported('corp_section_382_unused_builtin_in is from 0 up to corp_section_382_unused_limitation_in')) if corp_section_382_unused_limitation_in > 0 else 0)",
+        "line": "The section 382 limitation for the year (section 382(b)(1)-(2); zero if business continuity is not met, except the 382(c)(2)(B) amount)",
+        "authority": [
+          "irc-382-a",
+          "irc-382-b",
+          "irc-382-c"
+        ]
+      },
+      {
+        "name": "corp_s382_rbil_allowed",
+        "expr": "min(corp_s382_rbil_subject, corp_s382_rbil_limit) if corp_s382_rbil_subject > 0 else 0",
+        "line": "26 CFR 1.383-1(d)(2)(iii): the recognized built-in loss absorbs the section 382 limitation before NOL carryovers",
+        "authority": [
+          "irc-382-h",
+          "reg-1.383-1-d"
+        ]
+      },
+      {
+        "name": "corp_s382_rbil_deduction",
+        "expr": "corp_section_382_rbil - corp_s382_rbil_subject + corp_s382_rbil_allowed if corp_section_382_ownership_change and corp_section_382_built_in_items and corp_section_382_built_in_kind == 'nubil' else 0",
+        "line": "Recognized built-in loss deducted this year: the part above the net unrealized built-in loss in full, plus the part the limitation allows",
+        "authority": [
+          "irc-382-h"
+        ]
+      },
+      {
+        "name": "corp_s382_rbil_carryover_out",
+        "expr": "corp_s382_rbil_subject - corp_s382_rbil_allowed",
+        "line": "Section 382(h)(4): the recognized built-in loss disallowed this year, carried forward and limited as a pre-change loss",
+        "authority": [
+          "irc-382-h"
+        ]
+      }
+    ],
+    "outputs": [
+      "corp_s382_rbil_deduction",
+      "corp_s382_rbil_allowed",
+      "corp_s382_rbil_carryover_out"
+    ]
+  },
+  {
     "id": "fed.corp.income",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income, deductions and the charitable contribution limit (Form 1120 lines 1a-28)",
@@ -400,7 +554,9 @@
       "f1120-2026",
       "i1120-2024",
       "i1120-2025",
-      "i1120-2026"
+      "i1120-2026",
+      "irc-382-h",
+      "reg-1.383-1-d"
     ],
     "forms": [
       "Form 1120 lines 1a-28"
@@ -465,7 +621,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No deductions other than charitable contributions",
-        "description": "Form 1120 lines 12-18 and 20-26: every deduction except charitable contributions, already determined by the preparer"
+        "description": "Form 1120 lines 12-18 and 20-26: every deduction except charitable contributions, already determined by the preparer; leave out recognized built-in losses given as corp_section_382_rbil (section 382(h))"
       },
       "corp_charitable_contributions": {
         "type": "money",
@@ -527,7 +683,7 @@
       },
       {
         "name": "corp_charitable_base",
-        "expr": "max(0, corp_line11 - corp_deductions)",
+        "expr": "max(0, corp_line11 - corp_deductions - corp_s382_rbil_deduction)",
         "line": "Line 19: taxable income without contributions, special deductions and carrybacks",
         "authority": [
           "i1120-2024",
@@ -577,12 +733,14 @@
       },
       {
         "name": "corp_line27",
-        "expr": "corp_deductions + corp_line19",
-        "line": "Form 1120 line 27",
+        "expr": "corp_deductions + corp_s382_rbil_deduction + corp_line19",
+        "line": "Form 1120 line 27 (with the recognized built-in loss allowed under section 382(h)(1)(B))",
         "authority": [
           "f1120-2024",
           "f1120-2025",
-          "f1120-2026"
+          "f1120-2026",
+          "irc-382-h",
+          "reg-1.383-1-d"
         ]
       },
       {
@@ -927,7 +1085,7 @@
   },
   {
     "id": "fed.corp.taxable_income",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "The NOL deduction (80% limit for post-2017 NOLs) and taxable income (Form 1120 lines 29a-30)",
@@ -952,12 +1110,13 @@
       "irc-384-c",
       "irc-384-d",
       "irc-384-e",
-      "irc-382-h"
+      "irc-382-h",
+      "reg-1.383-1-d"
     ],
     "forms": [
       "Form 1120 lines 29a, 29c and 30"
     ],
-    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. After an ownership change (section 382), the taxable income pre-change losses may offset is limited to the value of the old loss corporation times the long-term tax-exempt rate, plus the unused limitation carried from the prior post-change year (section 382(a) and (b)(1)-(2)); in the year that includes the change date (section 382(b)(3)) the taxable income allocated ratably to the days on or before it is not limited, the limitation for the rest is prorated by the days after it, and the pre-change losses offset the pre-change part first (the unused limitation carried out is the prorated limitation less what offset the rest); an allocation other than by day under the regulations, or an unused limitation carried into that year, is refused by name. All NOL carryovers must be pre-change losses, and a net unrealized built-in loss or section 338 gain (section 382(h)(1)(B)-(C)) and with a broken business continuity the limitation is zero except for the part of the unused limitation carried in that came from recognized built-in gains or section 338 gain (section 382(c)(2)(B), corp_section_382_unused_builtin_in). The section 384 limit is reported by guard fed.corp.guard.section_384. With charitable contributions, the 10% limit uses taxable income after the NOL deduction, so the carryovers must be used in full; when they are not, the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are refused by name. Section 384 (26 U.S.C. 384, usc-26-384-2023): after an acquisition of control or an A, C or D reorganization with a gain corporation, income attributable to recognized built-in gains (limited to the net unrealized built-in gain less earlier years') is not offset by preacquisition losses of the other corporation; the unused losses carry forward (384(e)(1)). Computed when every NOL carryover is limited or none is; some limited, or excess credits, net capital losses or recognized built-in losses, are refused by name. A net unrealized built-in gain (section 382(h)(1)(A)) increases the limitation by the year's recognized built-in gains, at most the net unrealized built-in gain less recognized built-in gains of earlier years in the recognition period (also when business continuity is broken, 382(c)(2)(A)); with a section 338 election and a net unrealized built-in gain zero only by the threshold, the increase is the lesser of the gain recognized by reason of the election and the net unrealized built-in gain figured without the threshold (382(h)(1)(C)); a net unrealized built-in loss and built-in items in the change year (382(h)(5)) are refused by name.",
+    "notes": "NOLs arising in tax years beginning before 2018 are used first and in full against taxable income after special deductions; post-2017 NOLs are limited to 80% of the excess of that income, figured without the section 250 deduction, over the pre-2018 carryover. A negative line 30 is the year's NOL, carried forward with the unused post-2017 carryover. Pre-2018 NOLs expire after 20 years: the input must leave out expired amounts. After an ownership change (section 382), the taxable income pre-change losses may offset is limited to the value of the old loss corporation times the long-term tax-exempt rate, plus the unused limitation carried from the prior post-change year (section 382(a) and (b)(1)-(2)); in the year that includes the change date (section 382(b)(3)) the taxable income allocated ratably to the days on or before it is not limited, the limitation for the rest is prorated by the days after it, and the pre-change losses offset the pre-change part first (the unused limitation carried out is the prorated limitation less what offset the rest); an allocation other than by day under the regulations, or an unused limitation carried into that year, is refused by name. All NOL carryovers must be pre-change losses, and a net unrealized built-in loss or section 338 gain (section 382(h)(1)(B)-(C)) and with a broken business continuity the limitation is zero except for the part of the unused limitation carried in that came from recognized built-in gains or section 338 gain (section 382(c)(2)(B), corp_section_382_unused_builtin_in). The section 384 limit is reported by guard fed.corp.guard.section_384. With charitable contributions, the 10% limit uses taxable income after the NOL deduction, so the carryovers must be used in full; when they are not, the remaining NOL carryover and the contributions carryover (sections 172(b)(2) and 170(d)(2)(B)) are refused by name. Section 384 (26 U.S.C. 384, usc-26-384-2023): after an acquisition of control or an A, C or D reorganization with a gain corporation, income attributable to recognized built-in gains (limited to the net unrealized built-in gain less earlier years') is not offset by preacquisition losses of the other corporation; the unused losses carry forward (384(e)(1)). Computed when every NOL carryover is limited or none is; some limited, or excess credits, net capital losses or recognized built-in losses, are refused by name. A net unrealized built-in gain (section 382(h)(1)(A)) increases the limitation by the year's recognized built-in gains, at most the net unrealized built-in gain less recognized built-in gains of earlier years in the recognition period (also when business continuity is broken, 382(c)(2)(A)); with a section 338 election and a net unrealized built-in gain zero only by the threshold, the increase is the lesser of the gain recognized by reason of the election and the net unrealized built-in gain figured without the threshold (382(h)(1)(C)); with a net unrealized built-in loss (382(h)(1)(B)), the recognized built-in losses that are not capital losses, up to the net unrealized built-in loss less earlier years' recognized built-in losses, are deducted only to the extent of the limitation, which they absorb before the NOL carryovers (26 CFR 1.383-1(d)(2)); the rest is carried forward (382(h)(4), corp_s382_rbil_carryover_out). Recognized built-in capital losses, a disallowed built-in loss carried in, and built-in items in the change year (382(h)(5)) are refused by name.",
     "inputs": {
       "corp_nol_carryover_pre2018": {
         "type": "money",
@@ -1103,7 +1262,7 @@
       },
       {
         "name": "corp_s382_rbig_increase",
-        "expr": "0 if not corp_section_382_built_in_items else (unsupported('section 382 with a net unrealized built-in loss (section 382(h)(1)(B))') if corp_section_382_built_in_kind == 'nubil' else (unsupported('section 382(h) in the year that includes the change date (section 382(h)(5))') if corp_section_382_change_year else (unsupported('corp_section_382_nubig, corp_section_382_rbig and corp_section_382_prior_rbig are not below zero') if corp_section_382_nubig < 0 or corp_section_382_rbig < 0 or corp_section_382_prior_rbig < 0 else (min(corp_section_382_rbig, corp_section_382_nubig) if corp_section_382_built_in_kind == 'section_338' else min(corp_section_382_rbig, max(0, corp_section_382_nubig - corp_section_382_prior_rbig))))))",
+        "expr": "0 if not corp_section_382_built_in_items else (0 if corp_section_382_built_in_kind == 'nubil' else (unsupported('section 382(h) in the year that includes the change date (section 382(h)(5))') if corp_section_382_change_year else (unsupported('corp_section_382_nubig, corp_section_382_rbig and corp_section_382_prior_rbig are not below zero') if corp_section_382_nubig < 0 or corp_section_382_rbig < 0 or corp_section_382_prior_rbig < 0 else (min(corp_section_382_rbig, corp_section_382_nubig) if corp_section_382_built_in_kind == 'section_338' else min(corp_section_382_rbig, max(0, corp_section_382_nubig - corp_section_382_prior_rbig))))))",
         "line": "Section 382(h)(1)(A): the limitation increase for recognized built-in gains, at most the net unrealized built-in gain less earlier years' recognized built-in gains; with a section 338 election (382(h)(1)(C)), the lesser of the gain recognized by reason of the election and the net unrealized built-in gain figured without the threshold",
         "authority": [
           "irc-382-h"
@@ -1167,7 +1326,7 @@
       },
       {
         "name": "corp_nol_pre2018_used",
-        "expr": "min(corp_nol_carryover_pre2018, max(0, corp_ti_after_special), corp_s382_limitation if corp_section_382_ownership_change else corp_nol_carryover_pre2018, corp_s384_cap if corp_section_384_acquisition else corp_nol_carryover_pre2018)",
+        "expr": "min(corp_nol_carryover_pre2018, max(0, corp_ti_after_special), corp_s382_limitation - corp_s382_rbil_allowed if corp_section_382_ownership_change else corp_nol_carryover_pre2018, corp_s384_cap if corp_section_384_acquisition else corp_nol_carryover_pre2018)",
         "line": "Line 29a: pre-2018 NOLs; after an ownership change, no more than the section 382 limitation; after a section 384 acquisition, not against recognized built-in gains",
         "authority": [
           "i1120-2024",
@@ -1186,7 +1345,7 @@
       },
       {
         "name": "corp_nol_post2017_used",
-        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80, corp_s382_limitation - corp_nol_pre2018_used if corp_section_382_ownership_change else corp_nol_carryover_post2017, corp_s384_cap - corp_nol_pre2018_used if corp_section_384_acquisition else corp_nol_carryover_post2017)",
+        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80, corp_s382_limitation - corp_s382_rbil_allowed - corp_nol_pre2018_used if corp_section_382_ownership_change else corp_nol_carryover_post2017, corp_s384_cap - corp_nol_pre2018_used if corp_section_384_acquisition else corp_nol_carryover_post2017)",
         "line": "Line 29a: post-2017 NOLs (80% limit); after an ownership change, no more than the section 382 limitation left; after a section 384 acquisition, not against recognized built-in gains",
         "authority": [
           "i1120-2024",
@@ -1248,7 +1407,7 @@
       },
       {
         "name": "corp_s382_unused_limitation_out",
-        "expr": "(max(0, corp_s382_change_year_limit - max(0, corp_nol_pre2018_used + corp_nol_post2017_used - corp_s382_pre_change_ti)) if corp_section_382_change_year else max(0, corp_s382_limitation - corp_nol_pre2018_used - corp_nol_post2017_used)) if corp_section_382_ownership_change else 0",
+        "expr": "(max(0, corp_s382_change_year_limit - max(0, corp_nol_pre2018_used + corp_nol_post2017_used - corp_s382_pre_change_ti)) if corp_section_382_change_year else max(0, corp_s382_limitation - corp_s382_rbil_allowed - corp_nol_pre2018_used - corp_nol_post2017_used)) if corp_section_382_ownership_change else 0",
         "line": "Section 382(b)(2): the unused section 382 limitation carried to the next post-change year",
         "authority": [
           "irc-382-a",
