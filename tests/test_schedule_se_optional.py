@@ -110,3 +110,42 @@ def test_self_employed_plan_with_the_nonfarm_optional_method(kb):
                 se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0, se_plan_type="simple_ira",
                 se_plan_elective_deferrals=500, se_plan_employer_contributions=0)
     assert "plan compensation is not figured" in str(wp.calculation["abstained"])
+
+
+def run_k1(kb, k1, **facts):
+    k1 = {"partnership": "P", "beginning_basis": 10000, "material_participation": True, "trading_business": False,
+          "all_at_risk": True, "se_optional_method": True, **k1}
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", **facts}, "partnership_k1s": [k1]}, kb)
+    merged = {**{t["step"]: t["result"] for t in wp.calculation["trace"]}, **wp.calculation["values"]}
+    return {k: Decimal(str(x)) if isinstance(x, (int, float)) and not isinstance(x, bool) else x for k, x in merged.items()}
+
+
+def test_nonfarm_optional_method_with_a_partnership_k1(kb):
+    # Box 14 code A 2,000 from a nonfarm partnership is the net nonfarm profit (less than 7,840 and than 72.189% of the
+    # 9,000 of box 14 code C, 6,497.01). Line 2 is skipped; line 17 = smaller of 6,000 (2/3 of 9,000) and line 16
+    # (7,240) = 6,000, not less than the actual 1,847 (2,000 x 92.35%). SE tax 918, deduction 459; AGI 2,000 - 459.
+    v = run_k1(kb, dict(box1=2000, box14a=2000, box14c=9000, farm_partnership=False), se_nonfarm_optional_method=True,
+               se_regularly_self_employed=True, se_nonfarm_optional_prior_years=0)
+    assert (v["se_line17"], v["line3"], v["line6"]) == (Decimal("6000"), Decimal("0"), Decimal("6000"))
+    assert (v["se_tax"], v["se_tax_deduction"], v["agi"]) == (Decimal("918"), Decimal("459"), Decimal("1541"))
+
+
+def test_farm_optional_method_with_a_farm_partnership_k1(kb):
+    # Box 14 code A 3,000 from a farm partnership is a net farm profit (line 1a), skipped under the farm optional
+    # method; gross farm income 9,000 (box 14 code B): line 15 6,000. Line 3 0, line 6 6,000; SE tax 918; AGI 2,541.
+    v = run_k1(kb, dict(box1=3000, box14a=3000, box14b=9000, farm_partnership=True), se_farm_optional_method=True,
+               farmer_or_fisherman_2210f=False)
+    assert (v["se_line15"], v["line3"], v["line6"]) == (Decimal("6000"), Decimal("0"), Decimal("6000"))
+    assert (v["se_tax"], v["agi"]) == (Decimal("918"), Decimal("2541"))
+
+
+def test_a_farm_partnership_profit_counts_toward_the_farm_method_limits(kb):
+    # Net farm profits 8,000 (box 14 code A of a farm partnership) are not less than 7,840 and gross farm income
+    # 20,000 is more than 10,860: the farm optional method can't be used.
+    wp = resolve({"tax_year": 2025, "facts": {"filing_status": "single", "se_farm_optional_method": True,
+                                             "farmer_or_fisherman_2210f": False},
+                  "partnership_k1s": [{"partnership": "P", "beginning_basis": 10000, "material_participation": True,
+                                       "trading_business": False, "all_at_risk": True, "se_optional_method": True,
+                                       "box1": 8000, "box14a": 8000, "box14b": 20000, "farm_partnership": True}]}, kb)
+    assert "agi" not in wp.calculation["values"]
+    assert any("farm optional method may be used only" in str(x) for x in wp.calculation.get("abstained", {}).values())

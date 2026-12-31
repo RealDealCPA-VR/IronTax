@@ -596,8 +596,13 @@ def test_box_14_codes_b_and_c_are_information(kb):
         resolve(case, kb)
     case["facts"]["farmer_or_fisherman_2210f"] = False
     assert values(resolve(case, kb))["agi"] == 80000
-    with pytest.raises(ValueError, match="optional method"):
-        schedule_k1.prepare([k1(box1=20000, box14c=30000, se_optional_method=True)], 2025)
+    # With se_optional_method, codes B and C are the partner's gross income for Schedule SE Part II, and box 14 code A
+    # of a farm partnership is a net farm profit (Instructions for Schedule SE, Part II).
+    found = schedule_k1.prepare([k1(box1=20000, box14a=20000, box14c=30000, se_optional_method=True,
+                                    farm_partnership=False)], 2025)["facts"]
+    assert (found["se_gross_nonfarm_income"], found["se_gross_farm_income"], found["k1_se_farm_earnings"]) == (30000, 0, 0)
+    with pytest.raises(ValueError, match="farm_partnership must be given"):
+        schedule_k1.prepare([k1(box1=20000, box14a=20000, box14c=30000, se_optional_method=True)], 2025)
 
 
 # TODO 13.16 part 43: box 15 credits on the Form 3800 Part III lines the Partner's Instructions name.

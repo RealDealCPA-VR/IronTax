@@ -8770,7 +8770,10 @@
       "If you were receiving social security retirement or social security disability benefits at the time you received your Conservation Reserve Program (CRP) payment(s), enter the amount of your taxable CRP payment(s) on line 1b.",
       "If your only income subject to SE tax is church employee income (described earlier under Employees of Churches and Church Organizations), skip lines 1 through 4b. Enter -0- on line 4c and go to line 5a.",
       "But you can’t report less than your actual net earnings from nonfarm self-employment.",
-      "If you use both methods to figure net earnings, you can’t report more than $6,920 of net earnings from self-employment."
+      "If you use both methods to figure net earnings, you can’t report more than $6,920 of net earnings from self-employment.",
+      "For a farm partnership, figure your share of gross income based on the partnership agreement.",
+      "Figure your share of gross income from a nonfarm partnership in the same manner as a farm partnership.",
+      "box 14, code A, of Schedule K-1 (Form 1065), minus"
     ],
     "verification": "verified"
   },

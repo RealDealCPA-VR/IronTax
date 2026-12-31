@@ -225,8 +225,11 @@ alongside your own section 179 property or carryover (Form 4562 line 12 would be
 
 Box 14 codes B and C (box14b, box14c), gross farming or fishing income and gross nonfarm income, are information:
 code B goes on Schedule E line 42 (the return must then state farmer_or_fisherman_2210f, the two-thirds test for
-Form 2210-F), and both serve only the Schedule SE optional methods (asked: se_optional_method; true is refused by
-name).
+Form 2210-F), and both serve only the Schedule SE optional methods (asked: se_optional_method). With
+se_optional_method true, code B is added to se_gross_farm_income and code C to se_gross_nonfarm_income, and box 14
+code A of a farm partnership (asked: farm_partnership) to k1_se_farm_earnings: it is a net farm profit (Schedule SE
+line 1a), the rest net nonfarm profits (line 2), as the Instructions for Schedule SE define them for the optional
+methods.
 
 Not computed and refused by name: real estate professionals, a passive box 10 amount alongside passive losses
 (Form 8582 Part IX), Form 6198 for amounts other than box 1, any other box or code, and the QBI or
@@ -257,7 +260,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "tax_benefit_recovery_passive",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
-         "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
+         "se_optional_method", "farm_partnership", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution",
          "transferred_credit_bc_passive")
 OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
@@ -512,7 +515,7 @@ def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
     return [dict(r, allowed=r["loss"] + r["prior"] - r["unallowed"]) for r in rows]
 
 
-FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_qbi", "f8960_line4_k1",
+FACTS = ("k1_nonpassive_income", "k1_educational_assistance", "k1_royalties", "k1_business_losses", "k1_se_earnings", "k1_se_farm_earnings", "se_gross_farm_income", "se_gross_nonfarm_income", "k1_qbi", "f8960_line4_k1",
          "taxable_interest", "tax_exempt_interest", "ordinary_dividends", "qualified_dividends", "schedule_d_line5",
          "schedule_d_line12", "collectibles_gain_reported", "unrecaptured_1250_k1", "f4797_section_1231",
          "f4797_ordinary", "f8960_line5b", "eic_ws1_royalty_rental_income", "f8582_line1a", "f8582_line1b", "f8582_line1c",
@@ -626,9 +629,11 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         if a["box14b"] < 0 or a["box14c"] < 0:
             raise ValueError(f"{what}: box 14 codes B and C (gross farming or fishing income, gross nonfarm income) "
                              "are gross income, zero or more")
-        if _flag(k1, "se_optional_method", what):
-            raise ValueError(f"{what}: the farm or nonfarm optional method (Schedule SE Part II) is not supported "
-                             f"({TODO})")
+        if _flag(k1, "se_optional_method", what):   # Instructions for Schedule SE, Part II: the optional methods
+            f["se_gross_farm_income"] += a["box14b"]
+            f["se_gross_nonfarm_income"] += a["box14c"]
+            if a["box14a"] and _flag(k1, "farm_partnership", what):
+                f["k1_se_farm_earnings"] += a["box14a"]
         t["gross_farming"] += a["box14b"]
     if s179:   # box 12: worksheet line 15i, Form 4562 line 6, Schedule E line 28 column (j)
         box = "partnership box 12, S corporation box 11"

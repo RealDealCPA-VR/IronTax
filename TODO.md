@@ -1058,6 +1058,14 @@ Global acceptance rules (apply to every task):
   ira_contributions_you (IRA Deduction Worksheet line 11a, with its limits). Payments to a qualified plan, SEP or
   SIMPLE IRA (box13r_plan, Schedule 1 line 16) are refused by name: the limit comes from box 14 code A earnings, which
   the self-employed plan worksheet does not take. Test in tests/test_schedule_k1.py (AGI 63,000).
+  Part 83 done 2026-12-30: the Schedule SE optional methods with partnership K-1s (fed.ind.se_tax 1.7.0,
+  fed.ind.earned_income 1.5.0). With se_optional_method, box 14 code B is added to gross farm income and code C to
+  gross nonfarm income (the partner's share of gross income), and box 14 code A of a farm partnership (asked:
+  farm_partnership) is a net farm profit (Schedule SE line 1a; k1_se_farm_earnings), the rest net nonfarm profits
+  (line 2), as the Instructions for Schedule SE define them; the method limits, lines 15 and 17 and the Schedule 8812
+  Earned Income Worksheet line 2c follow. Hand-worked tests in tests/test_schedule_se_optional.py (nonfarm: line 17
+  6,000, SE tax 918, AGI 1,541; farm partnership: line 15 6,000, AGI 2,541; a farm partnership profit of 8,000 makes
+  the farm method unavailable). Two Schedules SE with an optional method stay refused.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2737,6 +2745,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (Schedule SE optional methods with K-1s, 13.16 part 83):** partnership box 14 codes A-C feed the
+  farm and nonfarm optional methods instead of being refused.
+  Gate: 2,326 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.
 - **2026-12-30 (post-change NOLs, 13.17 part 15):** NOL carryovers that arose after the ownership change are no
   longer refused; only the pre-change losses absorb the section 382 limitation.
   Gate: 2,323 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 205 rules, 1,156 authorities, 668 snapshots.

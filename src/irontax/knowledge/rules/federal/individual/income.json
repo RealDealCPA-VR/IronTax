@@ -747,7 +747,7 @@
   },
   {
     "id": "fed.ind.earned_income",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Earned income (Schedule 8812 Earned Income Worksheet)",
@@ -769,17 +769,23 @@
         "default": 0,
         "assumption": "No nontaxable combat pay",
         "description": "Nontaxable combat pay (W-2 box 12 code Q)"
+      },
+      "k1_se_farm_earnings": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No partnership self-employment earnings from farm partnerships",
+        "description": "The part of k1_se_earnings from farm partnerships (Schedule K-1 (Form 1065) box 14 code A of a farm partnership): Earned Income Worksheet line 2c, not line 2b"
       }
     },
     "steps": [
       {
         "name": "f8812_line2e",
-        "expr": "min(farm_profit - se_crp_payments, se_line15) if se_farm_optional_method and farm_profit - se_crp_payments > 0 else farm_profit - se_crp_payments",
+        "expr": "min(farm_profit + k1_se_farm_earnings - se_crp_payments, se_line15) if se_farm_optional_method and farm_profit + k1_se_farm_earnings - se_crp_payments > 0 else farm_profit + k1_se_farm_earnings - se_crp_payments",
         "line": "Earned Income Worksheet, lines 2c-2e"
       },
       {
         "name": "line3",
-        "expr": "wages + dc_wages_added + adoption_wages_added + nontaxable_combat_pay + schedule_c_net_profit + f8812_line2e + k1_se_earnings",
+        "expr": "wages + dc_wages_added + adoption_wages_added + nontaxable_combat_pay + schedule_c_net_profit + f8812_line2e + k1_se_earnings - k1_se_farm_earnings",
         "line": "Earned Income Worksheet, line 3"
       },
       {
