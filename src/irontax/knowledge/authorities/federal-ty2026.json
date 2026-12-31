@@ -8053,5 +8053,28 @@
     ],
     "verification": "verified",
     "notes": "The instructions are printed in two columns, so each excerpt is a fragment of one printed line."
+  },
+  {
+    "id": "i6251-2026-fe-worksheet",
+    "citation": "Instructions for Form 6251 (2026)",
+    "title": "Form 6251 line 7: the Foreign Earned Income Tax Worksheet (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i6251-2026-draft",
+    "locator": "Line 7; Foreign Earned Income Tax Worksheet—Line 7; Part III, Form 2555",
+    "excerpts": [
+      "you must use the Foreign Earned Income Tax Worksheet in these instructions to figure the amount to enter on line 7.",
+      "Enter the amount from your (and your spouse’s, if filing jointly) Form 2555,",
+      "Enter the total amount of any itemized deductions or exclusions you couldn’t claim because they are related to excluded income",
+      "Subtract line 2b from line 2a. If zero or less, enter -0-",
+      "Add lines 1 and 2c",
+      "Tax on the amount on line 2c.",
+      "All others: If line 3 is $244,500 or less ($122,250 or less if married filing separately), multiply line 3 by 26% (0.26). Otherwise, multiply line 3 by 28% (0.28) and subtract $4,890 ($2,445 if married filing separately) from the result.",
+      "Subtract line 5 from line 4. Enter the result here and on Form 6251, line 7",
+      "If you are filing Form 2555 and you have an AMT capital gain excess, you must complete Part III of Form 6251 with certain modifications."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]

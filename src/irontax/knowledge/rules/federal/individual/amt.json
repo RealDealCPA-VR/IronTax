@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_6251",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Alternative minimum tax (Form 6251; Schedule 2 line 2)",
@@ -28,7 +28,10 @@
       "i6251-2026-remic",
       "i6251-2024-atnold-special",
       "i6251-2025-atnold-special",
-      "i6251-2026-atnold-special"
+      "i6251-2026-atnold-special",
+      "i6251-2024-fe-worksheet",
+      "i6251-2025-fe-worksheet",
+      "i6251-2026-fe-worksheet"
     ],
     "forms": [
       "Form 6251, Parts I-III",
@@ -583,7 +586,7 @@
       },
       {
         "name": "amt_supported",
-        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('Form 6251 line 7 with Form 2555 (the Foreign Earned Income Tax Worksheet for the AMT) is not implemented') if files_form_2555 else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True)))",
+        "expr": "True if amt_line6 <= 0 or amt_screen else (unsupported('Capital gains refigured for the AMT (Form 6251 Part III) are not implemented') if amt_gains_refigured else (unsupported('Form 6251 line 8: the AMT foreign tax credit is figured only for a credit claimed without Form 1116 (ftc_election) or with Form 1116 under the simplified limitation election (amt_ftc_simplified); a stated credit, or a Form 1116 credit without that election (AMT Part I amounts), could change the AMT here because line 7 is more than line 10 (TODO 13.27)') if (foreign_tax_credit > 0 or (ftc_credit > 0 and not amt_ftc_by_election and not amt_ftc_simplified)) and amt_line7 > amt_line10 else True))",
         "authority": [
           "f6251-2024",
           "f6251-2025",
@@ -705,13 +708,23 @@
         ]
       },
       {
-        "name": "amt_line7",
-        "expr": "min(amt_l38, amt_l39)",
-        "line": "Lines 18 and 31-40 (line 7)",
+        "name": "amt_fe_line3",
+        "expr": "amt_line6 + fe_line2c",
+        "line": "Foreign Earned Income Tax Worksheet—Line 7, lines 1-3 (line 2c as for the regular tax: Form 2555 lines 45 and 50 less the deductions and exclusions related to excluded income)",
         "authority": [
-          "f6251-2024",
-          "f6251-2025",
-          "f6251-2026"
+          "i6251-2024-fe-worksheet",
+          "i6251-2025-fe-worksheet",
+          "i6251-2026-fe-worksheet"
+        ]
+      },
+      {
+        "name": "amt_line7",
+        "expr": "(0 if amt_line6 <= 0 else (unsupported('Form 6251 line 7 with Form 2555 and Part III (qualified dividends or capital gains): the Form 2555 modifications to Part III and the worksheet line 4 through Part III are not figured') if uses_preferential_rates else (round_cents(amt_fe_line3 * 0.26) if amt_fe_line3 <= amt_rate_break[amt_mfs_key] else round_cents(amt_fe_line3 * 0.28 - amt_rate_subtract[amt_mfs_key])) - (round_cents(fe_line2c * 0.26) if fe_line2c <= amt_rate_break[amt_mfs_key] else round_cents(fe_line2c * 0.28 - amt_rate_subtract[amt_mfs_key])))) if files_form_2555 else min(amt_l38, amt_l39)",
+        "line": "Line 7 (with Form 2555: the Foreign Earned Income Tax Worksheet, line 4 the tax on line 3 at 26%/28% less line 5 the tax on line 2c)",
+        "authority": [
+          "i6251-2024-fe-worksheet",
+          "i6251-2025-fe-worksheet",
+          "i6251-2026-fe-worksheet"
         ]
       },
       {

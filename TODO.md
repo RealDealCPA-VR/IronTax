@@ -386,6 +386,11 @@ Global acceptance rules (apply to every task):
   fed.ind.form_6251 1.15.0): line 4 is at least Schedule E line 38, column (c) (amt_remic_line38c, asked only with
   amt_remic_residual_interest), compared after the married-filing-separately addition; the no-AMT screen is skipped.
   Hand-worked test in tests/test_amt.py (line 4 200,000, AMT 25,219).
+  Done 2026-12-31: Form 6251 line 7 with Form 2555 (Instructions for Form 6251, 2024-2026, Foreign Earned Income Tax
+  Worksheet—Line 7; fed.ind.form_6251 1.17.0): line 3 is line 6 plus line 2c (as for the regular tax), and line 7 is
+  the 26%/28% tax on line 3 less the tax on line 2c. With qualified dividends or a net capital gain (Part III with
+  the Form 2555 modifications) it is refused by name. Hand-worked test in tests/test_foreign_earned_income.py (AMT
+  52,762.25).
 - [x] 12.13 Estimated tax penalty (Form 2210) and safe harbors
   (Part I with the $1,000 tests, 90% / 100% / 110% safe harbors and the no-prior-return rule; Part III Section A; the
   Penalty Worksheet for 2024 and 2025 with each rate period. Withholding is spread over the four due dates and payments
@@ -2898,6 +2903,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 6251 line 7 with Form 2555, 12.12):** the AMT Foreign Earned Income Tax Worksheet.
+  Gate: 2,362 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,224 authorities, 674 snapshots.
 - **2026-12-31 (two Schedules SE with CRP or church income, 13.16 part 87):** lines 1b and 5a per spouse.
   Gate: 2,362 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,221 authorities, 674 snapshots.
 - **2026-12-31 (YCTC with no earned income, 14.4 part 18):** FTB 3514 lines 23a-23b.

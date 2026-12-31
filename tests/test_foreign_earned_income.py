@@ -85,10 +85,19 @@ def test_abstains(kb, extra, needle):
     assert needle in r.abstained["regular_tax"]
 
 
-def test_amt_abstains_only_when_it_could_apply(kb):
+def test_amt_foreign_earned_income_tax_worksheet(kb):
     # AMT line 4 = 4,250 + 15,750 = 20,000, under the exemption: no AMT and no question
     assert run(kb, 2025, S | {"wages": 150000}, ["amt"]).values["amt"] == 0
+    # TODO 12.12: Instructions for Form 6251 (2025), Foreign Earned Income Tax Worksheet—Line 7. Wages 400,000 less the
+    # 130,000 exclusion: taxable income 254,250; AMT line 4 = 254,250 + 15,750 + 300,000 = 570,000; line 6 = 570,000 -
+    # 88,100 = 481,900. Worksheet line 3 = 481,900 + 130,000 = 611,900: 28% less 4,782 = 166,550; line 5 = 26% of
+    # 130,000 = 33,800; line 7 = 132,750. Regular tax (Foreign Earned Income Tax Worksheet) = 104,034.75 (tax on
+    # 384,250) - 24,047 (tax on 130,000) = 79,987.75. AMT 52,762.25.
     r = run(kb, 2025, S | {"wages": 400000, "amt_iso_adjustment": 300000}, ["amt"])
+    assert r.values["amt"] == Decimal("52762.25")
+    # With qualified dividends Part III needs the Form 2555 modifications, which are refused by name.
+    r = run(kb, 2025, S | {"wages": 400000, "amt_iso_adjustment": 300000, "qualified_dividends": 1000,
+                           "ordinary_dividends": 1000}, ["amt"])
     assert "Form 2555" in r.abstained["amt"]
 
 

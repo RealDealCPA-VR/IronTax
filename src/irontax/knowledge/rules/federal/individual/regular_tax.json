@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.20.0",
+    "version": "1.20.1",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -4251,7 +4251,8 @@
       "f8615_line13",
       "f8615_line14",
       "f8615_sj_line4",
-      "f8582cr_line27"
+      "f8582cr_line27",
+      "fe_line2c"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {
