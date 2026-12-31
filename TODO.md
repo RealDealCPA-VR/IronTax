@@ -2046,6 +2046,15 @@ Global acceptance rules (apply to every task):
   depreciation other than straight-line. Hand-worked tests in tests/test_form_6252_home_office.py (line 19 0.1154;
   2025 6,000.80 all unrecaptured, regular tax 5,975; 2026 3,999.20 of 6,000.80). Still open: the contingent sales
   and the other refusals listed above.
+  Part 12 done 2026-12-30: a contingent payment sale whose stated maximum selling price is reduced after the year of
+  sale (Temporary Regulations section 15a.453-1(c)(2)(i)): contingent_payments adds reduced_maximum and prior_income,
+  and line 19 is recomputed for this year's payments as (reduced maximum - line 13 - gain reported earlier) / (reduced
+  maximum - payments of earlier years), a percentage to 5 decimal places as in the regulation; next_year carries the
+  gain reported. The arithmetic of (c)(2)(iii) Example (2) is the test (60.38175%, 3,622,905 of 6,000,000; 57.18176%,
+  4,704,343 of 8,227,000). Refused by name: a reduction leaving a loss (Example (5)), debt assumed, depreciation, a
+  home exclusion, a like-kind exchange, the pledge rule, section 453A interest and line 25 recapture. Still open: the
+  price-interest recomputation rule ((c)(2)(ii), section 483 interest components), the other contingent refusals
+  above, section 197(f)(1) and Form 8824 with depreciation.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -2671,6 +2680,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (reduced stated maximum, 13.30 part 12):** a contingent payment sale whose stated maximum is reduced
+  after the year of sale recomputes the gross profit ratio (Treas. Reg. 15a.453-1(c)(2)) instead of refusing.
+  Gate: 2,303 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (Form 2441 Part III, married filing separately):** dependent care benefits on a separate return are
   figured (line 19 and the halved line 21 limit) instead of abstaining.
   Gate: 2,296 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.

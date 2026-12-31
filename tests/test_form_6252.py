@@ -168,7 +168,7 @@ def test_contingent_payment_sale_with_a_stated_maximum(facts, gain):
 
 @pytest.mark.parametrize("contingent, message", [
     ({**CONTINGENT, "stated_maximum": False}, "fixed_period_years"),
-    ({**CONTINGENT, "maximum_reduced": True}, "reduced"),
+    ({**CONTINGENT, "maximum_reduced": True}, "reduced_maximum and prior_income"),
     ({**CONTINGENT, "adequate_stated_interest": False}, "test rate"),
     (True, "contingent_payments is"),
 ])
@@ -177,6 +177,54 @@ def test_other_contingent_payment_sales_are_refused(contingent, message):
          "related_party": False, "selling_price": 100000, "cost": 10000, "contingent_payments": contingent}
     with pytest.raises(ValueError, match=message):
         form6252.prepare([s], 2025)
+
+
+def _reduced(year, payment, prior_payments, reduced_maximum, prior_income, **kw):
+    return {"description": "X stock", "property_type": "capital", "date_acquired": "1975-01-01",
+            "date_sold": "2023-07-01", "related_party": False, "selling_price": 60000000, "cost": 20000000,
+            "payments": payment, "prior_payments": prior_payments, "pledged": False, "section_453a_interest": False,
+            "contingent_payments": {**CONTINGENT, "maximum_reduced": True, "reduced_maximum": reduced_maximum,
+                                    "prior_income": prior_income}, **kw}
+
+
+@pytest.mark.parametrize("year, payment, prior_payments, reduced_maximum, prior_income, ratio, gain", [
+    # Temporary Regulations section 15a.453-1(c)(2)(iii), Example (2): stock with a basis of 20,000,000 sold for at
+    # most 60,000,000; 3,000,000 received in the year of sale, 2,000,000 of it gain. (ii) The maximum is recomputed to
+    # 50,957,700: adjusted selling price 47,957,700 (less the 3,000,000), adjusted gross profit 28,957,700 (30,957,700
+    # less the 2,000,000), 60.38175%, so 3,622,905 of the 6,000,000 received is gain. (iii) Recomputed to 47,822,020:
+    # 38,822,020 and 22,199,115 (less 9,000,000 and 5,622,905), 57.18176%, so 4,704,343 of the 8,227,000 principal.
+    # (In the example the reductions are section 483 interest; here the same arithmetic follows a reduced maximum.)
+    (2024, 6000000, 3000000, 50957700, 2000000, "0.6038175", 3622905),
+    (2025, 8227000, 9000000, 47822020, 5622905, "0.5718176", 4704343),
+])
+def test_reduced_stated_maximum_recomputes_the_gross_profit_ratio(year, payment, prior_payments, reduced_maximum,
+                                                                    prior_income, ratio, gain):
+    prepared = form6252.prepare([_reduced(year, payment, prior_payments, reduced_maximum, prior_income)], year)
+    line = prepared["rows"][0]["lines"]
+    assert line[19] == Decimal(ratio) and round(line[24]) == gain
+    assert round(prepared["facts"]["f6252_schedule_d_long"]) == gain
+
+
+def test_reduced_stated_maximum_carries_the_gain_reported():
+    s = _reduced(2024, 6000000, 3000000, 50957700, 2000000)
+    carried, finished = form6252.next_year([s], form6252.prepare([s], 2024))
+    assert not finished and carried[0]["prior_payments"] == 9000000
+    assert round(carried[0]["contingent_payments"]["prior_income"]) == 5622905
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"reduced_maximum": 20000000, "prior_income": 2000000}, "loss"),             # nothing left to gain
+    ({"reduced_maximum": 70000000, "prior_income": 2000000}, "less than selling_price"),
+    ({"date_sold": "2024-07-01", "prior_payments": 0}, "year of sale"),
+    ({"debt_assumed": 1000}, "capital or nondepreciable property without debt"),
+])
+def test_reduced_stated_maximum_refusals(kw, message):
+    s = _reduced(2024, 6000000, 3000000, 50957700, 2000000)
+    s["contingent_payments"] = {**s["contingent_payments"], **{k: v for k, v in kw.items()
+                                                               if k in ("reduced_maximum", "prior_income")}}
+    s.update({k: v for k, v in kw.items() if k not in ("reduced_maximum", "prior_income")})
+    with pytest.raises(ValueError, match=message):
+        form6252.prepare([s], 2024)
 
 
 def _no_max(year, payment, recovered, period=5, cost=5000000, **kw):

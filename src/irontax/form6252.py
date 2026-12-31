@@ -39,8 +39,15 @@ An installment sale is a dict (Form 6252 line numbers in brackets):
                           as selling_price, "adequate_stated_interest": true when interest at or above the test rate
                           is payable in addition to the price, "maximum_reduced": true once the maximum has been
                           reduced}. The stated maximum is then the selling price (Temporary Regulations section
-                          15a.453-1(c)(2)(i)); with other interest or a reduced maximum it is refused by name. Line 4 is
-                          "No". Without a stated maximum: {"stated_maximum": false, "fixed_period_years": the most years
+                          15a.453-1(c)(2)(i)); with other interest it is refused by name. Line 4 is "No". After the year
+                          of sale a reduced maximum adds "reduced_maximum" (the maximum as reduced, without interest) and
+                          "prior_income" (the gain reported in earlier years): the gross profit ratio is recomputed for
+                          this year's payments, (reduced maximum - line 13 - prior_income) / (reduced maximum - payments
+                          of earlier years), a percentage to 5 decimal places as in the regulation's examples
+                          (Example (2) of (c)(2)(iii) then comes out to the dollar); next_year adds this year's gain to prior_income. Capital or
+                          nondepreciable property without debt assumed, a home exclusion, a like-kind exchange, the
+                          pledge rule, section 453A interest or line 25 recapture; a maximum reduced below the basis not
+                          yet recovered (a loss) is refused by name. Without a stated maximum: {"stated_maximum": false, "fixed_period_years": the most years
                           in which payments may be received, or null when the agreement fixes none, "basis_recovered":
                           the basis recovered in earlier years (0 in the year of sale; next_year carries it)}, and no
                           selling_price. The basis (with selling expenses) is recovered in equal annual increments over
@@ -156,17 +163,31 @@ def prepare(sales: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: a contingent payment sale to a related party or with a reduced selling "
                                  "price is not supported (TODO 13.30)")
         elif contingent:   # Temporary Regulations section 15a.453-1(c)
-            if not isinstance(contingent, dict) or set(contingent) != {"stated_maximum", "adequate_stated_interest",
-                                                                        "maximum_reduced"}:
+            keys = {"stated_maximum", "adequate_stated_interest", "maximum_reduced"}
+            if isinstance(contingent, dict) and contingent.get("maximum_reduced") is True:
+                keys |= {"reduced_maximum", "prior_income"}
+            if not isinstance(contingent, dict) or set(contingent) != keys:
                 raise ValueError(f"{what}: contingent_payments is {{stated_maximum, adequate_stated_interest, "
-                                 "maximum_reduced}, each true or false")
+                                 "maximum_reduced}, each true or false, with reduced_maximum and prior_income when "
+                                 "maximum_reduced is true")
             if contingent["stated_maximum"] is not True:
                 raise ValueError(f"{what}: contingent_payments stated_maximum is true or false")
-            if contingent["adequate_stated_interest"] is not True or contingent["maximum_reduced"] is not False:
+            if contingent["maximum_reduced"] not in (True, False):
+                raise ValueError(f"{what}: contingent_payments maximum_reduced is true or false")
+            if contingent["adequate_stated_interest"] is not True:
                 raise ValueError(f"{what}: a contingent payment sale whose interest is not stated at or above the "
-                                 "test rate in addition to the price (the payment recomputation of 15a.453-1(c)(2)(ii)), "
-                                 "or whose stated maximum was reduced (the gross profit ratio is recomputed), is not "
+                                 "test rate in addition to the price (the price-interest recomputation rule of "
+                                 "15a.453-1(c)(2)(ii), which needs the section 483 interest components) is not "
                                  "supported (TODO 13.30)")
+            if contingent["maximum_reduced"] and (str(s.get("property_type")) not in ("capital", "nondepreciable")
+                                                  or any(s.get(k) for k in ("debt_assumed", "depreciation",
+                                                                            "excluded_home_gain", "like_kind_fmv",
+                                                                            "like_kind_deferred_gain", "pledged",
+                                                                            "section_453a_interest",
+                                                                            "line_25_recapture"))):
+                raise ValueError(f"{what}: a reduced stated maximum is figured for capital or nondepreciable property "
+                                 "without debt assumed, a home exclusion, a like-kind exchange, the pledge rule, "
+                                 "section 453A interest or line 25 recapture (TODO 13.30)")
             if related or s.get("reduced_selling_price") is not None:
                 raise ValueError(f"{what}: a contingent payment sale to a related party or with a reduced selling "
                                  "price is not supported (TODO 13.30)")
@@ -300,6 +321,23 @@ def prepare(sales: list[dict], year: int) -> dict:
             wb[10] = (wb[8] / wb[9]).quantize(Decimal("0.0000000001"), ROUND_HALF_UP)
             line[19] = wb[10]
             worksheet_b = wb
+        reduced_max = None
+        if contingent and not no_maximum and contingent["maximum_reduced"]:   # 15a.453-1(c)(2)(i)
+            if sold.year >= year:
+                raise ValueError(f"{what}: a maximum reduced by the end of the year of sale is the selling_price; "
+                                 "reduced_maximum is for a later year")
+            reduced_max = _d(contingent["reduced_maximum"], f"{what} reduced_maximum")
+            prior_income = _d(contingent["prior_income"], f"{what} prior_income")
+            if not 0 < reduced_max < price or prior_income < 0:
+                raise ValueError(f"{what}: reduced_maximum must be more than 0 and less than selling_price (the "
+                                 "maximum as first stated), and prior_income not below zero")
+            adjusted_price = reduced_max - amt["prior_payments"]
+            adjusted_profit = reduced_max - line[13] - prior_income
+            if adjusted_price <= 0 or adjusted_profit < 0:
+                raise ValueError(f"{what}: the reduced maximum leaves no gain on the payments still to come; a loss "
+                                 "(15a.453-1(c)(2)(iii) Example (5)) is not figured (TODO 13.30)")
+            line[19] = (adjusted_profit / adjusted_price).quantize(Decimal("0.0000001"), ROUND_HALF_UP)
+            contract = reduced_max
         line[20] = line[17] if sold.year == year else ZERO
         pledge = ZERO
         if s.get("pledged"):   # the net proceeds of the secured debt are a payment, up to the unpaid contract price
@@ -313,9 +351,10 @@ def prepare(sales: list[dict], year: int) -> dict:
         line[23] = amt["prior_payments"]
         if line[22] + line[23] > contract:
             raise ValueError(f"{what}: payments to date exceed the contract price (line 18"
-                             f"{', less the price reduction' if reduced is not None else ''})")
+                             f"{', less the price reduction' if reduced is not None else ''}"
+                             f"{', the reduced maximum' if reduced_max is not None else ''})")
         line[24] = max(ZERO, line[22] * line[19])
-        if reduced is not None:
+        if reduced is not None or reduced_max is not None:
             line[24] = line[24].quantize(Decimal("0.01"), ROUND_HALF_UP)
         line[25] = min(recapture_25, line[24])   # "Don't enter on line 25 more than the amount shown on line 24"
         line[26] = line[24] - line[25]
@@ -348,6 +387,9 @@ def prepare(sales: list[dict], year: int) -> dict:
         if worksheet_b:
             row["worksheet_b"] = worksheet_b
             row["reduced_contract_price"] = contract
+        if reduced_max is not None:
+            row["reduced_contract_price"] = contract
+            row["contingent_prior_income"] = prior_income + line[24]
         if price > PLEDGE_AND_453A_PRICE and s.get("section_453a_interest"):
             unpaid = max(ZERO, line[18] - line[22] - line[23] - line.get(34, ZERO))
             gain = unpaid * line[19]
@@ -498,6 +540,8 @@ def next_year(sales: list[dict], prepared: dict) -> tuple[list[dict], list[dict]
             nxt["pledged"] = False   # next year: true again only for a new secured debt
         if s.get("related_party"):
             nxt["second_disposition"] = False   # next year's line 28: give the amount realized if it resells
+        if "contingent_prior_income" in row:   # a reduced stated maximum: the gain reported so far
+            nxt["contingent_payments"] = {**s["contingent_payments"], "prior_income": row["contingent_prior_income"]}
         nxt["prior_payments"] = paid
         carried.append(nxt)
     return carried, finished
