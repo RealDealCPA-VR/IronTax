@@ -10525,5 +10525,29 @@
       "You must repay the APTC allocated to you"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p915-2024-lumpsum",
+    "citation": "Publication 915 (2024)",
+    "type": "publication",
+    "title": "The lump-sum election for benefits paid for an earlier year: Worksheets 2 and 4 (2024)",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p915-2024",
+    "locator": "Lump-Sum Election; Worksheets 2 and 4",
+    "excerpts": [
+      "Under the lump-sum election method, you refigure the",
+      "Then, you subtract any taxable benefits for that year that you previously reported.",
+      "The remainder is the taxable part of the lump-sum payment.",
+      "Use Worksheet 2 if your lump-sum payment was for a year after 1993.",
+      "Use Worksheet 3 if it was for 1993 or an earlier year.",
+      "Complete a separate Worksheet 2 or Worksheet 3 for each earlier year for which you received a lump-sum payment in",
+      "Enter your adjusted gross income for the earlier year",
+      "Enter any tax-exempt interest received in the earlier year",
+      "Enter your taxable benefits for the earlier year that you previously reported",
+      "Additional taxable benefits. Subtract line 20 from line 19.",
+      "Taxable benefits under lump-sum election method. Add lines 19 and 20"
+    ],
+    "verification": "verified"
   }
 ]

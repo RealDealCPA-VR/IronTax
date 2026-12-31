@@ -3804,6 +3804,43 @@
         "kind": "worked",
         "derivation": "Instructions for Schedule K-1 (Form 1041) (2025): box 1 to Form 1040 line 2b, box 2a to line 3b, box 2b to line 3a, box 3 to Schedule D line 5, box 4a to Schedule D line 12, box 13 code B to line 25c. AGI 80,000 + 1,500 + 4,000 + 1,000 + 6,000 = 92,500; taxable income 92,500 - 15,750 (2025 single standard deduction) = 76,750. Qualified Dividends and Capital Gain Tax Worksheet: line 2 3,000, line 3 the smaller of Schedule D lines 15 (6,000) and 16 (7,000) = 6,000, line 4 9,000, line 5 67,750; no 0% amount (line 5 exceeds 48,350); 15% of 9,000 = 1,350; Tax Table on 67,750 (67,750-67,800 row: 1,192.50 + 4,386 + 22% of 19,300 = 9,824.50) = 9,825; total 11,175, less than the Tax Table on 76,750 (11,805). Net investment income tax: MAGI under 200,000. Payments 9,000 + 200 = 9,200."
       }
+    },
+    {
+      "id": "p915-terry-jackson-lump-sum",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 3500,
+        "taxable_interest": 2500,
+        "ordinary_dividends": 1500,
+        "pensions_annuities": 18000,
+        "pensions_taxable_amount": 18000,
+        "social_security_benefits": 11000,
+        "ss_lump_sum_election": true,
+        "ss_lump_sum_earlier": 2000,
+        "ss_ls1_year": 2024,
+        "ss_ls1_benefits": 2000,
+        "ss_ls1_agi": 23000,
+        "ss_ls1_prior_taxable": 0,
+        "ss_ls1_status": "other"
+      },
+      "expect": {
+        "values": {
+          "taxable_social_security": 2500
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p915-2025",
+        "quote": [
+          "Terry received a lump-sum payment of $6,000, of which",
+          "$2,000 was for 2024 and $4,000 was for 2025. Terry also",
+          "Total $23,000 $25,500",
+          "1040-SR, line 6a, and the taxable benefits of $2,500 on"
+        ]
+      },
+      "notes": "Pub. 915 (2025) Lump-Sum Election example: 2025 benefits 11,000 (2,000 of it for 2024), 2025 other income 25,500, 2024 AGI 23,000. Worksheet 4 line 21 2,500 is smaller than Worksheet 1 line 19 (3,000), so the election is used."
     }
   ]
 }

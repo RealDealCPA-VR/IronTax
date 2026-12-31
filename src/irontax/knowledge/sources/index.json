@@ -8308,5 +8308,41 @@
   "text_sha256": "946fc2596eb587bc48fa2618bcfce69a3d047f208f69d40003f2f444ddb3def0",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p915-2024",
+  "title": "Publication 915 (2024), Social Security and Equivalent Railroad Retirement Benefits",
+  "url": "https://www.irs.gov/pub/irs-prior/p915--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "34d7d33f5e772214934f9b263c79e8379813167bffb8218b1cf4e15c985b93f2",
+  "original_bytes": 1521215,
+  "file": "irs-p915-2024.txt",
+  "text_sha256": "4b3db9cabebd88c39653cc5aa518022f9c2bbd55c8e978183925143b45efc6d1",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p915-2025",
+  "title": "Publication 915 (2025), Social Security and Equivalent Railroad Retirement Benefits",
+  "url": "https://www.irs.gov/pub/irs-prior/p915--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "44c4053dab046c737e4eadff7cf8a8d23fe55d6147bde995c6055b55af6db22b",
+  "original_bytes": 1570254,
+  "file": "irs-p915-2025.txt",
+  "text_sha256": "2c62148ff0feef08a9f20fc2a354c3e3be89b406566c46f72b1b06cd8a5db75f",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p915-2026",
+  "title": "Publication 915 (2026), Social Security and Equivalent Railroad Retirement Benefits",
+  "url": "https://www.irs.gov/pub/irs-pdf/p915.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "96379c9698f185cced2107ce22bb7ed27da5a974e3ef7bca5df2d75e62f6d65a",
+  "original_bytes": 1740107,
+  "file": "irs-p915-2026.txt",
+  "text_sha256": "40517e8309fa21d3e431c105fd319efd7d7a9f932685e6e57b5b050b54421880",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

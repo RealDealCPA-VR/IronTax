@@ -406,6 +406,13 @@ Global acceptance rules (apply to every task):
 - [x] 12.11 Social Security benefits taxability worksheet
   (Form 1040 lines 6a-6b for 2024-2026; Form 8962 Worksheet 1-1 line 4. Abstains where the instructions send the
   filer to Pub. 915 or Pub. 590-A: lump-sum election, Forms 2555/4563/8815, IRA contributions while covered)
+  Done 2026-12-31: the lump-sum election (Form 1040 line 6c; fed.ind.social_security 1.2.0; Pub. 915 for 2024-2026
+  stored): Worksheet 2 for one or two earlier years after 1993 (that year's benefits plus the lump-sum payment, AGI,
+  exclusions, tax-exempt interest, the taxable benefits previously reported, filing status) and Worksheet 4 for this
+  year's benefits less the lump-sum payments; line 21 is used when smaller than Worksheet 1 line 19. The Pub. 915
+  Terry Jackson example is a source-proven benchmark case (2,500 against 3,000); hand-worked tests in
+  tests/test_social_security.py (7,100; 9,100 with two earlier years; 5,350 when the election is not lower).
+  Refused by name: a year before 1994 (Worksheet 3) and more than two earlier years.
 - [x] 12.12 AMT (Form 6251)
   (Parts I-III for 2024-2026: final 2026 Form 6251, 2026 draft instructions. Lines 2b, 2g, 2i and the rest of lines
   2c-3 are preparer inputs. Abstains: AMT foreign tax credit, gains refigured for the AMT, REMIC residual interest)
@@ -3054,6 +3061,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (social security lump-sum election, 12.11):** Pub. 915 Worksheets 2 and 4.
+  Gate: 2,392 tests pass; bench 526/526 (100 source-proven, 426 hand-worked); 210 rules, 1,302 authorities, 688 snapshots.
 - **2026-12-31 (Form 8962 Part IV, 12.9):** one allocation of policy amounts with another taxpayer.
   Gate: 2,390 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 210 rules, 1,299 authorities, 685 snapshots.
 - **2026-12-31 (premium tax credit for a dependent, 12.9):** no PTC; the person who claims you reconciles the APTC.

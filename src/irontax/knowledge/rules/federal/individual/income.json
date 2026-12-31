@@ -969,7 +969,7 @@
   },
   {
     "id": "fed.ind.social_security",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Taxable social security benefits (Form 1040 lines 6a-6b, Social Security Benefits Worksheet)",
@@ -982,13 +982,16 @@
       "i1040gi-2024-ss",
       "i1040gi-2025-ss",
       "i1040gi-2026-ss",
-      "irc-86"
+      "irc-86",
+      "p915-2024-lumpsum",
+      "p915-2025-lumpsum",
+      "p915-2026-lumpsum"
     ],
     "forms": [
       "Form 1040, lines 6a-6b",
       "Social Security Benefits Worksheet"
     ],
-    "notes": "Line 3 is Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (total income before line 6b); line 6 is Schedule 1 lines 11-20, 23 and 25 (every adjustment but line 21). The instructions' exceptions abstain: traditional IRA contributions while you or your spouse were covered by a plan (Pub. 590-A, checked in the IRA rule), Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income (Pub. 915), the lump-sum election (Pub. 915), and repayments more than $3,000 over benefits. Repayments up to that leave nothing taxable.",
+    "notes": "Line 3 is Form 1040 lines 1z, 2b, 3b, 4b, 5b, 7(a) and 8 (total income before line 6b); line 6 is Schedule 1 lines 11-20, 23 and 25 (every adjustment but line 21). The instructions' exceptions abstain: traditional IRA contributions while you or your spouse were covered by a plan (Pub. 590-A, checked in the IRA rule), Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income (Pub. 915), and repayments more than $3,000 over benefits. Repayments up to that leave nothing taxable. The lump-sum election (Form 1040 line 6c) follows Pub. 915 Worksheets 2 and 4 for one or two earlier years after 1993, and is used when it gives smaller taxable benefits.",
     "inputs": {
       "social_security_benefits": {
         "type": "money",
@@ -1000,11 +1003,109 @@
         "type": "bool",
         "default": false,
         "assumption": "No lump-sum election for benefits paid for an earlier year (Form 1040 line 6c)",
-        "description": "You elect the lump-sum election method for benefits that include a lump-sum payment for an earlier year (Form 1040 line 6c; Pub. 915)"
+        "description": "You elect the lump-sum election method for benefits that include a lump-sum payment for an earlier year (Form 1040 line 6c; Pub. 915 Worksheets 2 and 4): used when it gives smaller taxable benefits"
       },
       "mfs_lived_apart_all_year": {
         "type": "bool",
         "description": "Married filing separately: you lived apart from your spouse for all of the year (Form 1040 line 6d; the IRA deduction box on Schedule 1 line 20)"
+      },
+      "ss_lump_sum_earlier": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 4 line 1: the part of this year's benefits (box 5) that is the lump-sum payment for earlier years; asked with the lump-sum election"
+      },
+      "ss_lump_sum_two_years": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The lump-sum payment is for one earlier year",
+        "description": "The lump-sum payment is for two earlier years (a second Pub. 915 Worksheet 2, the ss_ls2_ facts)"
+      },
+      "ss_lump_sum_more_years": {
+        "type": "bool",
+        "default": false,
+        "assumption": "The lump-sum payment is for at most two earlier years",
+        "description": "The lump-sum payment is for more than two earlier years"
+      },
+      "ss_ls1_year": {
+        "type": "count",
+        "description": "Pub. 915 Worksheet 2: the earlier year the lump-sum payment is for (a year before 1994 needs Worksheet 3)"
+      },
+      "ss_ls1_benefits": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 1 for the earlier year: box 5 of all Forms SSA-1099 and RRB-1099 for that year plus the lump-sum payment for that year received after it"
+      },
+      "ss_ls1_agi": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 3: your adjusted gross income for the earlier year"
+      },
+      "ss_ls1_exclusions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No exclusions or adjustments for the earlier year (adoption benefits, Form 8815, student loan interest, Form 2555, Form 4563 or Puerto Rico)",
+        "description": "Pub. 915 Worksheet 2 line 4: exclusions and adjustments claimed for the earlier year (adoption benefits, Form 8815, student loan interest, Form 2555, Form 4563 or Puerto Rico income)"
+      },
+      "ss_ls1_tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest in the earlier year",
+        "description": "Pub. 915 Worksheet 2 line 5: tax-exempt interest received in the earlier year"
+      },
+      "ss_ls1_prior_taxable": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 7: your taxable benefits for the earlier year that you previously reported"
+      },
+      "ss_ls1_taxable_refigured": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 20: your taxable benefits for the earlier year as refigured due to a previous lump-sum payment for that year, when that differs from line 7 (otherwise line 7 is used)"
+      },
+      "ss_ls1_status": {
+        "type": "enum",
+        "values": [
+          "mfj",
+          "other",
+          "mfs_together"
+        ],
+        "description": "Pub. 915 Worksheet 2 lines 9 and 11: your filing status for the earlier year: mfj, other (single, head of household, qualifying surviving spouse, or married filing separately and lived apart all year), or mfs_together (married filing separately and lived with your spouse at any time)"
+      },
+      "ss_ls2_year": {
+        "type": "count",
+        "description": "Pub. 915 Worksheet 2: the second earlier year the lump-sum payment is for (a year before 1994 needs Worksheet 3)"
+      },
+      "ss_ls2_benefits": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 1 for the second earlier year: box 5 of all Forms SSA-1099 and RRB-1099 for that year plus the lump-sum payment for that year received after it"
+      },
+      "ss_ls2_agi": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 3: your adjusted gross income for the second earlier year"
+      },
+      "ss_ls2_exclusions": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No exclusions or adjustments for the second earlier year (adoption benefits, Form 8815, student loan interest, Form 2555, Form 4563 or Puerto Rico)",
+        "description": "Pub. 915 Worksheet 2 line 4: exclusions and adjustments claimed for the second earlier year (adoption benefits, Form 8815, student loan interest, Form 2555, Form 4563 or Puerto Rico income)"
+      },
+      "ss_ls2_tax_exempt_interest": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No tax-exempt interest in the second earlier year",
+        "description": "Pub. 915 Worksheet 2 line 5: tax-exempt interest received in the second earlier year"
+      },
+      "ss_ls2_prior_taxable": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 7: your taxable benefits for the second earlier year that you previously reported"
+      },
+      "ss_ls2_taxable_refigured": {
+        "type": "money",
+        "description": "Pub. 915 Worksheet 2 line 20: your taxable benefits for the second earlier year as refigured due to a previous lump-sum payment for that year, when that differs from line 7 (otherwise line 7 is used)"
+      },
+      "ss_ls2_status": {
+        "type": "enum",
+        "values": [
+          "mfj",
+          "other",
+          "mfs_together"
+        ],
+        "description": "Pub. 915 Worksheet 2 lines 9 and 11: your filing status for the second earlier year: mfj, other (single, head of household, qualifying surviving spouse, or married filing separately and lived apart all year), or mfs_together (married filing separately and lived with your spouse at any time)"
       }
     },
     "params": {
@@ -1056,7 +1157,7 @@
     "steps": [
       {
         "name": "ss_supported",
-        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for social security benefits: Pub. 915') if ss_lump_sum_election else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0 or magi_additions > 0 else True)))",
+        "expr": "unsupported('Repayments of social security benefits more than $3,000 over the benefits: Pub. 915 (itemized deduction or credit)') if social_security_benefits < -3000 else (True if social_security_benefits <= 0 else (unsupported('The lump-sum election for more than two earlier years, or for a year before 1994 (Pub. 915 Worksheet 3), is not figured') if ss_lump_sum_election and (ss_lump_sum_more_years or ss_ls1_year < 1994 or (ss_lump_sum_two_years and ss_ls2_year < 1994)) else (unsupported('Social security benefits with Form 2555, 4563 or 8815, excluded adoption benefits or Puerto Rico income: Pub. 915') if files_form_2555 or ira_8815_or_adoption_exclusion or adoption_line30 > 0 or magi_additions > 0 else True)))",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
@@ -1076,8 +1177,22 @@
         ]
       },
       {
+        "name": "ss_other_income",
+        "expr": "income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14)",
+        "line": "Worksheet lines 3-6 less line 7 (Pub. 915 Worksheet 1 lines 3-5 and 7): the income and adjustments other than benefits",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
         "name": "ss_line7",
-        "expr": "max(0, ss_line2 + income_before_ss + tax_exempt_interest - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14))",
+        "expr": "max(0, ss_line2 + ss_other_income)",
         "line": "Lines 3-7",
         "authority": [
           "i1040gi-2024-ss",
@@ -1125,19 +1240,247 @@
         ]
       },
       {
-        "name": "taxable_social_security",
-        "expr": "0 if not ss_supported else (0 if social_security_benefits <= 0 else min(ss_line16, round_cents(social_security_benefits * 0.85)))",
-        "line": "Lines 17-18: Form 1040 line 6b",
+        "name": "ss_ws4_l1",
+        "expr": "social_security_benefits - ss_lump_sum_earlier",
+        "line": "Pub. 915 Worksheet 4 line 1: this year's benefits less the lump-sum payment for earlier years",
         "authority": [
           "i1040gi-2024-ss",
           "i1040gi-2025-ss",
           "i1040gi-2026-ss",
-          "irc-86"
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws4_l2",
+        "expr": "round_cents(ss_ws4_l1 * 0.50)",
+        "line": "Pub. 915 Worksheet 4 line 2",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws4_l8",
+        "expr": "max(0, ss_ws4_l2 + ss_other_income)",
+        "line": "Pub. 915 Worksheet 4 lines 3-8",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws4_l9",
+        "expr": "max(0, ss_ws4_l8 - ss_base_amount['mfj' if filing_status == 'mfj' else 'other'])",
+        "line": "Pub. 915 Worksheet 4 lines 9-10",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws4_l19",
+        "expr": "0 if ss_ws4_l1 <= 0 else min(round_cents(ss_ws4_l8 * 0.85) if ss_mfs_together else min(ss_ws4_l2, round_cents(min(ss_ws4_l9, ss_adjusted_base['mfj' if filing_status == 'mfj' else 'other']) / 2)) + round_cents(max(0, ss_ws4_l9 - ss_adjusted_base['mfj' if filing_status == 'mfj' else 'other']) * 0.85), round_cents(ss_ws4_l1 * 0.85))",
+        "line": "Pub. 915 Worksheet 4 lines 11-19",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_1_l2",
+        "expr": "round_cents(ss_ls1_benefits * 0.50)",
+        "line": "Pub. 915 Worksheet 2 (earlier year 1) line 2",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_1_l8",
+        "expr": "ss_ws2_1_l2 + ss_ls1_agi + ss_ls1_exclusions + ss_ls1_tax_exempt_interest - ss_ls1_prior_taxable",
+        "line": "Pub. 915 Worksheet 2 (earlier year 1) lines 3-8",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_1_l9",
+        "expr": "max(0, ss_ws2_1_l8 - ss_base_amount['mfj' if ss_ls1_status == 'mfj' else 'other'])",
+        "line": "Pub. 915 Worksheet 2 (earlier year 1) lines 9-10",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_1_l19",
+        "expr": "0 if ss_ls1_benefits <= 0 else min(round_cents(ss_ws2_1_l8 * 0.85) if ss_ls1_status == 'mfs_together' else min(ss_ws2_1_l2, round_cents(min(ss_ws2_1_l9, ss_adjusted_base['mfj' if ss_ls1_status == 'mfj' else 'other']) / 2)) + round_cents(max(0, ss_ws2_1_l9 - ss_adjusted_base['mfj' if ss_ls1_status == 'mfj' else 'other']) * 0.85), round_cents(ss_ls1_benefits * 0.85))",
+        "line": "Pub. 915 Worksheet 2 (earlier year 1) lines 11-19",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_1_l21",
+        "expr": "0 if ss_ls1_benefits <= 0 or (ss_ls1_status != 'mfs_together' and ss_ws2_1_l8 <= ss_base_amount['mfj' if ss_ls1_status == 'mfj' else 'other']) else ss_ws2_1_l19 - (ss_ls1_taxable_refigured if supplied(ss_ls1_taxable_refigured) else ss_ls1_prior_taxable)",
+        "line": "Pub. 915 Worksheet 2 (earlier year 1) lines 20-21: additional taxable benefits",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_2_l2",
+        "expr": "round_cents(ss_ls2_benefits * 0.50)",
+        "line": "Pub. 915 Worksheet 2 (earlier year 2) line 2",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_2_l8",
+        "expr": "ss_ws2_2_l2 + ss_ls2_agi + ss_ls2_exclusions + ss_ls2_tax_exempt_interest - ss_ls2_prior_taxable",
+        "line": "Pub. 915 Worksheet 2 (earlier year 2) lines 3-8",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_2_l9",
+        "expr": "max(0, ss_ws2_2_l8 - ss_base_amount['mfj' if ss_ls2_status == 'mfj' else 'other'])",
+        "line": "Pub. 915 Worksheet 2 (earlier year 2) lines 9-10",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_2_l19",
+        "expr": "0 if ss_ls2_benefits <= 0 else min(round_cents(ss_ws2_2_l8 * 0.85) if ss_ls2_status == 'mfs_together' else min(ss_ws2_2_l2, round_cents(min(ss_ws2_2_l9, ss_adjusted_base['mfj' if ss_ls2_status == 'mfj' else 'other']) / 2)) + round_cents(max(0, ss_ws2_2_l9 - ss_adjusted_base['mfj' if ss_ls2_status == 'mfj' else 'other']) * 0.85), round_cents(ss_ls2_benefits * 0.85))",
+        "line": "Pub. 915 Worksheet 2 (earlier year 2) lines 11-19",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_ws2_2_l21",
+        "expr": "0 if ss_ls2_benefits <= 0 or (ss_ls2_status != 'mfs_together' and ss_ws2_2_l8 <= ss_base_amount['mfj' if ss_ls2_status == 'mfj' else 'other']) else ss_ws2_2_l19 - (ss_ls2_taxable_refigured if supplied(ss_ls2_taxable_refigured) else ss_ls2_prior_taxable)",
+        "line": "Pub. 915 Worksheet 2 (earlier year 2) lines 20-21: additional taxable benefits",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "ss_lump_sum_taxable",
+        "expr": "ss_ws4_l19 + ss_ws2_1_l21 + (ss_ws2_2_l21 if ss_lump_sum_two_years else 0)",
+        "line": "Pub. 915 Worksheet 4 lines 20-21: taxable benefits under the lump-sum election method",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
+        ]
+      },
+      {
+        "name": "taxable_social_security",
+        "expr": "0 if not ss_supported else (0 if social_security_benefits <= 0 else (min(ss_line16, round_cents(social_security_benefits * 0.85)) if not ss_lump_sum_election else min(min(ss_line16, round_cents(social_security_benefits * 0.85)), ss_lump_sum_taxable)))",
+        "line": "Lines 17-18: Form 1040 line 6b; with the lump-sum election (line 6c), Pub. 915 Worksheet 4 line 21 when it is smaller than Worksheet 1 line 19",
+        "authority": [
+          "i1040gi-2024-ss",
+          "i1040gi-2025-ss",
+          "i1040gi-2026-ss",
+          "irc-86",
+          "p915-2024-lumpsum",
+          "p915-2025-lumpsum",
+          "p915-2026-lumpsum"
         ]
       }
     ],
     "outputs": [
-      "taxable_social_security"
+      "taxable_social_security",
+      "ss_lump_sum_taxable"
     ]
   }
 ]
