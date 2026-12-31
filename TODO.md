@@ -1108,6 +1108,13 @@ Global acceptance rules (apply to every task):
   came from recognized built-in gains or section 338 gain ("shall not be less than the sum of ... any increase ...
   under subsection (b)(2) for amounts described in subparagraph (A)"), asked as corp_section_382_unused_builtin_in.
   Hand-worked test: 20,000 carried in, 8,000 of it from built-in gains, gives an 8,000 limitation.
+  Part 12 done 2026-12-30: a net unrealized built-in gain (section 382(h)(1)(A); fed.corp.taxable_income 1.8.0, new
+  record irc-382-h): the limitation is increased by the year's recognized built-in gains, at most the net unrealized
+  built-in gain less recognized built-in gains for prior years in the recognition period (corp_section_382_nubig,
+  _rbig, _prior_rbig), also when business continuity is broken (382(c)(2)(A)). Hand-worked tests: 60,000 NUBIG,
+  45,000 earlier, 30,000 this year: increase 15,000, limitation 50,000 (15,000 with continuity broken). Refused by
+  name: a net unrealized built-in loss (382(h)(1)(B)), section 338 gain (382(h)(1)(C)) and built-in items in the
+  change year (382(h)(5)).
 - [ ] 13.18 What 13.6 refuses or guards: Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income, and
   the beneficiary side, now guarded by fed.ind.guard.k1), the Schedule D Tax Worksheet, Schedule I alternative
   minimum tax (stated today), the net operating loss of an estate or trust, grantor trusts, ESBTs and other special
@@ -2712,6 +2719,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (section 382(h) built-in gain, 13.17 part 12):** a net unrealized built-in gain raises the section 382
+  limitation by the year's recognized built-in gains.
+  Gate: 2,316 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,155 authorities, 667 snapshots.
 - **2026-12-30 (section 382(c)(2), 13.17 part 11):** the built-in gain exception to a zero limitation after a broken
   business continuity is figured instead of refused.
   Gate: 2,313 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.

@@ -9612,5 +9612,20 @@
       "ber 31, 2017, and before January 1, 2028."
     ],
     "notes": "The code prints two columns that the text extraction interleaves, so the provision is quoted as consecutive fragments."
+  },
+  {
+    "id": "irc-382-h",
+    "citation": "IRC §382(h)(1)(A)",
+    "title": "26 U.S.C. 382(h)(1)(A): net unrealized built-in gain",
+    "type": "statute",
+    "source_id": "usc-26-382-2023",
+    "locator": "26 U.S.C. §382(h)(1)(A)",
+    "url": "https://www.govinfo.gov/link/uscode/26/382?link-type=pdf&year=2023",
+    "excerpts": [
+      "If the old loss corporation has a net unrealized built-in gain, the section 382 limitation for any recognition period taxable year shall be increased by the recognized built-in gains for such taxable year.",
+      "The increase under clause (i) for any recognition period taxable year shall not exceed— (I) the net unrealized built-in gain, reduced by (II) recognized built-in gains for prior years ending in the recognition period."
+    ],
+    "verification": "verified",
+    "notes": "Quoted from the U.S. Code, 2023 main edition (govinfo)."
   }
 ]
