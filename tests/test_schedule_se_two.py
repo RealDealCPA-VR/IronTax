@@ -86,3 +86,20 @@ def test_a_spouse_election_needs_two_schedules_se(kb):
     wp, v = run(kb, schedule_c_net_profit=3000, spouse_se_nonfarm_optional_method=True)
     assert "se_tax" not in wp.calculation["values"]
     assert any("apply only with two Schedules SE" in str(x) for x in wp.calculation.get("abstained", {}).values())
+
+
+def test_crp_payments_and_church_employee_income_on_each_schedule_se(kb):
+    # TODO 13.16 part 87: Schedule SE lines 1b and 5a are each spouse's own (Form 1040 Schedule SE; Instructions for Schedule SE,
+    # "each must file a separate Schedule SE"). 2025, Schedule F 60,000, the spouse's 20,000. Taxpayer: 40,000 less CRP
+    # 10,000 = 30,000; line 4a 27,705; 3,435.42 + 803.45 = 4,238.87. Spouse: 20,000 less CRP 5,000 = 15,000; line 4a
+    # 13,852.50; 1,717.71 + 401.72 = 2,119.43. Total 6,358.30.
+    _, v = run(kb, schedule_f_net_profit=60000, schedule_f_material_participation=True, both_spouses_self_employed=True,
+               spouse_schedule_f_net_profit=20000, spouse_schedule_c_net_profit=0, spouse_k1_se_earnings=0,
+               se_crp_payments=10000, spouse_se_crp_payments=5000)
+    assert (v["own_line12"], v["sp_line12"], v["se_tax"]) == (Decimal("4238.87"), Decimal("2119.43"), Decimal("6358.30"))
+    # The taxpayer's Schedule C 40,000 (5,651.82); the spouse's only self-employment income is 30,000 of church employee
+    # income (in wages, not social security wages): line 4c 0, line 5b 27,705, line 6 27,705: 4,238.87. Total 9,890.69.
+    _, v = run(kb, wages=30000, ss_wages=0, spouse_ss_wages=0, schedule_c_net_profit=40000, both_spouses_self_employed=True,
+               spouse_schedule_c_net_profit=0, spouse_k1_se_earnings=0, spouse_church_employee_income=30000)
+    assert (v["own_line12"], v["sp_line6"], v["sp_line12"], v["se_tax"]) == (
+        Decimal("5651.82"), Decimal("27705"), Decimal("4238.87"), Decimal("9890.69"))

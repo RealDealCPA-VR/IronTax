@@ -29,8 +29,8 @@ def test_ternary_becomes_branches(kb):
 def test_constraints_report_abstention_paths_and_guards(kb):
     se = constraints(kb.registry.rules["fed.ind.se_tax"])
     abst = [c for c in se if c["kind"] == "abstains_when"]
-    line3 = [c for c in abst if c["where"] == "step line3"]
-    assert line3 and "se_two_schedules" in line3[0]["reads"]
+    opt = [c for c in abst if c["where"] == "step se_optional_ok"]
+    assert opt and "se_two_schedules" in opt[0]["reads"]
     g = constraints(kb.registry.rules["fed.ind.guard.k1"])
     assert g == [{"rule": "fed.ind.guard.k1", "kind": "guard_condition", "where": "condition",
                   "predicate": "has_k1_income", "reads": ["has_k1_income"],

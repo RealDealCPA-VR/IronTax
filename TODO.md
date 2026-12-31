@@ -1116,6 +1116,10 @@ Global acceptance rules (apply to every task):
   credit carryover (column (i), box15ax_carryover) is asked and refused by name when not 0. Sources stored: the
   Instructions for Forms 8933 and 4255 for 2024-2026. Hand-worked test in tests/test_schedule_k1.py (total tax up
   900). Still refused by name in 13.16: codes AN (reserved) and ZZ.
+  Part 87 done 2026-12-31: Schedule SE line 1b (CRP payments) and line 5a (church employee income) with two Schedules
+  SE, which were refused by name: each spouse's own amounts on that spouse's Schedule SE (se_crp_payments and
+  church_employee_income for the taxpayer, spouse_se_crp_payments and spouse_church_employee_income for the spouse;
+  fed.ind.se_tax 1.9.0). Hand-worked tests in tests/test_schedule_se_two.py (6,358.30 and 9,890.69).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2894,6 +2898,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (two Schedules SE with CRP or church income, 13.16 part 87):** lines 1b and 5a per spouse.
+  Gate: 2,362 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,221 authorities, 674 snapshots.
 - **2026-12-31 (YCTC with no earned income, 14.4 part 18):** FTB 3514 lines 23a-23b.
   Gate: 2,361 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,221 authorities, 674 snapshots.
 - **2026-12-31 (Form 2441 line 22, 12.9):** benefits from your own sole proprietorship or partnership.
