@@ -392,6 +392,25 @@ def test_box_11_code_e_cancellation_of_debt_on_schedule_1_line_8c(kb):
     assert values(resolve(case, kb))["agi"] == 104000
 
 
+def test_box_11_code_j_recoveries_of_tax_benefit_items(kb):
+    # Partner's Instructions, code J: Schedule 1 line 8z "to the extent it reduced your tax in the prior tax year".
+    # A 3,000 recovery of which 1,800 reduced last year's tax: other income 1,800; basis 10,000 + 3,000 = 13,000.
+    j = dict(box11j=3000, box11j_taxable=1800, tax_benefit_recovery_passive=False)
+    r = schedule_k1.prepare([k1(**j)], 2025)
+    assert (r["facts"]["other_income"], r["rows"][0]["worksheet"]["line18"]) == (1800, 13000)
+    with pytest.raises(ValueError, match="give box11j_taxable"):
+        schedule_k1.prepare([k1(box11j=3000, tax_benefit_recovery_passive=False)], 2025)
+    with pytest.raises(ValueError, match="from 0 up to the code J amount"):
+        schedule_k1.prepare([k1(**{**j, "box11j_taxable": 3500})], 2025)
+    with pytest.raises(ValueError, match="tax_benefit_recovery_passive must be given"):
+        schedule_k1.prepare([k1(box11j=3000, box11j_taxable=1800)], 2025)
+    with pytest.raises(ValueError, match="Form 8582"):
+        schedule_k1.prepare([k1(**{**j, "tax_benefit_recovery_passive": True})], 2025)
+    # On the return: AGI = 100,000 wages + 1,800.
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 100000}, "partnership_k1s": [k1(**j)]}
+    assert values(resolve(case, kb))["agi"] == 101800
+
+
 def test_box_11_code_k_gambling_gains_and_losses(kb):
     # Gains 5,000 raise basis (line 4k): 10,000 + 5,000 = 15,000; losses 7,000 allowed; line 18 8,000.
     g = dict(gambling_trade_or_business=False)

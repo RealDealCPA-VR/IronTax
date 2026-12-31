@@ -362,6 +362,16 @@ def test_box_10_code_k_gambling_losses_limited_by_stock_basis():
     assert (w["line3"]["3i"], w["line40"]["c"], f["gambling_winnings"], f["gambling_losses"]) == (2000, 2500, 2000, 2500)
 
 
+def test_box_10_code_j_recoveries_of_tax_benefit_items():
+    # Shareholder's Instructions, code J: Schedule 1 line 8z to the extent the item reduced last year's tax (600 of
+    # 1,000); all 1,000 is income on Form 7203 line 3i.
+    r = schedule_k1s.prepare([k1(box10j=1000, box10j_taxable=600, tax_benefit_recovery_passive=False)], 2025)
+    w, f = r["rows"][0]["form_7203"], r["totals"]["facts"]
+    assert (w["line3"]["3i"], f["other_income"]) == (1000, 600)
+    with pytest.raises(ValueError, match="give box10j_taxable"):
+        schedule_k1s.prepare([k1(box10j=1000, tax_benefit_recovery_passive=False)], 2025)
+
+
 def test_form_6198_refuses_box_10_codes_e_and_f():
     s = k1(beginning_stock_basis=30000, box1=-20000, box10e=1000, all_at_risk=False,
            at_risk={"adjusted_basis_begin": 30000, "decreases": 18000})

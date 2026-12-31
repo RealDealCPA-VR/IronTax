@@ -82,6 +82,12 @@ the debt was not allocable to passive activities when discharged (Instructions f
 cod_debt_allocable_to_passive, and true is refused by name; asked cod_excluded_under_section_108, and an exclusion
 (Form 982) is refused by name.
 
+Box 11 code J (box11j), recoveries of tax benefit items: "Report this amount on Schedule 1 (Form 1040), line 8z,
+to the extent it reduced your tax in the prior tax year" (Partner's Instructions, code J). box11j_taxable gives that
+part (the tax benefit rule figured for the prior year; required with box11j, at most box11j) and is added to
+other_income; all of box11j increases basis (worksheet line 4k). Asked tax_benefit_recovery_passive: a recovery of a
+passive activity deduction (Form 8582) is refused by name.
+
 Box 11 code K, gambling gains and losses, is given as box11k_gains and box11k_losses (positive amounts, from the
 partnership's statement). When the partnership was not in the trade or business of gambling (asked:
 gambling_trade_or_business; true is refused by name, since the gains and losses then go on Schedule E line 28), the
@@ -224,7 +230,7 @@ import re
 from decimal import ROUND_HALF_UP, Decimal
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
-         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
+         "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11j", "box11j_taxable", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
          "box11q_short_term", "box11q_long_term", "box13a", "box13b", "box13c", "box13d", "box13e", "box13f", "box13g", "box13h", "box13i", "box13ab", "box13ae", "box13l", "box13m", "box13n", "box13ac", "box13ad", "box14a", "box14b", "box14c", "box17a", "box17b", "box17c",
          "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box20a", "box20b", "box20n", "box20v", "box20ae",
          "box20af", "box20ag", "box20ay", "box20an", "box20ao", "box20aq",
@@ -240,6 +246,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "active_participation", "interest_held_over_one_year", "unrealized_receivables_or_inventory",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "cod_debt_allocable_to_passive", "cod_excluded_under_section_108", "gambling_trade_or_business",
+         "tax_benefit_recovery_passive",
          "involuntary_conversion_passive", "involuntary_conversion_gain_from_income_producing_property",
          "box17b_capital_or_section_1231", "liquidating_distribution", "general_partner",
          "se_optional_method", "credits_from_passive_activity", "research_credit_eligible_small_business",
@@ -327,7 +334,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
         if v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be a positive amount")
     for k in ("beginning_basis", "contributions", "liabilities_begin", "liabilities_end", "box5", "box6a",
-              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box4a", "box4b", "box11b_gain", "box11e", "box11k_gains", "box20a", "box20b", "box20n", *DEDUCTIONS.values()):
+              "box6b", "box7", "box18a", "box18b", "box18c", "box19a", "box19c", "box19d", "box4a", "box4b", "box11b_gain", "box11e", "box11j", "box11j_taxable", "box11k_gains", "box20a", "box20b", "box20n", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     line3c = a["liabilities_end"] - a["liabilities_begin"]
@@ -335,7 +342,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     increases = {"4a": max(Decimal(0), a["box1"]), "4b": max(Decimal(0), a["box2"]),
                  "4c": max(Decimal(0), a["box3"]), "4d": a["box5"], "4e": a["box6a"], "4g": a["box7"],
                  "4h": max(Decimal(0), a["box8"]), "4i": max(Decimal(0), a["box9a"]),
-                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11k_gains"] + a["box11r"] + a["box11l"], "4l": a["box18a"] + a["box18b"]}
+                 "4j": max(Decimal(0), a["box10"]), "4k": max(Decimal(0), a["box11c"]) + a["box11b_gain"] + a["box11e"] + a["box11j"] + a["box11k_gains"] + a["box11r"] + a["box11l"], "4l": a["box18a"] + a["box18b"]}
     line4o = sum(increases.values(), Decimal(0))
     line7 = a["beginning_basis"] + a["contributions"] + line3e + line4o
     line9c = max(Decimal(0), -line3c)
@@ -451,8 +458,8 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11e", "box11k_gains",
-                "box11r", "box11l", "box2",
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11e", "box11j",
+                "box11k_gains", "box11r", "box11l", "box2",
                 "box3", *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
@@ -653,6 +660,17 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             raise ValueError(f"{what}: cancellation of debt (box 11 code E) on debt allocable to passive activities is "
                              f"passive activity income, which is not supported ({TODO})")
         f["other_income"] += a["box11e"]
+    if a["box11j"] or a["box11j_taxable"]:   # partnership box 11 / S corporation box 10 code J: Schedule 1 line 8z
+        key = "box10j_taxable" if "box10j" in k1 else "box11j_taxable"
+        if k1.get(key) is None:
+            raise ValueError(f"{what}: recoveries of tax benefit items (code J) are income only to the extent they "
+                             f"reduced your tax in the prior year: give {key}, that part (at most code J)")
+        if not 0 <= a["box11j_taxable"] <= a["box11j"]:
+            raise ValueError(f"{what}: {key} is from 0 up to the code J amount")
+        if _flag(k1, "tax_benefit_recovery_passive", what):
+            raise ValueError(f"{what}: a recovery of a deduction from a passive activity (code J) goes through Form "
+                             f"8582, which is not supported ({TODO})")
+        f["other_income"] += a["box11j_taxable"]
     if a["box11k_gains"] or col_c.get("gambling_losses"):   # box 11 code K: Schedule 1 line 8b and Schedule A
         if _flag(k1, "gambling_trade_or_business", what):
             raise ValueError(f"{what}: gambling gains and losses (partnership box 11 code K, S corporation box 10 code "

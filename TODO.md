@@ -1047,6 +1047,12 @@ Global acceptance rules (apply to every task):
   specified credit (Form 3800 Part III line 4k). From a passive activity code E goes to Form 8582-CR line 2a (Part
   III) and code D to line 4a. Refused by name: the 2024 transition rule (lines 1h and 1i). Tests in
   tests/test_k1_code_e.py. Still refused by name in 13.16: codes AN (reserved), AX and ZZ.
+  Part 81 done 2026-12-30: partnership box 11 code J and S corporation box 10 code J, recoveries of tax benefit items:
+  "Report this amount on Schedule 1 (Form 1040), line 8z, to the extent it reduced your tax in the prior tax year"
+  (Partner's and Shareholder's Instructions). box11j_taxable (box10j_taxable), the part that reduced last year's tax,
+  is required and goes to other_income; all of code J raises basis (worksheet line 4k, Form 7203 line 3i). A recovery
+  of a passive activity deduction (tax_benefit_recovery_passive) is refused by name (Form 8582). Tests in
+  tests/test_schedule_k1.py and tests/test_schedule_k1s.py.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -2688,6 +2694,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-30 (K-1 code J, 13.16 part 81):** recoveries of tax benefit items from a partnership or S corporation go
+  on Schedule 1 line 8z to the extent they reduced last year's tax.
+  Gate: 2,306 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.
 - **2026-12-30 (self-employed plan with an optional method, 13.32 part 17):** the Pub. 560 Deduction Worksheet is
   figured with a Schedule SE optional method for SEP and defined contribution plans.
   Gate: 2,304 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 204 rules, 1,154 authorities, 667 snapshots.

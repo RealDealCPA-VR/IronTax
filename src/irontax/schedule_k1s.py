@@ -40,6 +40,9 @@ A case's ``s_corporation_k1s`` is a list, one entry per K-1:
                              box 9): box10b_gain must be less than the losses
     box10s_short_term,       box 10 code S, non-portfolio capital gain (loss) (signed): added to box 7 and box 8a
     box10s_long_term         (Schedule D lines 5 and 12), as for partnership box 11 code S
+    box10j, box10j_taxable   box 10 code J, recoveries of tax benefit items: on Schedule 1 line 8z "to the extent it
+                             reduced your tax in the prior year" (box10j_taxable, required, at most box10j), as for
+                             partnership box 11 code J; all of box10j is on Form 7203 line 3i
     box10k_gains,            box 10 code K, gambling gains and losses (positive amounts, from the corporation's
     box10k_losses            statement): gains on Form 7203 line 3i, losses on line 40 (suspended as gambling_losses);
                              then Schedule 1 line 8b and Schedule A, as for partnership box 11 code K (asked:
@@ -112,7 +115,7 @@ from .schedule_k1 import ccf, fold_debt_financed_interest, CREDITS, MONEY as K10
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
-         "box10b_gain", "box10c", "box10e", "box10f", "box10g", "box10k_gains", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12l", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b", "box17c",
+         "box10b_gain", "box10c", "box10e", "box10f", "box10g", "box10k_gains", "box10j", "box10j_taxable", "box10s_short_term", "box10s_long_term", "box10k_losses", "box11", "box12a", "box12b", "box12c", "box12d", "box12e", "box12f", "box12g", "box12h", "box12i", "box12l", "box12ab", "box12ac", "box12ac_personal", "box15a", "box15b", "box15c", "box17a", "box17b", "box17c",
          "box16a", "box16b", "box16c", "box16d", "box16e", "box16f", "beginning_stock_basis", "contributions",
          "wages_from_corporation", "box17aa", "box17ab", "box17ac", "box17an", "box17aj",
          "box17q", "ccf_tax_and_interest")
@@ -122,7 +125,7 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "small_agri_biodiesel_statement", "passive_credits_from_rental_real_estate", "low_income_housing_before_1990",
          "qualified_farmer", "property_basis_equals_amount", "foreign_taxes_from_k3_given",
          "stock_held_over_one_year", "note_held_over_one_year", "section_1367_1g_election",
-         "gambling_trade_or_business", "involuntary_conversion_passive",
+         "gambling_trade_or_business", "involuntary_conversion_passive", "tax_benefit_recovery_passive",
          "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
          "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
 OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk",
@@ -137,6 +140,7 @@ BOXES = {"ordinary": "box1", "rental_real_estate": "box2", "other_rental": "box3
 AS_1065 = {"box12ab": "box13ab", "box12l": "box13l", "box12ac_personal": "box13ac_personal", "box1": "box1", "box2": "box2", "box3": "box3", "box4": "box5", "box5a": "box6a", "box5b": "box6b",
            "box6": "box7", "box7": "box8", "box8a": "box9a", "box8b": "box9b", "box8c": "box9c", "box9": "box10", "box10c": "box11c",
            "box10k_gains": "box11k_gains", "box10k_losses": "box11k_losses", "box10b_gain": "box11b_gain",
+           "box10j": "box11j", "box10j_taxable": "box11j_taxable",
            "box10b_business_loss": "box11b_business_loss", "box10b_income_producing_loss": "box11b_income_producing_loss",
            "box16a": "box18a", "box16f": "box21", "box17a": "box20a", "box17b": "box20b", "box17c": "box20d",
            "box15a": "box17a", "box15b": "box17b", "box15c": "box17c", "box11": "box12",
@@ -215,7 +219,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
                          f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
-    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11k_gains", "box2",
+    for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11j", "box11k_gains", "box2",
                 "box3", *(AS_1065[box] for box in DEDUCTIONS.values())):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
@@ -238,7 +242,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
     a = {k: _d(k1.get(k, 0)) for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
-              "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10g", "box10k_gains", *DEDUCTIONS.values()):
+              "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10g", "box10k_gains", "box10j", "box10j_taxable", *DEDUCTIONS.values()):
         if a[k] < 0:
             raise ValueError(f"{what}: {k} can't be negative")
     if a["box10b_gain"] and a["box10b_gain"] >= a["box10b_business_loss"] + a["box10b_income_producing_loss"]:
@@ -257,7 +261,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     line3 = {"3a": max(Decimal(0), a["box1"]), "3b": max(Decimal(0), a["box2"]), "3c": max(Decimal(0), a["box3"]),
              "3d": a["box4"], "3e": a["box5a"], "3f": a["box6"],
              "3g": max(Decimal(0), a["box7"]) + max(Decimal(0), a["box8a"]), "3h": max(Decimal(0), a["box9"]),
-             "3i": max(Decimal(0), a["box10c"]) + a["box10b_gain"] + a["box10e"] + a["box10f"] + a["box10g"] + a["box10k_gains"], "3k": a["box16a"] + a["box16b"]}
+             "3i": max(Decimal(0), a["box10c"]) + a["box10b_gain"] + a["box10e"] + a["box10f"] + a["box10g"] + a["box10k_gains"] + a["box10j"], "3k": a["box16a"] + a["box16b"]}
     line4 = sum(line3.values(), Decimal(0))
     line5 = a["beginning_stock_basis"] + a["contributions"] + line4
     line6 = a["box16d"]
