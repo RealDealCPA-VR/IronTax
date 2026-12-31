@@ -561,6 +561,24 @@ def test_form_540nr_part_year_caleitc_is_prorated():
     assert "ca_nr_lived_in_ca_183_days" not in wp.calculation["missing_facts"] and v["ca_nr_line85"] == 0
 
 
+def test_form_ftb_3514_worksheet_4_for_negative_total_taxable_income():
+    # TODO 14.3 part 12: Form FTB 3514 Worksheet 4 (2025). Same credit facts as above (line 20 = 311.20 / 0.8 = 389; line 28
+    # 1,189), but other subtractions of 24,294 make line 17 -4,294 and Schedule CA (540NR) Part IV line 1 is -6,794.
+    # Line 3 = -4,294 - 5,706 = -10,000. Part IV line 3 = -6,794 / -4,294 (more than 1: 1.0000), line 4 = 5,706, so
+    # line 6 = -6,794 - 5,706 = -12,500. Line 7 = -10,000 + 12,500 = 2,500; line 8 10,000; line 9 0.25; line 10
+    # 0.75. Line 85 = 389 x 0.75 = 291.75; line 86 (YCTC) = 1,189 x 0.75 = 891.75.
+    facts = dict(wages=20000, ca_withholding=200, ca_eitc_qualifies=True, ca_eitc_qualifying_children=1,
+                 ca_yctc_child_under_6=True, ca_eitc_earned_income_adjustment=-4000, ca_nr_lived_in_ca_183_days=True,
+                 ca_other_subtractions=24294, ca_nr_ca_agi=-6794)
+    _, v, abstained = _nr(2025, **facts)
+    assert v["ca_line17"] == -4294 and v["ca_nr_line38"] == 0 and "ca_nr_line85" not in abstained
+    assert v["ca_nr_line85"] == Decimal("291.75") and v["ca_nr_line86"] == Decimal("891.75")
+    # California AGI no lower than the total: Part IV line 1 -2,000 gives line 6 -2,000 - 5,706 x 0.4658 (2,657.85),
+    # line 7 -10,000 + 4,657.85 < 0, so line 9 is negative and line 10 is capped at 1.000: line 85 = 389.
+    _, v, _ = _nr(2025, **{**facts, "ca_nr_ca_agi": -2000})
+    assert v["ca_nr_line85"] == 389
+
+
 def test_form_540_joint_return_with_a_dependent_spouse():
     def counts(**kw):
         _, v, _ = _run(2025, wages=60000, can_be_claimed_as_dependent=True, **kw)

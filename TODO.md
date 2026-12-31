@@ -2518,6 +2518,13 @@ Global acceptance rules (apply to every task):
   and line 4, and the line 12 amounts added. Hand-worked test (972 + 30 = 1,002). Refused by name: more than six
   states and a state named twice. Still open: group nonresident returns, business apportionment and Schedule CA
   (540NR) sourcing.
+  Part 12 done 2026-12-31: form FTB 3514 Worksheet 4 (2024 and 2025 booklets), which Part 4 refused. A part-year
+  resident or nonresident with negative total taxable income (line 17 less line 18) uses Worksheet 4 line 10 on FTB
+  3514 lines 21, 29 and 40 instead of Form 540NR line 38: line 3 (total taxable income), line 6 (Schedule CA (540NR)
+  Part IV line 1 less line 4, negative allowed), line 9 = (line 3 - line 6) / line 3 as a positive amount, line 10 =
+  1 - line 9 kept from 0 to 1 (ca.ind.form_540nr 2.16.0). The worksheet gives no rounding, so line 10 is not
+  rounded. Hand-worked test in tests/test_ca_540.py (line 10 0.75: lines 85 and 86 291.75 and 891.75; a case capped
+  at 1.000).
 - [ ] 14.4 California Form 540 remainders (from 14.2): registered domestic partners (pro forma federal return) and a
   California filing status that differs from the federal one (both refused); the special credits on lines 43-45 and
   the rest of Schedule P (540) Part III (stated, refused when the TMT limits them); the other Schedule CA (540)
@@ -2815,6 +2822,9 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (FTB 3514 Worksheet 4, 14.3 part 12):** the part-year CalEITC, YCTC and FYTC with negative total
+  taxable income.
+  Gate: 2,340 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.
 - **2026-12-31 (Form 1116 line 1a with a Form 4952 line 4g election, 13.25 part 9):** elected foreign qualified
   dividends are not adjusted.
   Gate: 2,339 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,186 authorities, 674 snapshots.

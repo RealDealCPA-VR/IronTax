@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540nr",
-    "version": "2.15.0",
+    "version": "2.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California nonresident or part-year resident income tax return (Form 540NR)",
@@ -976,9 +976,19 @@
         "expr": "ca_nr_line63 + ca_nr_line71 + ca_nr_line72 + ca_other_taxes"
       },
       {
+        "name": "ca_nr_ws4_line6",
+        "line": "Form FTB 3514 Worksheet 4 line 6: Schedule CA (540NR) Part IV line 1 less line 4 (negative allowed)",
+        "expr": "ca_nr_line32 - round_cents(ca_line18 * ca_nr_deduction_pct)"
+      },
+      {
+        "name": "ca_nr_ws4_line9",
+        "line": "Form FTB 3514 Worksheet 4 lines 3, 7, 8 and 9: (line 3 - line 6) / line 3 as a positive amount",
+        "expr": "0 if ca_line17 - ca_line18 >= 0 else ((ca_line17 - ca_line18) - ca_nr_ws4_line6) / (ca_line18 - ca_line17)"
+      },
+      {
         "name": "ca_nr_3514_pct",
-        "line": "Form FTB 3514 lines 21, 29 and 40 (Form 540NR)",
-        "expr": "unsupported('form FTB 3514 Worksheet 4 (a part-year resident with negative total taxable income) is not figured') if ca_line17 - ca_line18 < 0 else ca_nr_line38"
+        "line": "Form FTB 3514 lines 21, 29 and 40 (Form 540NR): Form 540NR line 38, or Worksheet 4 line 10 when total taxable income is less than zero",
+        "expr": "ca_nr_line38 if ca_line17 - ca_line18 >= 0 else min(1, max(0, 1 - ca_nr_ws4_line9))"
       },
       {
         "name": "ca_nr_line85",

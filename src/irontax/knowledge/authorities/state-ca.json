@@ -1431,7 +1431,15 @@
       "Multiply line 20 by line 21 and enter the result on form FTB 3514, line 22. This amount should also be entered on Form 540NR, line 85.",
       "Multiply line 28 by line 29 and enter the result on form FTB 3514, line 30. This amount should also be entered on Form 540NR, line 86.",
       "Multiply line 39 by line 40 and enter the result on form FTB 3514, line 41. This amount should also be entered on Form 540NR, line 87.",
-      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding."
+      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding.",
+      "Total Taxable Income. Subtract line 2 from line 1. Enter the negative result here.",
+      "Enter the amount from Schedule CA (540NR), Part IV, line 1. If a negative amount, enter as negative.",
+      "Enter the amount from Schedule CA (540NR), Part IV, line 4.",
+      "California Taxable Income. Subtract line 5 from line 4. If a negative amount, enter as negative.",
+      "Subtract line 6 from line 3. If a negative amount, enter as negative.",
+      "Enter the amount from line 3 as a positive amount.",
+      "Divide line 7 by line 8. Enter amount as a decimal.",
+      "California Exemption Credit Percentage. Subtract line 9 from 1.000. If more than 1, enter 1.000. If less than zero, enter 0."
     ],
     "verification": "verified"
   },
@@ -1453,7 +1461,15 @@
       "Multiply line 20 by line 21 and enter the result on form FTB 3514, line 22. This amount should also be entered on Form 540NR, line 85.",
       "Multiply line 28 by line 29 and enter the result on form FTB 3514, line 30. This amount should also be entered on Form 540NR, line 86.",
       "Multiply line 39 by line 40 and enter the result on form FTB 3514, line 41. This amount should also be entered on Form 540NR, line 87.",
-      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding."
+      "California allows this credit for wage income (wages, salaries, tips and other employee compensation) that is subject to California withholding.",
+      "Total Taxable Income. Subtract line 2 from line 1. Enter the negative result here.",
+      "Enter the amount from Schedule CA (540NR), Part IV, line 1. If a negative amount, enter as negative.",
+      "Enter the amount from Schedule CA (540NR), Part IV, line 4.",
+      "California Taxable Income. Subtract line 5 from line 4. If a negative amount, enter as negative.",
+      "Subtract line 6 from line 3. If a negative amount, enter as negative.",
+      "Enter the amount from line 3 as a positive amount.",
+      "Divide line 7 by line 8. Enter amount as a decimal.",
+      "California Exemption Credit Percentage. Subtract line 9 from 1.000. If more than 1, enter 1.000. If less than zero, enter 0."
     ],
     "verification": "verified"
   },
