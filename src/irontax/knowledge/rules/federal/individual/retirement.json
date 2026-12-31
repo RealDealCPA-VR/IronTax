@@ -870,7 +870,7 @@
   },
   {
     "id": "fed.ind.ira_deduction",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA deduction (Schedule 1 line 20, IRA Deduction Worksheet)",
@@ -891,7 +891,9 @@
       "p590a-2024-appb",
       "p590a-2025-appb",
       "p590a-2024-spousal",
-      "p590a-2025-spousal"
+      "p590a-2025-spousal",
+      "p590b-2024-ws11",
+      "p590b-2025-ws11"
     ],
     "forms": [
       "Schedule 1 (Form 1040), line 20",
@@ -982,6 +984,18 @@
       "ira_roth_spouse": {
         "type": "money",
         "description": "Your spouse's Roth IRA contributions for the year. Asked on a joint return with Roth IRA contributions when the spousal IRA limit applies (Pub. 590-A Worksheet 1-2 line 5)"
+      },
+      "ira_basis_form_8606": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No Form 8606: no basis in traditional IRAs, no Roth IRA conversion and no nonqualified Roth IRA distribution",
+        "description": "You file Form 8606: you have basis in traditional, SEP or SIMPLE IRAs (nondeductible contributions), converted to a Roth IRA, or took a nonqualified Roth IRA distribution"
+      },
+      "ira_distributions": {
+        "type": "money",
+        "description": "Form 1040 line 4a: IRA distributions (Form 1099-R box 1 from IRAs)",
+        "default": 0,
+        "assumption": "No IRA distributions (Form 1040 line 4a)"
       }
     },
     "params": {
@@ -1219,8 +1233,8 @@
       },
       {
         "name": "ira_magi_base",
-        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + f8889_line13 + other_adjustments + f7206_line14) + (form_2555_line45 if files_form_2555 else 0) + adoption_line30 + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0)",
-        "line": "Lines 3-5: line 4 is Schedule 1 lines 11 through 19a, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50). With Form 2555, Form 8815 or excluded adoption benefits, Pub. 590-A Worksheet 1-1 adds back Form 2555 line 45, Form 8815 line 14 and Form 8839 line 30",
+        "expr": "income_before_ss - (se_tax_deduction + self_employed_plan_deduction + f8889_line13 + other_adjustments + f7206_line14) + (form_2555_line45 if files_form_2555 else 0) + adoption_line30 + (form_8815_exclusion if ira_8815_or_adoption_exclusion else 0) + (form_8606_magi_adjustment if ira_basis_form_8606 and ira_distributions > 0 else 0)",
+        "line": "Lines 3-5: line 4 is Schedule 1 lines 11 through 19a, 23 and 25, so it includes line 13 (HSA deduction) and line 24j (Form 2555 line 50). With Form 2555, Form 8815 or excluded adoption benefits, Pub. 590-A Worksheet 1-1 adds back Form 2555 line 45, Form 8815 line 14 and Form 8839 line 30; with a distribution and contributions in the same year, the taxable part from Pub. 590-B Worksheet 1-1",
         "authority": [
           "i1040gi-2024-ira",
           "i1040gi-2025-ira",
@@ -1229,7 +1243,9 @@
           "i1040gi-2025-ira-line4",
           "i1040gi-2026-ira-line4",
           "p590a-2024-magi",
-          "p590a-2025-magi"
+          "p590a-2025-magi",
+          "p590b-2024-ws11",
+          "p590b-2025-ws11"
         ]
       },
       {

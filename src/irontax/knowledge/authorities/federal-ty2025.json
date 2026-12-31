@@ -8996,5 +8996,24 @@
       "C. Subtract col. B from col. A. If less than zero, enter -0-."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p590b-2025-ws11",
+    "citation": "Publication 590-B (2025)",
+    "type": "publication",
+    "title": "Contribution and distribution in the same year: Worksheet 1-1, Figuring the Taxable Part of Your IRA Distribution (2025)",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p590b-2025",
+    "locator": "Chapter 1, Figuring the Nontaxable and Taxable Amounts; Worksheet 1-1",
+    "excerpts": [
+      "Contribution and distribution in the same year. If you received a distribution in 2025 from a traditional IRA and you also made contributions to a traditional IRA for 2025 that may not be fully deductible because of the income limits, you can use Worksheet 1-1",
+      "4. If line 5 of Form 8606 is less than line 8 of Worksheet 1-1, complete lines 6 through 15c of Form 8606 and stop here.",
+      "6. Enter the amount from line 8 of Worksheet 1-1 on lines 13 and 17 of Form 8606.",
+      "7. Divide line 3 by line 6. Enter the result as a decimal (rounded to at least three places). If the result is 1.000 or more, enter 1.000",
+      "9. Taxable portion of the distribution (before adjustment for conversions).",
+      "To figure the percentage, divide the amount converted (from line 16 of Form 8606) by the total distributions shown on line 5."
+    ],
+    "verification": "verified"
   }
 ]

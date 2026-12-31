@@ -3842,6 +3842,44 @@
         ]
       },
       "notes": "Pub. 915 (2025) Lump-Sum Election example: 2025 benefits 11,000 (2,000 of it for 2024), 2025 other income 25,500, 2024 AGI 23,000. Worksheet 4 line 21 2,500 is smaller than Worksheet 1 line 19 (3,000), so the election is used."
+    },
+    {
+      "id": "p590b-rose-green-worksheet-1-1",
+      "category": "edge",
+      "tax_year": 2025,
+      "facts": {
+        "filing_status": "single",
+        "wages": 60000,
+        "ira_distributions": 5000,
+        "ira_basis_form_8606": true,
+        "f8606_line1": 500,
+        "f8606_line2": 300,
+        "f8606_line6": 20000,
+        "f8606_line7": 0,
+        "f8606_line8": 5000,
+        "ira_contributions_you": 2000,
+        "ira_covered_you": true,
+        "ira_age_50_you": false,
+        "f8606_ws_line2": 2000
+      },
+      "expect": {
+        "values": {
+          "retirement_taxable": 4540,
+          "form_8606_line14": 340
+        }
+      },
+      "evidence": {
+        "kind": "source",
+        "source_id": "irs-p590b-2025",
+        "quote": [
+          "She also receives a distribution of",
+          "$5,000 for conversion to a Roth IRA.",
+          "$20,000. She didn't receive any tax-free distributions in",
+          "10. 4,540",
+          "8. 460"
+        ]
+      },
+      "notes": "Pub. 590-B (2025) Rose Green: basis 300, 2,000 contributed for 2025 (the illustrated Form 8606 line 1 is 500), 5,000 converted, 20,000 at year end. Worksheet 1-1 line 8 460 goes on Form 8606 lines 13 and 17; line 14 is 800 - 460 = 340 and line 18 is 4,540. Wages are not in the example; they don't change these lines."
     }
   ]
 }

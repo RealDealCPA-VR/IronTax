@@ -8392,5 +8392,29 @@
   "text_sha256": "552793fef5e3609b72cbbdf21559591b72b7a8c0a3d72fe11761b03b6cb3f1c0",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p590b-2024",
+  "title": "Publication 590-B (2024), Distributions from Individual Retirement Arrangements (IRAs)",
+  "url": "https://www.irs.gov/pub/irs-prior/p590b--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "28f8ddddb8ca488ef900bbfb5ba0f95b051e7220e36785aed387d4d351f92e91",
+  "original_bytes": 2099433,
+  "file": "irs-p590b-2024.txt",
+  "text_sha256": "f2afc551afa2cf8de62e5e3ba92c285be9c4244f50481cadf3f8202657075bd9",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p590b-2025",
+  "title": "Publication 590-B (2025), Distributions from Individual Retirement Arrangements (IRAs)",
+  "url": "https://www.irs.gov/pub/irs-prior/p590b--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "d18a592e55ce56d43953dc338272ece3984565792d6dca06989a6ca8121f7360",
+  "original_bytes": 2097777,
+  "file": "irs-p590b-2025.txt",
+  "text_sha256": "a86745cfaac9d1d49de0d5a41d23a45a356ad7cdec72cbe61350f4a135140045",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

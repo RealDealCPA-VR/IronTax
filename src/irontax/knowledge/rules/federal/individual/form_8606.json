@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8606",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Nondeductible IRAs, Roth IRA conversions and Roth IRA distributions (Form 8606)",
@@ -17,12 +17,14 @@
       "i8606-2024",
       "i8606-2025",
       "i8606-2026",
-      "irc-72"
+      "irc-72",
+      "p590b-2024-ws11",
+      "p590b-2025-ws11"
     ],
     "forms": [
       "Form 8606"
     ],
-    "notes": "One Form 8606 (one spouse). Part I prorates basis between distributions, conversions and the year-end value (line 10 rounded to 3 places, not more than 1.000); Part II gives the taxable conversion; Part III the taxable nonqualified Roth IRA distribution. Line 14 is the basis carried to next year. IronTax abstains for the Pub. 590-B special computation (a distribution with contributions for the year that may not be fully deductible), more than one Form 8606, and qualified disaster distributions or repayments treated as rollovers.",
+    "notes": "One Form 8606 (one spouse). Part I prorates basis between distributions, conversions and the year-end value (line 10 rounded to 3 places, not more than 1.000); Part II gives the taxable conversion; Part III the taxable nonqualified Roth IRA distribution. Line 14 is the basis carried to next year. IronTax abstains for the Pub. 590-B special computation (a distribution with contributions for the year that may not be fully deductible), more than one Form 8606, and qualified disaster distributions or repayments treated as rollovers. With a distribution or conversion and traditional IRA contributions that may not be fully deductible, Pub. 590-B Worksheet 1-1 (2024-2025) figures the nontaxable part; modified AGI for the IRA deduction uses its taxable part.",
     "inputs": {
       "ira_basis_form_8606": {
         "type": "bool",
@@ -91,6 +93,16 @@
       "f8606_line24": {
         "type": "money",
         "description": "Form 8606 line 24: basis in conversions from traditional IRAs and rollovers from qualified plans to Roth IRAs"
+      },
+      "f8606_ws_line2": {
+        "type": "money",
+        "description": "Pub. 590-B Worksheet 1-1 line 2: all contributions to the Form 8606 owner's traditional IRAs for the year (made during the year or by the due date for it), deductible or not, without rollovers. Asked when the year's distribution or conversion comes with contributions that may not be fully deductible"
+      },
+      "f8606_qcd_or_hsa_funding": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No qualified charitable distributions and no one-time distribution to fund an HSA from traditional IRAs this year",
+        "description": "Qualified charitable distributions or a one-time distribution to fund an HSA from your traditional IRAs this year (Pub. 590-B Worksheet 1-1 line 5)"
       }
     },
     "steps": [
@@ -125,13 +137,15 @@
         ]
       },
       {
-        "name": "f8606_590b",
-        "expr": "unsupported('A traditional IRA distribution with traditional IRA contributions for the same year that may not be fully deductible: Form 8606 needs the special computation in Pub. 590-B') if f8606_line7 > 0 and (ira_contributions_you > 0 or (filing_status == 'mfj' and ira_contributions_spouse > 0)) and (ira_covered_you or (filing_status != 'single' and filing_status != 'hoh' and ira_covered_spouse)) else True",
-        "line": "Instructions for Form 8606, line 7 (Pub. 590-B special computation)",
+        "name": "f8606_ws",
+        "expr": "(unsupported('A traditional IRA distribution or conversion with traditional IRA contributions for 2026 that may not be fully deductible: the 2026 Pub. 590-B Worksheet 1-1 is not yet published') if not f8606_pub590b else (unsupported('Pub. 590-B Worksheet 1-1 with qualified charitable distributions or a one-time distribution to fund an HSA (worksheet line 5) is not figured') if f8606_qcd_or_hsa_funding else True)) if f8606_line7 + f8606_line8 > 0 and (ira_contributions_you > 0 or (filing_status == 'mfj' and ira_contributions_spouse > 0)) and (ira_covered_you or (filing_status != 'single' and filing_status != 'hoh' and ira_covered_spouse)) else False",
+        "line": "Pub. 590-B, Contribution and distribution in the same year: a distribution or conversion with traditional IRA contributions that may not be fully deductible (you or your spouse covered by a plan)",
         "authority": [
           "i8606-2024",
           "i8606-2025",
-          "i8606-2026"
+          "i8606-2026",
+          "p590b-2024-ws11",
+          "p590b-2025-ws11"
         ]
       },
       {
@@ -142,6 +156,76 @@
           "f8606-2024",
           "f8606-2025",
           "f8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line3",
+        "expr": "f8606_line2 + f8606_ws_line2",
+        "line": "Worksheet 1-1 lines 1-3: the basis at the end of last year plus all of this year's traditional IRA contributions",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line5",
+        "expr": "f8606_line7 + f8606_line8",
+        "line": "Worksheet 1-1 line 5: the year's distributions, including conversions",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line7",
+        "expr": "min(1, round_to(f8606_ws_line3 / (f8606_line6 + f8606_ws_line5), 3)) if f8606_line6 + f8606_ws_line5 > 0 else 0",
+        "line": "Worksheet 1-1 lines 4, 6 and 7 (rounded to three places, at most 1.000)",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line8",
+        "expr": "round_cents(f8606_ws_line5 * f8606_ws_line7)",
+        "line": "Worksheet 1-1 line 8: nontaxable portion",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line9",
+        "expr": "f8606_ws_line5 - f8606_ws_line8",
+        "line": "Worksheet 1-1 line 9: taxable portion before the conversion adjustment",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_line10",
+        "expr": "0 if f8606_line8 <= 0 else round_cents(f8606_ws_line9 * f8606_line8 / f8606_ws_line5)",
+        "line": "Worksheet 1-1 line 10 (Form 8606 line 18): line 9 times the converted share of line 5",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
+      },
+      {
+        "name": "f8606_ws_path",
+        "expr": "f8606_ws and f8606_line5 >= f8606_ws_line8",
+        "line": "Pub. 590-B steps 4-5: when Form 8606 line 5 is at least Worksheet 1-1 line 8, lines 13, 15a and 18 come from the worksheet",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
         ]
       },
       {
@@ -176,32 +260,41 @@
       },
       {
         "name": "form_8606_line14",
-        "expr": "(f8606_line3 - (f8606_line11 + f8606_line12) if f8606_590b else 0) if f8606_dist > 0 else f8606_line3",
+        "expr": "(f8606_line3 - (f8606_ws_line8 if f8606_ws_path else f8606_line11 + f8606_line12)) if f8606_dist > 0 else f8606_line3",
         "line": "Form 8606, lines 13-14: basis in traditional IRAs carried to next year (line 3 when there is no distribution or conversion)",
         "authority": [
           "f8606-2024",
           "f8606-2025",
-          "f8606-2026"
+          "f8606-2026",
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
         ]
       },
       {
         "name": "f8606_line15c",
-        "expr": "0 if f8606_dist <= 0 or f8606_line7 <= 0 else (f8606_line7 - f8606_line12 if f8606_590b else 0)",
+        "expr": "0 if f8606_dist <= 0 or f8606_line7 <= 0 else (f8606_ws_line9 - f8606_ws_line10 if f8606_ws_path else f8606_line7 - f8606_line12)",
         "line": "Form 8606, lines 15a-15c",
         "authority": [
           "f8606-2024",
           "f8606-2025",
-          "f8606-2026"
+          "f8606-2026",
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
         ]
       },
       {
         "name": "f8606_line18",
-        "expr": "0 if f8606_dist <= 0 or f8606_line8 <= 0 else max(0, f8606_line8 - f8606_line11)",
+        "expr": "0 if f8606_dist <= 0 or f8606_line8 <= 0 else (f8606_ws_line10 if f8606_ws_path else max(0, f8606_line8 - f8606_line11))",
         "line": "Form 8606, lines 16-18",
         "authority": [
           "f8606-2024",
           "f8606-2025",
-          "f8606-2026"
+          "f8606-2026",
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
         ]
       },
       {
@@ -243,12 +336,37 @@
           "f8606-2025",
           "f8606-2026"
         ]
+      },
+      {
+        "name": "form_8606_magi_adjustment",
+        "expr": "(f8606_ws_line9 - (f8606_line15c + f8606_line18) if f8606_ws else 0) if f8606_supported and f8606_dist > 0 else 0",
+        "line": "Pub. 590-A: with contributions and distributions in the same year, modified AGI uses the taxable part from Pub. 590-B Worksheet 1-1 (line 9); this is the difference from Form 8606 lines 15c and 18",
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ]
       }
     ],
     "outputs": [
       "form_8606_taxable",
       "form_8606_line14",
-      "form_8606_line23"
-    ]
+      "form_8606_line23",
+      "form_8606_magi_adjustment"
+    ],
+    "params": {
+      "f8606_pub590b": {
+        "authority": [
+          "p590b-2024-ws11",
+          "p590b-2025-ws11",
+          "i8606-2026"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
+      }
+    }
   }
 ]
