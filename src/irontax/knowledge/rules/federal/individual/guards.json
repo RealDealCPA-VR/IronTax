@@ -420,5 +420,41 @@
     "affects": [
       "total_income"
     ]
+  },
+  {
+    "id": "fed.ind.guard.hsa_excess",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Excess HSA contributions (Form 5329 Part VII, other income) may apply",
+    "authorities": [
+      "f8889-2024",
+      "i8889-2024",
+      "f8889-2025",
+      "i8889-2025",
+      "f8889-2026",
+      "i8889-2026"
+    ],
+    "inputs": {
+      "f5329_part7": {
+        "type": "bool",
+        "default": false,
+        "assumption": "No excess contributions to HSAs, now or carried from last year's Form 5329",
+        "description": "You contributed more to your HSAs than is allowable, or last year's Form 5329 shows excess contributions to them"
+      }
+    },
+    "condition": "f8889_excess > 0 and not f5329_part7",
+    "provision": "Excess HSA contributions (Form 5329 Part VII; excess employer contributions as other income)",
+    "message": "Form 8889 shows contributions over the limit: line 2 over line 13, or employer contributions and a funding distribution over line 8. Unless withdrawn with their earnings by the due date of the return, the excess is subject to the 6% tax on Form 5329 Part VII (state f5329_part7 and its lines), and excess employer contributions not included in Form W-2 box 1 are other income.",
+    "todo": "12.25",
+    "affects": [
+      "total_tax",
+      "agi"
+    ]
   }
 ]

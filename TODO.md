@@ -555,6 +555,20 @@ Global acceptance rules (apply to every task):
   losses in other_itemized_deductions, which for 2026 would have allowed all of the losses on line 17z. Winnings
   and losses of a gambling trade or business stay on Schedule C as stated.)
 
+- [ ] 12.25 Form 8889, health savings accounts: the HSA deduction (Schedule 1 line 13), taxable distributions and
+  testing-period income (line 8f), and the additional 20% and 10% taxes (Schedule 2 lines 17c-17d; 13c-13d for 2026)
+  Part 1 done 2026-12-31: fed.ind.form_8889 for 2024-2026 from Form 8889 and its instructions (stored). Line 3 is the
+  full-year amount (4,150 / 4,300 / 4,400 self-only; 8,300 / 8,550 / 8,750 family) plus $1,000 at 55 when unmarried or
+  self-only, or the Line 3 Limitation Chart by months with the last-month rule (the greater of the chart and December's
+  coverage); line 7 the additional contribution amount for a married filer 55 or older with family coverage (its
+  worksheet by months); lines 4, 9 and 10 reduce the limit; line 13 is none for someone else's dependent. Part II
+  lines 14a-17b with the death, disability and age-65 exceptions; Part III lines 18-21 as stated amounts. Wired into
+  AGI, Schedule 1 line 8f (and the NIIT question for other income), Schedule 2, Form 2210 line 2 and Schedule AI line
+  16, and Schedule CA (540) lines 8f and 13 column B (California does not recognize HSAs; a funding distribution or
+  Part III income is refused there). fed.ind.guard.hsa_excess flags excess contributions for Form 5329 Part VII.
+  Tests tests/test_hsa.py. Still open: both spouses with HSAs on a joint return (two Forms 8889 and the line 6
+  allocation), a married filer 55 or older with both self-only and family months, and Form 5329 Part VII line 47
+  figured from Form 8889.
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -2995,6 +3009,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8889 health savings accounts, 12.25 part 1):** HSA deduction, distributions and additional taxes.
+  Gate: 2,382 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 208 rules, 1,278 authorities, 682 snapshots.
 - **2026-12-31 (Student Loan Interest Deduction Worksheet, 12.9 and 7.6 part 7):** Schedule 1 line 21 figured.
   Gate: 2,376 tests pass; bench 525/525 (99 source-proven, 426 hand-worked); 206 rules, 1,270 authorities, 676 snapshots.
 - **2026-12-31 (Form 2210 Schedule AI line 14 with qualified dividends, 12.13):** the annualized QDCG Worksheet.

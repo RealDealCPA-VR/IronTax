@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_2210",
-    "version": "1.9.0",
+    "version": "1.10.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Underpayment of estimated tax: Form 2210 Part I and Part III Section A with Schedule AI",
@@ -539,7 +539,7 @@
       },
       {
         "name": "f2210_line4",
-        "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 + f2210_household - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0) + (unsupported('Form 2210 line 2 with a negative Form 8978 adjustment on Schedule 2 line 17z (13z for 2026) is not figured: the chapter 1 taxes it offsets are stated in other_taxes') if f8978_sch2_adjustment > 0 else 0)",
+        "expr": "income_tax_after_credits + se_tax + additional_medicare_tax + niit + f5329_line4 + f5329_line8 + f2210_household + f8889_tax - (earned_income_credit + additional_child_tax_credit + refundable_aotc + net_ptc + other_refundable_credits) + (unsupported('Form 2210 line 2 with the 2026 Form 5329 Part XI tax (Schedule 2 line 5) waits for the 2026 Instructions for Form 2210') if f5329_line63 > 0 else 0) + (unsupported('Form 2210 line 3 with a section 1062 election (75 percent of the applicable net tax liability, Notice 2026-3) waits for the 2026 Instructions for Form 2210') if tax_line24b > 0 else 0) + (unsupported('Form 2210 line 2 with a negative Form 8978 adjustment on Schedule 2 line 17z (13z for 2026) is not figured: the chapter 1 taxes it offsets are stated in other_taxes') if f8978_sch2_adjustment > 0 else 0)",
         "line": "Lines 1-4 (line 2: Schedule 2 lines 4, 8 (Form 5329 Parts I and II, the taxes on distributions only), 11, 12; line 3: refundable credits)",
         "authority": [
           "f2210-2024",
@@ -550,7 +550,13 @@
           "i2210-2024-line2",
           "i2210-2025-line2",
           "i2210-2024-household",
-          "i2210-2025-household"
+          "i2210-2025-household",
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026"
         ]
       },
       {
@@ -651,14 +657,20 @@
       },
       {
         "name": "sai_16d",
-        "expr": "additional_medicare_tax + niit + f5329_line4 + f5329_line8 + amt + form_8814_tax + form_4972_tax + f2210_household",
+        "expr": "additional_medicare_tax + niit + f5329_line4 + f5329_line8 + amt + form_8814_tax + form_4972_tax + f2210_household + f8889_tax",
         "line": "Schedule AI line 16, column (d): the Part I line 2 taxes other than self-employment tax, Form 4972 and 8814 tax and AMT",
         "authority": [
           "f2210-2024-schedule-ai",
           "f2210-2025-schedule-ai",
           "i2210-2024-schedule-ai",
           "i2210-2025-schedule-ai",
-          "f2210-2026"
+          "f2210-2026",
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026"
         ]
       },
       {

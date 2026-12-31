@@ -10325,5 +10325,67 @@
       "Exception. Use Pub. 970 instead of the"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8889-2024",
+    "citation": "Form 8889 (2024)",
+    "title": "Health Savings Accounts (HSAs) (2024)",
+    "type": "form",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f8889-2024",
+    "locator": "Parts I-III, lines 1-21",
+    "excerpts": [
+      "were, or were considered, an eligible individual with the same coverage, enter $4,150 ($8,300 for",
+      "4 Enter the amount you and your employer contributed to your Archer MSAs",
+      "5 Subtract line 4 from line 3. If zero or less, enter -0-",
+      "8 Add lines 6 and 7",
+      "9 Employer contributions made to your HSAs for",
+      "10 Qualified HSA funding distributions",
+      "12 Subtract line 11 from line 8. If zero or less, enter -0-",
+      "16 Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter -0-.",
+      "Schedule 1 (Form 1040), Part I, line 8f",
+      "1040), Part II, line 17c",
+      "1040), Part II, line 17d",
+      "20 Total income. Add lines 18 and 19.",
+      "21 Additional tax. Multiply line 20 by 10% (0.10)."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8889-2024",
+    "citation": "Instructions for Form 8889 (2024)",
+    "title": "HSA deduction, the line 3 limitation, the additional contribution amount and the additional 20% tax (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8889-2024",
+    "locator": "Specific Instructions, Parts I-II (lines 3, 7, 13, 17a-17b) and the Line 3 Limitation Chart and Worksheet",
+    "excerpts": [
+      "If you have self-only coverage, your maximum contribution is",
+      "$4,150. If",
+      "If you are age 55 or older at the end of your tax year, you can make an additional contribution of $1,000.",
+      "You cannot deduct any contributions for any month in which you were enrolled in Medicare. Also, you cannot",
+      "deduct contributions if you are someone else",
+      "If married filing jointly and both you and your spouse have HSAs, complete a separate Form 8889 for each of you.",
+      "1. Use the family coverage amount if you or your spouse had an HDHP with family coverage.",
+      "2. If the last-month rule (see Last-month rule, earlier) applies, you are considered an eligible individual for the entire year.",
+      "4. If you were, or were considered, an eligible individual for the entire year and you changed your type of coverage during the year, enter on line 3 (see (6) in this list) the greater of:",
+      "5. If you were not an eligible individual on the first day of the last month of your tax year, use the Line 3 Limitation Chart and Worksheet",
+      "6. If, at the end of",
+      "you were age 55 or older and unmarried or married with self-only HDHP coverage for the entire year, you can increase the amount determined in (3) or (4) by $1,000",
+      "If you are married and had family coverage at any time during the year, the additional contribution amount is figured on line 7 and is not included on line 3.",
+      "Limitation. Divide the total by 12.",
+      "If items (1) and (2) apply to all months during",
+      "enter $1,000 on line 7.",
+      "1. $1,000 × number of months eligible",
+      "Generally, enter the smaller of line 2 or line 12 on line 13",
+      "Exceptions to the Additional 20% Tax",
+      "Turns age 65.",
+      "Enter on line 17b only 20% (0.20) of any amount included on line 16 that does not meet any of the exceptions.",
+      "Excess employer contributions are the excess, if any, of your",
+      "contributions over your limitation on line 8."
+    ],
+    "verification": "verified"
   }
 ]

@@ -8200,5 +8200,77 @@
   "text_sha256": "c47b77fb346b25fbedf6b7d901e3ce7e5101c93a58d07c39f040aa08067f3407",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8889-2024",
+  "title": "Form 8889, Health Savings Accounts (HSAs) (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8889--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "a93c1f651b267df7d2935adab13341b1d7e1eade9bcb14acee0b32dd93464e14",
+  "original_bytes": 74152,
+  "file": "irs-f8889-2024.txt",
+  "text_sha256": "11c29605882d88a213c576649155ef0ff3ba9616a4234753b301c74751b05527",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8889-2025",
+  "title": "Form 8889, Health Savings Accounts (HSAs) (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/f8889--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "15ed4587f75bec57b0b343dfd001b4016f09698af970afee633ca1a364d5f49f",
+  "original_bytes": 74277,
+  "file": "irs-f8889-2025.txt",
+  "text_sha256": "cb1fff15a9031f8f2667341291174201872eab3c1705c84b2017f62a0db594f3",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8889-2026",
+  "title": "Form 8889, Health Savings Accounts (HSAs) (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8889.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "e206d84f0ce3b2a4add7a97e5de8f873b11bd0a16e34e7cd98f9c4dcc87a178d",
+  "original_bytes": 70785,
+  "file": "irs-f8889-2026.txt",
+  "text_sha256": "811614d4dc2a2168801d255c014b4f532f0133849cfcf4affab6b6b9bc6629fc",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8889-2024",
+  "title": "Instructions for Form 8889 (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8889--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "accd65700f75c26127e835d13969c2c44d46c821a4748c57ce74c532c6c65392",
+  "original_bytes": 217639,
+  "file": "irs-i8889-2024.txt",
+  "text_sha256": "219854fa38dde4f68b039074dffc213134c9a5530e0eec469149e2358803a7fb",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8889-2025",
+  "title": "Instructions for Form 8889 (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8889--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f",
+  "original_bytes": 216817,
+  "file": "irs-i8889-2025.txt",
+  "text_sha256": "33054e3a738d04b54a3f4d5d7c1c3147fd027bc10910dbd1bf4cd30fc1d8bf41",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8889-2026",
+  "title": "Instructions for Form 8889 (2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8889.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "198d8e1bd14219db52bd96559f1a62806d3213cd3ef9e9ce503365404373f83c",
+  "original_bytes": 237850,
+  "file": "irs-i8889-2026.txt",
+  "text_sha256": "f676751a87e3adee1a63b90d63f4ba6774f24584c53f93b3b8bc988a7d809ff0",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

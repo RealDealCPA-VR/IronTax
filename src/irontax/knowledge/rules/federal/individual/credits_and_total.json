@@ -6675,7 +6675,7 @@
   },
   {
     "id": "fed.ind.total_tax",
-    "version": "1.14.0",
+    "version": "1.15.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total tax, payments, refund or amount owed (Form 1040 lines 18-37)",
@@ -6734,7 +6734,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No Schedule 2 taxes other than those IronTax computes",
-        "description": "Schedule 2 taxes other than self-employment tax, Additional Medicare Tax, NIIT, the Form 5329 Part I and Part IX taxes and Schedule H household employment taxes stated by its lines (sch_h_*), which IronTax computes: e.g. Form 5329 Parts II-VIII, or household employment taxes when the Schedule H lines are not stated"
+        "description": "Schedule 2 taxes other than self-employment tax, Additional Medicare Tax, NIIT, the Form 5329 Part I and Part IX taxes and Schedule H household employment taxes stated by its lines (sch_h_*) and the Form 8889 additional taxes (hsa_ facts), which IronTax computes: e.g. Form 5329 Parts II-VIII, or household employment taxes when the Schedule H lines are not stated"
       },
       "form_8978_sch2_chapter1_taxes": {
         "type": "money",
@@ -6787,7 +6787,7 @@
       },
       {
         "name": "other_taxes_total",
-        "expr": "se_tax + additional_medicare_tax + niit + retirement_additional_tax + schedule_h_tax + other_taxes - f8978_sch2_adjustment",
+        "expr": "se_tax + additional_medicare_tax + niit + retirement_additional_tax + schedule_h_tax + f8889_tax + other_taxes - f8978_sch2_adjustment",
         "line": "Form 1040, line 23 (Schedule 2, line 21)",
         "authority": [
           "f1040-2024",
@@ -6801,7 +6801,13 @@
           "f1040s2-2026-5329",
           "f1040sh-2024",
           "f1040sh-2025",
-          "f1040sh-2026"
+          "f1040sh-2026",
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026"
         ]
       },
       {

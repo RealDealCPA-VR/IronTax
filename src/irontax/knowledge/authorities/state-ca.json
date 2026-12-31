@@ -2254,5 +2254,39 @@
       "Figure the tax on the amount in each column of line 9 using the tax table or the tax rate schedule in the instructions for Form 540, Form 540NR, or Form 541. Also, include any tax from form FTB 3803."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-instr-2024-hsa",
+    "citation": "FTB, 2024 Instructions for Schedule CA (540)",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "url": "https://www.ftb.ca.gov/forms/2024/2024-540-ca-instructions.html",
+    "title": "Schedule CA (540): HSA distributions included in federal income (line 8f) and the HSA deduction (line 13) (2024)",
+    "source_id": "ftb-540-ca-instructions-2024",
+    "locator": "Part I, Section B line 8f and Section C line 13",
+    "excerpts": [
+      "HSA distributions for unqualified medical expense – Distributions from an HSA not used for qualified medical expenses, and included in federal income, are not taxable for California purposes.",
+      "Line 13 Health Savings Account Deduction – Federal law allows a deduction for contributions to an HSA account. California law does not conform."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "ftb-540-ca-instr-2025-hsa",
+    "citation": "FTB, 2025 Instructions for Schedule CA (540)",
+    "type": "ftb_form_instructions",
+    "jurisdiction": "US-CA",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "url": "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html",
+    "title": "Schedule CA (540): HSA distributions included in federal income (line 8f) and the HSA deduction (line 13) (2025)",
+    "source_id": "ftb-540-ca-instructions-2025",
+    "locator": "Part I, Section B line 8f and Section C line 13",
+    "excerpts": [
+      "HSA distributions for unqualified medical expense – Distributions from an HSA not used for qualified medical expenses, and included in federal income, are not taxable for California purposes.",
+      "Line 13 Health Savings Account Deduction – Federal law allows a deduction for contributions to an HSA account. California law does not conform."
+    ],
+    "verification": "verified"
   }
 ]

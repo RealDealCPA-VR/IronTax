@@ -28,13 +28,14 @@
           ]
         },
         {
-          "form": "Schedule 1 and Schedule 1-A adjustments and deductions",
+          "form": "Schedule 1 and Schedule 1-A adjustments and deductions (Form 8889 HSAs: line 13, line 8f and the Schedule 2 additional taxes)",
           "rules": [
             "fed.ind.schedule_1a",
             "fed.ind.ira_deduction",
             "fed.ind.self_employed_plan",
             "fed.ind.form_7206",
-            "fed.ind.charitable_nonitemizer"
+            "fed.ind.charitable_nonitemizer",
+            "fed.ind.form_8889"
           ]
         },
         {
@@ -107,7 +108,7 @@
             "fed.ind.form_3800_carryforward",
             "fed.ind.form_8801_part1",
             "fed.ind.form_8801",
-        "fed.ind.form_8912",
+            "fed.ind.form_8912",
             "fed.ind.earned_income",
             "fed.ind.earned_income_credit",
             "fed.ind.form_2441",
@@ -230,6 +231,12 @@
           "form": "NOL carrybacks",
           "guards": [
             "fed.ind.guard.nol_other"
+          ]
+        },
+        {
+          "form": "Excess HSA contributions (Form 5329 Part VII, excess employer contributions as other income)",
+          "guards": [
+            "fed.ind.guard.hsa_excess"
           ]
         }
       ],

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -110,7 +110,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other Schedule 1 income",
-        "description": "Other Schedule 1 additional income already determined by the preparer (e.g. unemployment compensation), other than gambling winnings (gambling_winnings, line 8b)"
+        "description": "Other Schedule 1 additional income already determined by the preparer (e.g. unemployment compensation), other than gambling winnings (gambling_winnings, line 8b); not taxable HSA distributions (Form 8889, figured from the hsa_ facts)"
       },
       "qualified_dividends": {
         "type": "money",
@@ -177,8 +177,8 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + farm_profit_before_passive + form_4797_other_gains + schedule_e_nonpassive + other_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
-        "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts)",
+        "expr": "schedule_c_net_profit + farm_profit_before_passive + form_4797_other_gains + schedule_e_nonpassive + other_income + f8889_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts); line 8f: taxable HSA distributions and HSA testing-period income (Form 8889 lines 16 and 20)",
         "authority": [
           "f1040s1-2024-8a",
           "f1040s1-2025-8a",
@@ -214,7 +214,13 @@
           "i8992-2026",
           "i5471-2024",
           "i5471-2025",
-          "i5471-2026"
+          "i5471-2026",
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026"
         ]
       },
       {
@@ -661,7 +667,7 @@
   },
   {
     "id": "fed.ind.agi",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted gross income (Form 1040 line 11)",
@@ -697,7 +703,7 @@
         "type": "money",
         "default": 0,
         "assumption": "No other adjustments to income",
-        "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 17 when Form 7206 is figured (f7206_premiums), line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer. Line 24k, the excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041) box 11 code A, is added from the case's estate_trust_k1s"
+        "description": "Schedule 1 Part II adjustments other than line 15 (deductible part of self-employment tax), line 16, line 17 when Form 7206 is figured (f7206_premiums), line 13 (HSA deduction, Form 8889 from the hsa_ facts), line 20 (IRA deduction) and line 21, which IronTax computes or asks for separately; already determined by the preparer. Line 24k, the excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041) box 11 code A, is added from the case's estate_trust_k1s"
       },
       "form_2555_line50": {
         "type": "money",
@@ -746,7 +752,7 @@
       },
       {
         "name": "sli_line4",
-        "expr": "total_income - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0))",
+        "expr": "total_income - (se_tax_deduction + self_employed_plan_deduction + ira_deduction + f8889_line13 + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0))",
         "line": "Worksheet lines 2-4: Form 1040 line 9 less Schedule 1 lines 11 through 20, 23 and 25 (every adjustment but line 21)",
         "authority": [
           "i1040gi-2024-sliw",
@@ -776,15 +782,21 @@
       },
       {
         "name": "adjustments",
-        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + student_loan_deduction + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0)",
-        "line": "Schedule 1, line 26 (line 24j: the Form 2555 housing deduction; lines 15, 16, 20, 21 and the rest)",
+        "expr": "se_tax_deduction + self_employed_plan_deduction + ira_deduction + f8889_line13 + student_loan_deduction + other_adjustments + f7206_line14 + (form_2555_line50 if files_form_2555 else 0)",
+        "line": "Schedule 1, line 26 (line 24j: the Form 2555 housing deduction; lines 15, 16, 20, 21 and the rest); line 13: the HSA deduction (Form 8889)",
         "authority": [
           "f1040s1-2024",
           "f1040s1-2024-2555",
           "f1040s1-2025",
           "f1040s1-2025-2555",
           "f1040s1-2026",
-          "f1040s1-2026-2555"
+          "f1040s1-2026-2555",
+          "f8889-2024",
+          "i8889-2024",
+          "f8889-2025",
+          "i8889-2025",
+          "f8889-2026",
+          "i8889-2026"
         ]
       },
       {

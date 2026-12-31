@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.24.0",
+    "version": "2.25.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -70,7 +70,9 @@
       "ftb-5805-2024-dated-payments",
       "ftb-5805-2025-dated-payments",
       "ftb-5805-2024-part3-line10-3803",
-      "ftb-5805-2025-part3-line10-3803"
+      "ftb-5805-2025-part3-line10-3803",
+      "ftb-540-ca-instr-2024-hsa",
+      "ftb-540-ca-instr-2025-hsa"
     ],
     "forms": [
       "California Form 540, lines 7-115",
@@ -447,7 +449,7 @@
       },
       "ca_nonconforming_adjustments": {
         "type": "money",
-        "description": "Schedule CA (540) Part I lines 11 and 13, column B: the part of the federal Schedule 1 other adjustments that California does not allow, the educator expense deduction and the HSA deduction"
+        "description": "Schedule CA (540) Part I lines 11 and 13, column B: the part of the federal Schedule 1 other adjustments that California does not allow, the educator expense deduction and an HSA deduction stated in other_adjustments (the Form 8889 deduction figured from the hsa_ facts is added back here)"
       },
       "ca_employer_hsa_contributions": {
         "type": "money",
@@ -7625,9 +7627,13 @@
       },
       {
         "name": "ca_line14",
-        "line": "Form 540 line 14 (Schedule CA (540) Part I line 27, column B)",
-        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + ca_3803_subtraction + ca_3803_more_subtraction + ca_us_obligation_interest - (0 if other_adjustments <= 0 else (unsupported('the California nonconforming adjustments are more than the federal other adjustments') if ca_nonconforming_adjustments > other_adjustments else ca_nonconforming_adjustments)) + ca_other_subtractions",
-        "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated. Line 8z: the amount by which federal Form 8814 line 6 exceeds form FTB 3803 line 6. Line 2 column B: U.S. obligation interest; lines 11 and 13 column B: the federal educator expense and HSA deductions, which lower the subtractions."
+        "line": "Form 540 line 14 (Schedule CA (540) Part I line 27, column B); line 8f column B: HSA distributions included in federal income; line 13 column B: the federal HSA deduction (Form 8889)",
+        "expr": "ca_state_tax_refund + taxable_social_security + ca_unemployment_compensation + ca_3803_subtraction + ca_3803_more_subtraction + ca_us_obligation_interest + (unsupported('California with a qualified HSA funding distribution or Form 8889 Part III income (California does not recognize HSAs; the IRA distribution and testing-period amounts are not figured)') if f8889_line10_used > 0 else f8889_line16 - f8889_line13) - (0 if other_adjustments <= 0 else (unsupported('the California nonconforming adjustments are more than the federal other adjustments') if ca_nonconforming_adjustments > other_adjustments else ca_nonconforming_adjustments)) + ca_other_subtractions",
+        "note": "Column B line 1 (state refund), line 6 (taxable social security from Form 1040 line 6b) and line 7 (unemployment compensation), plus the other subtractions as stated. Line 8z: the amount by which federal Form 8814 line 6 exceeds form FTB 3803 line 6. Line 2 column B: U.S. obligation interest; lines 11 and 13 column B: the federal educator expense and HSA deductions, which lower the subtractions.",
+        "authority": [
+          "ftb-540-ca-instr-2024-hsa",
+          "ftb-540-ca-instr-2025-hsa"
+        ]
       },
       {
         "name": "ca_line15",
