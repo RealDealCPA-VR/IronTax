@@ -1698,6 +1698,13 @@ Global acceptance rules (apply to every task):
   fid_capital_gain is Schedule D line 19 column (3) and Form 1041 line 4 (fid_line4) is a loss limited to $3,000, used
   by line 9, Schedule B lines 1 and 7, Form 172 line 16 and Schedule I lines 28 and 35 (fed.fid.income 1.2.0). It
   replaces the refusal asking for the limited loss. Hand-worked tests in tests/test_form_1041.py (line 9 7,000).
+  Part 33 done 2027-01-01: a simple or complex trust only part of which is a grantor type trust (Instructions for Form
+  1041, 2024-2026, Grantor Type Trusts: the non-grantor part "is reported on Form 1041, under normal reporting rules",
+  the grantor part only on an attachment): fid_partly_grantor_trust (fed.fid.income 1.3.0) says the amounts given
+  are the non-grantor part's; with an estate or qualified disability trust, or with fid_wholly_grantor_trust, it is
+  refused by name. Guard fed.fid.guard.special_entities 1.3.0 keeps an ESBT with a grantor portion. Hand-worked tests
+  in tests/test_form_1041_partly_grantor.py (taxable income 10,900, tax 2,175). Still open: the other special filers,
+  Schedule J, the ESBT's S portion with qualified dividends or capital gain, and the AMT foreign tax credit.
 - [ ] 13.20 What 13.8 refuses or guards: individual NOLs from tax years before 2018 (20-year carryforward), NOL
   carrybacks (farming losses, Form 1045), Form 172 Part II modified taxable income (an NOL carryover in a year with a
   capital loss deduction or a section 1202 exclusion), the ATNOL and its carryover, and estate and trust NOLs
@@ -3354,6 +3361,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (partly grantor trusts, 13.18):** the non-grantor part on Form 1041 under normal rules.
+  Gate: 2,497 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,390 authorities, 712 snapshots.
 - **2027-01-01 (entity credits, 13.19):** Form 1065 line 15 and Form 1120-S line 13 credits to each owner's K-1 by share.
   Gate: 2,495 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,387 authorities, 712 snapshots.
 - **2027-01-01 (entity other deductions codes AB and AE, 13.19):** to each owner's K-1.

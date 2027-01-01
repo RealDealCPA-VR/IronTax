@@ -21,6 +21,6 @@ def test_amounts_given_as_the_trusts_are_refused():
     assert "grantor" in wp.calculation["abstained"]["fid_line24"]
 
 
-def test_a_partly_grantor_trust_stays_guarded():
+def test_other_special_filers_stay_guarded():
     wp, _ = fid(2025, {"fid_entity": "complex_trust", "fid_interest": 30000, "fid_special_entity": True})
     assert [g["rule"] for g in wp.calculation["guards_fired"]] == ["fed.fid.guard.special_entities"]

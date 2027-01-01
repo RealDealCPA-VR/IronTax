@@ -11156,5 +11156,20 @@
       "Report in box 13 of Schedule K-1 each shareholder's pro rata share of the low-income housing credit reported on line 13a of Schedule K."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1041-2024-partly-grantor",
+    "citation": "Instructions for Form 1041 (2024)",
+    "title": "Grantor type trusts, how to report: a trust only part of which is a grantor type trust (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1041-2024",
+    "locator": "Grantor Type Trusts, How to report",
+    "excerpts": [
+      "If only part of the trust is a grantor type trust, the portion of the income, deductions, etc., that is allocable to the non-grantor part of the trust is reported on Form 1041, under normal reporting rules.",
+      "The amounts that are allocable directly to the grantor are shown only on an attachment to the form."
+    ],
+    "verification": "verified"
   }
 ]
