@@ -1063,7 +1063,11 @@ def _k1_qbi_after_8582(partners: dict, activities: list, year: int, facts: dict)
     delta = prior_qbi = Decimal(0)
     for p in partners["qbi_passive"]:
         acts = [a for a in activities if a.get("k1") == p["k1"]]
-        prior_allowed = sum((min(a["prior"], a["allowed"]) for a in acts), Decimal(0))
+        # Earlier losses that basis or the at-risk rules free this year are current-year losses on Form 8582 (box 1,
+        # the ordinary activity) but keep their year for the QBI: used before this year's loss.
+        carried = p.get("carried", Decimal(0))
+        prior_allowed = sum((min(a["prior"] + (carried if a["class"] == "ordinary" else 0), a["allowed"])
+                             for a in acts), Decimal(0))
         current_allowed = sum((a["allowed"] for a in acts), Decimal(0)) - prior_allowed
         included = p["amount"] if not p["loss"] else \
             (p["amount"] * current_allowed / p["loss"]).quantize(Decimal("0.01"), ROUND_HALF_UP)

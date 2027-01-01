@@ -1401,6 +1401,13 @@ Global acceptance rules (apply to every task):
   3); the rest of the year's QBI loss counts in proportion, and the rows still disallowed carry forward. A K-1 that
   the at-risk rules and also basis or the passive activity rules limit stays refused by name. Hand-worked tests in
   tests/test_k1_at_risk_qbi.py (QBI deductions 2,000 and 400).
+  Part 95 done 2027-01-01: QBI from a passive K-1 whose box 1 loss basis or the at-risk rules limit first
+  (Regulations section 1.199A-3(b)(1)(iv)(A): a loss counts in the year all of sections 465, 469, 704(d) and
+  1366(d) allow it). The loss they allow goes on to Form 8582; this year's part is QBI in proportion to what Form
+  8582 allows, and the earlier losses they free keep their QBI Loss Tracking Worksheet year, used before this year's
+  loss (Form 8995 line 3 when allowed). Hand-worked tests in tests/test_k1_passive_limited_qbi.py (QBI deductions
+  3,360, 3,850 and 3,360). Still refused by name: basis and the at-risk rules together, a passive K-1 whose basis
+  limit reaches losses other than box 1, and freed losses netted with box 1 income.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3290,6 +3297,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (QBI from a passive K-1 that basis or the at-risk rules limit, 13.16):** combined limits.
+  Gate: 2,469 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (Pub. 514 with U.S. capital losses, 13.25):** the U.S. capital loss adjustment.
   Gate: 2,465 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (a Form 990-T trust with up to eight businesses, 13.24):** columns 5-8.

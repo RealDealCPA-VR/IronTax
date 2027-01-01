@@ -609,9 +609,18 @@ def _qbi_oldest_first(k1: dict, what: str, amount: Decimal, current: Decimal, p:
     current_allowed = total_allowed - prior_allowed
     included = _cents(amount * current_allowed / current) if current else amount
     qbi, nxt = fifo_qbi(tracking, prior_allowed)
+    # The rows allowed this year, as fifo_qbi takes them (for a passive K-1 they go on to Form 8582 with their year).
+    freed, left = [], prior_allowed
+    for r in tracking:
+        take = min(left, r["amount"])
+        if take:
+            part = r["qbi"] if take == r["amount"] else \
+                (take * r["qbi"] / r["amount"]).quantize(Decimal("0.01"), ROUND_HALF_UP)
+            freed.append({"year": r["year"], "amount": take, "qbi": part})
+        left -= take
     if current - current_allowed > 0:
         nxt.append({"year": year, "amount": current - current_allowed, "qbi": included - amount})
-    return included, {"prior_qbi_allowed": qbi, "tracking_next": nxt}
+    return included, {"prior_qbi_allowed": qbi, "tracking_next": nxt, "freed": freed}
 
 
 def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_risk_rule) -> dict:
@@ -836,32 +845,48 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         amount, entry = _d(q.get("amount", 0)), dict(q)
         basis_qbi = None
         by_basis = limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values())
+        # A passive K-1: the losses basis or the at-risk rules allow go on to Form 8582, and the earlier losses they
+        # free keep their QBI Loss Tracking Worksheet year there (Regulations section 1.199A-3(b)(1)(iv)(A): a loss
+        # counts in the year it is allowed under all of sections 465, 469, 704(d) and 1366(d)).
+        passive_k1 = bool(passive) or mp is False
+        freed = []
         if at_risk:
-            if by_basis or passive or mp is False:
-                raise ValueError(f"{what}: QBI from a K-1 whose losses both the at-risk rules and basis or the passive "
-                                 f"activity rules limit is not supported ({TODO})")
+            if by_basis:
+                raise ValueError(f"{what}: QBI from a K-1 whose losses both the at-risk rules and basis limit is not "
+                                 f"supported ({TODO})")
             amount, basis_qbi = qbi_after_at_risk(k1, what, a, at_risk, amount, t.get("year"))
             basis_qbi["key"] = "prior_at_risk_qbi"
             entry["amount"] = amount
-            t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
         elif "prior_at_risk_qbi" in k1:
             raise ValueError(f"{what}: prior_at_risk_qbi is for a K-1 with QBI and an at-risk carryover")
         if by_basis and not at_risk:
-            if passive or mp is False:
-                raise ValueError(f"{what}: QBI from a passive K-1 whose losses basis limits is not supported ({TODO})")
+            if passive_k1 and any(v for c, v in list(col_c.items()) + [(c, _d(v)) for c, v in
+                                                                   (k1.get("prior_suspended") or {}).items()]
+                                  if c != "ordinary"):
+                raise ValueError(f"{what}: QBI from a passive K-1 whose losses basis limits is figured when the losses "
+                                 f"are box 1 only; other losses or deductions are not supported ({TODO})")
             amount, basis_qbi = qbi_after_basis(k1, what, allowed, col_c, amount, t.get("year"))
             basis_qbi["key"] = "prior_suspended_qbi"
             entry["amount"] = amount
-            t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
         elif "prior_suspended_qbi" in k1 and not by_basis:
             raise ValueError(f"{what}: prior_suspended_qbi is for a K-1 with QBI and losses suspended by basis")
+        if basis_qbi:
+            if passive_k1:
+                freed = basis_qbi["freed"]
+            else:
+                t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
+        carried = sum((r["amount"] for r in freed), Decimal(0))
         losses = [-x for _, _, x in passive if x < 0]
+        if freed and (amount > 0 or carried > sum(losses, Decimal(0))):
+            raise ValueError(f"{what}: QBI from a passive K-1 whose earlier losses basis or the at-risk rules free "
+                             f"this year is figured when this year's box 1 is a loss; income netted with them is not "
+                             f"supported ({TODO})")
         priors = sum((prior_passive.get(cls, Decimal(0)) for cls, _, _ in passive), Decimal(0))
         if losses or priors:
             # Regulations section 1.199A-3(b)(1)(iv): only the part of the loss allowed is QBI this year (in
             # proportion, Example 1); the prior losses allowed are QBI by the QBI Loss Tracking Worksheet, a loss from
             # a separate trade or business. Figured after Form 8582 (irontax.pipeline).
-            loss = sum(losses, Decimal(0))
+            loss = sum(losses, Decimal(0)) - carried   # this year's loss; the freed earlier losses are tracked
             if losses and (any(x > 0 for _, _, x in passive) or amount > 0 or -amount > loss):
                 raise ValueError(f"{what}: QBI from a K-1 whose passive loss Form 8582 may limit is figured when each "
                                  f"of its passive activities has a loss and its QBI is a loss no larger than those "
@@ -869,7 +894,9 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             from .rentals import _qbi_tracking
             tracking = _qbi_tracking(k1.get("prior_passive_qbi"), priors, t.get("year"), what, "prior_passive_qbi",
                                      "the prior_passive total", "a K-1 with QBI") if priors else []
-            pending = {"k1": what, "entry": entry, "amount": amount, "loss": loss, "tracking": tracking}
+            tracking = sorted(tracking + freed, key=lambda r: r["year"])
+            pending = {"k1": what, "entry": entry, "amount": amount, "loss": loss, "tracking": tracking,
+                       "carried": carried}
             t.setdefault("qbi_passive", []).append(pending)
         elif "prior_passive_qbi" in k1:
             raise ValueError(f"{what}: prior_passive_qbi is for a K-1 with QBI and a prior passive loss")
