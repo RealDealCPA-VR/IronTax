@@ -214,6 +214,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if "qbi_multiple_businesses" not in facts and _own_businesses(facts) > 1:
         # Schedule C and Schedule F are two trades or businesses unless aggregated (state false for that).
         facts["qbi_multiple_businesses"] = Fact(True, "computed", "Schedule C and Schedule F: two trades or businesses")
+    _qbi_columns(case, facts, partners, beneficiary)
     casualties = {}
     k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
                  for k in ("business_loss", "income_loss", "gain")}   # K-1 box 11 (S corporation box 10) code B
@@ -707,6 +708,38 @@ def _own_businesses(facts: dict) -> int:
     """The trades or businesses on the return's own schedules: Schedule C and Schedule F, each counted when its net
     profit or loss is stated and not zero (for the QBI deduction's one-business or Form 8995-A question)."""
     return sum(1 for name in ("schedule_c_net_profit", "schedule_f_net_profit") if name in facts and facts[name].value)
+
+
+def _qbi_columns(case: dict, facts: dict, partners: dict | None, beneficiary: dict | None) -> None:
+    """Form 8995-A columns from the case's Schedules K-1 when there are several trades or businesses: one column for
+    each K-1's section 199A information (its QBI, W-2 wages, UBIA and SSTB status) and, for the return's own Schedule C
+    or F business, a column that takes the rest of the QBI and the single-business facts (qbi_own_column). Left to the
+    user when the columns are stated, when the return has both Schedule C and Schedule F, or when a partnership K-1
+    with QBI has self-employment earnings (box 14): the deductible part of SE tax then reduces that partnership's QBI,
+    and how to divide it among the columns is not given."""
+    entries = list((partners or {}).get("qbi") or []) + list((beneficiary or {}).get("qbi") or [])
+    own = _own_businesses(facts)
+    if not entries or len(entries) + own < 2 or own > 1:
+        return
+    if "qbi_multiple_businesses" in facts and facts["qbi_multiple_businesses"].value is False:
+        return
+    if any(n in ("qbi_business_count", "qbi_own_column") or (n.startswith("qbi_b") and n[5:6].isdigit()) for n in facts):
+        return
+    if any(k.get("qbi") and any(k.get(b) for b in ("box14a", "box14b", "box14c")) for k in case.get("partnership_k1s") or []):
+        return
+    ref = f"Form 8995-A columns from {len(entries)} Schedules K-1 (section 199A information)"
+    count = len(entries) + own
+    facts["qbi_business_count"] = Fact(count, "computed", ref + (" and the return's own business" if own else ""))
+    for i, q in enumerate(entries[:8], 1):
+        facts[f"qbi_b{i}_income"] = Fact(Decimal(str(q.get("amount", 0))), "computed", ref)
+        for key in ("w2_wages", "ubia"):
+            if key in q:
+                facts[f"qbi_b{i}_{key}"] = Fact(Decimal(str(q[key])), "computed", ref)
+        if "sstb" in q:
+            facts[f"qbi_b{i}_sstb"] = Fact(q["sstb"], "computed", ref)
+    if own and count <= 8:
+        facts["qbi_own_column"] = Fact(count, "computed", "the return's own Schedule C or F business: the rest of the QBI, "
+                                                          "with qbi_w2_wages, qbi_ubia and qbi_is_sstb")
 
 
 def _computed(facts: dict, conflicts: list, name: str, value, ref: str, cid: str) -> None:

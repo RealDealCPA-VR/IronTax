@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **528 / 528**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,346 / 1,346**, 0 unverified |
 | Official source snapshots, hash-checked | **701** |
-| Tests | **2,422** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,425** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -109,7 +109,7 @@ All three years include:
   §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year. Section 1256
   contracts (futures, nonequity options) go through Form 6781 Part I: 40% short-term, 60% long-term.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
-* **QBI deduction:** Form 8995, and Form 8995-A above the threshold for up to three trades or businesses (the W-2 wage
+* **QBI deduction:** Form 8995, and Form 8995-A above the threshold for up to eight trades or businesses (filled from the case's Schedules K-1, with the return's own Schedule C or F as one more column) (the W-2 wage
   and UBIA limit, the phased-in reduction, the Schedule A applicable percentage for a specified service business, and
   Schedule C loss netting with the carryforward),
   with REIT/PTP income, both loss carryforwards and the income limitation. For 2026: the $75,000 / $150,000
@@ -237,7 +237,7 @@ All three years include:
   provision is reported as "cannot be ruled out".
 * **Abstention.** Where a different method is required, the engine abstains: 28% rate or unrecaptured section 1250
   gain given only as a yes/no with Form 1040 line 7 (the Schedule D lines are needed),
-  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for four or more businesses or a cooperative patron's specified service business above the threshold, and, from 2025, a child tax credit
+  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for nine or more businesses or a cooperative patron's specified service business above the threshold, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
   a final document. The Tax Table, the worksheet layouts and Schedule 3-A come from the IRS

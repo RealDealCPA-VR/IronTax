@@ -363,6 +363,15 @@ Global acceptance rules (apply to every task):
   below zero, and the DPAD allocated from the cooperative goes on line 38, up to line 33 minus line 37. Still refused:
   a patron's specified service business above the threshold, and four or more businesses. Tests: 11,000 (below and
   above the threshold), 14,000 with a DPAD, 34,250 with the line 38 cap, 7,000 for two businesses.
+  Done 2026-12-31: up to eight columns and the columns filled from a case's Schedules K-1 (fed.ind.qbi_form_8995
+  1.10.0; pipeline _qbi_columns). qbi_business_count (2 to 8) replaces the three-column flags. qbi_own_column makes
+  the return's own Schedule C or F business one column: it takes the QBI less the other columns, and its W-2 wages,
+  UBIA and SSTB status are the single-business facts. With several trades or businesses, each K-1's section 199A
+  information (amount, W-2 wages, UBIA, SSTB) fills a column, and a Schedule C or F is the last column. This is left
+  to the user when the columns are stated, with both Schedule C and F, or when a partnership K-1 with QBI has SE
+  earnings (box 14): the deductible part of SE tax then reduces that partnership's QBI, and how to divide it is not
+  given. Tests in tests/test_qbi_k1_columns.py: four K-1s 21,000; with a Schedule C 22,131.88. Still refused: nine or
+  more businesses.
 - [x] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
   of other income asked for above the threshold; CFC/PFIC adjustments abstain; Schedule 1 line 4 is in line 5a and a
@@ -3143,6 +3152,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8995-A from the K-1s, 12.5):** up to eight columns, filled from the case's Schedules K-1.
+  Gate: 2,425 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 701 snapshots.
 - **2026-12-31 (Form 8962 Part V, year of marriage):** the alternative calculation, with Pub. 974's example as a benchmark.
   Gate: 2,422 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 701 snapshots.
 - **2026-12-31 (cooperative patrons, 12.5):** Schedule D (Form 8995-A) and the DPAD on line 38.

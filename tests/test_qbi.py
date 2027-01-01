@@ -67,7 +67,7 @@ def test_above_threshold_asks_for_the_8995a_facts(kb):
 
 
 @pytest.mark.parametrize("extra,why", [
-    ({"qbi_multiple_businesses": True, "qbi_more_than_three_businesses": True}, "more than three"),
+    ({"qbi_multiple_businesses": True, "qbi_business_count": 9}, "more than eight"),
     ({"qbi_cooperative_patron": True, "qbi_is_sstb": True, "qbi_coop_qbi": 0, "qbi_coop_w2_wages": 0},
      "patron whose trade or business is a specified service"),
 ])
