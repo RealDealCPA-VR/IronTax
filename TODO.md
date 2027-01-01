@@ -2390,6 +2390,12 @@ Global acceptance rules (apply to every task):
   in fed.scorp.income 1.13.0), split by share into each owner's box 13 or box 12 code L, which the owner's return
   takes (13.16; a 2026 individual's code L is refused there by name). Guards fed.pship.guard.other_items 1.19.0 and
   fed.scorp.guard.other_items 1.15.0 updated. Hand-worked tests in tests/test_flowthrough_portfolio_deductions.py.
+  Part 27 done 2027-01-01: other deductions code AB, the penalty on early withdrawal of savings (Form 1065 line 13e,
+  Form 1120-S line 12e; pship_k_early_withdrawal_penalty, scorp_k_early_withdrawal_penalty), and a partnership's code
+  AE, deductions related to portfolio income (pship_k_portfolio_deductions_section_67), split by share into each
+  owner's box 13 or box 12 (fed.pship.income 1.17.0, fed.scorp.income 1.14.0); the owner's return takes them (13.16).
+  Guards fed.pship.guard.other_items 1.20.0 and fed.scorp.guard.other_items 1.16.0 updated. Hand-worked tests in
+  tests/test_flowthrough_code_ab_ae.py.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -3342,6 +3348,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (entity other deductions codes AB and AE, 13.19):** to each owner's K-1.
+  Gate: 2,492 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,381 authorities, 712 snapshots.
 - **2027-01-01 (entity portfolio deductions code L, 13.19):** Form 1065 line 13e and Form 1120-S line 12e code L to each owner.
   Gate: 2,490 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,372 authorities, 712 snapshots.
 - **2027-01-01 (entity section 179 deduction, 13.19):** Form 1065 line 12 and Form 1120-S line 11 to each owner's K-1.

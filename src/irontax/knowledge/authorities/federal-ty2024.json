@@ -11085,5 +11085,48 @@
       "No deduction is allowed under section 212 for expenses allocable to a convention, seminar, or similar meeting."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065-2024-line13e-code-ab",
+    "citation": "Instructions for Form 1065 (2024)",
+    "title": "Schedule K line 13e, other deductions, code AB: penalty on early withdrawal of savings (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1065-2024",
+    "locator": "Schedule K, line 13e, code AB",
+    "excerpts": [
+      "Enter any penalty on early withdrawal of savings not reported on Schedule K, line 13c, because the partnership withdrew its time savings deposit before its maturity."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1120s-2024-line12e-code-ab",
+    "citation": "Instructions for Form 1120-S (2024)",
+    "title": "Schedule K line 12e, other deductions, code AB: penalty on early withdrawal of savings (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1120s-2024",
+    "locator": "Schedule K, line 12e, code AB",
+    "excerpts": [
+      "Enter any penalty on early withdrawal of savings because the corporation withdrew funds from its time savings deposit before its maturity."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1065-2024-line13e-code-ae",
+    "citation": "Instructions for Form 1065 (2024)",
+    "title": "Schedule K line 13e, other deductions, code AE: deductions related to portfolio income (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1065-2024",
+    "locator": "Schedule K, line 13e, code AE",
+    "excerpts": [
+      "clearly and directly allocable to portfolio income (other than investment interest expense and section 212 expenses from a REMIC)",
+      "Enter each partner's distributive share of the deduction categories listed earlier in box 13 of Schedule K-1"
+    ],
+    "verification": "verified"
   }
 ]
