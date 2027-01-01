@@ -1936,6 +1936,9 @@ Global acceptance rules (apply to every task):
   line 16 is their total, and the loss left over carries forward. Hand-worked tests in
   tests/test_990t_trust_qbi_columns.py (33,460.00; 31,384.00 with a 30,000 carryforward; 10,000 carried). Still
   refused by name: five or more businesses, and the 2026 minimum deduction for a trust.
+  Done 2027-01-01: five to eight trades or businesses, which were refused by name (fed.eo.form_990t 1.11.0, columns
+  5-8 like columns 1-4). Hand-worked test in tests/test_990t_trust_qbi_columns.py (five columns: line 16
+  34,111.50). Refused by name: nine or more businesses.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -3279,6 +3282,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (a Form 990-T trust with up to eight businesses, 13.24):** columns 5-8.
+  Gate: 2,463 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (Form 1116 gains at 0% or 20% by Pub. 514, 13.25):** with no capital loss.
   Gate: 2,462 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (a passenger automobile past its recovery period, 13.30):** its unrecovered basis.

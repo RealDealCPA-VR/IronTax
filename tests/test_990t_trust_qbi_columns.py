@@ -1,5 +1,5 @@
 """Form 990-T line 9 for a trust over the threshold with several trades or businesses (TODO 13.24): Form 8995-A
-columns (up to four), the Schedule C (Form 8995-A) netting of losses and the prior-year carryforward, and each
+columns (up to eight), the Schedule C (Form 8995-A) netting of losses and the prior-year carryforward, and each
 column's W-2 wage and UBIA limit. Worked by hand, 2025: taxable income 230,000, threshold 197,300, phase-in 65.4%.
 """
 from decimal import Decimal
@@ -33,7 +33,24 @@ def test_three_businesses():
     assert figure(eo_trust_qbi=-10000, eo_trust_qbi_b1_income=10000, eo_trust_qbi_b3_income=0)[1] == (0, Decimal("10000"))
 
 
+def test_five_businesses():
+    # A split into A1 and A2 (75,000 each, W-2 wages 20,000 each), B -20,000, C 70,000 (UBIA 400,000), and a fifth, D,
+    # a specified service business with 10,000 of QBI and 10,000 of W-2 wages (applicable percentage 34.6%: 3,460 and
+    # 3,460). B's loss netted over 223,460: A1 and A2 68,287.39 each (line 3 13,657.48, line 10 10,000, line 12
+    # 11,265.49), C 63,734.90 (12,746.98; 10,000; 10,950.46), D 3,150.32 (630.06; 1,730, so 630.06). Line 16
+    # 34,111.50, under 20% of 230,000.
+    facts = {"eo_trust_qbi": 210000, "eo_trust_qbi_business_count": 5,
+             "eo_trust_qbi_b1_income": 75000, "eo_trust_qbi_b1_w2_wages": 20000,
+             "eo_trust_qbi_b2_income": 75000, "eo_trust_qbi_b2_w2_wages": 20000, "eo_trust_qbi_b2_sstb": False,
+             "eo_trust_qbi_b3_income": -20000, "eo_trust_qbi_b3_w2_wages": 5000, "eo_trust_qbi_b3_ubia": 0,
+             "eo_trust_qbi_b4_income": 70000, "eo_trust_qbi_b4_ubia": 400000, "eo_trust_qbi_b4_sstb": False,
+             "eo_trust_qbi_b5_income": 10000, "eo_trust_qbi_b5_w2_wages": 10000, "eo_trust_qbi_b5_sstb": True}
+    c, got = figure(**facts)
+    assert not c["missing_facts"], c["missing_facts"]
+    assert got == (Decimal("34111.50"), 0)
+
+
 def test_refusals():
-    for facts in ({"eo_trust_qbi_b3_income": 60000}, {"eo_trust_qbi_business_count": 5}):
+    for facts in ({"eo_trust_qbi_b3_income": 60000}, {"eo_trust_qbi_business_count": 9}):
         c, _ = figure(**facts)
         assert "eo_trust_199a_figured" in c["abstained"] or any("eo_trust_199a" in k for k in c["abstained"]), facts

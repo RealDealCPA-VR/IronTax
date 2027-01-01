@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -558,7 +558,7 @@
         "type": "count",
         "default": 2,
         "assumption": "Two trades or businesses",
-        "description": "A trust over the threshold with several trades or businesses: the number of Form 8995-A columns, 2 to 4"
+        "description": "A trust over the threshold with several trades or businesses: the number of Form 8995-A columns, 2 to 8"
       },
       "eo_trust_qbi_b1_income": {
         "type": "money",
@@ -639,6 +639,86 @@
       "eo_trust_qbi_b4_sstb": {
         "type": "bool",
         "description": "Form 8995-A column 4: the trade or business is a specified service trade or business"
+      },
+      "eo_trust_qbi_b5_income": {
+        "type": "money",
+        "description": "Form 8995-A column 5 for a trust with several trades or businesses: the business's QBI (a loss as a negative); the columns add up to eo_trust_qbi"
+      },
+      "eo_trust_qbi_b5_w2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No W-2 wages",
+        "description": "Form 8995-A line 4, column 5: W-2 wages of that trade or business"
+      },
+      "eo_trust_qbi_b5_ubia": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified property",
+        "description": "Form 8995-A line 7, column 5: UBIA of qualified property of that trade or business"
+      },
+      "eo_trust_qbi_b5_sstb": {
+        "type": "bool",
+        "description": "Form 8995-A column 5: the trade or business is a specified service trade or business"
+      },
+      "eo_trust_qbi_b6_income": {
+        "type": "money",
+        "description": "Form 8995-A column 6 for a trust with several trades or businesses: the business's QBI (a loss as a negative); the columns add up to eo_trust_qbi"
+      },
+      "eo_trust_qbi_b6_w2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No W-2 wages",
+        "description": "Form 8995-A line 4, column 6: W-2 wages of that trade or business"
+      },
+      "eo_trust_qbi_b6_ubia": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified property",
+        "description": "Form 8995-A line 7, column 6: UBIA of qualified property of that trade or business"
+      },
+      "eo_trust_qbi_b6_sstb": {
+        "type": "bool",
+        "description": "Form 8995-A column 6: the trade or business is a specified service trade or business"
+      },
+      "eo_trust_qbi_b7_income": {
+        "type": "money",
+        "description": "Form 8995-A column 7 for a trust with several trades or businesses: the business's QBI (a loss as a negative); the columns add up to eo_trust_qbi"
+      },
+      "eo_trust_qbi_b7_w2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No W-2 wages",
+        "description": "Form 8995-A line 4, column 7: W-2 wages of that trade or business"
+      },
+      "eo_trust_qbi_b7_ubia": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified property",
+        "description": "Form 8995-A line 7, column 7: UBIA of qualified property of that trade or business"
+      },
+      "eo_trust_qbi_b7_sstb": {
+        "type": "bool",
+        "description": "Form 8995-A column 7: the trade or business is a specified service trade or business"
+      },
+      "eo_trust_qbi_b8_income": {
+        "type": "money",
+        "description": "Form 8995-A column 8 for a trust with several trades or businesses: the business's QBI (a loss as a negative); the columns add up to eo_trust_qbi"
+      },
+      "eo_trust_qbi_b8_w2_wages": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No W-2 wages",
+        "description": "Form 8995-A line 4, column 8: W-2 wages of that trade or business"
+      },
+      "eo_trust_qbi_b8_ubia": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No qualified property",
+        "description": "Form 8995-A line 7, column 8: UBIA of qualified property of that trade or business"
+      },
+      "eo_trust_qbi_b8_sstb": {
+        "type": "bool",
+        "description": "Form 8995-A column 8: the trade or business is a specified service trade or business"
       }
     },
     "steps": [
@@ -880,8 +960,8 @@
       },
       {
         "name": "eo_qbi_several_ok",
-        "expr": "unsupported('eo_trust_qbi_business_count is from 2 to 4 (Form 8995-A for a trust with more than four trades or businesses is not figured; state eo_trust_199a) (TODO 13.24)') if eo_trust_qbi_business_count < 2 or eo_trust_qbi_business_count > 4 else (unsupported('the Form 8995-A columns (eo_trust_qbi_bN_income) do not add up to eo_trust_qbi') if (eo_trust_qbi_b1_income if True else 0) + (eo_trust_qbi_b2_income if True else 0) + (eo_trust_qbi_b3_income if eo_trust_qbi_business_count >= 3 else 0) + (eo_trust_qbi_b4_income if eo_trust_qbi_business_count >= 4 else 0) != eo_trust_qbi else True)",
-        "line": "Form 8995-A columns for a trust with several trades or businesses: 2 to 4, adding up to the trust's QBI",
+        "expr": "unsupported('eo_trust_qbi_business_count is from 2 to 8 (Form 8995-A for a trust with more than 8 trades or businesses is not figured; state eo_trust_199a) (TODO 13.24)') if eo_trust_qbi_business_count < 2 or eo_trust_qbi_business_count > 8 else (unsupported('the Form 8995-A columns (eo_trust_qbi_bN_income) do not add up to eo_trust_qbi') if (eo_trust_qbi_b1_income if True else 0) + (eo_trust_qbi_b2_income if True else 0) + (eo_trust_qbi_b3_income if eo_trust_qbi_business_count >= 3 else 0) + (eo_trust_qbi_b4_income if eo_trust_qbi_business_count >= 4 else 0) + (eo_trust_qbi_b5_income if eo_trust_qbi_business_count >= 5 else 0) + (eo_trust_qbi_b6_income if eo_trust_qbi_business_count >= 6 else 0) + (eo_trust_qbi_b7_income if eo_trust_qbi_business_count >= 7 else 0) + (eo_trust_qbi_b8_income if eo_trust_qbi_business_count >= 8 else 0) != eo_trust_qbi else True)",
+        "line": "Form 8995-A columns for a trust with several trades or businesses: 2 to 8, adding up to the trust's QBI",
         "authority": [
           "f8995a-2024",
           "f8995a-2025",
@@ -996,8 +1076,112 @@
         ]
       },
       {
+        "name": "eo_qbi_m5_pct",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 5) else (1 - eo_qbi_phase if eo_trust_qbi_b5_sstb else 1)",
+        "line": "Schedule A (Form 8995-A): applicable percentage, column 5",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m5_a",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 5) else round_cents(eo_trust_qbi_b5_income * eo_qbi_m5_pct)",
+        "line": "Form 8995-A line 2, column 5, before netting (the applicable share for a specified service business)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_pct",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 6) else (1 - eo_qbi_phase if eo_trust_qbi_b6_sstb else 1)",
+        "line": "Schedule A (Form 8995-A): applicable percentage, column 6",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_a",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 6) else round_cents(eo_trust_qbi_b6_income * eo_qbi_m6_pct)",
+        "line": "Form 8995-A line 2, column 6, before netting (the applicable share for a specified service business)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_pct",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 7) else (1 - eo_qbi_phase if eo_trust_qbi_b7_sstb else 1)",
+        "line": "Schedule A (Form 8995-A): applicable percentage, column 7",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_a",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 7) else round_cents(eo_trust_qbi_b7_income * eo_qbi_m7_pct)",
+        "line": "Form 8995-A line 2, column 7, before netting (the applicable share for a specified service business)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_pct",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 8) else (1 - eo_qbi_phase if eo_trust_qbi_b8_sstb else 1)",
+        "line": "Schedule A (Form 8995-A): applicable percentage, column 8",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_a",
+        "expr": "0 if not (eo_trust_qbi_business_count >= 8) else round_cents(eo_trust_qbi_b8_income * eo_qbi_m8_pct)",
+        "line": "Form 8995-A line 2, column 8, before netting (the applicable share for a specified service business)",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
         "name": "eo_qbi_msc3",
-        "expr": "min(0, eo_qbi_m1_a) + min(0, eo_qbi_m2_a) + min(0, eo_qbi_m3_a) + min(0, eo_qbi_m4_a) - eo_trust_qbi_loss_carryforward",
+        "expr": "min(0, eo_qbi_m1_a) + min(0, eo_qbi_m2_a) + min(0, eo_qbi_m3_a) + min(0, eo_qbi_m4_a) + min(0, eo_qbi_m5_a) + min(0, eo_qbi_m6_a) + min(0, eo_qbi_m7_a) + min(0, eo_qbi_m8_a) - eo_trust_qbi_loss_carryforward",
         "line": "Schedule C (Form 8995-A) lines 1-3: the losses and the prior-year carryforward",
         "authority": [
           "f8995ac-2024",
@@ -1010,7 +1194,7 @@
       },
       {
         "name": "eo_qbi_msc4",
-        "expr": "max(0, eo_qbi_m1_a) + max(0, eo_qbi_m2_a) + max(0, eo_qbi_m3_a) + max(0, eo_qbi_m4_a)",
+        "expr": "max(0, eo_qbi_m1_a) + max(0, eo_qbi_m2_a) + max(0, eo_qbi_m3_a) + max(0, eo_qbi_m4_a) + max(0, eo_qbi_m5_a) + max(0, eo_qbi_m6_a) + max(0, eo_qbi_m7_a) + max(0, eo_qbi_m8_a)",
         "line": "Schedule C (Form 8995-A) line 4: the income of the businesses with income",
         "authority": [
           "f8995ac-2024",
@@ -1243,8 +1427,216 @@
         ]
       },
       {
+        "name": "eo_qbi_m5_adj",
+        "expr": "0 if eo_qbi_m5_a <= 0 else max(0, eo_qbi_m5_a - (round_cents(eo_qbi_msc5 * eo_qbi_m5_a / eo_qbi_msc4) if eo_qbi_msc4 > 0 else 0))",
+        "line": "Form 8995-A line 2, column 5, after the Schedule C netting",
+        "authority": [
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m5_l3",
+        "expr": "round_cents(eo_qbi_m5_adj * 0.20)",
+        "line": "Form 8995-A line 3, column 5",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m5_l10",
+        "expr": "0 if eo_qbi_m5_adj <= 0 else round_cents(max(round_cents(eo_trust_qbi_b5_w2_wages * eo_qbi_m5_pct) * 0.50, round_cents(eo_trust_qbi_b5_w2_wages * eo_qbi_m5_pct) * 0.25 + round_cents(eo_trust_qbi_b5_ubia * eo_qbi_m5_pct) * 0.025))",
+        "line": "Form 8995-A lines 4-10, column 5",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m5_l15",
+        "expr": "0 if eo_qbi_m5_adj <= 0 else max(min(eo_qbi_m5_l3, eo_qbi_m5_l10), round_cents(eo_qbi_m5_l3 - (eo_qbi_m5_l3 - eo_qbi_m5_l10) * eo_qbi_phase) if eo_qbi_phase < 1 and eo_qbi_m5_l10 < eo_qbi_m5_l3 else 0)",
+        "line": "Form 8995-A lines 11-15, column 5",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_adj",
+        "expr": "0 if eo_qbi_m6_a <= 0 else max(0, eo_qbi_m6_a - (round_cents(eo_qbi_msc5 * eo_qbi_m6_a / eo_qbi_msc4) if eo_qbi_msc4 > 0 else 0))",
+        "line": "Form 8995-A line 2, column 6, after the Schedule C netting",
+        "authority": [
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_l3",
+        "expr": "round_cents(eo_qbi_m6_adj * 0.20)",
+        "line": "Form 8995-A line 3, column 6",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_l10",
+        "expr": "0 if eo_qbi_m6_adj <= 0 else round_cents(max(round_cents(eo_trust_qbi_b6_w2_wages * eo_qbi_m6_pct) * 0.50, round_cents(eo_trust_qbi_b6_w2_wages * eo_qbi_m6_pct) * 0.25 + round_cents(eo_trust_qbi_b6_ubia * eo_qbi_m6_pct) * 0.025))",
+        "line": "Form 8995-A lines 4-10, column 6",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m6_l15",
+        "expr": "0 if eo_qbi_m6_adj <= 0 else max(min(eo_qbi_m6_l3, eo_qbi_m6_l10), round_cents(eo_qbi_m6_l3 - (eo_qbi_m6_l3 - eo_qbi_m6_l10) * eo_qbi_phase) if eo_qbi_phase < 1 and eo_qbi_m6_l10 < eo_qbi_m6_l3 else 0)",
+        "line": "Form 8995-A lines 11-15, column 6",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_adj",
+        "expr": "0 if eo_qbi_m7_a <= 0 else max(0, eo_qbi_m7_a - (round_cents(eo_qbi_msc5 * eo_qbi_m7_a / eo_qbi_msc4) if eo_qbi_msc4 > 0 else 0))",
+        "line": "Form 8995-A line 2, column 7, after the Schedule C netting",
+        "authority": [
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_l3",
+        "expr": "round_cents(eo_qbi_m7_adj * 0.20)",
+        "line": "Form 8995-A line 3, column 7",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_l10",
+        "expr": "0 if eo_qbi_m7_adj <= 0 else round_cents(max(round_cents(eo_trust_qbi_b7_w2_wages * eo_qbi_m7_pct) * 0.50, round_cents(eo_trust_qbi_b7_w2_wages * eo_qbi_m7_pct) * 0.25 + round_cents(eo_trust_qbi_b7_ubia * eo_qbi_m7_pct) * 0.025))",
+        "line": "Form 8995-A lines 4-10, column 7",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m7_l15",
+        "expr": "0 if eo_qbi_m7_adj <= 0 else max(min(eo_qbi_m7_l3, eo_qbi_m7_l10), round_cents(eo_qbi_m7_l3 - (eo_qbi_m7_l3 - eo_qbi_m7_l10) * eo_qbi_phase) if eo_qbi_phase < 1 and eo_qbi_m7_l10 < eo_qbi_m7_l3 else 0)",
+        "line": "Form 8995-A lines 11-15, column 7",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_adj",
+        "expr": "0 if eo_qbi_m8_a <= 0 else max(0, eo_qbi_m8_a - (round_cents(eo_qbi_msc5 * eo_qbi_m8_a / eo_qbi_msc4) if eo_qbi_msc4 > 0 else 0))",
+        "line": "Form 8995-A line 2, column 8, after the Schedule C netting",
+        "authority": [
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_l3",
+        "expr": "round_cents(eo_qbi_m8_adj * 0.20)",
+        "line": "Form 8995-A line 3, column 8",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_l10",
+        "expr": "0 if eo_qbi_m8_adj <= 0 else round_cents(max(round_cents(eo_trust_qbi_b8_w2_wages * eo_qbi_m8_pct) * 0.50, round_cents(eo_trust_qbi_b8_w2_wages * eo_qbi_m8_pct) * 0.25 + round_cents(eo_trust_qbi_b8_ubia * eo_qbi_m8_pct) * 0.025))",
+        "line": "Form 8995-A lines 4-10, column 8",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
+        "name": "eo_qbi_m8_l15",
+        "expr": "0 if eo_qbi_m8_adj <= 0 else max(min(eo_qbi_m8_l3, eo_qbi_m8_l10), round_cents(eo_qbi_m8_l3 - (eo_qbi_m8_l3 - eo_qbi_m8_l10) * eo_qbi_phase) if eo_qbi_phase < 1 and eo_qbi_m8_l10 < eo_qbi_m8_l3 else 0)",
+        "line": "Form 8995-A lines 11-15, column 8",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
         "name": "eo_qbi_m_total",
-        "expr": "(eo_qbi_m1_l15 + eo_qbi_m2_l15 + eo_qbi_m3_l15 + eo_qbi_m4_l15) if eo_qbi_several_ok else 0",
+        "expr": "(eo_qbi_m1_l15 + eo_qbi_m2_l15 + eo_qbi_m3_l15 + eo_qbi_m4_l15 + eo_qbi_m5_l15 + eo_qbi_m6_l15 + eo_qbi_m7_l15 + eo_qbi_m8_l15) if eo_qbi_several_ok else 0",
         "line": "Form 8995-A line 16: the columns' QBI components",
         "authority": [
           "f8995a-2024",
