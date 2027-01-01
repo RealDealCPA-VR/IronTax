@@ -519,7 +519,7 @@
   },
   {
     "id": "fed.ind.qbi_form_8995",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
@@ -628,7 +628,7 @@
       },
       "ptp_income_from_sstb": {
         "type": "bool",
-        "description": "Qualified PTP income comes from a specified service trade or business (Schedule A, Form 8995-A, Part II)",
+        "description": "Qualified PTP income comes from a specified service trade or business (Schedule A, Form 8995-A, Part II): give that part (ptp_sstb_income)",
         "default": false,
         "assumption": "No PTP income from a specified service trade or business"
       },
@@ -691,6 +691,10 @@
         "default": false,
         "assumption": "No more than three trades, businesses or aggregations",
         "description": "Four or more trades, businesses or aggregations (a statement with the others)"
+      },
+      "ptp_sstb_income": {
+        "type": "money",
+        "description": "Schedule A (Form 8995-A) line 17: the PTP SSTB income or (loss), part of qualified_reit_ptp_income. Asked above the threshold"
       }
     },
     "params": {
@@ -800,7 +804,7 @@
       },
       {
         "name": "qbi_8995a_applies",
-        "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else ((unsupported('Form 8995-A for more than three trades, businesses or aggregations (a statement for the others) is not implemented') if qbi_more_than_three_businesses else (unsupported('Form 8995-A: the QBI of each trade or business (qbi_b1_income, qbi_b2_income, qbi_b3_income) must add up to the qualified business income') if qbi_b1_income + qbi_b2_income + (qbi_b3_income if qbi_third_business else 0) != qualified_business_income else True)) if qbi_multiple_businesses else True) and ((unsupported('PTP income from a specified service trade or business (Schedule A, Form 8995-A, Part II) is not implemented') if ptp_income_from_sstb and qualified_reit_ptp_income != 0 else True))",
+        "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else ((unsupported('Form 8995-A for more than three trades, businesses or aggregations (a statement for the others) is not implemented') if qbi_more_than_three_businesses else (unsupported('Form 8995-A: the QBI of each trade or business (qbi_b1_income, qbi_b2_income, qbi_b3_income) must add up to the qualified business income') if qbi_b1_income + qbi_b2_income + (qbi_b3_income if qbi_third_business else 0) != qualified_business_income else True)) if qbi_multiple_businesses else True)",
         "line": "Form 8995-A: when IronTax can prepare it",
         "authority": [
           "f8995a-2024",
@@ -1213,8 +1217,18 @@
         ]
       },
       {
+        "name": "qbi_reit_ptp_line28",
+        "expr": "qualified_reit_ptp_income - ((ptp_sstb_income - round_cents(ptp_sstb_income * (1 - qbi_phase_fraction))) if qbi_above_threshold and ptp_income_from_sstb else 0)",
+        "line": "Form 8995 line 6 / Form 8995-A line 28: qualified REIT dividends and PTP income, with a PTP's SSTB income at the applicable percentage above the threshold (Schedule A (Form 8995-A) Part II, lines 17-24)",
+        "authority": [
+          "f8995aa-2024",
+          "f8995aa-2025",
+          "f8995aa-2026"
+        ]
+      },
+      {
         "name": "qbi_reit_ptp_component",
-        "expr": "round_cents(max(0, qualified_reit_ptp_income - reit_ptp_loss_carryforward) * 0.20)",
+        "expr": "round_cents(max(0, qbi_reit_ptp_line28 - reit_ptp_loss_carryforward) * 0.20)",
         "line": "Form 8995, lines 6-9; Form 8995-A, lines 28-31"
       },
       {
@@ -1267,7 +1281,7 @@
       },
       {
         "name": "reit_ptp_loss_carryforward_next_year",
-        "expr": "max(0, reit_ptp_loss_carryforward - qualified_reit_ptp_income)",
+        "expr": "max(0, reit_ptp_loss_carryforward - qbi_reit_ptp_line28)",
         "line": "Form 8995, line 17 (2026: line 19); Form 8995-A, line 40",
         "authority": [
           "f8995-2024",

@@ -36,7 +36,7 @@ can't do something, it says so. It does not guess.
 | Benchmark cases (expected values from outside the engine) | **527 / 527**, false certification **0.0** |
 | Authority excerpts verified against stored sources | **1,338 / 1,338**, 0 unverified |
 | Official source snapshots, hash-checked | **700** |
-| Tests | **2,411** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,413** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work

@@ -69,7 +69,6 @@ def test_above_threshold_asks_for_the_8995a_facts(kb):
 @pytest.mark.parametrize("extra,why", [
     ({"qbi_multiple_businesses": True, "qbi_more_than_three_businesses": True}, "more than three"),
     ({"qbi_cooperative_patron": True}, "cooperatives"),
-    ({"ptp_income_from_sstb": True, "qualified_reit_ptp_income": 3000}, "PTP income"),
 ])
 def test_8995a_abstains_where_not_implemented(kb, extra, why):
     facts = {"filing_status": "single", "wages": 150000, "ss_wages": 150000, "schedule_c_net_profit": 80000,
@@ -157,3 +156,13 @@ def test_8995a_loss_carryforward_above_the_threshold(kb, carryforward, deduction
     r = run(kb, 2025, {"filing_status": "single", "wages": 300000, "k1_qbi": 100000, "qbi_w2_wages": 50000,
                        "qbi_ubia": 0, "qbi_is_sstb": False, "qbi_loss_carryforward": carryforward})
     assert (r.values["qbi_deduction_line"], r.values["qbi_loss_carryforward_next_year"]) == (deduction, next_year)
+
+
+@pytest.mark.parametrize("wages,deduction", [(230000, "1593.20"), (300000, "800.00"), (100000, "2000.00")])
+def test_ptp_income_from_a_specified_service_business(kb, wages, deduction):
+    # Schedule A (Form 8995-A) Part II, 2025 single: 10,000 of qualified PTP income, 6,000 of it SSTB income.
+    # Taxable income 214,250: line 22 0.339, line 23 66.1%, line 24 3,966, so line 28 is 7,966 and line 31 1,593.20.
+    # Past the phase-in range the 6,000 drops out (800); below the threshold Form 8995 takes all 10,000 (2,000).
+    r = run(kb, 2025, {"filing_status": "single", "wages": wages, "qualified_reit_ptp_income": 10000,
+                       "ptp_income_from_sstb": True, "ptp_sstb_income": 6000}, ["qbi_deduction_line"])
+    assert r.values["qbi_deduction_line"] == Decimal(deduction)
