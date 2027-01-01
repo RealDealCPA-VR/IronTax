@@ -1997,6 +1997,13 @@ Global acceptance rules (apply to every task):
   worksheets. Hand-worked test in tests/test_form_1116_worksheet_b.py (line 7 9,182.10). Still refused by name:
   foreign losses, gains at 0% or 20% (Pub. 514), a Form 4952 line 4g election with adjusted dividends, the Schedule D
   Tax Worksheet with adjusted dividends, a section 904(f)(3) disposition and the cases above.
+  Part 13 done 2027-01-01: foreign capital losses in Worksheets A and B, which were refused by name (fed.ind.form_1116
+  1.15.0). A category's net loss on Worksheet A line 1 comes out of line 1a and goes on line 5 as is; a long-term loss
+  on Worksheet B line 1 goes on line 5 times 0.4054 (line 15), and the Line 2 Worksheet and lines 3-14 take only the
+  gains. Hand-worked tests in tests/test_form_1116_worksheet_b.py (Worksheet A: line 7 7,488 and 6,740; Worksheet B:
+  13,286.90 and 7,996.30). Still refused by name: a short-term loss on Worksheet B (the Line 15 Worksheet), gains at 0%
+  or 20% (Pub. 514), a Form 4952 line 4g election with adjusted dividends, the Schedule D Tax Worksheet with adjusted
+  dividends, a section 904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3190,6 +3197,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 capital losses on line 5, 13.25):** Worksheets A and B losses.
+  Gate: 2,434 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A with adjusted dividends, 13.25):** the last QD/CG-worksheet case of the capital gain adjustments.
   Gate: 2,434 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet B, 13.25):** foreign capital gains with adjusted foreign qualified dividends.

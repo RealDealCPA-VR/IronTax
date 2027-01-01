@@ -167,7 +167,6 @@ def test_worksheet_a_two_categories():
 
 
 @pytest.mark.parametrize("extra, words", [
-    ({"ftc_passive_capital_gain": -1000}, "is a loss"),
     ({"ftc_passive_capital_gain": 8000, "form_4952_line4g": 500, "ftc_passive_qdcg_4g": 0}, "line 4g"),
 ])
 def test_worksheet_a_refusals(extra, words):

@@ -72,3 +72,26 @@ def test_worksheet_a_with_adjusted_dividends():
             ftc_passive_income=35000, ftc_passive_gross_foreign=35000, ftc_passive_taxes=5000, ftc_passive_qdcg=35000,
             ftc_gross_income_all=185000, ftc_passive_st_gain=0, ftc_passive_lt_gain=5000)
     assert not c["missing_facts"] and amount(c, "ftc_passive_line7") == Decimal("9182.10")
+
+
+def test_capital_losses_go_on_line_5():
+    # Worksheet A, no adjustment: passive gains 8,000, a general capital loss of 2,000, U.S. losses 3,000 (Schedule D
+    # line 16 3,000). Line 2 6,000, line 3 3,000, line 4 3,000, all the passive adjustment: passive line 1a 9,000,
+    # line 7 = 9,000 - 15,750 x 0.096 = 7,488. The general loss leaves line 1a (10,000) for line 5 (2,000): line 7 =
+    # 10,000 - 15,750 x 0.08 (1,260) - 2,000 = 6,740.
+    c = resolve({"tax_year": 2025, "facts": {
+        "filing_status": "single", "wages": 110000, "taxable_interest": 4000, "capital_gain_or_loss": 3000,
+        "net_long_term_capital_gain": 3000, "has_foreign_taxes": True, "ftc_qdcg_schedule_d_gains": True,
+        "ftc_passive_income": 12000, "ftc_passive_gross_foreign": 12000, "ftc_passive_taxes": 1500,
+        "ftc_passive_qdcg": 8000, "ftc_passive_capital_gain": 8000, "ftc_general_income": 8000,
+        "ftc_general_gross_foreign": 10000, "ftc_general_taxes": 1000, "ftc_general_capital_gain": -2000,
+        "ftc_gross_income_all": 125000}}, KB).calculation
+    assert amount(c, "ftc_passive_line7") == 7488 and amount(c, "ftc_general_line7") == 6740
+    # Worksheet B: the one-category case with a general long-term loss of 3,000 (Schedule D line 15 3,000, line 16
+    # 5,000). Passive line 1a is still 16,594.40; line 7 = 16,594.40 - 15,750 x 0.21 = 13,286.90. The loss goes on
+    # line 5 times 0.4054 (1,216.20): general line 7 = 10,000 - 15,750 x 0.05 (787.50) - 1,216.20 = 7,996.30.
+    c = run(**{**ONE, "wages": 160000, "schedule_d_long_term_transactions": 3000, "ftc_passive_st_gain": 2000,
+               "ftc_passive_lt_gain": 10000, "ftc_general_income": 7000, "ftc_general_gross_foreign": 10000,
+               "ftc_general_taxes": 1000, "ftc_general_st_gain": 0, "ftc_general_lt_gain": -3000,
+               "ftc_gross_income_all": 200000})
+    assert amount(c, "ftc_passive_line7") == Decimal("13286.90") and amount(c, "ftc_general_line7") == Decimal("7996.30")
