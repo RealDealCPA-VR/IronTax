@@ -1038,10 +1038,10 @@
     "id": "f8995-2026",
     "citation": "2026 Form 8995",
     "title": "Qualified Business Income Deduction Simplified Computation (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8995-2026-draft",
+    "source_id": "irs-f8995-2026",
     "locator": "Lines 2-17",
     "excerpts": [
       "Total qualified business income. Combine lines 2 and 3. If zero or less, enter -0-",
@@ -1056,16 +1056,16 @@
       "Qualified business income deduction. Enter the greater of line 15 or line 16."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f8995a-2026",
     "citation": "2026 Form 8995-A, Parts II-IV",
     "title": "Qualified Business Income Deduction: W-2 wage and UBIA limitation, phased-in reduction (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8995a-2026-draft",
+    "source_id": "irs-f8995a-2026",
     "locator": "Parts II-IV, lines 2-36",
     "excerpts": [
       "Multiply line 4 by 50% (0.50)",
@@ -1084,16 +1084,16 @@
       "14 Patron reduction. Enter the amount from Schedule D (Form 8995-A),"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f8995aa-2026",
     "citation": "2026 Schedule A (Form 8995-A)",
     "title": "Specified service trades or businesses: applicable percentage (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f8995aa-2026-draft",
+    "source_id": "irs-f8995aa-2026",
     "locator": "Part I, lines 2-13",
     "excerpts": [
       "Applicable percentage. Subtract line 9",
@@ -1104,31 +1104,34 @@
       "17 Total PTP specified service trade or business (SSTB) income or (loss). Combine all amounts on line 16"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8995-2026",
     "citation": "2026 Instructions for Form 8995",
     "title": "What qualified business income includes; taxable income before the deduction and net capital gain (lines 11-12) (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8995-2026-draft",
-    "locator": "Determining your qualified business income; lines 11 and 12; line 16",
+    "source_id": "irs-i8995-2026",
+    "locator": "Determining your qualified business income; lines 11 and 12; line 16; Line 16 (aggregate active qualified business income)",
     "excerpts": [
       "interest expense, deductible part of self-employment tax,",
       "self-employment health insurance deduction, and contributions",
       "to qualified retirement plans.",
       "1040) lines 4,7,10,15,16, and 17z, and Form 1040 or 1040-SR,",
-      "1040 or 1040-SR, line 11a, minus lines 12e, 12f, and 13a.",
+      "1040 or 1040-SR, line 11a, minus lines 12e,12f, and 13a.",
       "Enter $400 if your active qualified business income is at least",
       "income is computed without regard to section 68.",
       "Tip income under section 224 that is excluded from the net",
       "This includes, but isn’t limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans.",
-      "you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction."
+      "you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction.",
+      "To figure your aggregate active qualified business income, combine the net QBI or loss from all qualified trades or businesses in which you materially participate.",
+      "Figure this amount before combining the income and losses on line 2.",
+      "Include any qualified business net loss carryforward from the prior year attributable to an active qualified trade or business. Do not include income or losses from qualified trades or businesses in which you did not materially participate."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "pl-119-21-70105",
@@ -1710,10 +1713,10 @@
     "id": "i6251-2026",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "Line 2a, line 4 (married filing separately) and the Exemption Worksheet (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 2a; Line 4; Exemption Worksheet—Line 5",
     "excerpts": [
       "Enter the amount of all taxes from Schedule A (Form 1040),",
@@ -1731,7 +1734,7 @@
       "you must refigure that tax (including any tax from Form 8814) without using Schedule J before completing this line."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f2210-2026",
@@ -1848,17 +1851,17 @@
     "id": "i6251-2026-2555",
     "citation": "Instructions for Form 6251 (2026), line 7",
     "title": "Form 2555 filers use the Foreign Earned Income Tax Worksheet for line 7 (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 7",
     "excerpts": [
       "If you claimed the foreign earned income exclusion, housing",
       "exclusion, or housing deduction on Form 2555, you must"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8960-2026-2555",
@@ -4029,13 +4032,13 @@
     "id": "f990tsa-2026",
     "citation": "Schedule A (Form 990-T) (2026) (draft)",
     "title": "Unrelated business taxable income from one unrelated trade or business (2026)",
-    "type": "form_draft",
+    "type": "form",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-f990tsa-2026-draft",
+    "source_id": "irs-f990tsa-2026",
     "locator": "Part I line 13; Part II lines 15-18",
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19).",
     "excerpts": [
       "Part I Unrelated Trade or Business Income (a) Income (b) Expenses (c) Net",
       "13 Total. Combine lines 3 through 12",
@@ -4297,13 +4300,13 @@
     "id": "i8992-2026",
     "citation": "Instructions for Form 8992 (Rev. December 2026), early release draft, for 2026",
     "title": "Form 8992: where an individual reports net CFC tested income (2026 draft)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8992-2026-draft",
+    "source_id": "irs-i8992-2026-12",
     "locator": "Line 3; Schedule A columns (e)-(f)",
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "notes": "Final release (Rev. December 2026), which replaced the IRS early-release draft (TODO 12.19).",
     "excerpts": [
       "For an individual shareholder, enter the line 3 result on line 8o of Schedule 1 (Form 1040)",
       "Column (e), Pro rata share of tested income. Enter your pro rata share (as determined under Regulations section 1.951A-1(d)(2)) of the tested income listed in column (c)."
@@ -4892,17 +4895,17 @@
     "id": "i8995-2026-rental",
     "citation": "2026 Instructions for Form 8995",
     "title": "Rental real estate as a trade or business, and suspended losses, for the QBI deduction (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8995-2026-draft",
+    "source_id": "irs-i8995-2026",
     "locator": "Trade or business; Determining Your Qualified Business Income",
     "verification": "verified",
     "excerpts": [
       "The ownership and rental of real property may constitute a trade or business if it meets the standard described above. Also, Rev. Proc. 2019-38 provides a safe harbor under which a rental real estate enterprise will be treated as a trade or business for purposes of the QBI deduction.",
       "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year. Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d). Instead, qualified losses and deductions are taken into account in the tax year they’re included in calculating your taxable income."
     ],
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8582-2026-short-term",
@@ -5399,10 +5402,10 @@
     "id": "i6251-2026-amtftc",
     "citation": "Instructions for Form 6251 (2026), line 8",
     "title": "The AMT foreign tax credit: with the election to claim the credit without Form 1116, and the AMT Form 1116 under the simplified limitation election (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 8—Alternative Minimum Tax Foreign Tax Credit (AMTFTC)",
     "url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf",
     "excerpts": [
@@ -5421,7 +5424,7 @@
       "• Line 17 of Form 6251 isn’t more than $244,500 ($122,250 if married filing separately"
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f945-2026",
@@ -5934,10 +5937,10 @@
     "id": "i6251-2026-atnold",
     "citation": "Instructions for Form 6251 (2026), line 2f",
     "title": "The alternative tax net operating loss deduction and its 90% limit (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 2f—Alternative Tax Net Operating Loss Deduction (ATNOLD)",
     "url": "https://www.irs.gov/pub/irs-dft/i6251--dft.pdf",
     "excerpts": [
@@ -5949,7 +5952,7 @@
       "the limitation of nonbusiness deductions to the amount of nonbusiness income must be separately figured for the ATNOL, using only nonbusiness income and deductions that are included in AMTI."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "p15-2026-exempt",
@@ -7945,10 +7948,10 @@
     "id": "i6251-2026-remic",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "Form 6251 line 4: the floor for a holder of a REMIC residual interest (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 4, Special Rule for Holders of a Residual Interest in a Real Estate Mortgage Investment Conduit (REMIC)",
     "excerpts": [
       "you enter on line 4 may not be less than the amount on Schedule E, line 38, column (c).",
@@ -7956,16 +7959,16 @@
       "include the additional amount that must be added to line 4 (as explained, earlier) before you compare line 4 with the amount on Schedule E, line 38, column (c)."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i6251-2026-atnold-special",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "ATNOLD limit with an ATNOL from qualified disaster or similar losses (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 2f—Alternative Tax Net Operating Loss Deduction (ATNOLD)",
     "excerpts": [
       "the ATNOLD for the tax year is limited to the sum of:",
@@ -7975,7 +7978,7 @@
       "Enter on line 2f the smaller of the ATNOLD or the ATNOLD limitation."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i1041si-2026-atnold-special",
@@ -8064,10 +8067,10 @@
     "id": "i6251-2026-fe-worksheet",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "Form 6251 line 7: the Foreign Earned Income Tax Worksheet (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Line 7; Foreign Earned Income Tax Worksheet—Line 7; Part III, Form 2555",
     "excerpts": [
       "you must use the Foreign Earned Income Tax Worksheet in these instructions to figure the amount to enter on line 7.",
@@ -8081,7 +8084,7 @@
       "If you are filing Form 2555 and you have an AMT capital gain excess, you must complete Part III of Form 6251 with certain modifications."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f1041sd-2026-part-iv",
@@ -8103,17 +8106,17 @@
     "id": "i6251-2026-part3-refigured",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "Form 6251 Part III lines 13-15 with gains refigured for the AMT (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Part III, Lines 13, 14, and 15",
     "excerpts": [
       "The gain or loss from any transaction reported on Form 8949 or Schedule D is different for the AMT",
       "Use amounts from the AMT Qualified Dividends and Capital Gain Tax Worksheet or AMT Schedule D Tax Worksheet, whichever applies, and the AMT Schedule D to complete lines 13, 14, and 15."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f6251-2026-part3-refigured",
@@ -8179,10 +8182,10 @@
     "id": "i6251-2026-fe-part3",
     "citation": "Instructions for Form 6251 (2026)",
     "title": "Form 6251 line 7 with Form 2555 and Part III: the AMT capital gain excess (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i6251-2026-draft",
+    "source_id": "irs-i6251-2026",
     "locator": "Foreign Earned Income Tax Worksheet—Line 7, line 4; Lines 13 through 15, Form 2555; Line 20, Form 2555; Line 27, Form 2555",
     "excerpts": [
       "this worksheet on Form 6251, line 12. Complete the rest of Form 6251, Part III.",
@@ -8196,7 +8199,7 @@
       "If you are filing Form 2555, the amount you enter on line 27 will take into account your regular tax capital gain excess, if any."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "f2210-2026-due-dates",
@@ -8395,17 +8398,17 @@
     "id": "i8995-2026-suspended",
     "citation": "Instructions for Form 8995 (2026)",
     "title": "Losses suspended by section 461(l) and other provisions are not QBI for the year (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8995-2026-draft",
+    "source_id": "irs-i8995-2026",
     "locator": "Definitions, Qualified Business Income",
     "excerpts": [
       "Losses or deductions from a qualified trade or business that are suspended by other provisions of the Internal Revenue Code are not qualified losses or deductions and, therefore, are not included in your QBI for the year.",
       "Such Code provisions include, but aren’t limited to, sections 163(j), 179, 461(l), 465, 469, 704(d), and 1366(d)."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "id": "i8962-2026-dependent",
@@ -8586,12 +8589,12 @@
   {
     "id": "i8995a-2026",
     "citation": "Instructions for Form 8995-A (2026)",
-    "type": "form_draft",
+    "type": "form_instructions",
     "title": "Instructions for Form 8995-A (2026): Schedule C loss netting and Part II",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
-    "source_id": "irs-i8995a-2026-draft",
-    "locator": "Schedule C (Form 8995-A)—Loss Netting and Carryforward; Part II, line 16",
+    "source_id": "irs-i8995a-2026",
+    "locator": "Schedule C (Form 8995-A)—Loss Netting and Carryforward; Part II, line 16; Part IV, line 40",
     "excerpts": [
       "The qualified business loss must be apportioned among all your trades or businesses with QBI in proportion to their QBI.",
       "Line 1, column (b). Apportion the amount from line 5 among all your trades or businesses with QBI, but not loss, in proportion to their QBI.",
@@ -8599,10 +8602,13 @@
       "Line 16. Add all amounts reported on line 15.",
       "Line 15. Subtract the patron reduction on line 14 from the amount on line 13. If zero or less, enter zero.",
       "Line 2. Input the QBI for the trade or business as properly allocable to qualified payments received from the cooperative.",
-      "Line 4. Enter the portion of W-2 wages from Form 8995-A, line 4, that are allocable to the qualified payments."
+      "Line 4. Enter the portion of W-2 wages from Form 8995-A, line 4, that are allocable to the qualified payments.",
+      "To figure your aggregate active qualified business income, combine the net QBI or loss from all qualified trades or businesses in which you materially participate.",
+      "Figure this amount before applying the loss netting rules on Schedule C (Form 8995-A).",
+      "Include any qualified business net loss carryforward from the prior year attributable to an active qualified trade or business. Do not include income or losses from qualified trades or businesses in which you did not materially participate."
     ],
     "verification": "verified",
-    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+    "notes": "Final 2026 release, which replaced the IRS early-release draft (TODO 12.19)."
   },
   {
     "citation": "Schedule D (Form 8995-A) (Rev. December 2022)",

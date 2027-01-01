@@ -620,6 +620,19 @@ Global acceptance rules (apply to every task):
   Checked 2026-12-30: the final URLs of all 42 draft snapshots still cited (and of Pub. 936, Pub. 526, Pub. 537, the
   Instructions for Form 2210 and Form 2210-F and Form 2210-F) still serve the 2025 editions; the Instructions for
   Form 8606 URL is a placeholder page and Schedule 3-A has no final URL. Nothing to replace yet.
+  Part 3 done 2027-01-01: eight more finals are posted and replace their drafts (18 records moved off form_draft):
+  Forms 8995 and 8995-A, Schedule A (Form 8995-A), Schedule A (Form 990-T), the Instructions for Forms 6251, 8995
+  and 8995-A, and the Instructions for Form 8992 (Rev. December 2026, snapshot irs-i8992-2026-12). The forms and
+  the Form 6251, 8992 and 8995-A instructions match their drafts word for word. One quote was requoted for spacing
+  ("12e,12f,"). The Instructions for Form 8995 add a definition for the line 16 minimum deduction, and the
+  Instructions for Form 8995-A already had it for line 40. Aggregate active QBI is the net QBI or loss from the
+  businesses in which the taxpayer materially participates, including a prior-year loss carryforward attributable to
+  an active business. fed.ind.qbi_minimum_deduction 1.1.0 now follows that definition. With every business active,
+  the aggregate is the QBI taken into account less the carryforward; otherwise the aggregate is asked
+  (qbi_active_income). Participation is asked when the total is at least $1,000 or a source of QBI is a loss. Tests in
+  tests/test_qbi_minimum_2026.py. Still drafts: the rest, whose final URLs serve the 2025 editions (Form 1040
+  instructions, Schedule A, Schedule 3-A, Forms 1120, 2210, 4797, 8615, 8814, 8949, 990-T and CT-1, and most
+  instructions).
 - [x] 12.20 Form 1062 (2026): section 1062 installment of the tax on a sale of qualified farmland property to a
   qualified farmer (Form 1040 line 24b, Schedule 3 line 13e) — a guard flags it
   (computed: fed.ind.form_1062 lines 1-15; line 24b, line 24c and Schedule 3 line 13e in fed.ind.payments; abstains
@@ -3153,6 +3166,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (2026 finals, 12.19 part 3):** eight more IRS finals replace their drafts; the minimum QBI deduction follows the final definition of aggregate active QBI.
+  Gate: 2,428 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 709 snapshots.
 - **2026-12-31 (rental QBI with K-1 columns, 12.5):** the columns are asked, not filled.
   Gate: 2,425 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 701 snapshots.
 - **2026-12-31 (Form 8995-A from the K-1s, 12.5):** up to eight columns, filled from the case's Schedules K-1.

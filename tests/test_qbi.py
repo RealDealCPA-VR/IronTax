@@ -105,8 +105,10 @@ def test_2026_minimum_deduction(kb):
     assert run(kb, 2026, facts).missing == ["qbi_material_participation"]
     r = run(kb, 2026, {**facts, "qbi_material_participation": True})
     assert r.values["qbi_deduction_line"] == 400 and r.values["taxable_income"] == Decimal("34894.03")
-    # passive: no minimum
-    assert run(kb, 2026, {**facts, "qbi_material_participation": False}).values["qbi_deduction_line"] == Decimal("278.81")
+    # not active in every business: the aggregate active QBI is asked; none active, no minimum
+    assert run(kb, 2026, {**facts, "qbi_material_participation": False}).missing == ["qbi_active_income"]
+    r = run(kb, 2026, {**facts, "qbi_material_participation": False, "qbi_active_income": 0})
+    assert r.values["qbi_deduction_line"] == Decimal("278.81")
     # active QBI under $1,000: no minimum and no question
     r = run(kb, 2026, {**facts, "schedule_c_net_profit": 1000})
     assert not r.missing and r.values["qbi_deduction_line"] < 400

@@ -2223,7 +2223,7 @@
   },
   {
     "id": "fed.ind.qbi_minimum_deduction",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Minimum QBI deduction for active qualified business income (from 2026)",
@@ -2235,16 +2235,21 @@
     "authorities": [
       "f8995-2026",
       "i8995-2026",
+      "i8995a-2026",
       "pl-119-21-70105"
     ],
     "forms": [
-      "Form 8995, line 16 (2026)",
-      "Form 8995-A, line 40 (2026)"
+      "Form 8995, lines 16-17 (2026)",
+      "Form 8995-A, lines 40-41 (2026)"
     ],
     "inputs": {
       "qbi_material_participation": {
         "type": "bool",
-        "description": "The taxpayer materially participates (IRC 469(h)) in the trade or business, so its QBI is active qualified business income. Asked only when the minimum deduction could apply"
+        "description": "The taxpayer materially participates (IRC 469(h)) in every qualified trade or business whose QBI is on the return, and any qualified business net loss carried forward from the prior year is attributable to an active qualified trade or business, so the aggregate active qualified business income is the QBI taken into account less that carryforward. Asked only when the minimum deduction could apply"
+      },
+      "qbi_active_income": {
+        "type": "money",
+        "description": "Aggregate active qualified business income (2026 Form 8995 line 16; Form 8995-A line 40): the net QBI or loss from all qualified trades or businesses in which the taxpayer materially participates (IRC 469(h)), figured before combining the businesses (before the Schedule C (Form 8995-A) loss netting), plus the prior-year qualified business net loss carryforward attributable to an active trade or business (as a reduction). Enter 0 if the taxpayer materially participates in none. Asked when qbi_material_participation is false"
       }
     },
     "params": {
@@ -2269,10 +2274,25 @@
     },
     "steps": [
       {
+        "name": "qbi_active_aggregate",
+        "expr": "qbi_active_income if supplied(qbi_active_income) else (qbi_taken_into_account - qbi_loss_carryforward if qbi_material_participation else qbi_active_income)",
+        "line": "Form 8995, line 16; Form 8995-A, line 40 (2026): aggregate active qualified business income",
+        "authority": [
+          "i8995-2026",
+          "i8995a-2026"
+        ],
+        "note": "Every business active: the QBI taken into account on the form, so a specified service business above the threshold counts only at its applicable percentage, less the prior-year loss carryforward. Otherwise the aggregate is stated"
+      },
+      {
         "name": "qbi_with_minimum",
-        "expr": "qbi_minimum_amount if qbi_before_minimum < qbi_minimum_amount and qbi_taken_into_account >= qbi_minimum_active_income and qbi_material_participation else qbi_before_minimum",
-        "line": "Form 8995, lines 16-17 (2026)",
-        "note": "Active qualified business income is the QBI taken into account on the form, so a specified service business above the threshold counts only at its applicable percentage"
+        "expr": "qbi_minimum_amount if qbi_before_minimum < qbi_minimum_amount and (supplied(qbi_active_income) or qbi_taken_into_account >= qbi_minimum_active_income or schedule_c_net_profit < 0 or farm_profit < 0 or k1_qbi < 0 or rental_qbi < 0) and qbi_active_aggregate >= qbi_minimum_active_income else qbi_before_minimum",
+        "line": "Form 8995, lines 16-17; Form 8995-A, lines 40-41 (2026)",
+        "authority": [
+          "i8995-2026",
+          "i8995a-2026",
+          "pl-119-21-70105"
+        ],
+        "note": "Participation is asked only when the minimum could apply: the QBI taken into account is at least $1,000, or a source of QBI is a loss (a passive business's loss can bring the total under $1,000 while the active aggregate is $1,000 or more). A loss netted inside one amount (two Schedules C as one figure) is the user's to state as qbi_active_income"
       }
     ],
     "outputs": [

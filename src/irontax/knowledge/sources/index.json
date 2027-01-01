@@ -8500,5 +8500,101 @@
   "text_sha256": "df1e6fadd30e1b415ca90b51c678b97442c70c5cfd1191798f0258978b675777",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8995-2026",
+  "title": "2026 Form 8995",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8995.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "0fb592629ef37955168192667511df712cc2a78393568b01f0f0d9d2ebb1a5b2",
+  "original_bytes": 68588,
+  "file": "irs-f8995-2026.txt",
+  "text_sha256": "b238bdcdc177af699863f119ea385efff71e4c8e4d60732b32204653bc442816",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8995a-2026",
+  "title": "2026 Form 8995-A",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8995a.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "decfeeead6b659be691f6b65c366ba2c4134d649111fbf56d5cd21184be1a400",
+  "original_bytes": 113871,
+  "file": "irs-f8995a-2026.txt",
+  "text_sha256": "2fedba2e8657dbf88285fd8fe0f36a798678e72585b4b5382144ca46d017ffa9",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8995aa-2026",
+  "title": "2026 Schedule A (Form 8995-A)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8995aa.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "2957c337cab3bd8c20f9506b1af29df7136c1cc13b5b216dd402dfda2ccf3db7",
+  "original_bytes": 195382,
+  "file": "irs-f8995aa-2026.txt",
+  "text_sha256": "29ca2529e76ec56c3e20a01ed2a783e74840f0750abe75f05789c7db020f121f",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f990tsa-2026",
+  "title": "2026 Schedule A (Form 990-T)",
+  "url": "https://www.irs.gov/pub/irs-pdf/f990tsa.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "1a44ac29b191da409b0728ea79734e0941377beaa527ee8831344b31d17bb84d",
+  "original_bytes": 167956,
+  "file": "irs-f990tsa-2026.txt",
+  "text_sha256": "a411c27a9c640edd7831ce63b9e84058c9c89c3e0e10b85ac1a7298b57c1ceea",
+  "extracted_with": "pdftotext -layout -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i6251-2026",
+  "title": "2026 Instructions for Form 6251",
+  "url": "https://www.irs.gov/pub/irs-pdf/i6251.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "85534d94750e811e931e30bae9030dce8bc87a88aa22dc89ffdfe549bab3711f",
+  "original_bytes": 288033,
+  "file": "irs-i6251-2026.txt",
+  "text_sha256": "63767af01894f2929f801bf5187984c39667b200cc92b50b40774a0c01426b42",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8995-2026",
+  "title": "2026 Instructions for Form 8995",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8995.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "dfde9f28f7176a8b33b910fbb9f3662d59fb354ba0e48f5f6da2a376ac832f74",
+  "original_bytes": 244691,
+  "file": "irs-i8995-2026.txt",
+  "text_sha256": "f8c149438a5bee33193f00e02cf8086c1b29a5b2a02b15f278ab6314c6b822eb",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8992-2026-12",
+  "title": "Instructions for Form 8992 (Rev. December 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8992.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "2f0c09b38eefaa066acf874c64ec94b357667a360aba7cceee545a836b655db2",
+  "original_bytes": 157427,
+  "file": "irs-i8992-2026-12.txt",
+  "text_sha256": "d3179c584e31a799f4da2e07a390b99130434fe825920f1e57ca8643fea48fca",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8995a-2026",
+  "title": "2026 Instructions for Form 8995-A",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8995a.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "f0d09939d8ae429fa9cd542ff18edda9b520ac4ab8f8129b1d3c899629f23131",
+  "original_bytes": 287870,
+  "file": "irs-i8995a-2026.txt",
+  "text_sha256": "195d468f4869b2e83be32e2d62f3550a19b808763dcf9a8ddda3991388b9ffe6",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]
