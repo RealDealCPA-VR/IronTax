@@ -351,11 +351,18 @@ Global acceptance rules (apply to every task):
   (qbi_b1_ to qbi_b3_: QBI, W-2 wages, UBIA, SSTB) with Schedule A per business; Schedule C nets the losses and the
   carryforward against the others in proportion to their QBI, W-2 wages and UBIA are zero where the adjusted QBI is
   zero, and line 6 is carried to next year. The columns must add up to the QBI. Still refused: four or more
-  businesses, Schedule D (cooperative patrons). Tests: 20,000; 17,589.21; 14,000; 0 with
+  businesses. Tests: 20,000; 17,589.21; 14,000; 0 with
   50,000 carried.
   Done 2026-12-31: SSTB income from a PTP (Schedule A (Form 8995-A) Part II, lines 17-24; fed.ind.qbi_form_8995
   1.8.0): above the threshold ptp_sstb_income counts at the applicable percentage on line 28. Tests: 1,593.20; 800;
   2,000 below the threshold.
+  Done 2026-12-31: cooperative patrons (Schedule D (Form 8995-A), Rev. December 2022, stored; fed.ind.qbi_form_8995
+  1.9.0). A patron used to be refused above the threshold and, below it, given the Form 8995 amount without the
+  patron reduction. Now Form 8995-A applies at any taxable income: the patron reduction (the smaller of 9% of the QBI
+  allocable to qualified payments and 50% of the W-2 wages allocable to them) comes off each column's line 13, not
+  below zero, and the DPAD allocated from the cooperative goes on line 38, up to line 33 minus line 37. Still refused:
+  a patron's specified service business above the threshold, and four or more businesses. Tests: 11,000 (below and
+  above the threshold), 14,000 with a DPAD, 34,250 with the line 38 cap, 7,000 for two businesses.
 - [x] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
   of other income asked for above the threshold; CFC/PFIC adjustments abstain; Schedule 1 line 4 is in line 5a and a
@@ -3126,6 +3133,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (cooperative patrons, 12.5):** Schedule D (Form 8995-A) and the DPAD on line 38.
+  Gate: 2,414 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,341 authorities, 701 snapshots.
 - **2026-12-31 (PTP income from a specified service business, 12.5):** Schedule A (Form 8995-A) Part II.
   Gate: 2,413 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,338 authorities, 700 snapshots.
 - **2026-12-31 (Form 8995-A with several businesses, 12.5):** Part II columns and Schedule C loss netting.

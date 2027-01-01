@@ -34,9 +34,9 @@ can't do something, it says so. It does not guess.
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **527 / 527**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,338 / 1,338**, 0 unverified |
-| Official source snapshots, hash-checked | **700** |
-| Tests | **2,413** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **1,341 / 1,341**, 0 unverified |
+| Official source snapshots, hash-checked | **701** |
+| Tests | **2,414** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -237,7 +237,7 @@ All three years include:
   provision is reported as "cannot be ruled out".
 * **Abstention.** Where a different method is required, the engine abstains: 28% rate or unrecaptured section 1250
   gain given only as a yes/no with Form 1040 line 7 (the Schedule D lines are needed),
-  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for four or more businesses or a cooperative patron, and, from 2025, a child tax credit
+  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for four or more businesses or a cooperative patron's specified service business above the threshold, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
   a final document. The Tax Table, the worksheet layouts and Schedule 3-A come from the IRS

@@ -8488,5 +8488,17 @@
   "text_sha256": "0a0656145c328e53aeeea8d0ecd83a04e3234d972d4e56c2277b33060526aa5e",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8995ad-2022",
+  "title": "Schedule D (Form 8995-A) (Rev. December 2022), Special Rules for Patrons of Agricultural or Horticultural Cooperatives",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8995ad.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "993afb4447fb6d0de29319bc26e811f6cc5c19dde6b28dad818c42f13a71d8ad",
+  "original_bytes": 59491,
+  "file": "irs-f8995ad-2022.txt",
+  "text_sha256": "df1e6fadd30e1b415ca90b51c678b97442c70c5cfd1191798f0258978b675777",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

@@ -1078,7 +1078,10 @@
       "Income limitation. Multiply line 35 by 20% (0.20)",
       "Threshold. Enter $201,750 ($201,775 if",
       "married filing separately; $403,500 if",
-      "Phase-in range. Enter $75,000 ($150,000 if"
+      "Phase-in range. Enter $75,000 ($150,000 if",
+      "DPAD under section 199A(g) allocated from an agricultural or horticultural cooperative. Don’t enter",
+      "more than line 33 minus line 37",
+      "14 Patron reduction. Enter the amount from Schedule D (Form 8995-A),"
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -1121,7 +1124,8 @@
       "Enter $400 if your active qualified business income is at least",
       "income is computed without regard to section 68.",
       "Tip income under section 224 that is excluded from the net",
-      "This includes, but isn’t limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans."
+      "This includes, but isn’t limited to, unreimbursed partnership expenses, business interest expense, deductible part of self-employment tax, self-employment health insurance deduction, and contributions to qualified retirement plans.",
+      "you must reduce your QBI by the patron reduction and use Form 8995-A to compute your QBI deduction."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
@@ -8592,9 +8596,32 @@
       "The qualified business loss must be apportioned among all your trades or businesses with QBI in proportion to their QBI.",
       "Line 1, column (b). Apportion the amount from line 5 among all your trades or businesses with QBI, but not loss, in proportion to their QBI.",
       "If the adjusted QBI from the trade or business is zero or less after the reduction for loss netting, then the amount reported for W-2 wages and UBIA of qualified property must be zero for that trade or business, as the W-2 wages and UBIA of qualified property from that trade or business aren",
-      "Line 16. Add all amounts reported on line 15."
+      "Line 16. Add all amounts reported on line 15.",
+      "Line 15. Subtract the patron reduction on line 14 from the amount on line 13. If zero or less, enter zero.",
+      "Line 2. Input the QBI for the trade or business as properly allocable to qualified payments received from the cooperative.",
+      "Line 4. Enter the portion of W-2 wages from Form 8995-A, line 4, that are allocable to the qualified payments."
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "citation": "Schedule D (Form 8995-A) (Rev. December 2022)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "id": "f8995ad-2026",
+    "title": "Schedule D (Form 8995-A), Special Rules for Patrons of Agricultural or Horticultural Cooperatives (Rev. December 2022), for 2026",
+    "source_id": "irs-f8995ad-2022",
+    "locator": "Lines 1-6",
+    "excerpts": [
+      "Complete Schedule D only if you’re a patron of an agricultural or horticultural cooperative.",
+      "2 Qualified business income allocable to qualified payments received from cooperative.",
+      "3 Multiply line 2 by 9% (0.09)",
+      "4 W-2 wages from trade or business allocable to the qualified payments",
+      "5 Multiply line 4 by 50% (0.50)",
+      "Patron reduction. Enter the smaller of line 3 or line 5. Enter this amount on Form 8995-A, line 14, for the corresponding trade, business, or aggregation"
+    ]
   }
 ]

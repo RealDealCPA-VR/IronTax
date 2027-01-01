@@ -519,7 +519,7 @@
   },
   {
     "id": "fed.ind.qbi_form_8995",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Qualified business income deduction before the 2026 minimum: Form 8995, or Form 8995-A for one trade or business above the threshold",
@@ -557,14 +557,17 @@
       "f8995ac-2026",
       "i8995a-2024",
       "i8995a-2025",
-      "i8995a-2026"
+      "i8995a-2026",
+      "f8995ad-2024",
+      "f8995ad-2025",
+      "f8995ad-2026"
     ],
     "forms": [
       "Form 8995",
       "Form 8995-A, Parts II-IV",
       "Schedule A (Form 8995-A), Part I"
     ],
-    "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), partnership K-1s and Schedule E rentals that are a trade or business (the part included in taxable income), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded. Above the threshold, several trades or businesses (up to three columns) and a loss carryforward go through Schedule C (Form 8995-A): losses netted against the others in proportion to their QBI, W-2 wages and UBIA zero where the adjusted QBI is zero, and line 6 carried forward.",
+    "notes": "QBI is figured for a sole proprietorship (Schedule C profit less the deductible part of self-employment tax and other deductions attributable to the business), partnership K-1s and Schedule E rentals that are a trade or business (the part included in taxable income), or stated directly as qualified_business_income. Above the threshold IronTax prepares Form 8995-A for one trade or business (or an aggregation) and abstains for several separate businesses, a patron of a cooperative, a loss carryforward that needs Schedule C (Form 8995-A) netting, or SSTB income from a PTP. The phase-in fraction is not rounded. Above the threshold, several trades or businesses (up to three columns) and a loss carryforward go through Schedule C (Form 8995-A): losses netted against the others in proportion to their QBI, W-2 wages and UBIA zero where the adjusted QBI is zero, and line 6 carried forward. A cooperative patron uses Form 8995-A at any taxable income: Schedule D's patron reduction (the smaller of 9% of the QBI allocable to qualified payments and 50% of the W-2 wages allocable to them) comes off each column's line 13, and the DPAD allocated from the cooperative goes on line 38, up to line 33 minus line 37.",
     "inputs": {
       "rental_qbi": {
         "type": "money",
@@ -622,7 +625,7 @@
       },
       "qbi_cooperative_patron": {
         "type": "bool",
-        "description": "A patron of an agricultural or horticultural cooperative (Schedule D, Form 8995-A)",
+        "description": "A patron of a specified agricultural or horticultural cooperative with qualified payments on Form 1099-PATR: Form 8995-A with Schedule D (the patron reduction), at any taxable income",
         "default": false,
         "assumption": "Not a patron of an agricultural or horticultural cooperative"
       },
@@ -695,6 +698,44 @@
       "ptp_sstb_income": {
         "type": "money",
         "description": "Schedule A (Form 8995-A) line 17: the PTP SSTB income or (loss), part of qualified_reit_ptp_income. Asked above the threshold"
+      },
+      "qbi_coop_qbi": {
+        "type": "money",
+        "description": "Schedule D (Form 8995-A) line 2: the QBI of the trade or business allocable to qualified payments received from the cooperative (patronage dividends and per-unit retain allocations)"
+      },
+      "qbi_coop_w2_wages": {
+        "type": "money",
+        "description": "Schedule D (Form 8995-A) line 4: the W-2 wages of the trade or business allocable to the qualified payments"
+      },
+      "qbi_b1_coop_qbi": {
+        "type": "money",
+        "description": "Trade, business or aggregation 1: Schedule D (Form 8995-A) line 2, the QBI allocable to qualified payments from the cooperative (0 if none)"
+      },
+      "qbi_b1_coop_w2_wages": {
+        "type": "money",
+        "description": "Trade, business or aggregation 1: Schedule D (Form 8995-A) line 4, the W-2 wages allocable to the qualified payments (0 if none)"
+      },
+      "qbi_b2_coop_qbi": {
+        "type": "money",
+        "description": "Trade, business or aggregation 2: Schedule D (Form 8995-A) line 2, the QBI allocable to qualified payments from the cooperative (0 if none)"
+      },
+      "qbi_b2_coop_w2_wages": {
+        "type": "money",
+        "description": "Trade, business or aggregation 2: Schedule D (Form 8995-A) line 4, the W-2 wages allocable to the qualified payments (0 if none)"
+      },
+      "qbi_b3_coop_qbi": {
+        "type": "money",
+        "description": "Trade, business or aggregation 3: Schedule D (Form 8995-A) line 2, the QBI allocable to qualified payments from the cooperative (0 if none)"
+      },
+      "qbi_b3_coop_w2_wages": {
+        "type": "money",
+        "description": "Trade, business or aggregation 3: Schedule D (Form 8995-A) line 4, the W-2 wages allocable to the qualified payments (0 if none)"
+      },
+      "qbi_dpad": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No domestic production activities deduction allocated from a cooperative",
+        "description": "Form 8995-A line 38: the DPAD under section 199A(g) allocated from an agricultural or horticultural cooperative (Form 1099-PATR)"
       }
     },
     "params": {
@@ -803,8 +844,21 @@
         ]
       },
       {
+        "name": "qbi_columns_ok",
+        "expr": "((unsupported('Form 8995-A for more than three trades, businesses or aggregations (a statement for the others) is not implemented') if qbi_more_than_three_businesses else (unsupported('Form 8995-A: the QBI of each trade or business (qbi_b1_income, qbi_b2_income, qbi_b3_income) must add up to the qualified business income') if qbi_b1_income + qbi_b2_income + (qbi_b3_income if qbi_third_business else 0) != qualified_business_income else True)) if qbi_multiple_businesses else True)",
+        "line": "Form 8995-A Part II columns A-C: the QBI of each trade or business adds up to the qualified business income",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
         "name": "qbi_8995a_applies",
-        "expr": "unsupported('Form 8995-A Schedule D (patrons of agricultural or horticultural cooperatives) is not implemented') if qbi_cooperative_patron else ((unsupported('Form 8995-A for more than three trades, businesses or aggregations (a statement for the others) is not implemented') if qbi_more_than_three_businesses else (unsupported('Form 8995-A: the QBI of each trade or business (qbi_b1_income, qbi_b2_income, qbi_b3_income) must add up to the qualified business income') if qbi_b1_income + qbi_b2_income + (qbi_b3_income if qbi_third_business else 0) != qualified_business_income else True)) if qbi_multiple_businesses else True)",
+        "expr": "(unsupported('Schedule D (Form 8995-A) for a patron whose trade or business is a specified service trade or business above the threshold is not implemented') if qbi_cooperative_patron and ((qbi_b1_sstb or qbi_b2_sstb or (qbi_third_business and qbi_b3_sstb)) if qbi_multiple_businesses else qbi_is_sstb) else True) and qbi_columns_ok",
         "line": "Form 8995-A: when IronTax can prepare it",
         "authority": [
           "f8995a-2024",
@@ -815,7 +869,10 @@
           "f8995ac-2026",
           "i8995a-2024",
           "i8995a-2025",
-          "i8995a-2026"
+          "i8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026"
         ]
       },
       {
@@ -911,8 +968,24 @@
         ]
       },
       {
+        "name": "qbi_a_line15_patron",
+        "expr": "max(0, qbi_a_line15 - qbi_sd1)",
+        "line": "Form 8995-A lines 14-15 for one trade or business: less the patron reduction, not below zero",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026"
+        ]
+      },
+      {
         "name": "qbi_c1_pct",
-        "expr": "1 - qbi_phase_fraction if (qbi_b1_sstb if qbi_multiple_businesses else qbi_is_sstb) else 1",
+        "expr": "1 if not qbi_above_threshold else (1 - qbi_phase_fraction if (qbi_b1_sstb if qbi_multiple_businesses else qbi_is_sstb) else 1)",
         "line": "Column A: the applicable percentage (Schedule A (Form 8995-A) for a specified service trade or business)",
         "authority": [
           "f8995aa-2024",
@@ -938,7 +1011,7 @@
       },
       {
         "name": "qbi_c2_pct",
-        "expr": "1 - qbi_phase_fraction if (qbi_multiple_businesses and qbi_b2_sstb) else 1",
+        "expr": "1 if not qbi_above_threshold else (1 - qbi_phase_fraction if (qbi_multiple_businesses and qbi_b2_sstb) else 1)",
         "line": "Column B: the applicable percentage (Schedule A (Form 8995-A) for a specified service trade or business)",
         "authority": [
           "f8995aa-2024",
@@ -964,7 +1037,7 @@
       },
       {
         "name": "qbi_c3_pct",
-        "expr": "1 - qbi_phase_fraction if (qbi_multiple_businesses and qbi_third_business and qbi_b3_sstb) else 1",
+        "expr": "1 if not qbi_above_threshold else (1 - qbi_phase_fraction if (qbi_multiple_businesses and qbi_third_business and qbi_b3_sstb) else 1)",
         "line": "Column C: the applicable percentage (Schedule A (Form 8995-A) for a specified service trade or business)",
         "authority": [
           "f8995aa-2024",
@@ -1067,13 +1140,58 @@
         ]
       },
       {
+        "name": "qbi_sd1",
+        "expr": "min(round_cents((qbi_b1_coop_qbi if qbi_multiple_businesses else qbi_coop_qbi) * 0.09), round_cents((qbi_b1_coop_w2_wages if qbi_multiple_businesses else qbi_coop_w2_wages) * 0.50)) if qbi_cooperative_patron else 0",
+        "line": "Schedule D (Form 8995-A) lines 2-6, column A: the patron reduction (Form 8995-A line 14)",
+        "authority": [
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_sd2",
+        "expr": "min(round_cents(qbi_b2_coop_qbi * 0.09), round_cents(qbi_b2_coop_w2_wages * 0.50)) if qbi_cooperative_patron and qbi_multiple_businesses else 0",
+        "line": "Schedule D (Form 8995-A) lines 2-6, column B: the patron reduction (Form 8995-A line 14)",
+        "authority": [
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
+        "name": "qbi_sd3",
+        "expr": "min(round_cents(qbi_b3_coop_qbi * 0.09), round_cents(qbi_b3_coop_w2_wages * 0.50)) if qbi_cooperative_patron and qbi_multiple_businesses and qbi_third_business else 0",
+        "line": "Schedule D (Form 8995-A) lines 2-6, column C: the patron reduction (Form 8995-A line 14)",
+        "authority": [
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
         "name": "qbi_c1_line15",
-        "expr": "0 if qbi_c1_adj <= 0 else max(min(qbi_c1_line3, qbi_c1_line10), round_cents(qbi_c1_line3 - (qbi_c1_line3 - qbi_c1_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c1_line10 < qbi_c1_line3 else 0)",
-        "line": "Form 8995-A lines 11-15 (Part III phased-in reduction), column A",
+        "expr": "max(0, (qbi_c1_line3 if not qbi_above_threshold else (0 if qbi_c1_adj <= 0 else max(min(qbi_c1_line3, qbi_c1_line10), round_cents(qbi_c1_line3 - (qbi_c1_line3 - qbi_c1_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c1_line10 < qbi_c1_line3 else 0))) - qbi_sd1)",
+        "line": "Form 8995-A lines 11-15, column A (at or below the threshold, line 13 is line 3; line 15 is line 13 less the patron reduction, not below zero)",
         "authority": [
           "f8995a-2024",
           "f8995a-2025",
-          "f8995a-2026"
+          "f8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
         ]
       },
       {
@@ -1117,12 +1235,18 @@
       },
       {
         "name": "qbi_c2_line15",
-        "expr": "0 if qbi_c2_adj <= 0 else max(min(qbi_c2_line3, qbi_c2_line10), round_cents(qbi_c2_line3 - (qbi_c2_line3 - qbi_c2_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c2_line10 < qbi_c2_line3 else 0)",
-        "line": "Form 8995-A lines 11-15 (Part III phased-in reduction), column B",
+        "expr": "max(0, (qbi_c2_line3 if not qbi_above_threshold else (0 if qbi_c2_adj <= 0 else max(min(qbi_c2_line3, qbi_c2_line10), round_cents(qbi_c2_line3 - (qbi_c2_line3 - qbi_c2_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c2_line10 < qbi_c2_line3 else 0))) - qbi_sd2)",
+        "line": "Form 8995-A lines 11-15, column B (at or below the threshold, line 13 is line 3; line 15 is line 13 less the patron reduction, not below zero)",
         "authority": [
           "f8995a-2024",
           "f8995a-2025",
-          "f8995a-2026"
+          "f8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
         ]
       },
       {
@@ -1166,12 +1290,18 @@
       },
       {
         "name": "qbi_c3_line15",
-        "expr": "0 if qbi_c3_adj <= 0 else max(min(qbi_c3_line3, qbi_c3_line10), round_cents(qbi_c3_line3 - (qbi_c3_line3 - qbi_c3_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c3_line10 < qbi_c3_line3 else 0)",
-        "line": "Form 8995-A lines 11-15 (Part III phased-in reduction), column C",
+        "expr": "max(0, (qbi_c3_line3 if not qbi_above_threshold else (0 if qbi_c3_adj <= 0 else max(min(qbi_c3_line3, qbi_c3_line10), round_cents(qbi_c3_line3 - (qbi_c3_line3 - qbi_c3_line10) * qbi_phase_fraction) if qbi_phase_fraction < 1 and qbi_c3_line10 < qbi_c3_line3 else 0))) - qbi_sd3)",
+        "line": "Form 8995-A lines 11-15, column C (at or below the threshold, line 13 is line 3; line 15 is line 13 less the patron reduction, not below zero)",
         "authority": [
           "f8995a-2024",
           "f8995a-2025",
-          "f8995a-2026"
+          "f8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
         ]
       },
       {
@@ -1205,7 +1335,7 @@
       },
       {
         "name": "qbi_component",
-        "expr": "((qbi_m_line16 if qbi_schedule_c else qbi_a_line15) if qbi_8995a_applies else 0) if qbi_above_threshold else round_cents(qbi_line4 * 0.20)",
+        "expr": "((qbi_m_line16 if qbi_schedule_c else qbi_a_line15_patron) if qbi_8995a_applies else 0) if qbi_above_threshold else (((qbi_m_line16 if qbi_columns_ok else 0) if qbi_multiple_businesses else max(0, round_cents(qbi_line4 * 0.20) - qbi_sd1)) if qbi_cooperative_patron else round_cents(qbi_line4 * 0.20))",
         "line": "Form 8995, line 5; Form 8995-A, line 27",
         "authority": [
           "f8995ac-2024",
@@ -1213,7 +1343,13 @@
           "f8995ac-2026",
           "i8995a-2024",
           "i8995a-2025",
-          "i8995a-2026"
+          "i8995a-2026",
+          "f8995ad-2024",
+          "f8995ad-2025",
+          "f8995ad-2026",
+          "i8995-2024",
+          "i8995-2025",
+          "i8995-2026"
         ]
       },
       {
@@ -1242,9 +1378,19 @@
         ]
       },
       {
-        "name": "qbi_before_minimum",
+        "name": "qbi_line37",
         "expr": "min(qbi_component + qbi_reit_ptp_component, round_cents(max(0, qbi_taxable_income - qbi_net_capital_gain) * 0.20))",
         "line": "Form 8995, lines 10-15; Form 8995-A, lines 32-37"
+      },
+      {
+        "name": "qbi_before_minimum",
+        "expr": "qbi_line37 + (max(0, min(qbi_dpad, qbi_taxable_income - qbi_line37)) if qbi_dpad > 0 else 0)",
+        "line": "Form 8995-A lines 38-39: the DPAD under section 199A(g) from a cooperative, not more than line 33 minus line 37",
+        "authority": [
+          "f8995a-2024",
+          "f8995a-2025",
+          "f8995a-2026"
+        ]
       },
       {
         "name": "qbi_taken_into_account",

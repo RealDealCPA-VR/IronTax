@@ -68,7 +68,8 @@ def test_above_threshold_asks_for_the_8995a_facts(kb):
 
 @pytest.mark.parametrize("extra,why", [
     ({"qbi_multiple_businesses": True, "qbi_more_than_three_businesses": True}, "more than three"),
-    ({"qbi_cooperative_patron": True}, "cooperatives"),
+    ({"qbi_cooperative_patron": True, "qbi_is_sstb": True, "qbi_coop_qbi": 0, "qbi_coop_w2_wages": 0},
+     "patron whose trade or business is a specified service"),
 ])
 def test_8995a_abstains_where_not_implemented(kb, extra, why):
     facts = {"filing_status": "single", "wages": 150000, "ss_wages": 150000, "schedule_c_net_profit": 80000,
@@ -166,3 +167,31 @@ def test_ptp_income_from_a_specified_service_business(kb, wages, deduction):
     r = run(kb, 2025, {"filing_status": "single", "wages": wages, "qualified_reit_ptp_income": 10000,
                        "ptp_income_from_sstb": True, "ptp_sstb_income": 6000}, ["qbi_deduction_line"])
     assert r.values["qbi_deduction_line"] == Decimal(deduction)
+
+
+PATRON = {"filing_status": "single", "wages": 150000, "k1_qbi": 80000, "qbi_cooperative_patron": True,
+          "qbi_coop_qbi": 60000, "qbi_coop_w2_wages": 10000}
+
+
+def test_cooperative_patron_schedule_d_and_dpad(kb):
+    # 2025 single. Schedule D: 9% of 60,000 = 5,400; 50% of 10,000 = 5,000; patron reduction 5,000.
+    # At or below the threshold (taxable income 134,250), Form 8995-A line 13 = line 3 = 16,000; line 15 11,000.
+    assert run(kb, 2025, PATRON, ["qbi_deduction_line"]).values["qbi_deduction_line"] == 11000
+    asked = {k: v for k, v in PATRON.items() if k not in ("qbi_coop_qbi", "qbi_coop_w2_wages")}
+    assert set(run(kb, 2025, asked, ["qbi_deduction_line"]).missing) == {"qbi_coop_qbi", "qbi_coop_w2_wages"}
+    # Above the range (taxable income 284,250): line 3 30,000, line 10 20,000 (40,000 of W-2 wages), line 13 20,000;
+    # Schedule D 9,000 (vs 10,000); line 15 11,000. A DPAD of 3,000 on line 38 makes 14,000.
+    above = {**PATRON, "wages": 300000, "k1_qbi": 150000, "qbi_w2_wages": 40000, "qbi_ubia": 0, "qbi_is_sstb": False,
+             "qbi_coop_qbi": 100000, "qbi_coop_w2_wages": 20000}
+    assert run(kb, 2025, above, ["qbi_deduction_line"]).values["qbi_deduction_line"] == 11000
+    assert run(kb, 2025, {**above, "qbi_dpad": 3000}, ["qbi_deduction_line"]).values["qbi_deduction_line"] == 14000
+    # Line 38 is capped at line 33 minus line 37: taxable income 34,250, line 37 6,850 (the income limit), DPAD
+    # 30,000 capped at 27,400, line 39 34,250.
+    r = run(kb, 2025, {**PATRON, "wages": 50000, "qbi_dpad": 30000}, ["qbi_deduction_line"])
+    assert r.values["qbi_deduction_line"] == 34250
+    # Two businesses at or below the threshold: B's 20,000 loss nets against A (Schedule C), A's line 3 12,000,
+    # less A's patron reduction 5,000: 7,000.
+    r = run(kb, 2025, {**PATRON, "k1_qbi": 60000, "qbi_multiple_businesses": True, "qbi_b1_income": 80000,
+                       "qbi_b2_income": -20000, "qbi_b1_coop_qbi": 60000, "qbi_b1_coop_w2_wages": 10000,
+                       "qbi_b2_coop_qbi": 0, "qbi_b2_coop_w2_wages": 0}, ["qbi_deduction_line"])
+    assert r.values["qbi_deduction_line"] == 7000
