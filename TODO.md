@@ -1408,6 +1408,11 @@ Global acceptance rules (apply to every task):
   loss (Form 8995 line 3 when allowed). Hand-worked tests in tests/test_k1_passive_limited_qbi.py (QBI deductions
   3,360, 3,850 and 3,360). Still refused by name: basis and the at-risk rules together, a passive K-1 whose basis
   limit reaches losses other than box 1, and freed losses netted with box 1 income.
+  Part 96 done 2027-01-01: QBI from a K-1 whose box 1 loss both basis and the at-risk rules limit: Form 6198 takes
+  the loss basis allows (section 704(d) first), each limit uses its carried losses oldest first, and the earlier
+  losses basis frees keep their year among the at-risk carryover's; a passive K-1 goes on to Form 8582 as in part 95.
+  Hand-worked tests in tests/test_k1_basis_at_risk_qbi.py (QBI deductions 3,040 and 3,520). Still refused by name:
+  basis and the at-risk rules with box 1 income or with losses other than box 1.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3297,6 +3302,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (QBI from a K-1 that basis and the at-risk rules limit, 13.16):** the two limits chained.
+  Gate: 2,471 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (QBI from a passive K-1 that basis or the at-risk rules limit, 13.16):** combined limits.
   Gate: 2,469 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (Pub. 514 with U.S. capital losses, 13.25):** the U.S. capital loss adjustment.

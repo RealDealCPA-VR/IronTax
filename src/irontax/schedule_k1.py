@@ -582,19 +582,26 @@ def qbi_after_basis(k1: dict, what: str, allowed: dict, col_c: dict, amount: Dec
     return _qbi_oldest_first(k1, what, amount, current, p, total_allowed, year, "prior_suspended", "basis limits")
 
 
-def qbi_after_at_risk(k1: dict, what: str, a: dict, at_risk: dict, amount: Decimal, year) -> tuple:
+def qbi_after_at_risk(k1: dict, what: str, a: dict, at_risk: dict, amount: Decimal, year, basis=None) -> tuple:
     """A K-1's QBI when Form 6198 applies (box 1 only; Regulations section 1.199A-3(b)(1)(iv)): the losses allowed
     (the year's loss and the prior at-risk carryover, less what line 21 disallows) come first from the carryover,
     oldest first by the QBI Loss Tracking Worksheet rows (prior_at_risk_qbi); the rest of the year's QBI loss counts in
-    proportion."""
+    proportion. With ``basis`` (the box 1 loss basis allows, and the earlier rows basis frees), Form 6198 takes the
+    loss basis allows, and the rows basis frees keep their year among the at-risk carryover's."""
     p = _d(k1.get("prior_at_risk", 0))
-    current = max(Decimal(0), -a["box1"])
-    total_allowed = p + current - at_risk["carryforward"]
-    return _qbi_oldest_first(k1, what, amount, current, p, total_allowed, year, "prior_at_risk", "the at-risk rules limit")
+    if basis:
+        allowed, freed = basis
+        current = allowed - sum((r["amount"] for r in freed), Decimal(0))
+        total_allowed = p + allowed - at_risk["carryforward"]
+    else:
+        current, freed = max(Decimal(0), -a["box1"]), []
+        total_allowed = p + current - at_risk["carryforward"]
+    return _qbi_oldest_first(k1, what, amount, current, p, total_allowed, year, "prior_at_risk",
+                             "the at-risk rules limit", freed)
 
 
 def _qbi_oldest_first(k1: dict, what: str, amount: Decimal, current: Decimal, p: Decimal, total_allowed: Decimal,
-                      year, key: str, limit: str) -> tuple:
+                      year, key: str, limit: str, extra=()) -> tuple:
     """The QBI of a year's loss ``current`` and a carried loss ``p`` of which ``total_allowed`` is allowed, oldest
     first (Regulations section 1.199A-3(b)(1)(iv)(A))."""
     from .rentals import _qbi_tracking, fifo_qbi
@@ -605,6 +612,9 @@ def _qbi_oldest_first(k1: dict, what: str, amount: Decimal, current: Decimal, p:
                              "a K-1 with QBI") if p else []
     if not p and f"{key}_qbi" in k1:
         raise ValueError(f"{what}: {key}_qbi is for a K-1 with QBI and a {key} loss")
+    if extra:   # earlier losses an earlier limit frees this year, with their year
+        tracking = sorted(tracking + list(extra), key=lambda r: r["year"])
+        p += sum((r["amount"] for r in extra), Decimal(0))
     prior_allowed = min(p, total_allowed)
     current_allowed = total_allowed - prior_allowed
     included = _cents(amount * current_allowed / current) if current else amount
@@ -851,11 +861,19 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         passive_k1 = bool(passive) or mp is False
         freed = []
         if at_risk:
-            if by_basis:
-                raise ValueError(f"{what}: QBI from a K-1 whose losses both the at-risk rules and basis limit is not "
-                                 f"supported ({TODO})")
-            amount, basis_qbi = qbi_after_at_risk(k1, what, a, at_risk, amount, t.get("year"))
+            chain = None
+            if by_basis:   # section 704(d) first, then section 465 on the loss basis allows
+                if a["box1"] > 0 or any(v for c, v in list(col_c.items()) + [
+                        (c, _d(v)) for c, v in (k1.get("prior_suspended") or {}).items()] if c != "ordinary"):
+                    raise ValueError(f"{what}: QBI from a K-1 whose losses both basis and the at-risk rules limit is "
+                                     f"figured when box 1 is a loss and the only loss; other cases are not supported "
+                                     f"({TODO})")
+                amount, by_704d = qbi_after_basis(k1, what, allowed, col_c, amount, t.get("year"))
+                chain = (allowed["ordinary"], by_704d["freed"])
+            amount, basis_qbi = qbi_after_at_risk(k1, what, a, at_risk, amount, t.get("year"), chain)
             basis_qbi["key"] = "prior_at_risk_qbi"
+            if chain:
+                basis_qbi["more"] = {"prior_suspended_qbi": by_704d["tracking_next"]}
             entry["amount"] = amount
         elif "prior_at_risk_qbi" in k1:
             raise ValueError(f"{what}: prior_at_risk_qbi is for a K-1 with QBI and an at-risk carryover")

@@ -929,7 +929,8 @@ def _k1_carryforwards(partners: dict) -> dict:
                              **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
                                 if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
                              **({r["qbi_basis"]["key"]: r["qbi_basis"]["tracking_next"]}
-                                if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
+                                if (r.get("qbi_basis") or {}).get("tracking_next") else {}),
+                             **{k: v for k, v in ((r.get("qbi_basis") or {}).get("more") or {}).items() if v}}
                             for r in partners["rows"]]}
     if partners.get("s_corporations"):
         out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
@@ -941,7 +942,8 @@ def _k1_carryforwards(partners: dict) -> dict:
                                   **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
                                      if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
                                   **({r["qbi_basis"]["key"]: r["qbi_basis"]["tracking_next"]}
-                                     if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
+                                     if (r.get("qbi_basis") or {}).get("tracking_next") else {}),
+                                  **{k: v for k, v in ((r.get("qbi_basis") or {}).get("more") or {}).items() if v}}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
