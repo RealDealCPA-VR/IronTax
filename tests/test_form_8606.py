@@ -62,6 +62,7 @@ def test_contributions_only_carry_the_basis(kb):
 
 @pytest.mark.parametrize("extra, phrase", [
     ({"f8606_more_than_one": True}, "More than one Form 8606"),
+    ({"f8606_spouse_form": True, "f8606s_line2": 0, "f8606s_line6": 0, "f8606s_line7": 0}, "joint return"),
     ({"f8606_special_items": True}, "disaster"),
     ({"ira_distributions": 5000}, "more than the IRA distributions"),
 ])
@@ -104,3 +105,31 @@ def test_pub_590b_worksheet_1_1(kb):
     # 2026: no 2026 Pub. 590-B yet.
     r = evaluate(kb.registry, 2026, {**rose, "f8606_ws_line2": 2000}, ["retirement_taxable"])
     assert "2026 Pub. 590-B" in str(r.abstained["retirement_taxable"])
+
+
+SPOUSES = {"filing_status": "mfj", "wages": 100000, "ira_distributions": 30000, "ira_basis_form_8606": True,
+           "f8606_spouse_form": True, "f8606_line2": 20000, "f8606_line6": 190000, "f8606_line7": 10000,
+           "f8606s_line2": 5000, "f8606s_line6": 0, "f8606s_line7": 0, "f8606s_line8": 20000}
+
+
+@pytest.mark.parametrize("year", [2024, 2025, 2026])
+def test_a_separate_form_8606_for_each_spouse(kb, year):
+    # Yours: 20,000 / 200,000 = 0.100, line 12 1,000, taxable 9,000, line 14 19,000. Your spouse's: basis 5,000,
+    # 20,000 converted and nothing left: line 10 0.250, line 11 5,000, line 18 15,000. Line 4b 24,000.
+    v = evaluate(kb.registry, year, SPOUSES, T + ["form_8606s_line14"]).values
+    assert (v["retirement_taxable"], v["form_8606_line14"], v["form_8606s_line14"]) == (24000, 19000, 0)
+    # Lines 7, 8 and 19 of both forms count against Form 1040 line 4a.
+    r = evaluate(kb.registry, year, {**SPOUSES, "f8606s_line8": 25000}, ["retirement_taxable"])
+    assert "more than the IRA distributions" in str(r.abstained["retirement_taxable"])
+
+
+def test_spouse_form_with_pub_590b_worksheet(kb):
+    # The spouse (not covered; you are) contributes 7,000 and converts 20,000. The spouse's Worksheet 1-1: line 3
+    # 12,000, line 7 12,000 / 20,000 = 0.600, line 9 8,000. Form 8606 line 5 5,000 is less than line 8 12,000, so
+    # lines 6-15c as usual (taxable 15,000), but modified AGI uses 8,000: 100,000 + 9,000 + 8,000 = 117,000, under
+    # the 236,000 phase-out for a spouse not covered: 7,000 deducted. AGI 100,000 + 24,000 - 7,000 = 117,000.
+    f = {**SPOUSES, "ira_contributions_you": 0, "ira_contributions_spouse": 7000, "ira_covered_you": True,
+         "ira_covered_spouse": False, "ira_age_50_you": False, "ira_age_50_spouse": False}
+    assert evaluate(kb.registry, 2025, f, ["agi"]).missing == ["f8606s_ws_line2"]
+    r = evaluate(kb.registry, 2025, {**f, "f8606s_ws_line2": 7000}, ["retirement_taxable", "ira_deduction", "agi"])
+    assert (r.values["retirement_taxable"], r.values["ira_deduction"], r.values["agi"]) == (24000, 7000, 117000)

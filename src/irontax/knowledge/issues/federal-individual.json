@@ -800,6 +800,22 @@
       ]
     },
     {
+      "id": "fed.ind.form_8606_spouse",
+      "title": "The spouse's Form 8606 on a joint return (both spouses must file one)",
+      "trigger": "f8606_spouse_form",
+      "targets": [
+        "retirement_taxable",
+        "form_8606_line14",
+        "form_8606s_line14",
+        "form_8606s_line23"
+      ],
+      "keywords": [
+        "spouse form 8606",
+        "both spouses form 8606",
+        "spousal backdoor roth"
+      ]
+    },
+    {
       "id": "fed.ind.form_4797",
       "title": "Sales, installment sales and like-kind exchanges (Forms 4797, 6252 and 8824): section 1231 gain or loss, depreciation recapture, unrecaptured section 1250 gain",
       "trigger": [

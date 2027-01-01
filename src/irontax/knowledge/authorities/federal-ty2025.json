@@ -9034,5 +9034,20 @@
       "9. Add lines 4 through 8. This is your modified adjusted gross income"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8606-2025-spouses",
+    "citation": "Instructions for Form 8606 (2025)",
+    "type": "form_instructions",
+    "title": "Instructions for Form 8606 (2025): more than one Form 8606 required",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8606-2025",
+    "locator": "Specific Instructions, More than one Form 8606 required",
+    "excerpts": [
+      "More than one Form 8606 required. If both you and your spouse are required to file 2025 Form 8606, file a separate 2025 Form 8606 for each of you.",
+      "If you file a joint return, enter only the name and SSN of the spouse whose information is being reported on Form 8606."
+    ],
+    "verification": "verified"
   }
 ]

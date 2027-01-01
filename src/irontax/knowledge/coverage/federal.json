@@ -87,6 +87,7 @@
             "fed.ind.retirement_income",
             "fed.ind.social_security",
             "fed.ind.form_8606",
+            "fed.ind.form_8606_spouse",
             "fed.ind.form_4972"
           ]
         },

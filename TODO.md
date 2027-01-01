@@ -602,6 +602,9 @@ Global acceptance rules (apply to every task):
   Fixed: a conversion alone (line 8, no line 7) skipped this computation. The Pub. 590-B Rose Green example is a
   source-proven benchmark case (4,540 taxable; line 14 340). Refused by name: 2026 (no 2026 Pub. 590-B), and QCDs or
   an HSA funding distribution in the year.
+  Done 2026-12-31: a separate Form 8606 for each spouse on a joint return (f8606_spouse_form; the spouse's lines are
+  the f8606s_ facts in fed.ind.form_8606_spouse 1.0.0, with its own Pub. 590-B Worksheet 1-1). Both forms' taxable
+  amounts go on line 4b and both count against line 4a. Forms 8606 for inherited IRAs with basis stay refused.
 - [x] 12.23 Form 5329 Part X (2026): the additional tax on excess contributions to a Trump account during the growth
   period — a guard flags it
   (computed from the 2026 draft with Part XI, the 100% tax on distributed earnings; Part XI makes the 2026 Form 2210
@@ -3100,6 +3103,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8606 for each spouse, 12.22):** the second Form 8606 on a joint return.
+  Gate: 2,404 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,323 authorities, 696 snapshots.
 - **2026-12-31 (student loan interest with Form 2555 or 4563):** Pub. 970 Worksheet 4-1.
   Gate: 2,399 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 210 rules, 1,320 authorities, 696 snapshots.
 - **2026-12-31 (Pub. 590-B Worksheet 1-1, 12.22):** IRA contributions and distributions in the same year.

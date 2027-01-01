@@ -8494,5 +8494,21 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8606-2026-spouses",
+    "citation": "Instructions for Form 8606 (2026)",
+    "type": "form_draft",
+    "title": "Instructions for Form 8606 (2026): more than one Form 8606 required",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8606-2026-draft",
+    "locator": "Specific Instructions, More than one Form 8606 required",
+    "excerpts": [
+      "More than one Form 8606 required. If both you and your spouse are required to file 2026 Form 8606, file a separate 2026 Form 8606 for each of you.",
+      "If you file a joint return, enter only the name and SSN of the spouse whose information is being reported on Form 8606."
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]
