@@ -10729,5 +10729,21 @@
       "13 Subtract line 12 from line 10 or 11, whichever applies"
     ],
     "verification": "verified"
+  },
+  {
+    "citation": "Instructions for Form 1040 (2024), lines 5a and 5b, Simplified Method Worksheet",
+    "type": "form_instructions",
+    "id": "i1040gi-2024-smw-several",
+    "title": "Simplified Method Worksheet (2024): more than one pension or annuity",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1040gi-2024-raw",
+    "locator": "Lines 5a and 5b, Simplified Method Worksheet, More than one pension or annuity",
+    "excerpts": [
+      "More than one pension or annuity. If you had more than one partially taxable pension or annuity,",
+      "the taxable part of each separately. Enter the total of the taxable parts on Form 1040 or 1040-SR, line 5b. Enter the total pension or annuity payments received in 2024 on Form 1040 or 1040-SR, line 5a."
+    ],
+    "verification": "verified",
+    "notes": "Table 1 and Table 2 as extracted list each column top to bottom: the 'after November 18, 1996' column (360, 310, 260, 210, 160) comes before the 'before November 19, 1996' column (300, 260, 240, 170, 120), then the age bands 55 or under to 71 or older; Table 2 lists 410 to 210 for combined ages 110 or under to 141 or older. Column placement checked on the rendered 2026 draft page."
   }
 ]

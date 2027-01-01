@@ -54,8 +54,21 @@ def test_asks_together_and_abstains_first_on_the_general_rule(kb):
     assert r.missing == ["sm_age", "sm_cost", "sm_months", "sm_recovered_after_1986", "sm_table"]
     r = evaluate(kb.registry, 2025, {**BASE, "pension_simplified_method": False}, ["retirement_taxable"])
     assert "General Rule" in str(r.abstained["retirement_taxable"]) and not r.missing
-    r = evaluate(kb.registry, 2025, {**BASE, **FIRST, "pension_other_payments": True}, ["retirement_taxable"])
-    assert "separately" in str(r.abstained["retirement_taxable"])
+    r = evaluate(kb.registry, 2025, {**BASE, **FIRST, "pension_other_payments": True,
+                                     "pension_other_partially_taxable": True}, ["retirement_taxable"])
+    assert "Simplified Method Worksheet for each" in str(r.abstained["retirement_taxable"])
+
+
+def test_other_payments_on_line_5a(kb):
+    # Line 5a 30,000: this annuity paid 24,000 (worksheet line 1) and another plan 6,000. Line 4 36,000 / 360 = 100,
+    # line 8 1,200, line 9 22,800; each taxable part is figured separately and the total goes on line 5b.
+    f = {**BASE, **FIRST, "sm_table": "table1_after_nov_18_1996", "sm_age": 55, "pension_other_payments": True,
+         "sm_annuity_payments": 24000}
+    assert evaluate(kb.registry, 2025, f, ["retirement_taxable"]).missing == ["pension_other_taxable"]
+    assert taxable(kb, {**f, "pension_other_taxable": 6000}) == 22800 + 6000
+    assert taxable(kb, {**f, "pension_other_taxable": 0}, 2024) == 22800   # the other 6,000 was rolled over
+    r = evaluate(kb.registry, 2025, {**f, "pension_other_taxable": 7000}, ["retirement_taxable"])
+    assert "pension_other_taxable" in str(r.abstained["retirement_taxable"])
 
 
 def test_without_after_tax_contributions_the_stated_amount_is_used(kb):
