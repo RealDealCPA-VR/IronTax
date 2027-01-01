@@ -25,6 +25,14 @@ years, the first ending at the close of the election's date (Form 1120-S instruc
 "closing_of_books": {"election": "section_1377a2" or "qualifying_disposition", "date", "first_part_facts"}, the
 first part's facts; the second part is the year less the first, and each part is shared by day among its holders.
 
+The entity's credits (Form 1065 Schedule K lines 15a-15f, Form 1120-S Schedule K lines 13a-13g) are given as
+"k1_credits", by Schedule K-1 code: {"box15p": amount, ...} for a partnership (box 15) or {"box13p": amount, ...} for
+an S corporation (box 13), the codes the owner's Schedule K-1 takes, as the entity figures them. Each is split by
+share like the Schedule K lines ("Report in box 15 of Schedule K-1 each partner's distributive share", Form 1065
+instructions, line 15a; "each shareholder's pro rata share", Form 1120-S instructions, line 13a); what the owner needs
+besides the amount (for example the Form 3800 line of box 15 code F) is given in the owner's "k1". Credits with
+special allocations or a closing of the books are refused by name.
+
 A partner's "allocations" give the partnership agreement's special allocations: percentages for any of boxes 1, 2,
 3, 5, 6a, 7, 8, 9a, 10 and 18a-18c, given by every partner for that box and adding up to 100% (Form 1065
 instructions, How Income Is Shared Among Partners). Qualified dividends follow box 6a, boxes 9b and 9c follow box
@@ -232,6 +240,34 @@ def _owners(case: dict) -> list[dict]:
     return owners
 
 
+def _credit_parts(case: dict, owners: list[dict], closing, weights: list[Decimal], total: Decimal) -> dict:
+    """The case's "k1_credits" (the entity's credits by Schedule K-1 code), split by share."""
+    from .schedule_k1s import SCORP_CREDITS
+
+    credits = case.get("k1_credits") or {}
+    if not isinstance(credits, dict):
+        raise ValueError('k1_credits takes the entity\'s credits by Schedule K-1 code, e.g. {"box15p": 1000}')
+    allowed = set(SCORP_CREDITS.values()) if case["return"] == "1065" else set(SCORP_CREDITS)
+    unknown = sorted(set(credits) - allowed)
+    if unknown:
+        form = "box 15 codes of Schedule K-1 (Form 1065)" if case["return"] == "1065" else "box 13 codes of Schedule K-1 (Form 1120-S)"
+        raise ValueError(f"k1_credits: {unknown} are not {form} that the owner's return takes ({TODO})")
+    out = {}
+    for box, amount in credits.items():
+        amount = _d(amount, f"k1_credits {box}")
+        if amount < 0:
+            raise ValueError(f"k1_credits {box}: a credit is zero or more")
+        if not amount:
+            continue
+        if closing is not None:
+            raise ValueError(f"k1_credits with a closing of the books (each part's credits) are not supported ({TODO})")
+        if any("allocations" in o for o in owners):
+            raise ValueError(f"k1_credits with special allocations (a credit follows the allocation of the expenditures "
+                             f"or receipts it comes from) are not supported ({TODO})")
+        out[box] = split(amount, weights, total)
+    return out
+
+
 def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     """Resolve the entity's return, build each owner's Schedule K-1 and resolve each owner's Form 1040 case.
 
@@ -256,7 +292,7 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
         facts["pship_guaranteed_payments"] = sum(
             (_d(o.get("guaranteed_payments_services", 0), "guaranteed payments")
              + _d(o.get("guaranteed_payments_capital", 0), "guaranteed payments") for o in owners), Decimal(0))
-    entity_case = {k: v for k, v in case.items() if k != "owners"}
+    entity_case = {k: v for k, v in case.items() if k not in ("owners", "k1_credits")}
     entity_case["facts"] = facts
     entity = resolve(entity_case, kb)
 
@@ -285,9 +321,11 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
                 parts[box] = split(Decimal(v[name]), [_d(o["allocations"][key], key) for o in owners])
             else:
                 parts[box] = split(Decimal(v[name]), weights, total)
+    credit_parts = _credit_parts(case, owners, closing, weights, total)
     k1s = []
     for n, o in enumerate(owners):
         k1 = {box: parts[box][n] for box in boxes if box != "se_base"}
+        k1.update({box: part[n] for box, part in credit_parts.items()})
         if rt == "1065":
             services = _d(o.get("guaranteed_payments_services", 0), "guaranteed payments")
             capital = _d(o.get("guaranteed_payments_capital", 0), "guaranteed payments")

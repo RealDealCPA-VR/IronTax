@@ -8855,5 +8855,33 @@
       "Enter each partner’s distributive share of the deduction categories listed earlier in box 13 of Schedule K-1"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065-2026-line15-credits",
+    "citation": "Instructions for Form 1065 (2026) (draft)",
+    "title": "Schedule K line 15 credits: each partner's distributive share in box 15 of Schedule K-1 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1065-2026-draft",
+    "locator": "Schedule K, line 15a",
+    "excerpts": [
+      "Report in box 15 of Schedule K-1 each partner’s distributive share of the low-income housing credit reported on line 15a of Schedule K."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1120s-2026-line13-credits",
+    "citation": "Instructions for Form 1120-S (2026) (draft)",
+    "title": "Schedule K line 13 credits: each shareholder's pro rata share in box 13 of Schedule K-1 (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1120s-2026-draft",
+    "locator": "Schedule K, line 13a",
+    "excerpts": [
+      "Report in box 13 of Schedule K-1 each shareholder’s pro rata share of the low-income housing credit reported on Schedule K, line 13a."
+    ],
+    "verification": "verified"
   }
 ]

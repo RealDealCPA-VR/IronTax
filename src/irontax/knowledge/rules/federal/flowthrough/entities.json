@@ -1401,7 +1401,7 @@
   },
   {
     "id": "fed.pship.guard.other_items",
-    "version": "1.20.0",
+    "version": "1.21.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1417,14 +1417,17 @@
       "i1065-2024",
       "i1065-2025",
       "i1065-2026",
-      "reg-1.706-4"
+      "reg-1.706-4",
+      "i1065-2024-line15-credits",
+      "i1065-2025-line15-credits",
+      "i1065-2026-line15-credits"
     ],
     "inputs": {
       "pship_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-10, 12, 13a-13c, 14a, 17a-17c, 14b-14c, 18-19, 20a-20b and 21 (and line 11 involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), and line 13e deductions related to royalty income or portfolio income (other or, code AE, formerly under section 67) or the penalty on early withdrawal of savings), no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing",
-        "description": "Any of: Schedule K lines 11, 13d and 13e (other income other than involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), section 59(e)(2) expenditures, other deductions other than those related to royalty income or portfolio income (other or, code AE, formerly under section 67) or the penalty on early withdrawal of savings), 15, 16, 17d-17f or 20c; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings)"
+        "assumption": "No Schedule K items other than lines 1-10, 12, 13a-13c, 14a, 17a-17c, 14b-14c, 18-19, 20a-20b and 21 (and line 11 involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), and line 13e deductions related to royalty income or portfolio income (other or, code AE, formerly under section 67) or the penalty on early withdrawal of savings), no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing; line 15 credits are given as the case's k1_credits, by box 15 code, and split by share",
+        "description": "Any of: Schedule K lines 11, 13d and 13e (other income other than involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), section 59(e)(2) expenditures, other deductions other than those related to royalty income or portfolio income (other or, code AE, formerly under section 67) or the penalty on early withdrawal of savings), 16, 17d-17f or 20c; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings); line 15 credits are given as the case's k1_credits, by box 15 code, and split by share"
       }
     },
     "condition": "pship_has_other_items",
@@ -1438,7 +1441,7 @@
   },
   {
     "id": "fed.scorp.guard.other_items",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1453,14 +1456,17 @@
       "f1120s-2026",
       "i1120s-2024-pro-rata",
       "i1120s-2025-pro-rata",
-      "i1120s-2026-pro-rata"
+      "i1120s-2026-pro-rata",
+      "i1120s-2024-line13-credits",
+      "i1120s-2025-line13-credits",
+      "i1120s-2026-line13-credits"
     ],
     "inputs": {
       "scorp_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-9, 11, 12a-12c, 15a-15c, 16a-16d, 16f and 17a-17b (and line 10 involuntary conversions, section 1256 contracts, section 951A(a) and subpart F inclusions and gambling gains and losses, and line 12e deductions related to royalty income or portfolio income (other) or the penalty on early withdrawal of savings)",
-        "description": "Any of: Schedule K lines 10, 12d, 12e, 13, 14, 15d-15f, 16e, 17c or 17d (other income other than involuntary conversions, section 1256 contracts, section 951A(a) and subpart F inclusions and gambling gains and losses, section 59(e)(2) expenditures, other deductions other than those related to royalty income or portfolio income (other) or the penalty on early withdrawal of savings, credits, international and AMT items, loan repayments)"
+        "assumption": "No Schedule K items other than lines 1-9, 11, 12a-12c, 15a-15c, 16a-16d, 16f and 17a-17b (and line 10 involuntary conversions, section 1256 contracts, section 951A(a) and subpart F inclusions and gambling gains and losses, and line 12e deductions related to royalty income or portfolio income (other) or the penalty on early withdrawal of savings); line 13 credits are given as the case's k1_credits, by box 13 code, and split pro rata",
+        "description": "Any of: Schedule K lines 10, 12d, 12e, 14, 15d-15f, 16e, 17c or 17d (other income other than involuntary conversions, section 1256 contracts, section 951A(a) and subpart F inclusions and gambling gains and losses, section 59(e)(2) expenditures, other deductions other than those related to royalty income or portfolio income (other) or the penalty on early withdrawal of savings, international and AMT items, loan repayments); line 13 credits are given as the case's k1_credits, by box 13 code, and split pro rata"
       }
     },
     "condition": "scorp_has_other_items",
