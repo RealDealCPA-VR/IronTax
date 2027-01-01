@@ -863,11 +863,10 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         if at_risk:
             chain = None
             if by_basis:   # section 704(d) first, then section 465 on the loss basis allows
-                if a["box1"] > 0 or any(v for c, v in list(col_c.items()) + [
+                if any(v for c, v in list(col_c.items()) + [
                         (c, _d(v)) for c, v in (k1.get("prior_suspended") or {}).items()] if c != "ordinary"):
                     raise ValueError(f"{what}: QBI from a K-1 whose losses both basis and the at-risk rules limit is "
-                                     f"figured when box 1 is a loss and the only loss; other cases are not supported "
-                                     f"({TODO})")
+                                     f"figured when box 1 is the only loss; other losses are not supported ({TODO})")
                 amount, by_704d = qbi_after_basis(k1, what, allowed, col_c, amount, t.get("year"))
                 chain = (allowed["ordinary"], by_704d["freed"])
             amount, basis_qbi = qbi_after_at_risk(k1, what, a, at_risk, amount, t.get("year"), chain)

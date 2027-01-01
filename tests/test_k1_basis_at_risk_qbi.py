@@ -60,3 +60,21 @@ def test_losses_basis_frees_join_the_at_risk_carryover():
     assert rows(nxt["both"], "prior_suspended_qbi") == [(2024, 2000, 1600), (2025, 2000, 2000)]
     assert nxt["both"]["prior_at_risk"] == 4000
     assert rows(nxt["both"], "prior_at_risk_qbi") == [(2023, 1000, 800), (2024, 3000, 2400)]
+
+
+def test_box_1_income_with_both_carryovers():
+    # Basis 0 + box 1 income 3,000 (QBI 3,000) frees 3,000 of 5,000 suspended by basis in 2024 (QBI 4,000): 2,400 of
+    # QBI. Form 6198: line 1 0 - 2,000 (the 2023 at-risk carryover, QBI 2,000) = -2,000, nothing at risk, so line 21 is
+    # 0 and 2,000 carries: of the 5,000 of losses 3,000 are allowed (the income absorbs them), oldest first: 2023's
+    # 2,000 and 1,000 of 2024's (QBI 800). Form 8995 line 3 -2,800: QBI 23,000 - 2,800 = 20,200 x 20% = 4,040. AGI
+    # 80,000 (taxable income 64,250).
+    c = case({"beginning_basis": 0, "at_risk": {"nonrecourse_begin": 0, "nonrecourse_end": 0}, "box1": 3000,
+              "qbi": {"amount": 3000}, "prior_suspended": {"ordinary": 5000},
+              "prior_suspended_qbi": [{"year": 2024, "amount": 5000, "qbi": 4000}], "prior_at_risk": 2000,
+              "prior_at_risk_qbi": [{"year": 2023, "amount": 2000, "qbi": 2000}]})
+    v = run(c)
+    assert v["agi"] == 80000 and v["qbi_deduction_line"] == 4040
+    nxt = {k["partnership"]: k for k in roll_forward(c, KB)["next_year"]["partnership_k1s"]}
+    assert nxt["both"]["prior_suspended"] == {"ordinary": 2000}
+    assert rows(nxt["both"], "prior_suspended_qbi") == [(2024, 2000, 1600)]
+    assert nxt["both"]["prior_at_risk"] == 2000 and rows(nxt["both"], "prior_at_risk_qbi") == [(2024, 2000, 1600)]
