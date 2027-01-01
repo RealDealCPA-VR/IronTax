@@ -236,12 +236,6 @@
           ]
         },
         {
-          "form": "Excess HSA contributions (Form 5329 Part VII, excess employer contributions as other income)",
-          "guards": [
-            "fed.ind.guard.hsa_excess"
-          ]
-        },
-        {
           "form": "The excess business loss in the alternative tax NOL carryover",
           "guards": [
             "fed.ind.guard.excess_business_loss_amt"

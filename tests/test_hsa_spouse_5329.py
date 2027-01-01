@@ -57,13 +57,7 @@ def test_withdrawn_by_the_due_date(kb):
     assert not r.missing and r.values["f5329_spouse_line49"] == 0
 
 
-def test_the_value_is_asked_and_the_guard_is_gone():
+def test_the_value_of_your_spouses_hsas_is_asked():
     facts = {k: v for k, v in BASE.items() if k != "f5329_spouse_hsa_value"} | {"hsa_spouse_contributions": 5000}
     wp = resolve({"tax_year": 2025, "facts": facts})
     assert "f5329_spouse_hsa_value" in wp.calculation["missing_facts"]
-    rules = lambda wp: [g["rule"] for g in wp.calculation["guards_fired"] + wp.calculation["guards_undetermined"]]
-    assert "fed.ind.guard.hsa_excess" not in rules(resolve({"tax_year": 2025,
-                                                            "facts": BASE | {"hsa_spouse_contributions": 5000}}))
-    # Excess employer contributions to your spouse's HSA may still be other income.
-    wp = resolve({"tax_year": 2025, "facts": BASE | {"hsa_spouse_employer_contributions": 5000}})
-    assert "fed.ind.guard.hsa_excess" in rules(wp)

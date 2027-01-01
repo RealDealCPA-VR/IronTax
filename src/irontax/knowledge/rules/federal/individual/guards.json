@@ -422,35 +422,6 @@
     ]
   },
   {
-    "id": "fed.ind.guard.hsa_excess",
-    "version": "1.2.0",
-    "status": "validated",
-    "kind": "guard",
-    "jurisdiction": "US",
-    "years": [
-      2024,
-      2026
-    ],
-    "title": "Excess employer HSA contributions may be other income",
-    "authorities": [
-      "f8889-2024",
-      "i8889-2024",
-      "f8889-2025",
-      "i8889-2025",
-      "f8889-2026",
-      "i8889-2026"
-    ],
-    "inputs": {},
-    "condition": "f8889_employer_excess > 0",
-    "provision": "Excess employer HSA contributions as other income",
-    "message": "Excess employer HSA contributions not included in Form W-2 box 1 are other income: state them (other_income) unless withdrawn with their earnings by the due date. The 6% tax on excess contributions, yours and your spouse's on a joint return, is figured on Form 5329 Part VII.",
-    "todo": "12.25",
-    "affects": [
-      "total_tax",
-      "agi"
-    ]
-  },
-  {
     "id": "fed.ind.guard.excess_business_loss_amt",
     "version": "1.0.0",
     "status": "validated",

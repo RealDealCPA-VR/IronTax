@@ -10990,5 +10990,20 @@
       "you must allocate the U.S. long-term loss adjustment amount among the separate category long-term rate groups pro rata based on the amount of the remaining net capital gain in each separate category long-term rate group.",
       "The remaining portion of your net capital gain in the separate category long-term rate group must be entered on line 1a of Form 1116 without adjustment."
     ]
+  },
+  {
+    "id": "i8889-2024-employer-excess",
+    "citation": "Instructions for Form 8889 (2024)",
+    "title": "Excess employer HSA contributions: other income unless included on Form W-2 or withdrawn by the due date (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8889-2024",
+    "locator": "Part I, Excess Employer Contributions",
+    "excerpts": [
+      "If the excess was not included in income on Form W-2, you must report it as “Other income” on your tax return.",
+      "However, you can withdraw some or all of the excess employer contributions for 2024 and they will be treated as if they had not been contributed if:"
+    ],
+    "verification": "verified"
   }
 ]

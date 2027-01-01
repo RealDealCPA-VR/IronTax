@@ -719,6 +719,13 @@ Global acceptance rules (apply to every task):
   excess withdrawn by the due date (hsa_spouse_excess_withdrawn) and HSA value (f5329_spouse_hsa_value);
   fed.ind.form_8889 1.3.0, fed.ind.form_5329 1.6.0. Hand-worked tests in tests/test_hsa_spouse_5329.py (43.50; 30.00;
   43.50; 0). Guard fed.ind.guard.hsa_excess 1.2.0 now covers only excess employer contributions as other income.
+  Done 2027-01-01: excess employer HSA contributions (Instructions for Form 8889, 2024-2026, Excess Employer
+  Contributions): not withdrawn by the due date (hsa_employer_excess_withdrawn, treated as not contributed) and not
+  included on Form W-2 (hsa_employer_excess_in_wages), they are other income on Schedule 1 line 8z
+  (f8889_employer_excess_income, fed.ind.income 1.18.0); Form 5329 line 47 takes the excess not withdrawn
+  (fed.ind.form_8889 1.4.0); each spouse's separately. Guard fed.ind.guard.hsa_excess is retired. California refuses
+  by name the excess in federal other income with Schedule CA line 1h column C (ca.ind.form_540 2.27.0). Hand-worked
+  tests in tests/test_hsa_employer_excess.py (AGI 80,700 and 42.00; 80,000; 0).
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -3318,6 +3325,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (excess employer HSA contributions, 12.25):** other income; the HSA guard retired.
+  Gate: 2,483 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,357 authorities, 712 snapshots.
 - **2027-01-01 (your spouse's Form 5329 Part VII, 12.25):** the spouse's excess HSA contributions.
   Gate: 2,478 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (basis and the at-risk rules with K-1 box 1 income, 13.16):** the income refusal lifted.

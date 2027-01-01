@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.income",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income (Form 1040 line 9) for the supported income types",
@@ -177,8 +177,8 @@
       },
       {
         "name": "additional_income_before_passive",
-        "expr": "schedule_c_net_profit + farm_profit_before_passive + form_4797_other_gains + schedule_e_nonpassive + other_income + f8889_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
-        "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts); line 8f: taxable HSA distributions and HSA testing-period income (Form 8889 lines 16 and 20)",
+        "expr": "schedule_c_net_profit + farm_profit_before_passive + form_4797_other_gains + schedule_e_nonpassive + other_income + f8889_income + f8889_employer_excess_income + gambling_winnings + pfic_ordinary_income + section_951_inclusion + section_951a_inclusion + form_8814_line12 - (form_2555_line45 if files_form_2555 else 0) - nol_deduction",
+        "line": "Schedule 1, line 10 (line 8b: gambling winnings; line 8n: section 951(a) inclusions from Form 5471 Schedule I; line 8o: the section 951A(a) inclusion from Form 8992; line 8z with the Form 8621 ordinary amounts; line 8a: the NOL deduction, and line 8d: the Form 2555 exclusions, as negative amounts); line 8f: taxable HSA distributions and HSA testing-period income (Form 8889 lines 16 and 20); line 8z: excess employer HSA contributions not included on Form W-2",
         "authority": [
           "f1040s1-2024-8a",
           "f1040s1-2025-8a",
@@ -220,7 +220,10 @@
           "f8889-2025",
           "i8889-2025",
           "f8889-2026",
-          "i8889-2026"
+          "i8889-2026",
+          "i8889-2024-employer-excess",
+          "i8889-2025-employer-excess",
+          "i8889-2026-employer-excess"
         ]
       },
       {

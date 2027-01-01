@@ -1,7 +1,7 @@
 [
   {
     "id": "ca.ind.form_540",
-    "version": "2.26.0",
+    "version": "2.27.0",
     "status": "validated",
     "kind": "calculation",
     "title": "California resident income tax (Form 540 lines 7-115)",
@@ -7643,7 +7643,7 @@
       {
         "name": "ca_line16",
         "line": "Form 540 line 16 (Schedule CA (540) Part I line 27, column C)",
-        "expr": "ca_line16_additions + (0 if tax_exempt_interest <= 0 else (unsupported('the non-California exempt interest is more than the federal tax-exempt interest') if ca_non_california_exempt_interest > tax_exempt_interest else ca_non_california_exempt_interest)) + ca_employer_hsa_contributions + ca_hsa_earnings + ca_3803_addition + ca_3803_more_addition",
+        "expr": "(unsupported('California with excess employer HSA contributions in federal other income: Schedule CA (540) line 1h column C adds every employer contribution, and the federal other income already has the excess') if f8889_employer_excess_income > 0 and ca_employer_hsa_contributions > 0 else 0) + ca_line16_additions + (0 if tax_exempt_interest <= 0 else (unsupported('the non-California exempt interest is more than the federal tax-exempt interest') if ca_non_california_exempt_interest > tax_exempt_interest else ca_non_california_exempt_interest)) + ca_employer_hsa_contributions + ca_hsa_earnings + ca_3803_addition + ca_3803_more_addition",
         "note": "Line 8z: the amount by which form FTB 3803 line 6 exceeds federal Form 8814 line 6, plus the other additions as stated. Line 1h column C: employer HSA contributions; line 2 column C: other states' municipal bond interest and HSA earnings."
       },
       {
