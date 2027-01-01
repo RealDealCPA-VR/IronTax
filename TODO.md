@@ -522,6 +522,10 @@ Global acceptance rules (apply to every task):
   footnote; the exclusions added back to the modified AGI of Schedule 8812, Form 8863, Form 8962, Schedule 1-A and
   the Form 8960 MAGI Worksheet. Form 2555 itself (the exclusion amounts) is a preparer input. Abstains: the
   Schedule D Tax Worksheet, Form 8615, and the AMT when line 6 is above zero (the AMT's own worksheet))
+  Done 2026-12-31: the worksheet with Form 8615 for a child with ordinary income (fed.ind.regular_tax 1.21.0): Form
+  8615 line 4 is the worksheet's line 3 ("Child files Form 2555"), line 17 the tax on it, and the worksheet's line 4
+  is Form 8615 line 18. Refused by name: the child's qualified dividends or net capital gain (the line 14 capital gain
+  excess) and Schedule J. Tests tests/test_feitw_form_8615.py (2,240).
 - [x] 12.16 Other Form 1040 line 16 taxes (Form 8814, Form 4972, section 962, education credit recapture, Form 8621)
   (part 1: Form 8814 for one child, lines 1a-15, with line 9 on Form 1040 lines 3a and 3b, line 10 on line 7
   or Schedule D line 13, line 12 on Schedule 1 line 8z and in net investment income, and line 15 in the new
@@ -3109,6 +3113,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Foreign Earned Income Tax Worksheet with Form 8615, 12.15):** a child with excluded foreign income.
+  Gate: 2,408 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,332 authorities, 696 snapshots.
 - **2026-12-31 (several pensions on line 5a, 12.22):** the Simplified Method with other payments on line 5a.
   Gate: 2,406 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,329 authorities, 696 snapshots.
 - **2026-12-31 (Form 7206 line 12, 13.16 part 63):** the Form 2555 exclusion attributable to the business.

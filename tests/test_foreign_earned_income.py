@@ -78,9 +78,13 @@ def test_eic_needs_no_exclusion(kb):
 
 
 @pytest.mark.parametrize("extra,needle", [
-    ({"files_form_8615": True, "child_unearned_income_8615": 1000}, "Form 8615"),
+    ({"files_form_8615": True, "child_unearned_income_8615": 3000, "taxable_interest": 0, "ordinary_dividends": 3000,
+      "qualified_dividends_line3a": 3000, "parent_filing_status_8615": "single", "parent_taxable_income_8615": 50000,
+      "parent_qualified_dividends_8615": 0, "parent_net_capital_gain_8615": 0}, "line 14 capital gain excess"),
 ])
 def test_abstains(kb, extra, needle):
+    # Form 8615 with the worksheet is figured for ordinary income (tests/test_feitw_form_8615.py); with the child's
+    # qualified dividends it is refused by name.
     r = run(kb, 2025, S | {"wages": 150000} | extra)
     assert needle in r.abstained["regular_tax"]
 

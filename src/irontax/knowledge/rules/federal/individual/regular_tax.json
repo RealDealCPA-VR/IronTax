@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.20.4",
+    "version": "1.21.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -54,7 +54,10 @@
       "f8582cr-2026",
       "i8582cr-2024",
       "i8582cr-2025",
-      "i8582cr-2026"
+      "i8582cr-2026",
+      "i8615-2024-line4-2555",
+      "i8615-2025-line4-2555",
+      "i8615-2026-line4-2555"
     ],
     "forms": [
       "Form 1040, line 16"
@@ -1064,12 +1067,15 @@
       },
       {
         "name": "fe_supported",
-        "expr": "unsupported('The Foreign Earned Income Tax Worksheet with the Schedule D Tax Worksheet (28% rate gain or unrecaptured section 1250 gain) is not implemented') if uses_schedule_d_tax_worksheet else (unsupported('The Foreign Earned Income Tax Worksheet with Form 8615 is not implemented') if files_form_8615 else True)",
+        "expr": "unsupported('The Foreign Earned Income Tax Worksheet with the Schedule D Tax Worksheet (28% rate gain or unrecaptured section 1250 gain) is not implemented') if uses_schedule_d_tax_worksheet else ((unsupported('The Foreign Earned Income Tax Worksheet with Form 8615 and the child\\'s qualified dividends or net capital gain (the line 14 capital gain excess) is not implemented') if uses_preferential_rates else (unsupported('The Foreign Earned Income Tax Worksheet with Form 8615 and Schedule J is not implemented') if schedule_j_elected else (f8615_supported if f8615_applies else True))) if files_form_8615 else True)",
         "line": "Foreign Earned Income Tax Worksheet, line 4: which method figures the tax",
         "authority": [
           "i1040gi-2024-feitw",
           "i1040gi-2025-feitw",
-          "i1040gi-2026-feitw"
+          "i1040gi-2026-feitw",
+          "i8615-2024-line4-2555",
+          "i8615-2025-line4-2555",
+          "i8615-2026-line4-2555"
         ]
       },
       {
@@ -1238,12 +1244,18 @@
       },
       {
         "name": "fe_line6",
-        "expr": "0 if taxable_income <= 0 else max(0, fe_line4 - fe_line5)",
-        "line": "Foreign Earned Income Tax Worksheet, line 6 (not completed when line 15 is zero)",
+        "expr": "0 if taxable_income <= 0 else max(0, (f8615_line18 if files_form_8615 and f8615_applies else fe_line4) - fe_line5)",
+        "line": "Foreign Earned Income Tax Worksheet, lines 4-6 (not completed when line 15 is zero); line 4 is Form 8615 line 18 when Form 8615 applies",
         "authority": [
           "i1040gi-2024-feitw",
           "i1040gi-2025-feitw",
-          "i1040gi-2026-feitw"
+          "i1040gi-2026-feitw",
+          "i8615-2024-line4-2555",
+          "i8615-2025-line4-2555",
+          "i8615-2026-line4-2555",
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026"
         ]
       },
       {
@@ -1280,8 +1292,21 @@
         ]
       },
       {
+        "name": "f8615_line4",
+        "expr": "fe_line3 if files_form_2555 else taxable_income",
+        "line": "Form 8615, line 4: the child's taxable income, or line 3 of the child's Foreign Earned Income Tax Worksheet when the child files Form 2555",
+        "authority": [
+          "f8615-2024",
+          "f8615-2025",
+          "f8615-2026",
+          "i8615-2024-line4-2555",
+          "i8615-2025-line4-2555",
+          "i8615-2026-line4-2555"
+        ]
+      },
+      {
         "name": "f8615_line5",
-        "expr": "min(f8615_line3, taxable_income)",
+        "expr": "min(f8615_line3, f8615_line4)",
         "line": "Form 8615, lines 4-5",
         "authority": [
           "f8615-2024",
@@ -1674,12 +1699,15 @@
       },
       {
         "name": "f8615_line14",
-        "expr": "taxable_income - f8615_line5",
+        "expr": "f8615_line4 - f8615_line5",
         "line": "Form 8615, line 14",
         "authority": [
           "f8615-2024",
           "f8615-2025",
-          "f8615-2026"
+          "f8615-2026",
+          "i8615-2024-line4-2555",
+          "i8615-2025-line4-2555",
+          "i8615-2026-line4-2555"
         ]
       },
       {
@@ -1974,12 +2002,15 @@
       },
       {
         "name": "f8615_line18",
-        "expr": "max(f8615_line13 + f8615_line15, qd_line25 if uses_preferential_rates else tax_on_taxable_income)",
+        "expr": "max(f8615_line13 + f8615_line15, fe_line4 if files_form_2555 else (qd_line25 if uses_preferential_rates else tax_on_taxable_income))",
         "line": "Form 8615, lines 16-18 (line 17 is the child's own tax on line 4, with the QDCG worksheet when it applies)",
         "authority": [
           "f8615-2024",
           "f8615-2025",
-          "f8615-2026"
+          "f8615-2026",
+          "i8615-2024-line4-2555",
+          "i8615-2025-line4-2555",
+          "i8615-2026-line4-2555"
         ]
       },
       {

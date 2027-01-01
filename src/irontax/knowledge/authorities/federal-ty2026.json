@@ -8541,5 +8541,21 @@
     ],
     "verification": "verified",
     "notes": "Table 1 and Table 2 as extracted list each column top to bottom: the 'after November 18, 1996' column (360, 310, 260, 210, 160) comes before the 'before November 19, 1996' column (300, 260, 240, 170, 120), then the age bands 55 or under to 71 or older; Table 2 lists 410 to 210 for combined ages 110 or under to 141 or older. Column placement checked on the rendered 2026 draft page. IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "i8615-2026-line4-2555",
+    "citation": "Instructions for Form 8615 (2026)",
+    "type": "form_draft",
+    "title": "Instructions for Form 8615 (2026), line 4: child files Form 2555",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8615-2026-draft",
+    "locator": "Line 4, Child files Form 2555",
+    "excerpts": [
+      "Child files Form 2555. If the child files Form 2555 (relating to foreign earned income), enter the amount from line 3 of the child",
+      "Foreign Earned Income Tax Worksheet (in the Instructions for Form 1040), instead of the child"
+    ],
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
   }
 ]
