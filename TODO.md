@@ -2385,6 +2385,11 @@ Global acceptance rules (apply to every task):
   as the entity figures it), split by share into each owner's box 12 or box 11, which the owner's return takes (13.16;
   a partner's K-1 with box 12 carries general_partner). Guards fed.pship.guard.other_items 1.18.0 and
   fed.scorp.guard.other_items 1.14.0 updated. Hand-worked tests in tests/test_flowthrough_section_179.py.
+  Part 26 done 2027-01-01: other deductions code L, deductions related to portfolio income (other), Form 1065 line
+  13e and Form 1120-S line 12e (pship_k_portfolio_deductions in fed.pship.income 1.16.0, scorp_k_portfolio_deductions
+  in fed.scorp.income 1.13.0), split by share into each owner's box 13 or box 12 code L, which the owner's return
+  takes (13.16; a 2026 individual's code L is refused there by name). Guards fed.pship.guard.other_items 1.19.0 and
+  fed.scorp.guard.other_items 1.15.0 updated. Hand-worked tests in tests/test_flowthrough_portfolio_deductions.py.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -3337,6 +3342,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (entity portfolio deductions code L, 13.19):** Form 1065 line 13e and Form 1120-S line 12e code L to each owner.
+  Gate: 2,490 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,372 authorities, 712 snapshots.
 - **2027-01-01 (entity section 179 deduction, 13.19):** Form 1065 line 12 and Form 1120-S line 11 to each owner's K-1.
   Gate: 2,488 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,366 authorities, 712 snapshots.
 - **2027-01-01 (Form 1065 Schedule K lines 14b-14c, 13.19):** box 14 codes B and C to individual partners.

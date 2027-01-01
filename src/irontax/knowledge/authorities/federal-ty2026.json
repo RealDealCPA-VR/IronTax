@@ -8782,5 +8782,35 @@
       "Attach Form 4562 to Form 1120-S and show the total section 179 expense deduction on Schedule K, line 11."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065-2026-line13e-code-l",
+    "citation": "Instructions for Form 1065 (2026) (draft)",
+    "title": "Schedule K line 13e, other deductions, code L: deductions related to portfolio income (other) (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1065-2026-draft",
+    "locator": "Schedule K, line 13e, code L",
+    "excerpts": [
+      "Enter any other deductions related to portfolio income.",
+      "No deduction is allowed under section 212 for expenses allocable to a convention, seminar, or similar meeting."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1120s-2026-line12e-code-l",
+    "citation": "Instructions for Form 1120-S (2026) (draft)",
+    "title": "Schedule K line 12e, other deductions, code L: deductions related to portfolio income (other) (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1120s-2026-draft",
+    "locator": "Schedule K, line 12e, code L",
+    "excerpts": [
+      "Enter any other deductions related to portfolio income.",
+      "No deduction is allowed under section 212 for expenses allocable to a convention, seminar, or similar meeting."
+    ],
+    "verification": "verified"
   }
 ]
