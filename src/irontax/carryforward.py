@@ -190,6 +190,8 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
             k1["prior_at_risk"] = r["at_risk_carryforward"]
         if r["partnership"] in passive:
             k1["prior_passive"] = passive[r["partnership"]]
+            if r.get("qbi_tracking_next"):   # the QBI Loss Tracking Worksheet rows still suspended
+                k1["prior_passive_qbi"] = r["qbi_tracking_next"]
         partnerships.append(k1)
     s_corps = []
     for r in summary.get("s_corporations", []):
@@ -205,6 +207,8 @@ def _k1s(summary: dict) -> tuple[list[dict], list[dict]]:
             k1["prior_at_risk"] = r["at_risk_carryforward"]
         if r["corporation"] in passive:
             k1["prior_passive"] = passive[r["corporation"]]
+            if r.get("qbi_tracking_next"):
+                k1["prior_passive_qbi"] = r["qbi_tracking_next"]
         s_corps.append(k1)
     return partnerships, s_corps
 

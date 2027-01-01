@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from . import __version__, form4562, form5452, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
@@ -921,14 +921,19 @@ def _k1_carryforwards(partners: dict) -> dict:
     out = {"partnerships": [{"partnership": r["partnership"], **({"form": "8865"} if r.get("form") == "8865" else {}),
                              "ending_basis": r["ending_basis"],
                              "suspended_by_basis": {k: v for k, v in r["suspended"].items() if v},
-                             "at_risk_carryforward": r["at_risk_carryforward"]} for r in partners["rows"]]}
+                             "at_risk_carryforward": r["at_risk_carryforward"],
+                             **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
+                                if (r.get("qbi_passive") or {}).get("tracking_next") else {})}
+                            for r in partners["rows"]]}
     if partners.get("s_corporations"):
         out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
                                   "ending_debt_basis": r["ending_debt_basis"],
                                   "ending_loan_balance": r["form_7203"]["line18"] - r["form_7203"]["line19"],
                                   "ending_loans": r["ending_loans"],
                                   "suspended_by_basis": r["suspended"],
-                                  "at_risk_carryforward": r["at_risk_carryforward"]}
+                                  "at_risk_carryforward": r["at_risk_carryforward"],
+                                  **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
+                                     if (r.get("qbi_passive") or {}).get("tracking_next") else {})}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
@@ -1022,6 +1027,8 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
     if partners.get("passive"):
         partners["form_8582"] = {**lines, "activities": [a for a in activities
                                                          if a.get("property") is None and not a.get("farm")]}
+        if partners.get("qbi_passive"):
+            _k1_qbi_after_8582(partners, activities, year, facts)
     if rentals.get("passive"):
         from . import rentals as rental_module
         rental_module.finish(rentals, [a for a in activities if a.get("property") is not None])
@@ -1036,6 +1043,42 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
             facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
         else:
             facts[name] = Fact(value, "computed", f"{ref}: line {'10' if name.endswith('income') else '11'}")
+
+
+def _k1_qbi_after_8582(partners: dict, activities: list, year: int, facts: dict) -> None:
+    """The QBI of K-1s whose passive losses Form 8582 limits (Regulations section 1.199A-3(b)(1)(iv)): the prior
+    losses allowed first (first-in, first-out), so this year's QBI loss counts in proportion to the part of this year's
+    loss allowed (Example 1), and the prior losses' QBI part, from the QBI Loss Tracking Worksheet, is a loss from a
+    separate trade or business on Form 8995 line 3. The rows still suspended roll forward."""
+    from .rentals import fifo_qbi
+    entries = list(partners.get("qbi") or [])
+    delta = prior_qbi = Decimal(0)
+    for p in partners["qbi_passive"]:
+        acts = [a for a in activities if a.get("k1") == p["k1"]]
+        prior_allowed = sum((min(a["prior"], a["allowed"]) for a in acts), Decimal(0))
+        current_allowed = sum((a["allowed"] for a in acts), Decimal(0)) - prior_allowed
+        included = p["amount"] if not p["loss"] else \
+            (p["amount"] * current_allowed / p["loss"]).quantize(Decimal("0.01"), ROUND_HALF_UP)
+        qbi, nxt = fifo_qbi(p["tracking"], prior_allowed)
+        if p["loss"] - current_allowed > 0:
+            nxt.append({"year": year, "amount": p["loss"] - current_allowed, "qbi": included - p["amount"]})
+        p.update(included=included, prior_qbi_allowed=qbi, tracking_next=nxt)
+        delta += included - p["amount"]
+        prior_qbi += qbi
+        p["entry"]["amount"] = included
+        n = next((i for i, e in enumerate(entries, 1) if e is p["entry"]), None)
+        col = facts.get(f"qbi_b{n}_income") if n else None
+        if col is not None and col.source == "computed" and str(col.ref).startswith("Form 8995-A columns"):
+            facts[f"qbi_b{n}_income"] = Fact(included, "computed", col.ref)
+    ref = "the QBI of K-1s whose passive losses Form 8582 limits (Regulations section 1.199A-3(b)(1)(iv))"
+    if delta and "k1_qbi" in facts and facts["k1_qbi"].source == "computed":
+        facts["k1_qbi"] = Fact(Decimal(str(facts["k1_qbi"].value)) + delta, "computed",
+                               f"{facts['k1_qbi'].ref}, with {ref}")
+    if prior_qbi:
+        stated = facts["qbi_loss_carryforward"].value if "qbi_loss_carryforward" in facts else 0
+        facts["qbi_loss_carryforward"] = Fact(Decimal(str(stated)) + prior_qbi, "computed",
+                                              f"The QBI part of the K-1s' prior passive losses allowed this year (QBI "
+                                              f"Loss Tracking Worksheet; Form 8995 line 3) plus the stated carryforward")
 
 
 def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:

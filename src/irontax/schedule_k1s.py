@@ -128,7 +128,7 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "gambling_trade_or_business", "involuntary_conversion_passive", "tax_benefit_recovery_passive",
          "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
          "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
-OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "qbi", "at_risk", "prior_at_risk",
+OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "prior_passive_qbi", "qbi", "at_risk", "prior_at_risk",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
          "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")
@@ -357,6 +357,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
     """S corporation K-1s -> per-K-1 Form 7203 rows, the Form 8949 sales Form 7203 sends there, the reasonable
     compensation flags, and the facts (added to ``totals``, which partnership K-1s may share)."""
     t = totals if totals is not None else new_totals()
+    t["year"] = year
     rows, sales, flags = [], [], []
     for i, k1 in enumerate(k1s, 1):
         name = k1.get("corporation", "S corporation")

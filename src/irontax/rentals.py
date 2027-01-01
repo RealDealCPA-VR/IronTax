@@ -261,43 +261,51 @@ def worksheet_5_1(p: dict, income: Decimal, divided: dict, direct: dict, share: 
     return allowed, w
 
 
-def _qbi_tracking(rows, prior: Decimal, year: int, what: str) -> list:
+def _qbi_tracking(rows, prior: Decimal, year: int | None, what: str, key: str = "prior_unallowed_qbi",
+                  total: str = "prior_unallowed", holder: str = "a rental that is a trade or business for the QBI "
+                                                              "deduction") -> list:
     """The QBI Loss Tracking Worksheet rows still suspended (Instructions for Form 8995): [{"year", "amount", "qbi"}],
     oldest first, adding up to the prior unallowed loss."""
     if not isinstance(rows, list) or not rows:
-        raise ValueError(f"{what}: a prior unallowed loss on a rental that is a trade or business for the QBI deduction "
-                         f"is QBI by the year it was suspended: give prior_unallowed_qbi, the QBI Loss Tracking "
-                         f"Worksheet rows [{{\"year\", \"amount\" (column A), \"qbi\" (column I, 0 before 2018)}}] "
-                         f"adding up to prior_unallowed")
+        raise ValueError(f"{what}: a prior unallowed loss on {holder} is QBI by the year it was suspended: give "
+                         f"{key}, the QBI Loss Tracking Worksheet rows [{{\"year\", \"amount\" (column A), \"qbi\" "
+                         f"(column I, 0 before 2018)}}] adding up to {total}")
     out = []
     for n, r in enumerate(rows, 1):
-        w = f"{what} prior_unallowed_qbi {n}"
+        w = f"{what} {key} {n}"
         if not isinstance(r, dict) or set(r) != {"year", "amount", "qbi"} or not isinstance(r["year"], int):
             raise ValueError(f"{w}: give year (the year suspended), amount and qbi")
         amount, qbi = _d(r["amount"], f"{w} amount"), _d(r["qbi"], f"{w} qbi")
-        if not (amount > 0 and 0 <= qbi <= amount) or r["year"] >= year:
+        if not (amount > 0 and 0 <= qbi <= amount) or (year is not None and r["year"] >= year):
             raise ValueError(f"{w}: amount is a positive loss from an earlier year, qbi from 0 to amount")
         if r["year"] < 2018 and qbi:
             raise ValueError(f"{w}: all pre-2018 losses are allocable to non-QBI (Instructions for Form 8995)")
         out.append({"year": r["year"], "amount": amount, "qbi": qbi})
     out.sort(key=lambda r: r["year"])
     if sum((r["amount"] for r in out), Decimal(0)) != prior:
-        raise ValueError(f"{what}: prior_unallowed_qbi amounts add up to {sum((r['amount'] for r in out), Decimal(0))}, "
-                         f"not prior_unallowed ({prior})")
+        raise ValueError(f"{what}: {key} amounts add up to {sum((r['amount'] for r in out), Decimal(0))}, "
+                         f"not {total} ({prior})")
     return out
 
 
-def _qbi_allowed(row: dict, prior_allowed: Decimal) -> None:
-    """Uses the prior loss allowed FIFO over the tracked years: row["qbi_prior_allowed"] (the QBI part, a positive
-    loss) and row["qbi_loss_tracking_next"], with this year's unallowed loss added."""
+def fifo_qbi(tracking: list, prior_allowed: Decimal) -> tuple:
+    """(the QBI part of the prior loss allowed, a positive loss; the rows still suspended), using the prior loss allowed
+    oldest first over the QBI Loss Tracking Worksheet rows (Regulations section 1.199A-3(b)(1)(iv)(A))."""
     left, qbi, nxt = prior_allowed, Decimal(0), []
-    for r in row["qbi_tracking"]:
+    for r in tracking:
         take = min(left, r["amount"])
         part = r["qbi"] if take == r["amount"] else (take * r["qbi"] / r["amount"]).quantize(CENT, ROUND_HALF_UP)
         left -= take
         qbi += part
         if r["amount"] - take:
             nxt.append({"year": r["year"], "amount": r["amount"] - take, "qbi": r["qbi"] - part})
+    return qbi, nxt
+
+
+def _qbi_allowed(row: dict, prior_allowed: Decimal) -> None:
+    """Uses the prior loss allowed FIFO over the tracked years: row["qbi_prior_allowed"] (the QBI part, a positive
+    loss) and row["qbi_loss_tracking_next"], with this year's unallowed loss added."""
+    qbi, nxt = fifo_qbi(row["qbi_tracking"], prior_allowed)
     current = row["unallowed"] - (row["prior_unallowed"] - prior_allowed)
     if current > 0:
         nxt.append({"year": row["qbi_year"], "amount": current, "qbi": current})

@@ -1383,6 +1383,12 @@ Global acceptance rules (apply to every task):
   The prior loss and the income up to it go on Form 8582 line 2, and the rest is nonpassive. Its QBI part follows the
   QBI Loss Tracking Worksheet. Hand-worked tests in tests/test_short_term_rental_former_passive.py (AGI 74,000 and QBI
   deduction 800; AGI 70,000 and 600 with 2,000 of 2022's loss carried).
+  Part 92 done 2027-01-01: QBI from a partnership or S corporation K-1 whose passive loss Form 8582 limits, or that
+  has prior passive losses (Regulations section 1.199A-3(b)(1)(iv)). The year's QBI loss counts in proportion to the
+  part of the loss allowed. The prior losses allowed (oldest first, prior_passive_qbi rows) go on Form 8995 line 3, and
+  the rows still suspended carry forward. Figured when each of the K-1's passive activities has a loss and its QBI is a
+  loss no larger than those losses, or when there is no loss this year; other mixes stay refused by name, as does QBI
+  from a K-1 that basis or the at-risk rules limit. Hand-worked tests in tests/test_k1_passive_qbi.py.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3246,6 +3252,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (K-1 QBI with passive losses, 13.16):** the allowed part and the QBI Loss Tracking Worksheet.
+  Gate: 2,448 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (a short-term rental as a former passive activity, 13.16):** its prior unallowed loss.
   Gate: 2,445 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (a home rental as a former passive activity, 13.16):** its prior unallowed loss.

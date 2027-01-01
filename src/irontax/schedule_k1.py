@@ -269,7 +269,7 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "se_optional_method", "farm_partnership", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution",
          "transferred_credit_bc_passive")
-OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive",
+OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive", "prior_passive_qbi",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
          "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 # Box 15 codes F (other rental real estate credits) and G (other rental credits): "The partnership will identify the
@@ -588,7 +588,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     if net["other_rental"] or prior_passive.get("other_rental"):
         passive.append(("other_rental", "V", net["other_rental"]))
     for cls, part, amount in passive:
-        act = {"partnership": k1.get("partnership") or k1.get("corporation"), "class": cls, "part": part,
+        act = {"partnership": k1.get("partnership") or k1.get("corporation"), "k1": what, "class": cls, "part": part,
                "income": max(Decimal(0), amount), "loss": max(Decimal(0), -amount),
                "prior": prior_passive.get(cls, Decimal(0))}
         activities.append(act)
@@ -778,15 +778,34 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         for key in q:
             if key not in QBI_KEYS:
                 raise ValueError(f"{what}: qbi {key} is not supported ({TODO})")
-        if limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values()) or at_risk \
-                or any(amount < 0 or prior_passive.get(cls) for cls, _, amount in passive):
-            raise ValueError(f"{what}: QBI from a K-1 whose losses basis, the at-risk rules or the passive "
-                             f"activity rules may limit, or with losses suspended in earlier years, is not "
-                             f"supported ({TODO})")
-        f["k1_qbi"] += _d(q.get("amount", 0))
-        t["qbi"].append(q)
+        if limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values()) or at_risk:
+            raise ValueError(f"{what}: QBI from a K-1 whose losses basis or the at-risk rules may limit, or with losses "
+                             f"suspended by basis in earlier years, is not supported ({TODO})")
+        amount, entry = _d(q.get("amount", 0)), dict(q)
+        losses = [-x for _, _, x in passive if x < 0]
+        priors = sum((prior_passive.get(cls, Decimal(0)) for cls, _, _ in passive), Decimal(0))
+        if losses or priors:
+            # Regulations section 1.199A-3(b)(1)(iv): only the part of the loss allowed is QBI this year (in
+            # proportion, Example 1); the prior losses allowed are QBI by the QBI Loss Tracking Worksheet, a loss from
+            # a separate trade or business. Figured after Form 8582 (irontax.pipeline).
+            loss = sum(losses, Decimal(0))
+            if losses and (any(x > 0 for _, _, x in passive) or amount > 0 or -amount > loss):
+                raise ValueError(f"{what}: QBI from a K-1 whose passive loss Form 8582 may limit is figured when each "
+                                 f"of its passive activities has a loss and its QBI is a loss no larger than those "
+                                 f"losses; other cases are not supported ({TODO})")
+            from .rentals import _qbi_tracking
+            tracking = _qbi_tracking(k1.get("prior_passive_qbi"), priors, t.get("year"), what, "prior_passive_qbi",
+                                     "the prior_passive total", "a K-1 with QBI") if priors else []
+            pending = {"k1": what, "entry": entry, "amount": amount, "loss": loss, "tracking": tracking}
+            t.setdefault("qbi_passive", []).append(pending)
+        elif "prior_passive_qbi" in k1:
+            raise ValueError(f"{what}: prior_passive_qbi is for a K-1 with QBI and a prior passive loss")
+        f["k1_qbi"] += amount
+        t["qbi"].append(entry)
     return {"material_participation": mp, "net": net, "form_6198": at_risk,
-            "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0)}
+            "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0),
+            **({"qbi_passive": t["qbi_passive"][-1]} if q is not None and t.get("qbi_passive")
+               and t["qbi_passive"][-1]["k1"] == what else {})}
 
 
 def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: str) -> dict:
@@ -863,6 +882,7 @@ def finish(t: dict, rows: list) -> dict:
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
                          f"Form 8582 Part IX (losses on more than one form), which is not supported ({TODO})")
     return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"],
+            "qbi_passive": t.get("qbi_passive", []),
             "section_179": t["section_179"], "gross_farming": t["gross_farming"],
             "farm_income_averaging": t["farm_income_averaging"]}
 
@@ -975,6 +995,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
     """Partner K-1s -> per-K-1 rows, the passive activities for Form 8582, and the facts they give the return.
     ``totals`` (from new_totals) lets S corporation K-1s already placed share the facts and Form 8582."""
     t = totals or new_totals()
+    t["year"] = year
     rows, sales = [], []
     for i, k1 in enumerate(k1s, 1):
         what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
