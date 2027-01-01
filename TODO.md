@@ -1378,6 +1378,11 @@ Global acceptance rules (apply to every task):
   rest of the income is nonpassive. Hand-worked tests in tests/test_rental_home_former_passive.py (AGI 58,600; 60,000
   with 1,400 carried). A Worksheet 5-1 carryover on a unit not used as a home this year stays refused by name: Pub. 527
   says the limit still applies but not how.
+  Part 91 done 2027-01-01: a short-term rental (not a rental activity, a trade or business) in which you now
+  materially participate, with a prior unallowed loss, which Part 89 refused by name: a former passive activity too.
+  The prior loss and the income up to it go on Form 8582 line 2, and the rest is nonpassive. Its QBI part follows the
+  QBI Loss Tracking Worksheet. Hand-worked tests in tests/test_short_term_rental_former_passive.py (AGI 74,000 and QBI
+  deduction 800; AGI 70,000 and 600 with 2,000 of 2022's loss carried).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3241,6 +3246,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (a short-term rental as a former passive activity, 13.16):** its prior unallowed loss.
+  Gate: 2,445 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (a home rental as a former passive activity, 13.16):** its prior unallowed loss.
   Gate: 2,443 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (QBI Loss Tracking Worksheet for rentals, 13.16):** prior unallowed losses of a QBI rental.

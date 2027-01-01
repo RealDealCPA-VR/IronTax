@@ -65,7 +65,8 @@ A vacation or short-term rental (type 3) whose average period of customer use is
 with significant personal services, is not a rental activity (Instructions for Form 8582, Exceptions): it must be a trade or business (trade_or_business true; one that is
 not is refused by name), passive in Form 8582 Part V without the special allowance when you did not materially
 participate, and nonpassive (like a real estate professional's rental, Form 461 screen and net investment income
-asked) when you did. With longer stays it is a rental like type 1.
+asked) when you did; with a prior unallowed loss it is then a former passive activity, as above. With longer stays it
+is a rental like type 1.
 
 A rental that is a trade or business for the QBI deduction adds to qualified business income what is included in
 taxable income (Instructions for Form 8995): line 21 when it is income, the part of this year's loss Form 8582 allows
@@ -445,15 +446,25 @@ def prepare(rentals: list, year: int) -> dict:
                              f"activity is not supported ({TODO})")
         if short and _flag(p, "material_participation", what):
             # Instructions for Form 8582: a trade or business activity with material participation is not passive
-            if prior:
-                raise ValueError(f"{what}: a prior unallowed loss on a short-term rental in which you now materially "
-                                 f"participate (a former passive activity) is not supported ({TODO})")
-            facts["rental_nonpassive_income"] += line21
+            # A former passive activity (Instructions for Form 8582): the prior loss and the year's net income up to it
+            # go on Form 8582 (line 2, a trade or business activity); the rest of the income, or the loss, is
+            # nonpassive.
+            on_8582 = min(max(Decimal(0), line21), prior)
+            facts["rental_nonpassive_income"] += line21 - on_8582
             if _flag(p, "net_investment_income", what):
-                facts["rental_nonpassive_nii"] += line21
+                facts["rental_nonpassive_nii"] += line21 - on_8582
             facts["rental_business_losses"] += max(Decimal(0), -line21)
             row.update(fair_rental_days=rented, personal_use_days=personal, material_participation=True,
-                       prior_unallowed=prior, nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
+                       prior_unallowed=prior)
+            if prior:
+                passive.append({"partnership": None, "property": row["description"], "class": "trade_or_business",
+                                "part": "V", "income": on_8582, "loss": Decimal(0), "prior": prior})
+                facts["f8582_line2a"] += on_8582
+                facts["f8582_line2c"] += prior
+                row.update(former_passive=True, active_participation=False, form_8582_part="V")
+                rows.append(row)
+                continue
+            row.update(nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
             rows.append(row)
             continue
         if professional:
