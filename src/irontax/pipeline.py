@@ -928,7 +928,7 @@ def _k1_carryforwards(partners: dict) -> dict:
                              "at_risk_carryforward": r["at_risk_carryforward"],
                              **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
                                 if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
-                             **({"qbi_basis_tracking_next": r["qbi_basis"]["tracking_next"]}
+                             **({r["qbi_basis"]["key"]: r["qbi_basis"]["tracking_next"]}
                                 if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
                             for r in partners["rows"]]}
     if partners.get("s_corporations"):
@@ -940,7 +940,7 @@ def _k1_carryforwards(partners: dict) -> dict:
                                   "at_risk_carryforward": r["at_risk_carryforward"],
                                   **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
                                      if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
-                                  **({"qbi_basis_tracking_next": r["qbi_basis"]["tracking_next"]}
+                                  **({r["qbi_basis"]["key"]: r["qbi_basis"]["tracking_next"]}
                                      if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
