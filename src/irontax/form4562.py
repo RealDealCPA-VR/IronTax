@@ -17,6 +17,9 @@ An asset is a dict:
     suv                 a sport utility vehicle subject to the section 179 SUV limit
     ads_period          ADS recovery period, required for listed property used 50% or less in the business
     first_year_business_use   for listed property placed in service earlier (default: business_use)
+    unrecovered_basis   for a passenger automobile past its recovery period: its cost less the depreciation and
+                        section 179 deduction allowable through last year as if used 100% for business (Pub. 946,
+                        Deductions After the Recovery Period)
     For an asset placed in service in an earlier year, also:
     convention          "HY" or "MQ1"-"MQ4" (the convention used in its first year; real property uses mid-month)
     special_allowance_percent   the special allowance rate claimed in its first year (0 if none)
@@ -37,9 +40,9 @@ included) is sold in two parts (Pub. 544, Property Used Partly for Business or R
 expense of sale are allocated by business_use, the business part goes to Form 4797, and the personal part is
 returned in "personal" with its gain (a capital gain) or its loss (not deductible). What it does not compute raises
 ValueError naming the gap: short tax years, recapture of listed property, the ADS mid-quarter tables, passenger
-automobiles with section 179, a 100% allowance or past the recovery period, and an asset placed in service the same
-year. A loss on a section 197 intangible sold while others from the same transaction (asset key transaction, a
-label) are kept is not recognized: it increases their bases by their adjusted bases (Regulations section
+automobiles with section 179, a 100% allowance or sold past the recovery period, and an asset placed in
+service the same year. A loss on a section 197 intangible sold while others from the same transaction (asset key
+transaction, a label) are kept is not recognized: it increases their bases by their adjusted bases (Regulations section
 1.197-2(g)(1)(i)(A)), amortized over the rest of the 15-year period from the month of the sale (basis_increases,
 carried to next year); when such an intangible is sold, its increases are in its cost and their amortization in its
 depreciation. A passenger
@@ -266,11 +269,30 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                     raise ValueError(f"{i['what']}: the depreciation limits for an automobile placed in service in "
                                      f"{i['placed'].year} are not stored")
                 recovery = len(tables["ADS"][str(a.get("ads_period"))] if i["ads"] else tables[conv][cls])
-                if r > recovery:
-                    raise ValueError(f"{i['what']}: an automobile past its recovery period is not supported yet")
                 key = {1: "first" if pct > 0 else "first_no_bonus", 2: "second", 3: "third"}.get(r, "later")
                 cap = _cents(Decimal(lim[key]) * i["bu"])
-                if r == 1 and allowance + dep > cap:
+                if "unrecovered_basis" in a and r <= recovery:
+                    raise ValueError(f"{i['what']}: unrecovered_basis is for a passenger automobile past its recovery "
+                                     f"period")
+                if r > recovery:
+                    # Pub. 946, Deductions After the Recovery Period: each year the lesser of the limit or the
+                    # unrecovered basis (as if used 100% for business), times the business-use share; the unrecovered
+                    # basis goes down by the full amount.
+                    if sold:
+                        raise ValueError(f"{i['what']}: the sale of a passenger automobile past its recovery period is "
+                                         "not supported yet")
+                    if "unrecovered_basis" not in a:
+                        raise ValueError(f"{i['what']}: a passenger automobile past its recovery period deducts its "
+                                         "unrecovered basis (Pub. 946, Deductions After the Recovery Period): give "
+                                         "unrecovered_basis, its cost less the depreciation and section 179 deduction "
+                                         "allowable through last year as if used 100% for business")
+                    left = _d(a["unrecovered_basis"], f"{i['what']} unrecovered_basis")
+                    if left < 0:
+                        raise ValueError(f"{i['what']}: unrecovered_basis can't be negative")
+                    full = min(Decimal(lim["later"]), left)
+                    dep = _cents(full * i["bu"])
+                    row.update(unrecovered_basis=left, unrecovered_basis_next=left - full)
+                elif r == 1 and allowance + dep > cap:
                     allowance = min(allowance, cap)
                     dep = cap - allowance
                 elif r > 1:
@@ -533,7 +555,16 @@ def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[
             table = tables["ADS"][str(a.get("ads_period"))] if (a.get("listed") or a.get("passenger_auto")) and \
                 _d(a.get("business_use", 1), what) <= Decimal("0.5") else tables[str(nxt["convention"])][cls]
             if r > len(table):
-                finished.append({"description": what, "reason": "past its recovery period"})
+                if a.get("passenger_auto") and "unrecovered_basis_next" in row:
+                    if row["unrecovered_basis_next"] > 0:
+                        nxt["unrecovered_basis"] = str(row["unrecovered_basis_next"])
+                        carried.append(nxt)
+                    else:
+                        finished.append({"description": what, "reason": "its unrecovered basis deducted"})
+                    continue
+                finished.append({"description": what, "reason": "past its recovery period" + (
+                    "; a passenger automobile with unrecovered basis deducts it in later years (Pub. 946, Deductions "
+                    "After the Recovery Period): give unrecovered_basis" if a.get("passenger_auto") else "")})
                 continue
         carried.append(nxt)
     return carried, finished

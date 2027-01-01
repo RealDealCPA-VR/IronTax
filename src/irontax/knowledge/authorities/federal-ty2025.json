@@ -9265,5 +9265,23 @@
       "Multiply line 19 by line 18."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p946-2025-autos-after-recovery",
+    "citation": "Pub. 946 (2025), chapter 5",
+    "title": "Passenger automobiles: deductions after the recovery period (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p946-2025",
+    "locator": "Chapter 5, Deductions After the Recovery Period",
+    "verification": "verified",
+    "excerpts": [
+      "If you continue to use the automobile for business, you can deduct that unrecovered basis after the recovery period ends.",
+      "You can claim a depreciation deduction in each succeeding tax year until you recover your full basis in the car.",
+      "deduct each year the lesser of $1,875 or your remaining unrecovered basis.",
+      "you would still reduce your basis by the maximum amount allowable as if the business use had been 100%.",
+      "your allowable depreciation deductions would have been $8,739 ($14,565 × 60% (0.60)), but you would still have to reduce your basis by $14,565 to deter- mine your unrecovered basis."
+    ]
   }
 ]

@@ -2590,6 +2590,13 @@ Global acceptance rules (apply to every task):
   1.197-2(g)(1)(i)(A)(2)), amortized over the rest of its own 15-year period (1.197-2(f)(2)(i)). Hand-worked test in
   tests/test_section_197_sale.py (shares 7,383.87 and 3,516.13 over 129 and 147 months). Refused by name: a second
   loss not recognized in one year on the same transaction's intangibles, and fully amortized retained intangibles.
+  Part 16 done 2027-01-01: a passenger automobile past its recovery period, which Form 4562 refused by name (Pub.
+  946, Deductions After the Recovery Period, quoted in p946-2024/2025-autos-after-recovery). Each year it deducts the
+  lesser of the limit for later years or its unrecovered basis, times the business-use share, and the unrecovered
+  basis goes down by the full amount (the publication's 60% example). The filer states unrecovered_basis, because
+  the publication's definition ("as if ... the passenger automobile limits had not applied") conflicts with its own
+  example; the carryforward then rolls it. Hand-worked tests in tests/test_auto_after_recovery.py (5,760; 3,456 at
+  60%; the last 3,000). Refused by name: the sale of such an automobile.
 - [x] 13.31 Farm income: Schedule F (Form 1040), Schedule J farm income averaging, the farm optional method (Schedule SE
   Part II), CRP payments on Schedule SE line 1b and Form 2210-F (farmers and fishers)
   Part 1 done 2026-12-29: Schedule F line 34 (stated, as Schedule C line 31 is) on Schedule 1 line 6 and Schedule SE
@@ -3264,6 +3271,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (a passenger automobile past its recovery period, 13.30):** its unrecovered basis.
+  Gate: 2,458 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,352 authorities, 710 snapshots.
 - **2027-01-01 (K-1 QBI with at-risk limits, 13.16):** the allowed part, oldest first.
   Gate: 2,453 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (K-1 QBI with losses basis limits, 13.16):** the allowed part, oldest first.
