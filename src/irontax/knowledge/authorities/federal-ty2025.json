@@ -7105,7 +7105,11 @@
       "from a partnership or an S corporation.",
       "(don’t enter more than the sum of",
       "lines 4b and 4e).",
-      "Include investment income reported to you on"
+      "Include investment income reported to you on",
+      "The amount on line 4g is generally treated as being",
+      "attributable first to net capital gain from property held for",
+      "investment (line 4e), and then to qualified dividends (line 4b).",
+      "smaller amount instead of the amount on line 4e when figuring"
     ],
     "notes": "The instruction pages print two columns that the text extraction interleaves, so some sentences are quoted as consecutive fragments."
   },

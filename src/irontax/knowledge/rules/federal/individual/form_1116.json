@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -399,6 +399,12 @@
       "ftc_general_lt_gain": {
         "type": "money",
         "description": "Form 1116 Worksheet B line 1, general category: the general category's foreign source long-term capital gains and losses combined, included in ftc_general_income (the long-term gains are part of ftc_general_qdcg, with the foreign qualified dividends). Asked only when foreign qualified dividends are adjusted and the foreign amounts include a Schedule D filer's capital gains"
+      },
+      "form_4952_line4e": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No Form 4952 line 4e amount",
+        "description": "Form 4952 line 4e (net capital gain from the disposition of property held for investment), or the smaller amount entered on the dotted line next to it"
       }
     },
     "steps": [
@@ -539,12 +545,15 @@
       },
       {
         "name": "ftc_wsa_line4",
-        "expr": "0 if ftc_wsa_line2 <= 0 else (unsupported('Form 1116 Worksheet A line 3 with a Form 4952 line 4g election: the portion of net capital gain included on line 4g is not stated (TODO 13.25)') if form_4952_line4g > 0 else max(0, ftc_wsa_line2 - max(0, capital_gain_line7)))",
-        "line": "Form 1116 Worksheet A lines 3-4: line 2 less Schedule D line 16 (zero or less: 0); zero or less, nothing is adjusted",
+        "expr": "0 if ftc_wsa_line2 <= 0 else max(0, ftc_wsa_line2 - max(0, max(0, capital_gain_line7) - min(form_4952_line4g, form_4952_line4e)))",
+        "line": "Form 1116 Worksheet A lines 3-4: line 2 less line 3 (Schedule D line 16 less the net capital gain on Form 4952 line 4g, which is line 4g up to line 4e; zero or less: 0); zero or less, nothing is adjusted",
         "authority": [
           "i1116-2024-worksheet-a",
           "i1116-2025-worksheet-a",
-          "i1116-2026-worksheet-a"
+          "i1116-2026-worksheet-a",
+          "f4952-2024",
+          "f4952-2025",
+          "f4952-2026"
         ]
       },
       {

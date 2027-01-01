@@ -166,12 +166,18 @@ def test_worksheet_a_two_categories():
     assert (step["ftc_passive_line1a"], step["ftc_general_line1a"]) == (7333.1, 3666.9)
 
 
-@pytest.mark.parametrize("extra, words", [
-    ({"ftc_passive_capital_gain": 8000, "form_4952_line4g": 500, "ftc_passive_qdcg_4g": 0}, "line 4g"),
-])
-def test_worksheet_a_refusals(extra, words):
-    wp = run(**{**WSA, **extra})
-    assert any(words in str(m) for m in wp.calculation["abstained"].values())
+def test_worksheet_a_with_a_form_4952_line_4g_election():
+    # TODO 13.25: 500 elected on Form 4952 line 4g, with 2,000 on line 4e. The line 4g amount is attributable first to
+    # net capital gain (Form 4952, line 4g Note), so Worksheet A line 3 = 5,000 - 500 = 4,500; line 4 = 8,000 - 4,500 =
+    # 3,500; line 5 = 4,500; line 1a = 12,000 - 3,500 = 8,500; line 7 = 8,500 - 1,734.08 = 6,765.92. With line 4e at
+    # 300 (the smaller amount on its dotted line), only 300 is net capital gain: line 3 4,700, line 4 3,300, line 1a
+    # 8,700 and line 7 6,965.92.
+    facts = {**WSA, "ftc_passive_capital_gain": 8000, "form_4952_line4g": 500, "ftc_passive_qdcg_4g": 0}
+    step = {t["step"]: t["result"] for t in run(**facts, form_4952_line4e=2000).calculation["trace"]
+            if t.get("rule") == "fed.ind.form_1116"}
+    assert (step["ftc_wsa_line4"], step["ftc_passive_line1a"]) == (3500, 8500)
+    assert value(run(**facts, form_4952_line4e=2000), "ftc_passive_line7") == Decimal("6765.92")
+    assert value(run(**facts, form_4952_line4e=300), "ftc_passive_line7") == Decimal("6965.92")
 
 
 # TODO 13.25 part 9: foreign qualified dividends elected on Form 4952 line 4g are not adjusted (Instructions for
