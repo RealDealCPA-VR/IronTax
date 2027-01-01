@@ -9491,5 +9491,21 @@
       "The amounts that are allocable directly to the grantor are shown only on an attachment to the form."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1041-2025-qsst",
+    "citation": "Instructions for Form 1041 (2025)",
+    "title": "QSSTs: S corporation income reported like a grantor type trust's; a disposition of the stock is the trust's (2025)",
+    "type": "form_instructions",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i1041-2025",
+    "locator": "Grantor Type Trusts, QSSTs",
+    "excerpts": [
+      "Income allocated to S corporation stock held by the trust is treated as owned by the income beneficiary of the portion of the trust that owns the stock.",
+      "Report this income following the rules discussed above for grantor type trusts.",
+      "the trust, and not the income beneficiary, is treated as the owner of the S corporation stock for figuring and attributing the tax results of a disposition of the stock."
+    ],
+    "verification": "verified"
   }
 ]

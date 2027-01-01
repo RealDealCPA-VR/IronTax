@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.fid.income",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Total income, deductions and adjusted total income (Form 1041 lines 1-17) and the charitable deduction (Schedule A)",
@@ -22,7 +22,10 @@
       "f1041sd-2026-part-iv",
       "i1041-2024-partly-grantor",
       "i1041-2025-partly-grantor",
-      "i1041-2026-partly-grantor"
+      "i1041-2026-partly-grantor",
+      "i1041-2024-qsst",
+      "i1041-2025-qsst",
+      "i1041-2026-qsst"
     ],
     "forms": [
       "Form 1041 lines 1-17",
@@ -171,6 +174,12 @@
         "default": false,
         "assumption": "Not a trust only part of which is a grantor type trust",
         "description": "Only part of the trust is a grantor type trust (sections 671-678): the amounts given for this return are the non-grantor part's, reported under normal reporting rules; the grantor part's amounts go only on an attachment for the grantor (or other owner), who reports them on their own return. A simple or complex trust; an ESBT with a grantor portion is fid_special_entity"
+      },
+      "fid_qsst": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Not a qualified subchapter S trust",
+        "description": "A qualified subchapter S trust (QSST, section 1361(d)): the income allocated to its S corporation stock is the income beneficiary's, reported like a grantor type trust's (on an attachment, not as the trust's); the amounts given are the trust's other items, including any gain or loss from a disposition of the stock, which is the trust's. A simple or complex trust"
       }
     },
     "steps": [
@@ -219,7 +228,7 @@
       },
       {
         "name": "fid_line17",
-        "expr": "unsupported('a trust is wholly or partly a grantor type trust, not both') if fid_wholly_grantor_trust and fid_partly_grantor_trust else (unsupported('a partly grantor type trust is a simple or complex trust (Form 1041 box A), the grantor part on an attachment') if fid_partly_grantor_trust and fid_entity not in ('simple_trust', 'complex_trust') else ((unsupported('a wholly grantor type trust shows no dollar amounts on Form 1041: give its income, deductions and credits on the grantor\\'s own return (the attachment), not as the trust\\'s') if fid_line9 != 0 or fid_line16 != 0 else 0) if fid_wholly_grantor_trust else fid_line9 - fid_line16))",
+        "expr": "unsupported('a trust is wholly or partly a grantor type trust, not both') if fid_wholly_grantor_trust and fid_partly_grantor_trust else (unsupported('a QSST is a simple or complex trust (Form 1041 box A), its S corporation income on an attachment for the income beneficiary') if fid_qsst and (fid_wholly_grantor_trust or fid_entity not in ('simple_trust', 'complex_trust')) else (unsupported('a partly grantor type trust is a simple or complex trust (Form 1041 box A), the grantor part on an attachment') if fid_partly_grantor_trust and fid_entity not in ('simple_trust', 'complex_trust') else ((unsupported('a wholly grantor type trust shows no dollar amounts on Form 1041: give its income, deductions and credits on the grantor\\'s own return (the attachment), not as the trust\\'s') if fid_line9 != 0 or fid_line16 != 0 else 0) if fid_wholly_grantor_trust else fid_line9 - fid_line16)))",
         "line": "Form 1041 line 17",
         "authority": [
           "f1041-2024",
@@ -227,9 +236,12 @@
           "f1041-2026",
           "i1041-2024-partly-grantor",
           "i1041-2025-partly-grantor",
-          "i1041-2026-partly-grantor"
+          "i1041-2026-partly-grantor",
+          "i1041-2024-qsst",
+          "i1041-2025-qsst",
+          "i1041-2026-qsst"
         ],
-        "note": "A wholly grantor type trust: \"fill in only the entity information of Form 1041. Don't show any dollar amounts on the form itself\" (Instructions for Form 1041, Grantor Type Trusts). A partly grantor type trust: the non-grantor part is \"reported on Form 1041, under normal reporting rules\" and the grantor part only on an attachment (same instructions); the amounts given are the non-grantor part's."
+        "note": "A wholly grantor type trust: \"fill in only the entity information of Form 1041. Don't show any dollar amounts on the form itself\" (Instructions for Form 1041, Grantor Type Trusts). A partly grantor type trust: the non-grantor part is \"reported on Form 1041, under normal reporting rules\" and the grantor part only on an attachment (same instructions); the amounts given are the non-grantor part's. A QSST: the S corporation income is reported like a grantor type trust's and the disposition of the stock is the trust's (same instructions, QSSTs)."
       }
     ],
     "outputs": [
@@ -1357,7 +1369,7 @@
   },
   {
     "id": "fed.fid.guard.special_entities",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1365,7 +1377,7 @@
       2024,
       2026
     ],
-    "title": "ESBTs with a grantor portion, QSSTs, pooled income funds, bankruptcy estates and other special Form 1041 filers",
+    "title": "ESBTs with a grantor portion, pooled income funds, bankruptcy estates and other special Form 1041 filers",
     "authorities": [
       "f1041-2024",
       "f1041-2025",
@@ -1378,8 +1390,8 @@
       "fid_special_entity": {
         "type": "bool",
         "default": false,
-        "assumption": "Not an ESBT with a grantor portion, a QSST, pooled income fund, charitable trust, funeral trust, bankruptcy estate, section 645 election or foreign trust",
-        "description": "The filer is an ESBT with a grantor portion (a wholly grantor type trust is fid_wholly_grantor_trust and a simple or complex trust only part of which is a grantor type trust is fid_partly_grantor_trust), a qualified subchapter S trust, a pooled income fund, a charitable remainder or split-interest trust, a qualified funeral trust, a bankruptcy estate, a section 645 electing trust filing with an estate, or a foreign or nonresident trust (an ESBT is fid_esbt)"
+        "assumption": "Not an ESBT with a grantor portion, pooled income fund, charitable trust, funeral trust, bankruptcy estate, section 645 election or foreign trust",
+        "description": "The filer is an ESBT with a grantor portion (a wholly grantor type trust is fid_wholly_grantor_trust and a simple or complex trust only part of which is a grantor type trust is fid_partly_grantor_trust; a qualified subchapter S trust is fid_qsst), a pooled income fund, a charitable remainder or split-interest trust, a qualified funeral trust, a bankruptcy estate, a section 645 electing trust filing with an estate, or a foreign or nonresident trust (an ESBT is fid_esbt)"
       }
     },
     "condition": "fid_special_entity",
