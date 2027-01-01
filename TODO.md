@@ -1891,6 +1891,13 @@ Global acceptance rules (apply to every task):
   a specified service business) before Form 8995-A line 2, and what is left carries to next year. Hand-worked tests
   in tests/test_990t_trust_qbi_carryforward.py: 23,460; none with 50,000 carried; an SSTB 7,930.32; 30,800 carried.
   Still refused by name: several businesses, and the 2026 minimum deduction for a trust.
+  Done 2027-01-01: several trades or businesses, which were refused by name (fed.eo.form_990t 1.10.0). Up to four
+  Form 8995-A columns (eo_trust_qbi_business_count, eo_trust_qbi_bN_income, _w2_wages, _ubia, _sstb) that add up to
+  eo_trust_qbi. Each column gets its applicable percentage and Schedule C (Form 8995-A) nets the losses and the
+  carryforward pro rata against the columns with income. Each column has its own wage and UBIA limit and phase-in,
+  line 16 is their total, and the loss left over carries forward. Hand-worked tests in
+  tests/test_990t_trust_qbi_columns.py (33,460.00; 31,384.00 with a 30,000 carryforward; 10,000 carried). Still
+  refused by name: five or more businesses, and the 2026 minimum deduction for a trust.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -3205,6 +3212,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 990-T trust with several businesses, 13.24):** Form 8995-A columns for a trust.
+  Gate: 2,437 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Line 15 Worksheet, 13.25):** short-term losses on Worksheet B.
   Gate: 2,435 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 capital losses on line 5, 13.25):** Worksheets A and B losses.
