@@ -4,8 +4,6 @@ proportion to what Form 8582 allows, and earlier losses they free keep their QBI
 first (their QBI part on Form 8995 line 3). Worked by hand, 2025, single, wages 60,000, standard deduction 15,750;
 K-1 "rent" gives 4,000 of passive rental real estate income and K-1 "active" 20,000 of nonpassive QBI.
 """
-import pytest
-
 from irontax.carryforward import roll_forward
 from irontax.knowledge import load_knowledge
 from irontax.pipeline import resolve
@@ -94,8 +92,18 @@ def test_box_1_income_absorbs_the_losses_basis_frees():
     assert rows(nxt["loss"], "prior_suspended_qbi") == [(2023, 1000, 500)]
 
 
-def test_box_1_income_smaller_than_the_losses_freed_is_refused():
+def test_box_1_income_smaller_than_the_losses_freed():
+    # Basis 2,000 + box 1 income 1,000 (QBI 1,000) frees 3,000 of 4,000 suspended (2022 1,500, QBI 1,500; 2023 2,500,
+    # QBI 2,000), oldest first: 1,500 of 2022 (QBI 1,500) and 1,500 of 2023 (QBI 1,200). The income absorbs the oldest
+    # 1,000 (QBI 1,000); the other 2,000 is the activity's Form 8582 loss, all allowed against the rental income (QBI
+    # 500 + 1,200). Form 8995 line 3 -2,700: QBI 21,000 - 2,700 = 18,300 x 20% = 3,660. AGI 82,000 (taxable income
+    # 66,250). 1,000 of 2023's loss stays suspended (QBI 800).
     c = case(k1(beginning_basis=2000, box1=1000, qbi={"amount": 1000}, prior_suspended={"ordinary": 4000},
-                prior_suspended_qbi=[{"year": 2023, "amount": 4000, "qbi": 4000}]))
-    with pytest.raises(ValueError, match="smaller than the losses freed"):
-        resolve(c, KB)
+                prior_suspended_qbi=[{"year": 2022, "amount": 1500, "qbi": 1500},
+                                     {"year": 2023, "amount": 2500, "qbi": 2000}]))
+    v = run(c)
+    assert v["agi"] == 82000 and v["qbi_deduction_line"] == 3660
+    nxt = {k["partnership"]: k for k in roll_forward(c, KB)["next_year"]["partnership_k1s"]}
+    assert nxt["loss"]["prior_suspended"] == {"ordinary": 1000}
+    assert rows(nxt["loss"], "prior_suspended_qbi") == [(2023, 1000, 800)]
+    assert "prior_passive" not in nxt["loss"]

@@ -892,21 +892,23 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             # Freed losses that box 1 income of the same activity absorbs leave Form 8582 no loss: allowed this year.
             if passive_k1 and net["ordinary"] < 0:
                 freed = basis_qbi["freed"]
+                # Box 1 income of the same activity absorbs the oldest freed losses; the rest goes to Form 8582.
+                absorbed = sum((r["amount"] for r in freed), Decimal(0)) + net["ordinary"]
+                if absorbed > 0:
+                    from .rentals import fifo_qbi
+                    qbi_absorbed, freed = fifo_qbi(freed, absorbed)
+                    t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + qbi_absorbed
             else:
                 t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
         carried = sum((r["amount"] for r in freed), Decimal(0))
         losses = [-x for _, _, x in passive if x < 0]
-        if freed and (amount > 0 or carried > sum(losses, Decimal(0))):
-            raise ValueError(f"{what}: QBI from a passive K-1 whose earlier losses basis or the at-risk rules free "
-                             f"this year is figured when this year's box 1 is a loss or absorbs them; box 1 income "
-                             f"smaller than the losses freed is not supported ({TODO})")
         priors = sum((prior_passive.get(cls, Decimal(0)) for cls, _, _ in passive), Decimal(0))
         if losses or priors:
             # Regulations section 1.199A-3(b)(1)(iv): only the part of the loss allowed is QBI this year (in
             # proportion, Example 1); the prior losses allowed are QBI by the QBI Loss Tracking Worksheet, a loss from
             # a separate trade or business. Figured after Form 8582 (irontax.pipeline).
             loss = sum(losses, Decimal(0)) - carried   # this year's loss; the freed earlier losses are tracked
-            if losses and (any(x > 0 for _, _, x in passive) or amount > 0 or -amount > loss):
+            if losses and (any(x > 0 for _, _, x in passive) or (amount > 0 and loss > 0) or -amount > loss):
                 raise ValueError(f"{what}: QBI from a K-1 whose passive loss Form 8582 may limit is figured when each "
                                  f"of its passive activities has a loss and its QBI is a loss no larger than those "
                                  f"losses; other cases are not supported ({TODO})")
