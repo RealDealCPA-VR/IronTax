@@ -68,7 +68,7 @@ def test_a_decrease_in_liabilities_is_a_distribution():
     ({"prior_suspended": {"charitable": 5}}, "charitable is not supported"),
     ({"box6a": 10, "box6b": 20}, "box6b"),
     ({"box1": -20000, "box14a": -20000}, "self-employment loss"),
-    ({"box1": -20000, "qbi": {"amount": -20000}}, "QBI"),
+    ({"box1": -20000, "material_participation": False, "qbi": {"amount": -20000}}, "QBI from a passive K-1"),
 ])
 def test_refusals(kw, message):
     with pytest.raises(ValueError, match=message):

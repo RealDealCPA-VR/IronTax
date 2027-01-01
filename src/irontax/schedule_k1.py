@@ -269,7 +269,8 @@ BOOLS = ("material_participation", "trading_business", "box4b_net_investment_inc
          "se_optional_method", "farm_partnership", "credits_from_passive_activity", "research_credit_eligible_small_business",
          "form_8990_required", "farm_income_averaging", "social_security_benefits_received", "financial_institution",
          "transferred_credit_bc_passive")
-OTHER = ("partnership", "form", "prior_suspended", "qbi", "at_risk", "prior_at_risk", "prior_passive", "prior_passive_qbi",
+OTHER = ("partnership", "form", "prior_suspended", "prior_suspended_qbi", "qbi", "at_risk", "prior_at_risk",
+         "prior_passive", "prior_passive_qbi",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
          "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 # Box 15 codes F (other rental real estate credits) and G (other rental credits): "The partnership will identify the
@@ -559,6 +560,41 @@ def new_totals() -> dict:
             "section_179": Decimal(0), "gross_farming": Decimal(0), "farm_income_averaging": False}
 
 
+# The loss classes a K-1's QBI loss may come from when basis limits it: box 1, box 10 and the section 179 deduction.
+QBI_BASIS_CLASSES = ("ordinary", "section_1231", "section_179")
+
+
+def qbi_after_basis(k1: dict, what: str, allowed: dict, col_c: dict, amount: Decimal, year) -> tuple:
+    """A K-1's QBI when the basis limit applies (Regulations section 1.199A-3(b)(1)(iv)): the losses allowed this year
+    come first from the suspended losses, oldest first by the QBI Loss Tracking Worksheet rows (prior_suspended_qbi),
+    whose QBI part is a loss from a separate trade or business on Form 8995 line 3; the rest is the year's loss, whose
+    QBI counts in proportion. Returns (this year's QBI, the pending record with the prior QBI allowed and the rows
+    still suspended)."""
+    from .rentals import _qbi_tracking, fifo_qbi
+    prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
+    if any(v for c, v in col_c.items() if c not in QBI_BASIS_CLASSES) or \
+            any(v for c, v in prior.items() if c not in QBI_BASIS_CLASSES):
+        raise ValueError(f"{what}: QBI from a K-1 whose losses basis limits is figured when the losses are only box 1, "
+                         f"box 10 and the section 179 deduction; other losses or deductions are not supported ({TODO})")
+    p = sum((prior.get(c, Decimal(0)) for c in QBI_BASIS_CLASSES), Decimal(0))
+    current = sum((col_c[c] for c in QBI_BASIS_CLASSES), Decimal(0)) - p
+    total_allowed = sum((allowed[c] for c in QBI_BASIS_CLASSES), Decimal(0))
+    if current and (amount > 0 or -amount > current):
+        raise ValueError(f"{what}: QBI from a K-1 whose losses basis limits is figured when the QBI is a loss no larger "
+                         f"than the year's losses; other cases are not supported ({TODO})")
+    tracking = _qbi_tracking(k1.get("prior_suspended_qbi"), p, year, what, "prior_suspended_qbi",
+                             "the prior_suspended total", "a K-1 with QBI") if p else []
+    if not p and "prior_suspended_qbi" in k1:
+        raise ValueError(f"{what}: prior_suspended_qbi is for a K-1 with QBI and losses suspended by basis")
+    prior_allowed = min(p, total_allowed)
+    current_allowed = total_allowed - prior_allowed
+    included = _cents(amount * current_allowed / current) if current else amount
+    qbi, nxt = fifo_qbi(tracking, prior_allowed)
+    if current - current_allowed > 0:
+        nxt.append({"year": year, "amount": current - current_allowed, "qbi": included - amount})
+    return included, {"prior_qbi_allowed": qbi, "tracking_next": nxt}
+
+
 def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_risk_rule) -> dict:
     """Put one K-1 on the return after its basis limit: the at-risk limit (at_risk_rule), the passive activities for
     Form 8582, and every box's line. ``a`` uses the Schedule K-1 (Form 1065) box names (an S corporation K-1 is
@@ -778,10 +814,19 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         for key in q:
             if key not in QBI_KEYS:
                 raise ValueError(f"{what}: qbi {key} is not supported ({TODO})")
-        if limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values()) or at_risk:
-            raise ValueError(f"{what}: QBI from a K-1 whose losses basis or the at-risk rules may limit, or with losses "
-                             f"suspended by basis in earlier years, is not supported ({TODO})")
+        if at_risk:
+            raise ValueError(f"{what}: QBI from a K-1 whose losses the at-risk rules may limit is not supported "
+                             f"({TODO})")
         amount, entry = _d(q.get("amount", 0)), dict(q)
+        basis_qbi = None
+        if limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values()):
+            if passive or mp is False:
+                raise ValueError(f"{what}: QBI from a passive K-1 whose losses basis limits is not supported ({TODO})")
+            amount, basis_qbi = qbi_after_basis(k1, what, allowed, col_c, amount, t.get("year"))
+            entry["amount"] = amount
+            t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
+        elif "prior_suspended_qbi" in k1:
+            raise ValueError(f"{what}: prior_suspended_qbi is for a K-1 with QBI and losses suspended by basis")
         losses = [-x for _, _, x in passive if x < 0]
         priors = sum((prior_passive.get(cls, Decimal(0)) for cls, _, _ in passive), Decimal(0))
         if losses or priors:
@@ -805,7 +850,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     return {"material_participation": mp, "net": net, "form_6198": at_risk,
             "at_risk_carryforward": at_risk["carryforward"] if at_risk else Decimal(0),
             **({"qbi_passive": t["qbi_passive"][-1]} if q is not None and t.get("qbi_passive")
-               and t["qbi_passive"][-1]["k1"] == what else {})}
+               and t["qbi_passive"][-1]["k1"] == what else {}),
+            **({"qbi_basis": basis_qbi} if q is not None and basis_qbi else {})}
 
 
 def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: str) -> dict:
@@ -882,7 +928,7 @@ def finish(t: dict, rows: list) -> dict:
         raise ValueError(f"{', '.join(t['passive_box10'])}: a passive section 1231 amount with passive losses needs "
                          f"Form 8582 Part IX (losses on more than one form), which is not supported ({TODO})")
     return {"rows": rows, "facts": t["facts"], "qbi": t["qbi"], "passive": t["passive"],
-            "qbi_passive": t.get("qbi_passive", []),
+            "qbi_passive": t.get("qbi_passive", []), "qbi_prior_allowed": t.get("qbi_prior_allowed", Decimal(0)),
             "section_179": t["section_179"], "gross_farming": t["gross_farming"],
             "farm_income_averaging": t["farm_income_averaging"]}
 

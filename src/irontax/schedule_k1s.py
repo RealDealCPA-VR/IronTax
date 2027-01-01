@@ -128,7 +128,8 @@ BOOLS = ("material_participation", "trading_business", "active_participation", "
          "gambling_trade_or_business", "involuntary_conversion_passive", "tax_benefit_recovery_passive",
          "involuntary_conversion_gain_from_income_producing_property", "box17b_capital_or_section_1231",
          "credits_from_passive_activity", "research_credit_eligible_small_business", "form_8990_required")
-OTHER = ("corporation", "loan", "prior_suspended", "prior_passive", "prior_passive_qbi", "qbi", "at_risk", "prior_at_risk",
+OTHER = ("corporation", "loan", "prior_suspended", "prior_suspended_qbi", "prior_passive", "prior_passive_qbi", "qbi",
+         "at_risk", "prior_at_risk",
          "debt_financed_distribution_use", "rental_credit_f_form_3800_line", "rental_credit_g_form_3800_line",
          "creb_taxable_income", "transferred_credit_bc_form_3800_line")
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases", "part_iii")

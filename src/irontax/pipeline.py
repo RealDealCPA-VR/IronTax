@@ -856,6 +856,10 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
     for name in _K1_COMPUTED:
         if found[name]:
             _computed(facts, conflicts, name, found[name], ref, "partnership-k1s-and-return-lines")
+    if prepared.get("qbi_prior_allowed"):   # K-1 losses suspended by basis, allowed this year: Form 8995 line 3
+        _add_qbi_loss_carryforward(facts, prepared["qbi_prior_allowed"], "The QBI part of the K-1s' losses "
+                                   "suspended by basis and allowed this year (QBI Loss Tracking Worksheet; Form 8995 "
+                                   "line 3)")
     if found["section_951a_inclusion"] or found["section_951_inclusion"]:
         # S corporation box 10 codes E and F: CFC stock held through the corporation (Form 8960 line 6).
         if "owns_cfc_or_pfic" not in facts:
@@ -923,7 +927,9 @@ def _k1_carryforwards(partners: dict) -> dict:
                              "suspended_by_basis": {k: v for k, v in r["suspended"].items() if v},
                              "at_risk_carryforward": r["at_risk_carryforward"],
                              **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
-                                if (r.get("qbi_passive") or {}).get("tracking_next") else {})}
+                                if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
+                             **({"qbi_basis_tracking_next": r["qbi_basis"]["tracking_next"]}
+                                if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
                             for r in partners["rows"]]}
     if partners.get("s_corporations"):
         out["s_corporations"] = [{"corporation": r["corporation"], "ending_stock_basis": r["ending_stock_basis"],
@@ -933,7 +939,9 @@ def _k1_carryforwards(partners: dict) -> dict:
                                   "suspended_by_basis": r["suspended"],
                                   "at_risk_carryforward": r["at_risk_carryforward"],
                                   **({"qbi_tracking_next": r["qbi_passive"]["tracking_next"]}
-                                     if (r.get("qbi_passive") or {}).get("tracking_next") else {})}
+                                     if (r.get("qbi_passive") or {}).get("tracking_next") else {}),
+                                  **({"qbi_basis_tracking_next": r["qbi_basis"]["tracking_next"]}
+                                     if (r.get("qbi_basis") or {}).get("tracking_next") else {})}
                                  for r in partners["s_corporations"]]
     if partners.get("form_8582"):
         f = partners["form_8582"]
@@ -1075,10 +1083,18 @@ def _k1_qbi_after_8582(partners: dict, activities: list, year: int, facts: dict)
         facts["k1_qbi"] = Fact(Decimal(str(facts["k1_qbi"].value)) + delta, "computed",
                                f"{facts['k1_qbi'].ref}, with {ref}")
     if prior_qbi:
-        stated = facts["qbi_loss_carryforward"].value if "qbi_loss_carryforward" in facts else 0
-        facts["qbi_loss_carryforward"] = Fact(Decimal(str(stated)) + prior_qbi, "computed",
-                                              f"The QBI part of the K-1s' prior passive losses allowed this year (QBI "
-                                              f"Loss Tracking Worksheet; Form 8995 line 3) plus the stated carryforward")
+        _add_qbi_loss_carryforward(facts, prior_qbi, "The QBI part of the K-1s' prior passive losses allowed this year "
+                                   "(QBI Loss Tracking Worksheet; Form 8995 line 3)")
+
+
+def _add_qbi_loss_carryforward(facts: dict, amount: Decimal, ref: str) -> None:
+    """Adds a prior loss's QBI part to Form 8995 line 3 (qbi_loss_carryforward, a positive loss)."""
+    if "qbi_loss_carryforward" in facts:
+        old = facts["qbi_loss_carryforward"]
+        facts["qbi_loss_carryforward"] = Fact(Decimal(str(old.value)) + amount, "computed", f"{old.ref}; {ref}"
+                                              if old.source == "computed" else f"stated {old.value} plus {ref}")
+    else:
+        facts["qbi_loss_carryforward"] = Fact(amount, "computed", ref)
 
 
 def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
