@@ -713,6 +713,12 @@ Global acceptance rules (apply to every task):
   self-only month, but the line 3 Note puts the whole additional amount on line 7 for a married filer with family
   coverage at any time, and line 7 counts months with family coverage. For the second, line 6 Step 1 refigures line 5
   from "the total of the worksheet amounts" for the family months without saying whether that total is divided by 12.
+  Done 2027-01-01: your spouse's Form 5329 Part VII on a joint return (Instructions for Form 5329, 2024-2026, "Joint
+  returns ... complete a separate form for each of you", the combined tax on Schedule 2): lines 43, 44 and 47 from
+  your spouse's Form 8889, with your spouse's prior-year excess (f5329_spouse_line42, also deducted on their line 13),
+  excess withdrawn by the due date (hsa_spouse_excess_withdrawn) and HSA value (f5329_spouse_hsa_value);
+  fed.ind.form_8889 1.3.0, fed.ind.form_5329 1.6.0. Hand-worked tests in tests/test_hsa_spouse_5329.py (43.50; 30.00;
+  43.50; 0). Guard fed.ind.guard.hsa_excess 1.2.0 now covers only excess employer contributions as other income.
 ## Phase 13 — Business, entity, and property coverage
 
 - [x] 13.1 Depreciation: MACRS tables, conventions, §179, bonus by placed-in-service date, listed property; amortization (§197)
@@ -3312,6 +3318,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (your spouse's Form 5329 Part VII, 12.25):** the spouse's excess HSA contributions.
+  Gate: 2,478 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (basis and the at-risk rules with K-1 box 1 income, 13.16):** the income refusal lifted.
   Gate: 2,473 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (freed K-1 losses larger than passive box 1 income, 13.16):** the rest to Form 8582.

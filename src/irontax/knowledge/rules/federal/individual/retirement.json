@@ -466,7 +466,7 @@
   },
   {
     "id": "fed.ind.form_5329",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Additional taxes on IRAs and other tax-favored accounts (Form 5329 Parts I-XI)",
@@ -771,6 +771,16 @@
         "default": 0,
         "assumption": "No earnings on distributed Trump account excess contributions (Form 1099-R box 7d)",
         "description": "Form 5329 line 62: earnings attributable to the excess contributions distributed from a Trump account (Form 1099-R box 7d)"
+      },
+      "f5329_spouse_line42": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to your spouse's HSAs carried from your spouse's last Form 5329",
+        "description": "Your spouse's Form 5329 line 42: excess contributions to your spouse's HSAs from your spouse's last Form 5329 (line 48)"
+      },
+      "f5329_spouse_hsa_value": {
+        "type": "money",
+        "description": "Value of your spouse's HSAs on December 31, including contributions for the year made in the next year (asked on a joint return when your spouse's Form 5329 Part VII has excess contributions)"
       }
     },
     "steps": [
@@ -949,6 +959,19 @@
         ]
       },
       {
+        "name": "f5329_spouse_line49",
+        "expr": "0 if filing_status != 'mfj' or f5329_spouse_line42 + f8889_spouse_line47 <= 0 else round_cents(min(max(0, f5329_spouse_line42 - (f8889_spouse_line43 + f8889_spouse_line44)) + f8889_spouse_line47, max(0, f5329_spouse_hsa_value)) * 0.06)",
+        "line": "Your spouse's Form 5329, lines 42-49, on a joint return (the combined tax on Schedule 2 line 8; 2026: line 18)",
+        "authority": [
+          "f5329-2024-other",
+          "f5329-2025-other",
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
+        ]
+      },
+      {
         "name": "f5329_line51",
         "expr": "0 if not f5329_part8 else round_cents(min(f5329_line50, max(0, f5329_able_value)) * 0.06)",
         "line": "Form 5329, lines 50-51 (Schedule 2 line 8; 2026: line 18)",
@@ -990,12 +1013,15 @@
       },
       {
         "name": "f5329_excess_contribution_tax",
-        "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_line51 + f5329_line61",
-        "line": "Form 5329, lines 17, 25, 33, 41, 49, 51 and 61 (2026: Schedule 2 line 18)",
+        "expr": "f5329_line17 + f5329_line25 + f5329_line33 + f5329_line41 + f5329_line49 + f5329_spouse_line49 + f5329_line51 + f5329_line61",
+        "line": "Form 5329, lines 17, 25, 33, 41, 49, 51 and 61 (2026: Schedule 2 line 18); with your spouse's Form 5329 line 49 on a joint return",
         "authority": [
           "f5329-2024-other",
           "f5329-2025-other",
-          "f5329-2026-other"
+          "f5329-2026-other",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889"
         ]
       },
       {
@@ -1019,7 +1045,8 @@
       "f5329_excess_contribution_tax",
       "f5329_line54a",
       "f5329_line54b",
-      "retirement_additional_tax"
+      "retirement_additional_tax",
+      "f5329_spouse_line49"
     ],
     "params": {
       "form_has_part_x": {

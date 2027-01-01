@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_8889",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Health savings accounts (Form 8889): the HSA deduction, taxable distributions and the additional taxes",
@@ -270,6 +270,18 @@
         "default": 0,
         "assumption": "No excess HSA contributions withdrawn by the due date of the return",
         "description": "Excess HSA contributions for the year (included on line 2) withdrawn with their earnings by the due date of the return, including extensions (Form 5329 line 47: not excess contributions; the withdrawal and earnings go on Form 8889 lines 14a and 14b, the earnings in other income)"
+      },
+      "f5329_spouse_line42": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to your spouse's HSAs carried from your spouse's last Form 5329",
+        "description": "Your spouse's Form 5329 line 42: excess contributions to your spouse's HSAs from your spouse's last Form 5329 (line 48)"
+      },
+      "hsa_spouse_excess_withdrawn": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No excess contributions to your spouse's HSAs withdrawn by the due date of the return",
+        "description": "Your spouse's Form 8889: excess HSA contributions for the year (included on line 2) withdrawn with their earnings by the due date of the return, including extensions"
       }
     },
     "params": {
@@ -866,18 +878,59 @@
         ]
       },
       {
+        "name": "f8889b_line43",
+        "expr": "max(0, f8889b_line12 - hsa_spouse_contributions)",
+        "line": "Your spouse's Form 5329 line 43: your spouse's Form 8889 line 12 less line 2",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889b_prior_excess",
+        "expr": "0 if f5329_spouse_line42 <= 0 or hsa_spouse_contributions >= f8889b_line12 else min(f8889b_line43, max(0, f5329_spouse_line42 - f8889b_line16))",
+        "line": "Your spouse's Form 8889 line 13 also includes the smaller of their Form 5329 line 43 or line 42 over line 44",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
         "name": "f8889b_line13",
-        "expr": "0 if hsa_spouse_contributions <= 0 else (0 if can_be_claimed_as_dependent else min(hsa_spouse_contributions, f8889b_line12))",
+        "expr": "(0 if hsa_spouse_contributions <= 0 else (0 if can_be_claimed_as_dependent else min(hsa_spouse_contributions, f8889b_line12))) + f8889b_prior_excess",
         "line": "Line 13 (Schedule 1 line 13): the smaller of line 2 or line 12; none for someone else's dependent (spouse's Form 8889)",
         "authority": [
           "f8889-2024",
-          "i8889-2024",
           "f8889-2025",
-          "i8889-2025",
           "f8889-2026",
-          "i8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
           "i8889-2024-spouses",
+          "i8889-2025",
           "i8889-2025-spouses",
+          "i8889-2026",
           "i8889-2026-spouses"
         ]
       },
@@ -917,6 +970,82 @@
           "i5329-2024-part7-8889",
           "i5329-2025-part7-8889",
           "i5329-2026-part7-8889"
+        ]
+      },
+      {
+        "name": "f8889b_line47",
+        "expr": "max(0, max(0, hsa_spouse_contributions - f8889b_line12) - hsa_spouse_excess_withdrawn) + f8889b_employer_excess",
+        "line": "Your spouse's Form 5329 line 47: line 2 over line 12 less the excess withdrawn by the due date, plus excess employer contributions",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889_spouse_line43",
+        "expr": "f8889b_line43 if f8889_two else 0",
+        "line": "Your spouse's Form 5329 line 43 (joint return)",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889_spouse_line44",
+        "expr": "f8889b_line16 if f8889_two else 0",
+        "line": "Your spouse's Form 5329 line 44: their Form 8889 line 16 (joint return)",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
+        ]
+      },
+      {
+        "name": "f8889_spouse_line47",
+        "expr": "f8889b_line47 if f8889_two else 0",
+        "line": "Your spouse's Form 5329 line 47 (joint return)",
+        "authority": [
+          "f8889-2024",
+          "f8889-2025",
+          "f8889-2026",
+          "i5329-2024-part7-8889",
+          "i5329-2025-part7-8889",
+          "i5329-2026-part7-8889",
+          "i8889-2024",
+          "i8889-2024-spouses",
+          "i8889-2025",
+          "i8889-2025-spouses",
+          "i8889-2026",
+          "i8889-2026-spouses"
         ]
       },
       {
@@ -1216,7 +1345,10 @@
       "f8889a_line16",
       "f8889a_line47",
       "f8889_spouse_excess",
-      "f8889_employer_excess"
+      "f8889_employer_excess",
+      "f8889_spouse_line43",
+      "f8889_spouse_line44",
+      "f8889_spouse_line47"
     ],
     "notes": "A Form 8889 for you and, on a joint return where your spouse has an HSA, one for your spouse (hsa_spouse_ facts); the totals go on Schedule 1 and Schedule 2. When both spouses are eligible and either has family coverage, both use the family amount and line 6 divides line 5 (equally unless agreed); a partial year or Archer MSA contributions then are refused by name. Line 3 is the full-year amount, or the Line 3 Limitation Chart by months with the last-month rule (December coverage), plus the $1,000 additional contribution amount at 55 (line 7 when married with family coverage). Line 13 goes on Schedule 1 line 13, lines 16 and 20 on Schedule 1 line 8f, lines 17b and 21 on Schedule 2 (lines 17c and 17d; 13c and 13d for 2026). Your excess contributions go to Form 5329 Part VII (lines 43, 44 and 47), and last year's excess deductible this year is added to line 13; a spouse's excess (the spouse's own Form 5329) and excess employer contributions (other income unless on Form W-2) are flagged (fed.ind.guard.hsa_excess). California adds the deduction back and takes the taxable distributions out (Schedule CA (540) lines 13 and 8f)."
   }

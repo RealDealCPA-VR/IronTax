@@ -423,7 +423,7 @@
   },
   {
     "id": "fed.ind.guard.hsa_excess",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -431,7 +431,7 @@
       2024,
       2026
     ],
-    "title": "A spouse's excess HSA contributions or excess employer contributions may need reporting",
+    "title": "Excess employer HSA contributions may be other income",
     "authorities": [
       "f8889-2024",
       "i8889-2024",
@@ -441,9 +441,9 @@
       "i8889-2026"
     ],
     "inputs": {},
-    "condition": "f8889_spouse_excess > 0 or f8889_employer_excess > 0",
-    "provision": "Excess HSA contributions on a spouse's own Form 5329 (Part VII), and excess employer HSA contributions as other income",
-    "message": "Your own excess HSA contributions are figured on Form 5329 Part VII from Form 8889. Your spouse's excess contributions go on your spouse's own Form 5329, which this return does not prepare, and excess employer contributions not included in Form W-2 box 1 are other income: state them (other_income, other_taxes) unless withdrawn with their earnings by the due date.",
+    "condition": "f8889_employer_excess > 0",
+    "provision": "Excess employer HSA contributions as other income",
+    "message": "Excess employer HSA contributions not included in Form W-2 box 1 are other income: state them (other_income) unless withdrawn with their earnings by the due date. The 6% tax on excess contributions, yours and your spouse's on a joint return, is figured on Form 5329 Part VII.",
     "todo": "12.25",
     "affects": [
       "total_tax",

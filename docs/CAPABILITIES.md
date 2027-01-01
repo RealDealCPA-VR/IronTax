@@ -214,7 +214,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | Estimated tax penalty (Form 2210, Form 1040 line 38) | 2024–2026 | 12.13 (`fed.ind.guard.estimated_tax_penalty`) |
 | The excess business loss (Form 461) carried forward as an NOL, for the alternative tax net operating loss (ATNOL) carryover | 2024–2026 | 13.16 (`fed.ind.guard.excess_business_loss_amt`) |
 | Form 1116 categories a, b, e, f and g; line 13 beyond one group; line 22 | 2024–2026 | 13.25 (`fed.ind.guard.foreign_tax_other`) |
-| Excess HSA contributions on a spouse's own Form 5329 (Part VII), and excess employer HSA contributions as other income | 2024–2026 | 12.25 (`fed.ind.guard.hsa_excess`) |
+| Excess employer HSA contributions as other income | 2024–2026 | 12.25 (`fed.ind.guard.hsa_excess`) |
 | 2026 limits on itemized deductions: 0.5% floor on charitable contributions (IRC §170(b)(1)(I)) and the 2/37 reduction at the 37% bracket (IRC §68) | 2026–2026 | 12.3 (`fed.ind.guard.itemized_limits_2026`) |
 | Flow-through income from estates and trusts (Schedule E Part III, K-1 QBI items) | 2024–2026 | 13.18 (`fed.ind.guard.k1`) |
 | Net qualified disaster loss claimed with the standard deduction (Form 4684, Schedule A) | 2024–2026 | 12.3 (`fed.ind.guard.net_qualified_disaster_loss`) |

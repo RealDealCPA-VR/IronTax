@@ -8338,7 +8338,7 @@
   {
     "id": "i5329-2026-part7-8889",
     "citation": "Instructions for Form 5329 (2026)",
-    "title": "Form 5329 Part VII lines 43 and 47 from Form 8889, and the prior-year excess deducted on Form 8889 line 13 (2026)",
+    "title": "Form 5329 Part VII lines 43 and 47 from Form 8889, and the prior-year excess deducted on Form 8889 line 13; on a joint return each spouse's own Form 5329 (2026)",
     "type": "form_instructions",
     "effective_from": "2026-01-01",
     "effective_to": "2026-12-31",
@@ -8351,7 +8351,9 @@
       "Form 5329, line 43; or",
       "The excess, if any, of Form 5329, line 42, over Form 5329, line 44.",
       "Enter the excess of your contributions (made by you or on your behalf) to your HSAs for 2026 from Form 8889, line 2 (unless withdrawn—discussed next), over your contribution limit (Form 8889, line 12).",
-      "Also include on line 47 any excess contributions your employer made."
+      "Also include on line 47 any excess contributions your employer made.",
+      "Joint returns. If both you and your spouse are required to file Form 5329, complete a separate form for each of you.",
+      "Include the combined tax on Schedule 2 (Form 1040), line 5 or line 18, as appropriate."
     ],
     "verification": "verified"
   },
