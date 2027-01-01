@@ -2082,6 +2082,14 @@ Global acceptance rules (apply to every task):
   tests/test_form_1116_pub514.py (line 7 21,749.02; line 1a 1,000 and 5,824.26). Refused by name: 2026 (Pub. 514
   for 2026 not out), and with 0% or 20% gains, capital losses (the U.S. capital loss adjustment and rate-group
   netting), the 25% and 28% groups (the Schedule D Tax Worksheet) and the cases above.
+  Part 18 done 2027-01-01: Pub. 514 with U.S. capital losses (fed.ind.form_1116 1.20.0): no foreign capital loss,
+  one worldwide rate (0%, 15% or 20%) and no line 4g election. The U.S. capital loss adjustment (the foreign capital
+  gain over Schedule D line 16) is apportioned to the categories and then to their short- and long-term groups by
+  net gain; the U.S. long-term loss adjustment amount (with a U.S. net long-term loss and short-term gains) stays
+  unadjusted, and the rest of the long-term gain takes the rate differential. At 15% these steps give Worksheet B's
+  16,594.40 on its one-category case. Hand-worked tests in tests/test_form_1116_pub514.py (20%: line 1a 21,458,
+  line 7 20,561.82; 0%: 1,000). Still refused by name: foreign capital losses (rate-group netting), mixed rates with
+  losses, a line 4g election with losses, the 25% and 28% groups, and 2026.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3282,6 +3290,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Pub. 514 with U.S. capital losses, 13.25):** the U.S. capital loss adjustment.
+  Gate: 2,465 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (a Form 990-T trust with up to eight businesses, 13.24):** columns 5-8.
   Gate: 2,463 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (Form 1116 gains at 0% or 20% by Pub. 514, 13.25):** with no capital loss.

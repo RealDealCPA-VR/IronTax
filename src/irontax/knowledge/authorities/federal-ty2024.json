@@ -10981,7 +10981,12 @@
       "For each separate category that has a net capital gain in the 0% rate group, do not include the applicable amount on Form 1116.",
       "For each separate category that has a net capital gain in the 15% rate group, multiply the applicable amount of the net capital gain by 0.4054.",
       "For each separate category that has a net capital gain in the 20% rate group, multiply the applicable amount of the net capital gain by 0.5405.",
-      "No adjustment is required if you have a net capital gain in a short-term rate group. Include the amount of net capital gain in any short-term rate group on line 1a of the applicable Form 1116 without adjustment."
+      "No adjustment is required if you have a net capital gain in a short-term rate group. Include the amount of net capital gain in any short-term rate group on line 1a of the applicable Form 1116 without adjustment.",
+      "You must apportion the U.S. capital loss adjustment pro rata based on the amount of net capital gain in each separate category.",
+      "You must apportion the U.S. capital loss adjustment pro rata based on the amount of net capital gain in each separate category rate group.",
+      "The U.S. long-term loss adjustment amount is the excess of your net long-term capital loss from U.S. sources over the amount by which you reduced your long-term capital gains from foreign sources under U.S. capital loss adjustment, earlier.",
+      "you must allocate the U.S. long-term loss adjustment amount among the separate category long-term rate groups pro rata based on the amount of the remaining net capital gain in each separate category long-term rate group.",
+      "The remaining portion of your net capital gain in the separate category long-term rate group must be entered on line 1a of Form 1116 without adjustment."
     ]
   }
 ]

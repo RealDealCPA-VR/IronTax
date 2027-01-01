@@ -69,3 +69,33 @@ def test_2026_is_refused_by_name():
             ftc_passive_income=41000, ftc_passive_gross_foreign=41000, ftc_passive_taxes=6000,
             ftc_passive_qdcg=40000, ftc_passive_lt_gain=10000, ftc_gross_income_all=741000)
     assert any("Pub. 514" in str(m) for m in c["abstained"].values()), c["abstained"]
+
+
+def test_a_us_long_term_loss_at_20_percent():
+    # Worksheet B's one-category case at 20%: wages 700,000; foreign 30,000 of qualified dividends, a 2,000 short-term
+    # and a 10,000 long-term gain; a 4,000 U.S. long-term loss (Schedule D line 15 6,000, line 16 8,000). Foreign
+    # capital gain 12,000 over the worldwide 8,000: the U.S. capital loss adjustment is 4,000, 666.67 to the
+    # short-term group and 3,333.33 to the long-term group. The U.S. long-term loss adjustment amount is 4,000 -
+    # 3,333.33 = 666.67, not adjusted; the other 6,000 times 0.5405 = 3,243. Line 1a = 30,000 x 0.5405 (16,215) +
+    # 1,333.33 + 666.67 + 3,243 = 21,458; line 3f 42,000 / 738,000 = 0.0569; line 7 = 21,458 - 896.18 = 20,561.82.
+    # (At 15% the same steps give Worksheet B's 16,594.40.)
+    c = run(wages=700000, ordinary_dividends=30000, qualified_dividends=30000,
+            schedule_d_short_term_transactions=2000, schedule_d_long_term_transactions=6000,
+            ftc_passive_income=42000, ftc_passive_gross_foreign=42000, ftc_passive_taxes=6000,
+            ftc_passive_qdcg=40000, ftc_passive_st_gain=2000, ftc_passive_lt_gain=10000, ftc_gross_income_all=738000)
+    assert not c["missing_facts"], c["missing_facts"]
+    assert amount(c, "ftc_passive_line1a") == Decimal("21458")
+    assert amount(c, "ftc_passive_line7") == Decimal("20561.82")
+
+
+def test_a_us_long_term_loss_at_0_percent():
+    # Wages 30,000; foreign 5,000 of qualified dividends, a 1,000 short-term and a 20,000 long-term gain; a 5,000 U.S.
+    # long-term loss (line 15 15,000, line 16 16,000); all at 0%. Adjustment 21,000 - 16,000 = 5,000: 238.10
+    # short-term, 4,761.90 long-term; the U.S. long-term loss adjustment amount 238.10 stays, the rest is left out.
+    # Line 1a = 1,000 - 238.10 + 238.10 = 1,000.
+    c = run(wages=30000, ordinary_dividends=5000, qualified_dividends=5000, schedule_d_short_term_transactions=1000,
+            schedule_d_long_term_transactions=15000, ftc_passive_income=26000, ftc_passive_gross_foreign=26000,
+            ftc_passive_taxes=1000, ftc_passive_qdcg=25000, ftc_passive_lt_gain=20000, ftc_gross_income_all=51000)
+    assert not c["missing_facts"], c["missing_facts"]
+    assert amount(c, "ftc_passive_line1a") == Decimal("1000")
+    assert amount(c, "ftc_p514_passive_st_red") == Decimal("238.10")

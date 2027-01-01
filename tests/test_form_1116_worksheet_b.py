@@ -55,8 +55,9 @@ def test_two_categories_lines_8_to_12():
 
 
 def test_refused_by_name():
-    # Gains taxed at 0% are outside Worksheet B (Pub. 514).
-    for facts in ({**ONE, "wages": 20000, "ftc_gross_income_all": 58000, "ftc_passive_st_gain": 2000,
+    # Gains taxed partly at 0% and partly at 15% with a U.S. capital loss are outside Worksheet B and the Pub. 514
+    # cases figured (wages 40,000: 22,100 of the 36,000 at 0%).
+    for facts in ({**ONE, "wages": 40000, "ftc_gross_income_all": 78000, "ftc_passive_st_gain": 2000,
                    "ftc_passive_lt_gain": 10000},):
         c = run(**facts)
         assert {"ftc_credit", "ftc_line35"} & set(c["abstained"]), facts
