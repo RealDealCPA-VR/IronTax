@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.21.0",
+    "version": "1.22.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -2027,6 +2027,16 @@
         "name": "qdcgtw_line5",
         "expr": "qd_line5",
         "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "qdcgtw_line3",
+        "expr": "qd_line3",
+        "line": "Exposed for the Form 1116 Worksheet A and B tests (QD/CG worksheet line 3)"
+      },
+      {
+        "name": "qdcgtw_line23",
+        "expr": "qd_line18 + qd_line21 + qd_line22",
+        "line": "Exposed for the Form 1116 Worksheet A and B tests (QD/CG worksheet line 23)"
       },
       {
         "name": "ftc_ws18_rate28",
@@ -4318,7 +4328,9 @@
       "fe4_l5",
       "ordinary_rate_schedule",
       "ordinary_qd_zero_max",
-      "ordinary_qd_fifteen_max"
+      "ordinary_qd_fifteen_max",
+      "qdcgtw_line3",
+      "qdcgtw_line23"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

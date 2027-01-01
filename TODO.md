@@ -1978,6 +1978,18 @@ Global acceptance rules (apply to every task):
   Form 1116) and a Form 4952 line 4g election (the net capital gain part is not stated). Hand-worked tests in
   tests/test_foreign.py (line 7 7,265.92; 4,666.90 and 2,333.10). Still open: Worksheet B and Pub. 514 (adjusted
   foreign qualified dividends with foreign capital gains), a section 904(f)(3) disposition and the cases above.
+  Part 11 done 2027-01-01: Worksheet B and its Line 2 Worksheet (Instructions for Form 1116, 2024-2026; records
+  i1116-Y-wsb; fed.ind.form_1116 1.13.0, fed.ind.regular_tax 1.22.0 exposes QD/CG worksheet lines 3 and 23).
+  Worksheet B is used when foreign qualified dividends are adjusted, the foreign amounts include a Schedule D filer's
+  capital gains, and Worksheet A does not apply: Schedule D lines 15 and 16 are gains, QD/CG worksheet line 3 is more
+  than zero, line 5 is not zero, and line 23 is less than line 24. Each category's short- and long-term gains
+  (ftc_passive_st_gain, ftc_passive_lt_gain and the general ones) are asked. The Line 2 Worksheet spreads the U.S.
+  capital loss adjustment; line 4 is the net U.S. long-term loss (Schedule D line 15 less the foreign long-term
+  gains); lines 7-14 give each long-term amount, and line 15 gives the short-term gain. Line 1a = qualified dividends
+  x 0.4054 plus those amounts. Refused by name: a foreign loss (line 5 and the Line 15 Worksheet), gains at 0% or 20%
+  (Pub. 514), a Form 4952 line 4g election, the Schedule D Tax Worksheet, Worksheet A with adjusted dividends, and a
+  line 7 of zero or less. Hand-worked tests in tests/test_form_1116_worksheet_b.py (line 7 13,075.85; 11,860.03 and
+  1,888.54). Still open: those refusals, a section 904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3171,6 +3183,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 Worksheet B, 13.25):** foreign capital gains with adjusted foreign qualified dividends.
+  Gate: 2,433 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 990-T trust QBI carryforward, 13.24):** netted against the business above the threshold.
   Gate: 2,430 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 709 snapshots.
 - **2027-01-01 (2026 finals, 12.19 part 3):** eight more IRS finals replace their drafts; the minimum QBI deduction follows the final definition of aggregate active QBI.

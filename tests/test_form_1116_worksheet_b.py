@@ -1,0 +1,63 @@
+"""Form 1116 Worksheet B (Instructions for Form 1116, 2025; TODO 13.25): foreign capital gains of a Schedule D filer
+who adjusts foreign qualified dividends, when Worksheet A does not apply. Worked by hand, single, 2025, wages 150,000,
+every capital gain and qualified dividend taxed at 15%.
+"""
+from decimal import Decimal
+
+from irontax.knowledge import load_knowledge
+from irontax.pipeline import resolve
+
+KB = load_knowledge()
+
+
+def run(**facts):
+    return resolve({"tax_year": 2025, "facts": {"filing_status": "single", "wages": 150000, "has_foreign_taxes": True,
+                                                  "ftc_qdcg_schedule_d_gains": True, **facts}}, KB).calculation
+
+
+def amount(c, name):
+    return Decimal(str(c["values"][name])) if name in c["values"] else None
+
+
+ONE = {"ordinary_dividends": 30000, "qualified_dividends": 30000, "schedule_d_short_term_transactions": 2000,
+       "schedule_d_long_term_transactions": 6000, "ftc_passive_income": 42000, "ftc_passive_gross_foreign": 42000,
+       "ftc_passive_taxes": 5000, "ftc_passive_qdcg": 40000, "ftc_gross_income_all": 188000}
+
+
+def test_one_category_short_and_long_term():
+    # Foreign: 30,000 of qualified dividends, a 10,000 long-term and a 2,000 short-term gain; a 4,000 U.S. long-term
+    # loss. Schedule D line 15 6,000, line 16 8,000. Line 2 Worksheet: line 3 12,000 - 8,000 = 4,000 (line 5), split
+    # 2,000 : 10,000 (line 7): 666.67 short-term, 3,333.33 long-term. Worksheet B line 3: 1,333.33 and 6,666.67;
+    # line 4 4,000, line 5 3,333.33, line 6 666.67; one long-term column: line 7 6,000, line 13 2,432.40, line 14
+    # 3,099.07. Line 1a = 30,000 x 0.4054 (12,162) + 1,333.33 + 3,099.07 = 16,594.40; line 3f 42,000 / 188,000 =
+    # 0.2234; line 7 = 16,594.40 - 15,750 x 0.2234 (3,518.55) = 13,075.85.
+    c = run(**ONE)
+    assert {"ftc_passive_st_gain", "ftc_passive_lt_gain"} <= set(c["missing_facts"])
+    c = run(**ONE, ftc_passive_st_gain=2000, ftc_passive_lt_gain=10000)
+    assert not c["missing_facts"] and amount(c, "ftc_passive_line7") == Decimal("13075.85")
+
+
+def test_two_categories_lines_8_to_12():
+    # Passive: 25,000 of qualified dividends and an 8,000 long-term gain; general: a 4,000 long-term gain. U.S.: a
+    # 5,000 short-term gain and a 3,000 long-term loss. Schedule D line 15 9,000, line 16 14,000: the Line 2 Worksheet
+    # line 5 is less than zero, so no line 2 amounts. Line 4 3,000, line 6 3,000; both columns: line 7 12,000, line 8
+    # 0.6667 and 0.3333, line 9 2,000.10 and 999.90, line 11 2,432.36 and 1,216.24, line 12 4,432.46 and 2,216.14.
+    # Passive line 1a = 25,000 x 0.4054 (10,135) + 4,432.46 = 14,567.46; general 2,216.14. Line 3f: 33,000 / 192,000 =
+    # 0.1719 and 4,000 / 192,000 = 0.0208; line 7: 14,567.46 - 2,707.43 = 11,860.03 and 2,216.14 - 327.60 = 1,888.54.
+    c = run(ordinary_dividends=25000, qualified_dividends=25000, schedule_d_short_term_transactions=5000,
+            schedule_d_long_term_transactions=9000, ftc_passive_income=33000, ftc_passive_gross_foreign=33000,
+            ftc_passive_taxes=4000, ftc_passive_qdcg=33000, ftc_passive_st_gain=0, ftc_passive_lt_gain=8000,
+            ftc_general_income=4000, ftc_general_gross_foreign=4000, ftc_general_taxes=500, ftc_general_qdcg=4000,
+            ftc_general_st_gain=0, ftc_general_lt_gain=4000, ftc_gross_income_all=192000)
+    assert not c["missing_facts"]
+    assert amount(c, "ftc_passive_line7") == Decimal("11860.03")
+    assert amount(c, "ftc_general_line7") == Decimal("1888.54")
+
+
+def test_refused_by_name():
+    # A foreign loss goes on line 5; a Form 4952 line 4g election and gains at 0% are outside Worksheet B.
+    for facts in ({**ONE, "ftc_passive_st_gain": -500, "ftc_passive_lt_gain": 10000},
+                  {**ONE, "wages": 20000, "ftc_gross_income_all": 58000, "ftc_passive_st_gain": 2000,
+                   "ftc_passive_lt_gain": 10000}):
+        c = run(**facts)
+        assert {"ftc_credit", "ftc_line35"} & set(c["abstained"]), facts
