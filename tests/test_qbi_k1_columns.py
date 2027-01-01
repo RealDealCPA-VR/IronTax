@@ -49,6 +49,9 @@ def test_left_to_the_user():
     # partnership's QBI, and how to divide it among the columns is not given, so each column's QBI is asked.
     c = calc({}, [k1("A", 100000, w2=40000, box14a=100000), k1("C", 50000, ubia=200000)])
     assert {"qbi_b1_income", "qbi_b2_income"} <= set(c["missing_facts"])
+    # Rental QBI: rental real estate enterprises are trades or businesses of their own, so the columns are asked.
+    c = calc({"rental_qbi": 10000}, K1S[:2])
+    assert "qbi_b1_income" in c["missing_facts"]
     # Columns stated by the user are kept.
     c = calc({"qbi_business_count": 2, "qbi_b1_income": 150000, "qbi_b1_w2_wages": 40000, "qbi_b1_ubia": 0,
               "qbi_b1_sstb": False, "qbi_b2_income": -30000, "qbi_b2_w2_wages": 0, "qbi_b2_ubia": 0,

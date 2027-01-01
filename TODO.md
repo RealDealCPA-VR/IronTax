@@ -368,7 +368,8 @@ Global acceptance rules (apply to every task):
   the return's own Schedule C or F business one column: it takes the QBI less the other columns, and its W-2 wages,
   UBIA and SSTB status are the single-business facts. With several trades or businesses, each K-1's section 199A
   information (amount, W-2 wages, UBIA, SSTB) fills a column, and a Schedule C or F is the last column. This is left
-  to the user when the columns are stated, with both Schedule C and F, or when a partnership K-1 with QBI has SE
+  to the user when the columns are stated, with both Schedule C and F or rental QBI (rental real estate enterprises
+  are trades or businesses of their own), or when a partnership K-1 with QBI has SE
   earnings (box 14): the deductible part of SE tax then reduces that partnership's QBI, and how to divide it is not
   given. Tests in tests/test_qbi_k1_columns.py: four K-1s 21,000; with a Schedule C 22,131.88. Still refused: nine or
   more businesses.
@@ -3152,6 +3153,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (rental QBI with K-1 columns, 12.5):** the columns are asked, not filled.
+  Gate: 2,425 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 701 snapshots.
 - **2026-12-31 (Form 8995-A from the K-1s, 12.5):** up to eight columns, filled from the case's Schedules K-1.
   Gate: 2,425 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 701 snapshots.
 - **2026-12-31 (Form 8962 Part V, year of marriage):** the alternative calculation, with Pub. 974's example as a benchmark.
