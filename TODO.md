@@ -346,6 +346,13 @@ Global acceptance rules (apply to every task):
   (one trade or business, or an aggregation, above the threshold; several separate businesses, Schedule C and
   Schedule D of Form 8995-A and SSTB income from a PTP abstain; the QBI of a sole proprietorship is Schedule C profit
   less the deductible part of SE tax and other stated deductions, or is given directly)
+  Done 2026-12-31: several trades or businesses and the loss carryforward above the threshold (fed.ind.qbi_form_8995
+  1.7.0; the Instructions for Form 8995-A 2024-2026 and Schedule C (Rev. December 2022) stored). Up to three columns
+  (qbi_b1_ to qbi_b3_: QBI, W-2 wages, UBIA, SSTB) with Schedule A per business; Schedule C nets the losses and the
+  carryforward against the others in proportion to their QBI, W-2 wages and UBIA are zero where the adjusted QBI is
+  zero, and line 6 is carried to next year. The columns must add up to the QBI. Still refused: four or more
+  businesses, Schedule D (cooperative patrons) and SSTB income from a PTP. Tests: 20,000; 17,589.21; 14,000; 0 with
+  50,000 carried.
 - [x] 12.6 Additional Medicare Tax (Form 8959) and NIIT (Form 8960)
   (Form 8959 Parts I-V with the 2026 draft's new order; Form 8960 lines 1-17 for individuals, with the investment part
   of other income asked for above the threshold; CFC/PFIC adjustments abstain; Schedule 1 line 4 is in line 5a and a
@@ -3116,6 +3123,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 8995-A with several businesses, 12.5):** Part II columns and Schedule C loss netting.
+  Gate: 2,411 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,338 authorities, 700 snapshots.
 - **2026-12-31 (a second Simplified Method Worksheet, 12.22):** two annuities with after-tax contributions.
   Gate: 2,409 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,332 authorities, 696 snapshots.
 - **2026-12-31 (Foreign Earned Income Tax Worksheet with Form 8615, 12.15):** a child with excluded foreign income.

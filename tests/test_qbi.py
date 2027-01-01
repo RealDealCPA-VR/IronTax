@@ -67,9 +67,8 @@ def test_above_threshold_asks_for_the_8995a_facts(kb):
 
 
 @pytest.mark.parametrize("extra,why", [
-    ({"qbi_multiple_businesses": True}, "more than one trade or business"),
+    ({"qbi_multiple_businesses": True, "qbi_more_than_three_businesses": True}, "more than three"),
     ({"qbi_cooperative_patron": True}, "cooperatives"),
-    ({"qbi_loss_carryforward": 5000}, "loss netting"),
     ({"ptp_income_from_sstb": True, "qualified_reit_ptp_income": 3000}, "PTP income"),
 ])
 def test_8995a_abstains_where_not_implemented(kb, extra, why):
@@ -128,3 +127,33 @@ def test_2026_itemizing_guards(kb):
     # 2025 has no overall limitation: neither guard
     r = run(kb, 2025, {**base, "itemized_deductions": 33000})
     assert not {"qbi_itemize_choice", "qbi_stated_itemized_total"} & fired(r)
+
+
+MULTI = {"filing_status": "single", "wages": 300000, "k1_qbi": 150000, "qbi_multiple_businesses": True,
+         "qbi_b1_income": 200000, "qbi_b1_w2_wages": 40000, "qbi_b1_ubia": 0, "qbi_b1_sstb": False,
+         "qbi_b2_income": -50000, "qbi_b2_w2_wages": 30000, "qbi_b2_ubia": 0, "qbi_b2_sstb": False}
+
+
+def test_8995a_several_businesses_and_loss_netting(kb):
+    # 2025, taxable income 284,250 is past the phase-in range. Schedule C (Form 8995-A): line 3 (50,000), line 4
+    # 200,000, line 5 (50,000) all netted against business A: adjusted QBI 150,000, line 3 30,000; W-2 wages 40,000:
+    # line 10 20,000, line 15 20,000. Business B's adjusted QBI is zero, so its 30,000 of wages don't count.
+    r = run(kb, 2025, MULTI)
+    assert (r.values["qbi_deduction_line"], r.values["qbi_loss_carryforward_next_year"]) == (20000, 0)
+    r = run(kb, 2025, {**MULTI, "qbi_b2_income": -40000}, ["qbi_deduction_line"])
+    assert "must add up" in r.abstained["qbi_deduction_line"]
+    # A specified service business in the phase-in range (Schedule A): taxable income 214,250, fraction 0.339,
+    # applicable percentage 0.661. A: QBI 66,100, line 3 13,220, wages 13,220 -> line 10 6,610, line 12
+    # 13,220 - 6,610 x 0.339 = 10,979.21. B: line 3 10,000, no wages, line 12 6,610. Line 16 17,589.21.
+    r = run(kb, 2025, {**MULTI, "wages": 230000, "qbi_b1_income": 100000, "qbi_b1_w2_wages": 20000,
+                       "qbi_b1_sstb": True, "qbi_b2_income": 50000, "qbi_b2_w2_wages": 0})
+    assert r.values["qbi_deduction_line"] == Decimal("17589.21")
+
+
+@pytest.mark.parametrize("carryforward,deduction,next_year", [(30000, 14000, 0), (150000, 0, 50000)])
+def test_8995a_loss_carryforward_above_the_threshold(kb, carryforward, deduction, next_year):
+    # One business with QBI 100,000 and 50,000 of wages. Schedule C line 2 nets the carryforward: 30,000 leaves
+    # 70,000 (line 3 14,000, line 10 25,000); 150,000 takes all 100,000 and 50,000 goes to next year (line 6).
+    r = run(kb, 2025, {"filing_status": "single", "wages": 300000, "k1_qbi": 100000, "qbi_w2_wages": 50000,
+                       "qbi_ubia": 0, "qbi_is_sstb": False, "qbi_loss_carryforward": carryforward})
+    assert (r.values["qbi_deduction_line"], r.values["qbi_loss_carryforward_next_year"]) == (deduction, next_year)

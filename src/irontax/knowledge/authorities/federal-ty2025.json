@@ -9095,5 +9095,40 @@
       "Foreign Earned Income Tax Worksheet (in the Instructions for Form 1040), instead of the child"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f8995ac-2025",
+    "citation": "Schedule C (Form 8995-A) (Rev. December 2022)",
+    "type": "form",
+    "title": "Schedule C (Form 8995-A), Loss Netting and Carryforward (Rev. December 2022), for 2025",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-f8995ac-2022",
+    "locator": "Lines 1-6",
+    "excerpts": [
+      "If you have more than three trades, businesses, or aggregations, complete and attach as many Schedules C as needed.",
+      "3 Total of the trades, businesses, or aggregations losses. Combine the negative amounts on lines 1, column (a), and 2 for all trades, businesses, or aggregations",
+      "4 Total of the trades, businesses, or aggregations income. Add the positive amounts on line 1, column (a), for all trades, businesses, or aggregations",
+      "5 Losses netted with income of other trades, businesses, or aggregations. Enter in the parentheses on line 5 the smaller of the absolute value of line 3 or line 4. Allocate this amount to each of the trades, businesses, or aggregations on line 1, column (b)",
+      "6 Qualified business net (loss) carryforward. Subtract line 5 from line 3. If zero or more, enter -0-"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8995a-2025",
+    "citation": "Instructions for Form 8995-A (2025)",
+    "type": "form_instructions",
+    "title": "Instructions for Form 8995-A (2025): Schedule C loss netting and Part II",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-i8995a-2025",
+    "locator": "Schedule C (Form 8995-A)—Loss Netting and Carryforward; Part II, line 16",
+    "excerpts": [
+      "The qualified business loss must be apportioned among all your trades or businesses with QBI in proportion to their QBI.",
+      "Line 1, column (b). Apportion the amount from line 5 among all your trades or businesses with QBI, but not loss, in proportion to their QBI.",
+      "If the adjusted QBI from the trade or business is zero or less after the reduction for loss netting, then the amount reported for W-2 wages and UBIA of qualified property must be zero for that trade or business, as the W-2 wages and UBIA of qualified property from that trade or business aren",
+      "Line 16. Add all amounts reported on line 15."
+    ],
+    "verification": "verified"
   }
 ]

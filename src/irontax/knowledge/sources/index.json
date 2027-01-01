@@ -8440,5 +8440,53 @@
   "text_sha256": "9c392bd75c31860e9253843d65578aa7d98339c1943c12dd2e9f0af06a607539",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8995a-2024",
+  "title": "Instructions for Form 8995-A (2024)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8995a--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "991b36b735bfbc621b8f0c5e65b2d63524fa242f8d9e6ca4b9bfcadcc4177986",
+  "original_bytes": 253361,
+  "file": "irs-i8995a-2024.txt",
+  "text_sha256": "066df6a3fbb5abd3131850721a93d3728bc3f462f7c369cea03bcce50fb39586",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8995a-2025",
+  "title": "Instructions for Form 8995-A (2025)",
+  "url": "https://www.irs.gov/pub/irs-prior/i8995a--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "6df1301c1ce74ef391219094831accd22cfeac26ce510f4499c4834484f55d97",
+  "original_bytes": 248825,
+  "file": "irs-i8995a-2025.txt",
+  "text_sha256": "472aa3d5f79b9d9e8f2d5530693db72bbec10282123883ac4a9209e5846a3a6d",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-i8995a-2026-draft",
+  "title": "Instructions for Form 8995-A (2026) (proof of December 30, 2026)",
+  "url": "https://www.irs.gov/pub/irs-pdf/i8995a.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "f0d09939d8ae429fa9cd542ff18edda9b520ac4ab8f8129b1d3c899629f23131",
+  "original_bytes": 287870,
+  "file": "irs-i8995a-2026-draft.txt",
+  "text_sha256": "195d468f4869b2e83be32e2d62f3550a19b808763dcf9a8ddda3991388b9ffe6",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-f8995ac-2022",
+  "title": "Schedule C (Form 8995-A) (Rev. December 2022), Loss Netting and Carryforward",
+  "url": "https://www.irs.gov/pub/irs-pdf/f8995ac.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "30074d5ce00204c6ab09a6146b95043f1e4f81cf6849590dc2caab08b09ae99b",
+  "original_bytes": 58825,
+  "file": "irs-f8995ac-2022.txt",
+  "text_sha256": "0a0656145c328e53aeeea8d0ecd83a04e3234d972d4e56c2277b33060526aa5e",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

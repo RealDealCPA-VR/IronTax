@@ -25,9 +25,10 @@ def test_farm_issues(kb):
 
 
 def test_schedule_c_and_f_are_two_businesses(kb):
+    # Form 8995-A Part II, one column for each: the case asks for each business's QBI and SSTB status.
     wp = run(kb, schedule_f_net_profit=250000, schedule_c_net_profit=250000, qbi_is_sstb=False)
-    assert "more than one trade or business" in str(wp.calculation["abstained"])
+    assert {"qbi_b1_income", "qbi_b2_income"} <= set(wp.calculation["missing_facts"])
     # Stated as aggregated, the one-business computation goes on.
     wp = run(kb, schedule_f_net_profit=250000, schedule_c_net_profit=250000, qbi_is_sstb=False,
              qbi_multiple_businesses=False)
-    assert "more than one trade or business" not in str(wp.calculation["abstained"])
+    assert "qbi_b1_income" not in wp.calculation["missing_facts"]

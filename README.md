@@ -34,9 +34,9 @@ can't do something, it says so. It does not guess.
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **527 / 527**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,332 / 1,332**, 0 unverified |
-| Official source snapshots, hash-checked | **696** |
-| Tests | **2,409** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Authority excerpts verified against stored sources | **1,338 / 1,338**, 0 unverified |
+| Official source snapshots, hash-checked | **700** |
+| Tests | **2,411** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -109,8 +109,9 @@ All three years include:
   §1211(b) loss limit, the capital loss carryover into the year, and the carryover to next year. Section 1256
   contracts (futures, nonequity options) go through Form 6781 Part I: 40% short-term, 60% long-term.
 * **Self-employment tax:** Schedule SE, with each year's Social Security wage base.
-* **QBI deduction:** Form 8995, and Form 8995-A above the threshold for one trade or business (the W-2 wage and
-  UBIA limit, the phased-in reduction, and the Schedule A applicable percentage for a specified service business),
+* **QBI deduction:** Form 8995, and Form 8995-A above the threshold for up to three trades or businesses (the W-2 wage
+  and UBIA limit, the phased-in reduction, the Schedule A applicable percentage for a specified service business, and
+  Schedule C loss netting with the carryforward),
   with REIT/PTP income, both loss carryforwards and the income limitation. For 2026: the $75,000 / $150,000
   phase-in range and the $400 minimum deduction for active QBI. A QBI deduction from a prepared form can still
   be given instead.
@@ -236,7 +237,7 @@ All three years include:
   provision is reported as "cannot be ruled out".
 * **Abstention.** Where a different method is required, the engine abstains: 28% rate or unrecaptured section 1250
   gain given only as a yes/no with Form 1040 line 7 (the Schedule D lines are needed),
-  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for several separate businesses or a cooperative patron, tier 1 RRTA taxes in Schedule 8812 Part II-B, and, from 2025, a child tax credit
+  the Schedule D Tax Worksheet with Form 2555 or Form 8615, more than one Form 8814, Form 4972 for several recipients, Form 8995-A for four or more businesses or a cooperative patron, and, from 2025, a child tax credit
   claimed by a filer without a valid SSN. Years before 2024 and after 2026 also abstain.
 * **2026 drafts.** The final 2026 Form 1040 instructions are not published yet. Every 2026 amount comes from
   a final document. The Tax Table, the worksheet layouts and Schedule 3-A come from the IRS
