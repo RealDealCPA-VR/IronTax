@@ -43,7 +43,16 @@ def test_who_may_not_take_it_and_the_pub_970_exception(kb):
     base = {"filing_status": "single", "wages": 50000, "student_loan_interest_paid": 2000}
     assert run(kb, 2025, base | {"filing_status": "mfs"}).values["student_loan_deduction"] == 0
     assert run(kb, 2025, base | {"claimed_as_dependent_by_another": True}).values["student_loan_deduction"] == 0
-    r = run(kb, 2025, base | {"claimed_as_dependent_by_another": False, "magi_additions": 1000})
+    # Pub. 970 Worksheet 4-1: excluded Puerto Rico income or Form 2555 lines 45 and 50 are added to line 4.
+    # 2024, wages 60,000 and 30,000 excluded: MAGI 90,000; (90,000 - 80,000) / 15,000 = 0.667; 2,000 - 1,334 = 666.
+    r = run(kb, 2024, base | {"wages": 60000, "claimed_as_dependent_by_another": False, "magi_additions": 30000})
+    assert r.values["student_loan_deduction"] == Decimal("666.00")
+    # 2025, wages 120,000 less a 30,000 Form 2555 exclusion: MAGI 120,000, over 100,000: nothing.
+    r = run(kb, 2025, base | {"wages": 120000, "claimed_as_dependent_by_another": False, "files_form_2555": True,
+                              "form_2555_line45": 30000})
+    assert r.values["student_loan_deduction"] == 0 and r.values["agi"] == 90000
+    # 2026: no 2026 Pub. 970 yet.
+    r = run(kb, 2026, base | {"claimed_as_dependent_by_another": False, "magi_additions": 1000})
     assert "Pub. 970" in r.abstained["student_loan_deduction"]
     # A deduction already figured is taken as stated, but not alongside the interest paid.
     r = run(kb, 2025, {"filing_status": "single", "wages": 50000, "student_loan_interest_deduction": 700})

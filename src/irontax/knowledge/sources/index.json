@@ -8416,5 +8416,29 @@
   "text_sha256": "a86745cfaac9d1d49de0d5a41d23a45a356ad7cdec72cbe61350f4a135140045",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p970-2024",
+  "title": "Publication 970 (2024), Tax Benefits for Education",
+  "url": "https://www.irs.gov/pub/irs-prior/p970--2024.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "ea82d7a5f2b232001189192158b37fb3b1bb9ebe0f91b154c296d4db2489105e",
+  "original_bytes": 1871590,
+  "file": "irs-p970-2024.txt",
+  "text_sha256": "9a72cf228f7ac669b49cb7fa47c5ae149ea930dd524c0c903e2cbbace0ad1b4b",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p970-2025",
+  "title": "Publication 970 (2025), Tax Benefits for Education",
+  "url": "https://www.irs.gov/pub/irs-prior/p970--2025.pdf",
+  "retrieved": "2026-12-31",
+  "original_sha256": "167f3d6df0d9370a3980b25b7a2e7b479ab7f336cce763d1f0c1c4962b18285e",
+  "original_bytes": 1935425,
+  "file": "irs-p970-2025.txt",
+  "text_sha256": "9c392bd75c31860e9253843d65578aa7d98339c1943c12dd2e9f0af06a607539",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

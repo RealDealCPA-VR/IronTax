@@ -405,6 +405,9 @@ Global acceptance rules (apply to every task):
   when married filing separately or claimed as a dependent; refused by name with Form 2555, Form 4563 or excluded
   Puerto Rico income (the instructions send those to Pub. 970); a deduction already figured is still taken as stated.
   Tests tests/test_student_loan_interest.py (1,334.00; 1,667.50 joint; 666.00 for 2024; 1,250.00 for 2026).
+  Done 2026-12-31: with Form 2555, Form 4563 or excluded Puerto Rico income, which was refused, Pub. 970 (2024,
+  2025, stored) Worksheet 4-1 adds Form 2555 lines 45 and 50 and the excluded income to line 4 (fed.ind.agi 1.7.0).
+  2026 stays refused until the 2026 Pub. 970. Tests: 666.00 (2024, Puerto Rico); 0 (Form 2555).
 - [x] 12.10 Retirement: IRA deduction phaseouts, SEP/SIMPLE/solo 401(k), RMDs, early-distribution penalty
   (lines 4a-5b, Form 5329 Parts I and IX, the IRA Deduction Worksheet, and Schedule 1 line 16 from Pub. 560.
   Abstains: defined benefit plans, SARSEP deferrals, plan rates over 25%, SECURE 2.0 section 117 SIMPLE limits;
@@ -3097,6 +3100,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (student loan interest with Form 2555 or 4563):** Pub. 970 Worksheet 4-1.
+  Gate: 2,399 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 210 rules, 1,320 authorities, 696 snapshots.
 - **2026-12-31 (Pub. 590-B Worksheet 1-1, 12.22):** IRA contributions and distributions in the same year.
   Gate: 2,399 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 210 rules, 1,318 authorities, 694 snapshots.
 - **2026-12-31 (QSEHRA, 12.9):** Pub. 974 Worksheets N and Q on Form 8962.

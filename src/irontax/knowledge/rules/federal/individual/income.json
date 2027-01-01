@@ -681,7 +681,7 @@
   },
   {
     "id": "fed.ind.agi",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Adjusted gross income (Form 1040 line 11)",
@@ -703,7 +703,9 @@
       "irc-62",
       "i1040gi-2024-sliw",
       "i1040gi-2025-sliw",
-      "i1040gi-2026-sliw"
+      "i1040gi-2026-sliw",
+      "p970-2024-ws41",
+      "p970-2025-ws41"
     ],
     "forms": [
       "Form 1040"
@@ -751,6 +753,10 @@
         "default": 0,
         "assumption": "No interest paid on qualified student loans (Schedule 1 line 21)",
         "description": "Interest paid in the year on qualified student loans (see the Schedule 1 line 21 instructions: not a loan from a related person or used for other purposes; Form 1098-E box 1 shows what a lender received), less any paid from tax-free qualified tuition program earnings; the Student Loan Interest Deduction Worksheet figures line 21"
+      },
+      "form_2555_line45": {
+        "type": "money",
+        "description": "Form 2555 line 45 (yours and your spouse's on a joint return): the foreign earned income and housing exclusions, entered as a negative amount on Schedule 1 line 8d"
       }
     },
     "steps": [
@@ -775,8 +781,20 @@
         ]
       },
       {
+        "name": "sli_magi",
+        "expr": "sli_line4 + ((form_2555_line45 + form_2555_line50) if files_form_2555 else 0) + magi_additions",
+        "line": "Line 4; with Form 2555, Form 4563 or excluded Puerto Rico income, Pub. 970 Worksheet 4-1 lines 5-9 add back Form 2555 lines 45 and 50, the Puerto Rico income and Form 4563 line 15",
+        "authority": [
+          "p970-2024-ws41",
+          "p970-2025-ws41",
+          "i1040gi-2024-sliw",
+          "i1040gi-2025-sliw",
+          "i1040gi-2026-sliw"
+        ]
+      },
+      {
         "name": "sli_line7",
-        "expr": "0 if sli_line4 <= sli['line5'][filing_status] else min(1, round_to((sli_line4 - sli['line5'][filing_status]) / sli['line7_divisor'][filing_status], 3))",
+        "expr": "0 if sli_magi <= sli['line5'][filing_status] else min(1, round_to((sli_magi - sli['line5'][filing_status]) / sli['line7_divisor'][filing_status], 3))",
         "line": "Worksheet lines 5-7: the part of line 4 over $85,000 ($170,000 joint; 2024 $80,000 / $165,000; 2026 $85,000 / $175,000) divided by $15,000 ($30,000 joint), to three places, not more than 1.000",
         "authority": [
           "i1040gi-2024-sliw",
@@ -786,12 +804,14 @@
       },
       {
         "name": "student_loan_deduction",
-        "expr": "(unsupported('Both student_loan_interest_deduction and student_loan_interest_paid are stated: state one') if student_loan_interest_paid > 0 else student_loan_interest_deduction) if supplied(student_loan_interest_deduction) else (0 if student_loan_interest_paid <= 0 or filing_status == 'mfs' else (0 if claimed_as_dependent_by_another else (unsupported('The student loan interest deduction with Form 2555, Form 4563 or excluded Puerto Rico income: the line 21 instructions send you to Pub. 970 instead of the worksheet') if files_form_2555 or magi_additions > 0 else round_cents(sli_line1 - sli_line1 * sli_line7))))",
+        "expr": "(unsupported('Both student_loan_interest_deduction and student_loan_interest_paid are stated: state one') if student_loan_interest_paid > 0 else student_loan_interest_deduction) if supplied(student_loan_interest_deduction) else (0 if student_loan_interest_paid <= 0 or filing_status == 'mfs' else (0 if claimed_as_dependent_by_another else (unsupported('The student loan interest deduction with Form 2555, Form 4563 or excluded Puerto Rico income for 2026: the 2026 Pub. 970 Worksheet 4-1 is not yet published') if (files_form_2555 or magi_additions > 0) and not sli_pub970 else round_cents(sli_line1 - sli_line1 * sli_line7))))",
         "line": "Schedule 1 line 21: worksheet line 9 (line 1 less line 1 x line 7); none if married filing separately or claimed as a dependent; Pub. 970 with Form 2555, Form 4563 or excluded Puerto Rico income; or the amount stated",
         "authority": [
           "i1040gi-2024-sliw",
           "i1040gi-2025-sliw",
-          "i1040gi-2026-sliw"
+          "i1040gi-2026-sliw",
+          "p970-2024-ws41",
+          "p970-2025-ws41"
         ]
       },
       {
@@ -894,6 +914,18 @@
           "i1040gi-2026-sliw"
         ],
         "note": "Student Loan Interest Deduction Worksheet lines 1, 5 and 7"
+      },
+      "sli_pub970": {
+        "authority": [
+          "p970-2024-ws41",
+          "p970-2025-ws41",
+          "i1040gi-2026-sliw"
+        ],
+        "by_year": {
+          "2024": true,
+          "2025": true,
+          "2026": false
+        }
       }
     }
   },

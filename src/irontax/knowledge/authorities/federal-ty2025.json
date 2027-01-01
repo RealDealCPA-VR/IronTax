@@ -9015,5 +9015,24 @@
       "To figure the percentage, divide the amount converted (from line 16 of Form 8606) by the total distributions shown on line 5."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "p970-2025-ws41",
+    "citation": "Publication 970 (2025)",
+    "type": "publication",
+    "title": "Student Loan Interest Deduction Worksheet (Worksheet 4-1) for filers of Form 2555 or 4563 or with excluded Puerto Rico income (2025)",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p970-2025",
+    "locator": "Chapter 4, Which Worksheet To Use; Worksheet 4-1",
+    "excerpts": [
+      "However, if you are filing Form 2555, Foreign Earned Income; Form 4563, Exclusion of Income for Bona Fide Residents of American Samoa; or you are excluding income from sources within Puerto Rico, you must com- plete Worksheet 4-1.",
+      "5. Enter any foreign earned income exclusion and/or housing exclusion (Schedule 1 (Form 1040), line 8d)",
+      "6. Enter any foreign housing deduction (Schedule 1 (Form 1040), line 24j)",
+      "7. Enter the amount of income from Puerto Rico you are excluding",
+      "8. Enter the amount of income from American Samoa you are excluding (Form 4563, line 15)",
+      "9. Add lines 4 through 8. This is your modified adjusted gross income"
+    ],
+    "verification": "verified"
   }
 ]
