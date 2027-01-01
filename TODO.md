@@ -2379,6 +2379,12 @@ Global acceptance rules (apply to every task):
   to a partner that is an estate, trust, corporation, exempt organization or IRA; a limited partner's share is
   refused by name (their distributive share is not self-employment income, which the instructions leave open).
   fed.pship.guard.other_items 1.17.0 no longer names them. Hand-worked tests in tests/test_flowthrough_line14bc.py.
+  Part 25 done 2027-01-01: the entity's section 179 deduction, Form 1065 Schedule K line 12 and Form 1120-S Schedule
+  K line 11 (Instructions for Form 1065 and Form 1120-S, 2024-2026: figured on the entity's Form 4562 Part I and
+  passed through; pship_k_section_179 in fed.pship.income 1.15.0, scorp_k_section_179 in fed.scorp.income 1.12.0,
+  as the entity figures it), split by share into each owner's box 12 or box 11, which the owner's return takes (13.16;
+  a partner's K-1 with box 12 carries general_partner). Guards fed.pship.guard.other_items 1.18.0 and
+  fed.scorp.guard.other_items 1.14.0 updated. Hand-worked tests in tests/test_flowthrough_section_179.py.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -3331,6 +3337,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (entity section 179 deduction, 13.19):** Form 1065 line 12 and Form 1120-S line 11 to each owner's K-1.
+  Gate: 2,488 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,366 authorities, 712 snapshots.
 - **2027-01-01 (Form 1065 Schedule K lines 14b-14c, 13.19):** box 14 codes B and C to individual partners.
   Gate: 2,486 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,360 authorities, 712 snapshots.
 - **2027-01-01 (excess employer HSA contributions, 12.25):** other income; the HSA guard retired.

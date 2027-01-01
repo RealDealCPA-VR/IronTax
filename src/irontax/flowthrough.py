@@ -69,7 +69,8 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box11s_short_term": "pship_k_nonportfolio_short_term",
                      "box11s_long_term": "pship_k_nonportfolio_long_term",
                      "box17a": "pship_k_amt_depreciation", "box17b": "pship_k_amt_adjusted_gain",
-                     "box17c": "pship_k_amt_depletion", "box14b": "pship_k_line14b", "box14c": "pship_k_line14c"}
+                     "box17c": "pship_k_amt_depletion", "box14b": "pship_k_line14b", "box14c": "pship_k_line14c",
+                     "box12": "pship_k_line12"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
@@ -86,7 +87,7 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
                        "box10b_income_producing_loss": "scorp_k_casualty_income_producing_loss",
                        "box10b_gain": "scorp_k_casualty_gain",
                        "box15a": "scorp_k_amt_depreciation", "box15b": "scorp_k_amt_adjusted_gain",
-                       "box15c": "scorp_k_amt_depletion"}
+                       "box15c": "scorp_k_amt_depletion", "box11": "scorp_k_line11"}
 
 
 def _d(value, what: str) -> Decimal:
@@ -307,7 +308,10 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
                 raise ValueError(f"owner {o['name']}: Schedule K lines 14b and 14c for a limited partner are not "
                                  f"supported: the instructions give each individual partner's share, but a limited "
                                  f"partner's distributive share is not self-employment income ({TODO})")
-        k1 = {key: value for key, value in k1.items() if value}
+            # A section 179 deduction (box 12) with box 14 code A: the K-1 says whether the partner is general.
+            if k1["box12"] and o.get("owner_type", "individual") == "individual" and "general_partner" not in (o.get("k1") or {}):
+                k1["general_partner"] = bool(o["general_partner"])
+        k1 = {key: value for key, value in k1.items() if value or key == "general_partner"}
         extra = dict(o.get("k1") or {})
         clash = set(extra) & set(k1)
         if clash:

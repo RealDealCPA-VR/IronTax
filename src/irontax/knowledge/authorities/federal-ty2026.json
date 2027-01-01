@@ -8751,5 +8751,36 @@
       "share in box 14 of Schedule K-1 using code C."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065-2026-line12-179",
+    "citation": "Instructions for Form 1065 (2026) (draft)",
+    "title": "Schedule K line 12: the section 179 deduction from the partnership's Form 4562 Part I, passed through to the partners (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1065-2026-draft",
+    "locator": "Schedule K, line 12",
+    "excerpts": [
+      "Complete Part I of Form 4562 to figure the partnership",
+      "passes it through to the partners.",
+      "Attach Form 4562 to Form 1065 and show the total section 179 expense deduction on Schedule K, line 12."
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i1120s-2026-line11-179",
+    "citation": "Instructions for Form 1120-S (2026) (draft)",
+    "title": "Schedule K line 11: the section 179 deduction from the corporation's Form 4562 Part I, passed through to the shareholders (2026)",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i1120s-2026-draft",
+    "locator": "Schedule K, line 11",
+    "excerpts": [
+      "passes it through to the shareholders.",
+      "Attach Form 4562 to Form 1120-S and show the total section 179 expense deduction on Schedule K, line 11."
+    ],
+    "verification": "verified"
   }
 ]
