@@ -1372,6 +1372,12 @@ Global acceptance rules (apply to every task):
   with this year's unallowed loss, roll forward. A short-term rental with material participation and a prior loss (a
   former passive activity) is refused by name. Hand-worked tests in tests/test_rental_qbi_loss_tracking.py (QBI
   deduction 520; 840 with 2,000 of the 2023 loss left, 1,600 of it QBI).
+  Part 90 done 2027-01-01: a prior unallowed loss on a dwelling unit used as a home, which was refused by name. The
+  unit is not a passive activity this year (Instructions for Form 8582, item 4), so it is a former passive activity:
+  the prior loss and the year's net income up to it go on Form 8582, in Part IV or V by active_participation, and the
+  rest of the income is nonpassive. Hand-worked tests in tests/test_rental_home_former_passive.py (AGI 58,600; 60,000
+  with 1,400 carried). A Worksheet 5-1 carryover on a unit not used as a home this year stays refused by name: Pub. 527
+  says the limit still applies but not how.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3235,6 +3241,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (a home rental as a former passive activity, 13.16):** its prior unallowed loss.
+  Gate: 2,443 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (QBI Loss Tracking Worksheet for rentals, 13.16):** prior unallowed losses of a QBI rental.
   Gate: 2,441 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A on the Schedule D Tax Worksheet, 13.25):** adjusted dividends and line 4g.

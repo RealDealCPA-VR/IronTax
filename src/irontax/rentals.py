@@ -83,10 +83,12 @@ its personal-use days are more than the greater of 14 and 10% of its fair rental
 rental like any other. Used as a home and rented fewer than 15 days, it is left off Schedule E (``not_reported``;
 its interest, taxes and casualty losses go on Schedule A as the case states them). Used as a home and rented 15 days
 or more, it is not a passive activity: with net income (or none) every rental expense is deducted and line 21 is
-nonpassive net investment income. A short-term rental (type 3) used as a home is figured the same way: the rental
+nonpassive net investment income. A prior unallowed loss makes it a former passive activity (Instructions for Form
+8582): the prior loss goes on Form 8582 with the year's net income up to that loss, in Part IV or V by
+active_participation, and line 22 is the prior loss Form 8582 allows.
+A short-term rental (type 3) used as a home is figured the same way: the rental
 of a dwelling unit used as a home is not a passive activity whatever the average stay (Instructions for Form 8582,
-Activities That Are Not Passive Activities, item 4), so it takes trade_or_business false. A prior unallowed loss
-on such a unit is refused by name (TODO 13.16).
+Activities That Are Not Passive Activities, item 4), so it takes trade_or_business false.
 
 Expenses that belong only to the rental (rental agency fees, advertising, office supplies; Pub. 527 chapter 4 and
 Worksheet 5-1 line 2d) go in ``direct_expenses`` and are not divided by days.
@@ -411,13 +413,26 @@ def prepare(rentals: list, year: int) -> dict:
             line21, at_risk = _at_risk(p, line21, what)
             if at_risk:
                 row.update(line21=line21, form_6198=at_risk, at_risk_carryforward=at_risk["carryforward"])
+            row.update(fair_rental_days=rented, personal_use_days=personal, used_as_home=True, prior_unallowed=prior)
             if prior:
-                raise ValueError(f"{what}: a prior unallowed loss on a dwelling unit used as a home is not "
-                                 f"supported ({TODO})")
+                # A former passive activity (Instructions for Form 8582): the prior loss and the year's net income up
+                # to it go on Form 8582, in Part IV or V; the rest of the income, or the year's loss, is nonpassive.
+                on_8582 = min(max(Decimal(0), line21), prior)
+                facts["rental_nonpassive_income"] += line21 - on_8582
+                facts["rental_nonpassive_nii"] += line21 - on_8582
+                active = _flag(p, "active_participation", what)
+                part = "IV" if active else "V"
+                passive.append({"partnership": None, "property": row["description"], "class": "rental_real_estate",
+                                "part": part, "income": on_8582, "loss": Decimal(0), "prior": prior})
+                line = "1" if active else "2"
+                facts[f"f8582_line{line}a"] += on_8582
+                facts[f"f8582_line{line}c"] += prior
+                row.update(former_passive=True, active_participation=active, form_8582_part=part)
+                rows.append(row)
+                continue
             facts["rental_nonpassive_income"] += line21
             facts["rental_nonpassive_nii"] += line21
-            row.update(fair_rental_days=rented, personal_use_days=personal, used_as_home=True, prior_unallowed=prior,
-                       nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
+            row.update(nonpassive=True, line22=min(Decimal(0), line21), unallowed=Decimal(0))
             rows.append(row)
             continue
         if set(p) & set(WORKSHEET_5_1):

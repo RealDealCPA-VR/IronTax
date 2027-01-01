@@ -235,7 +235,6 @@ def test_only_a_short_home_rental_reports_nothing(kb):
 
 @pytest.mark.parametrize("kw, message", [
     ({"fair_rental_days": 30, "personal_use_days": 20, "rents": 1000}, "give itemizes_deductions"),
-    ({"fair_rental_days": 30, "personal_use_days": 20, "prior_unallowed": 500}, "prior unallowed loss on a dwelling"),
     ({"type": 4}, "dwelling unit"),
     ({"type": 7, "net_investment_income": True}, "dwelling unit"),
 ])
