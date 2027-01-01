@@ -9283,5 +9283,25 @@
       "you would still reduce your basis by the maximum amount allowable as if the business use had been 100%.",
       "your allowable depreciation deductions would have been $8,739 ($14,565 × 60% (0.60)), but you would still have to reduce your basis by $14,565 to deter- mine your unrecovered basis."
     ]
+  },
+  {
+    "id": "p514-2025-capital-gains",
+    "citation": "Pub. 514 (2025), Capital Gains and Losses",
+    "title": "Adjustments to foreign source capital gains: the U.S. capital loss adjustment and the capital gain rate differential (2025)",
+    "type": "publication",
+    "effective_from": "2025-01-01",
+    "effective_to": "2025-12-31",
+    "source_id": "irs-p514-2025",
+    "locator": "Adjustments to Foreign Source Capital Gains and Losses",
+    "verification": "verified",
+    "excerpts": [
+      "Before you make these adjustments, you must reduce your net capital gain by the amount of any gain you elected to include in investment income on line 4g of Form 4952.",
+      "You must adjust the amount of your foreign source capital gains to the extent that your foreign source capital gain exceeds the amount of your worldwide capital gain (the “U.S. capital loss adjustment”).",
+      "You must adjust the entire amount of that remaining net capital gain if you do not have a net long-term capital loss from U.S. sources or you do not have any short-term capital gains.",
+      "For each separate category that has a net capital gain in the 0% rate group, do not include the applicable amount on Form 1116.",
+      "For each separate category that has a net capital gain in the 15% rate group, multiply the applicable amount of the net capital gain by 0.4054.",
+      "For each separate category that has a net capital gain in the 20% rate group, multiply the applicable amount of the net capital gain by 0.5405.",
+      "No adjustment is required if you have a net capital gain in a short-term rate group. Include the amount of net capital gain in any short-term rate group on line 1a of the applicable Form 1116 without adjustment."
+    ]
   }
 ]

@@ -8608,5 +8608,29 @@
   "text_sha256": "9a13ea142fe15ac1b79abaa5496350da0ab41d733ff539353ba5875551f5cc88",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "U.S. Government Publishing Office"
+ },
+ {
+  "id": "irs-p514-2025",
+  "title": "Publication 514 (2025), Foreign Tax Credit for Individuals",
+  "url": "https://www.irs.gov/pub/irs-pdf/p514.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "35061c2d247112cd65654cdcd446aa7bd2d3370f84da2563239b8fe772a462bb",
+  "original_bytes": 1601250,
+  "file": "irs-p514-2025.txt",
+  "text_sha256": "b9e7b9751d511f459f8dc3e767bc99f3b64b8d49c77dc190344b8199a88c261b",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "irs-p514-2024",
+  "title": "Publication 514 (2024), Foreign Tax Credit for Individuals",
+  "url": "https://www.irs.gov/pub/irs-prior/p514--2024.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "06cf057cccf31021ac2213a7e4a5e558a9f003f716dd69a7b099b3f40c2b33a5",
+  "original_bytes": 1545867,
+  "file": "irs-p514-2024.txt",
+  "text_sha256": "47289e1970c9c87599abeb9df11e3f4ce79c52742a866fc71ccbab10692046e8",
+  "extracted_with": "pdftotext -enc UTF-8, CRLF -> LF",
+  "publisher": "Internal Revenue Service"
  }
 ]

@@ -2071,6 +2071,14 @@ Global acceptance rules (apply to every task):
   tests/test_form_1116_worksheet_b.py (line 7 18,222.60). Still refused by name: Worksheet B with the Schedule D Tax
   Worksheet or a line 4g election, gains at 0% or 20% (Pub. 514), a section 904(f)(3) disposition and the cases
   above.
+  Part 17 done 2027-01-01: foreign capital gains taxed at 0% or 20% by Pub. 514, with the QD/CG worksheet and no
+  capital loss from any source (fed.ind.form_1116 1.19.0; Pub. 514 for 2024 and 2025 stored as irs-p514-2024/2025,
+  quoted in p514-2024/2025-capital-gains). With no loss there is no U.S. capital loss adjustment, so the foreign
+  qualified dividends and long-term gain are adjusted whole: left out at 0%, times 0.4054 at 15% and 0.5405 at 20%
+  (the stated ftc_{c}_qdcg_at_0/_at_20 with mixed rates); short-term gains are not adjusted. Hand-worked tests in
+  tests/test_form_1116_pub514.py (line 7 21,749.02; line 1a 1,000 and 5,824.26). Refused by name: 2026 (Pub. 514
+  for 2026 not out), and with 0% or 20% gains, capital losses (the U.S. capital loss adjustment and rate-group
+  netting), the 25% and 28% groups (the Schedule D Tax Worksheet) and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3271,6 +3279,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 gains at 0% or 20% by Pub. 514, 13.25):** with no capital loss.
+  Gate: 2,462 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (a passenger automobile past its recovery period, 13.30):** its unrecovered basis.
   Gate: 2,458 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,352 authorities, 710 snapshots.
 - **2027-01-01 (K-1 QBI with at-risk limits, 13.16):** the allowed part, oldest first.
