@@ -61,3 +61,14 @@ def test_refused_by_name():
                    "ftc_passive_lt_gain": 10000}):
         c = run(**facts)
         assert {"ftc_credit", "ftc_line35"} & set(c["abstained"]), facts
+
+
+def test_worksheet_a_with_adjusted_dividends():
+    # Foreign: 30,000 of qualified dividends and a 5,000 long-term gain; U.S.: an 8,000 long-term loss, so Schedule D
+    # line 15 is -3,000 and Worksheet A applies though the dividends are adjusted. Worksheet A: line 2 5,000, line 3
+    # 0, line 4 5,000, all of it the passive adjustment. Line 1a = 30,000 x 0.4054 (12,162) + 5,000 - 5,000 = 12,162;
+    # line 3f 35,000 / 185,000 = 0.1892; line 7 = 12,162 - 15,750 x 0.1892 (2,979.90) = 9,182.10.
+    c = run(ordinary_dividends=30000, qualified_dividends=30000, schedule_d_long_term_transactions=-3000,
+            ftc_passive_income=35000, ftc_passive_gross_foreign=35000, ftc_passive_taxes=5000, ftc_passive_qdcg=35000,
+            ftc_gross_income_all=185000, ftc_passive_st_gain=0, ftc_passive_lt_gain=5000)
+    assert not c["missing_facts"] and amount(c, "ftc_passive_line7") == Decimal("9182.10")

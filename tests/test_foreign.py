@@ -127,9 +127,13 @@ def test_line_18_worksheet_with_the_schedule_d_tax_worksheet():
     assert value(wp, "ftc_line18") == 409386 and value(wp, "ftc_credit") == Decimal("2662.11")
 
 
-def test_foreign_dividend_adjustments_not_figured():
+def test_foreign_dividend_adjustments_with_schedule_d_gains():
+    # With Schedule D gains among the foreign amounts, Worksheet A or B needs each category's short- and long-term
+    # gains (TODO 13.25 parts 11-12). None here: Schedule D line 15 is zero, so Worksheet A, and line 1a is the same.
     wp = run(**{**FQD, "ftc_qdcg_schedule_d_gains": True})
-    assert {"ftc_credit", "ftc_line35"} & set(wp.calculation["abstained"])
+    assert "ftc_passive_lt_gain" in wp.calculation["missing_facts"]
+    wp = run(**{**FQD, "ftc_qdcg_schedule_d_gains": True, "ftc_passive_st_gain": 0, "ftc_passive_lt_gain": 0})
+    assert value(wp, "ftc_credit") == value(run(**FQD), "ftc_credit")
 
 
 # TODO 13.25 part 10: Form 1116 Worksheet A, the U.S. capital loss adjustment to foreign capital gains (2025).

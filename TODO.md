@@ -1990,6 +1990,13 @@ Global acceptance rules (apply to every task):
   (Pub. 514), a Form 4952 line 4g election, the Schedule D Tax Worksheet, Worksheet A with adjusted dividends, and a
   line 7 of zero or less. Hand-worked tests in tests/test_form_1116_worksheet_b.py (line 7 13,075.85; 11,860.03 and
   1,888.54). Still open: those refusals, a section 904(f)(3) disposition and the cases above.
+  Part 12 done 2027-01-01: Worksheet A with adjusted foreign qualified dividends, which Part 11 still refused
+  (fed.ind.form_1116 1.14.0). Under the QD/CG worksheet, when Worksheet B's tests are not met, Worksheet A's are:
+  line 1 is each category's short- and long-term gains combined, and line 1a = qualified dividends x 0.4054 plus the
+  gains less the Worksheet A adjustment. A category with only capital gains is no longer skipped before the
+  worksheets. Hand-worked test in tests/test_form_1116_worksheet_b.py (line 7 9,182.10). Still refused by name:
+  foreign losses, gains at 0% or 20% (Pub. 514), a Form 4952 line 4g election with adjusted dividends, the Schedule D
+  Tax Worksheet with adjusted dividends, a section 904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3183,6 +3190,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 Worksheet A with adjusted dividends, 13.25):** the last QD/CG-worksheet case of the capital gain adjustments.
+  Gate: 2,434 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet B, 13.25):** foreign capital gains with adjusted foreign qualified dividends.
   Gate: 2,433 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 990-T trust QBI carryforward, 13.24):** netted against the business above the threshold.
