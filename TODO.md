@@ -1413,6 +1413,10 @@ Global acceptance rules (apply to every task):
   losses basis frees keep their year among the at-risk carryover's; a passive K-1 goes on to Form 8582 as in part 95.
   Hand-worked tests in tests/test_k1_basis_at_risk_qbi.py (QBI deductions 3,040 and 3,520). Still refused by name:
   basis and the at-risk rules with box 1 income or with losses other than box 1.
+  Part 97 done 2027-01-01: a passive K-1 whose box 1 income absorbs the earlier losses basis or the at-risk rules
+  free: the activity nets to zero or more, so Form 8582 has no loss and the freed losses' QBI part is on Form 8995
+  line 3 (hand-worked test in tests/test_k1_passive_limited_qbi.py, QBI deduction 4,300). Box 1 income smaller than
+  the losses freed stays refused by name.
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3302,6 +3306,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (freed K-1 losses that passive box 1 income absorbs, 13.16):** no Form 8582 loss.
+  Gate: 2,472 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (QBI from a K-1 that basis and the at-risk rules limit, 13.16):** the two limits chained.
   Gate: 2,471 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,354 authorities, 712 snapshots.
 - **2027-01-01 (QBI from a passive K-1 that basis or the at-risk rules limit, 13.16):** combined limits.

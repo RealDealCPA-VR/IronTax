@@ -81,8 +81,21 @@ def test_at_risk_then_form_8582():
     assert rows(nxt["loss"], "prior_passive_qbi") == [(2025, 6000, 4800)]
 
 
-def test_freed_losses_netted_with_income_are_refused():
+def test_box_1_income_absorbs_the_losses_basis_frees():
+    # Basis 0 + box 1 income 3,000 (QBI 3,000) frees 3,000 of the 4,000 suspended in 2023 (QBI 2,000): the activity
+    # nets to zero, so Form 8582 has no loss and the freed part, QBI 3,000 x 2,000 / 4,000 = 1,500, is on Form 8995
+    # line 3. QBI 20,000 + 3,000 - 1,500 = 21,500 x 20% = 4,300. AGI 84,000 (taxable income 68,250, 20% 13,650).
     c = case(k1(beginning_basis=0, box1=3000, qbi={"amount": 3000}, prior_suspended={"ordinary": 4000},
+                prior_suspended_qbi=[{"year": 2023, "amount": 4000, "qbi": 2000}]))
+    v = run(c)
+    assert v["agi"] == 84000 and v["qbi_deduction_line"] == 4300
+    nxt = {k["partnership"]: k for k in roll_forward(c, KB)["next_year"]["partnership_k1s"]}
+    assert nxt["loss"]["prior_suspended"] == {"ordinary": 1000}
+    assert rows(nxt["loss"], "prior_suspended_qbi") == [(2023, 1000, 500)]
+
+
+def test_box_1_income_smaller_than_the_losses_freed_is_refused():
+    c = case(k1(beginning_basis=2000, box1=1000, qbi={"amount": 1000}, prior_suspended={"ordinary": 4000},
                 prior_suspended_qbi=[{"year": 2023, "amount": 4000, "qbi": 4000}]))
-    with pytest.raises(ValueError, match="income netted with them"):
+    with pytest.raises(ValueError, match="smaller than the losses freed"):
         resolve(c, KB)

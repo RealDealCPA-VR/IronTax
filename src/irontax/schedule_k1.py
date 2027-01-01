@@ -889,7 +889,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         elif "prior_suspended_qbi" in k1 and not by_basis:
             raise ValueError(f"{what}: prior_suspended_qbi is for a K-1 with QBI and losses suspended by basis")
         if basis_qbi:
-            if passive_k1:
+            # Freed losses that box 1 income of the same activity absorbs leave Form 8582 no loss: allowed this year.
+            if passive_k1 and net["ordinary"] < 0:
                 freed = basis_qbi["freed"]
             else:
                 t["qbi_prior_allowed"] = t.get("qbi_prior_allowed", Decimal(0)) + basis_qbi["prior_qbi_allowed"]
@@ -897,8 +898,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         losses = [-x for _, _, x in passive if x < 0]
         if freed and (amount > 0 or carried > sum(losses, Decimal(0))):
             raise ValueError(f"{what}: QBI from a passive K-1 whose earlier losses basis or the at-risk rules free "
-                             f"this year is figured when this year's box 1 is a loss; income netted with them is not "
-                             f"supported ({TODO})")
+                             f"this year is figured when this year's box 1 is a loss or absorbs them; box 1 income "
+                             f"smaller than the losses freed is not supported ({TODO})")
         priors = sum((prior_passive.get(cls, Decimal(0)) for cls, _, _ in passive), Decimal(0))
         if losses or priors:
             # Regulations section 1.199A-3(b)(1)(iv): only the part of the loss allowed is QBI this year (in
