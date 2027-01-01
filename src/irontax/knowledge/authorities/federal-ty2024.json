@@ -10714,5 +10714,20 @@
       "If you file a joint return, enter only the name and SSN of the spouse whose information is being reported on Form 8606."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "f7206-2024-line12",
+    "citation": "2024 Form 7206",
+    "type": "form",
+    "title": "Form 7206 (2024) lines 12 and 13: the Form 2555 exclusion attributable to the business",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-f7206-2024",
+    "locator": "Lines 12-13",
+    "excerpts": [
+      "12 Enter any amount from Form 2555, line 45, attributable to the amount entered on line 4 or 11 above",
+      "13 Subtract line 12 from line 10 or 11, whichever applies"
+    ],
+    "verification": "verified"
   }
 ]

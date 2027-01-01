@@ -8510,5 +8510,20 @@
     ],
     "verification": "verified",
     "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19)."
+  },
+  {
+    "id": "f7206-2026-line12",
+    "citation": "2026 Form 7206",
+    "type": "form",
+    "title": "Form 7206 (2026) lines 12 and 13: the Form 2555 exclusion attributable to the business",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-f7206-2026",
+    "locator": "Lines 12-13",
+    "excerpts": [
+      "12 Enter any amount from Form 2555, line 45, attributable to the amount entered on line 4 or 11 above",
+      "13 Subtract line 12 from line 10 or 11, whichever applies"
+    ],
+    "verification": "verified"
   }
 ]

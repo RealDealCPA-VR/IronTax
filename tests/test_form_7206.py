@@ -69,3 +69,14 @@ def test_premiums_over_the_limit_go_to_schedule_a():
     _, v, _ = _run(f7206_premiums=25000, f7206_line4=20000, f7206_line5=50000, mortgage_interest_form_1098=20000)
     assert v["f7206_to_schedule_a"] == Decimal("6412.96") and v["agi"] == Decimal("57880.57")
     assert v["schedule_a_total"] == Decimal("22071.92")
+
+
+def test_form_2555_exclusion_attributable_to_the_business():
+    # Line 12: 30,000 of the Form 2555 line 45 exclusion comes from this business. Line 10 46,467.61 less 30,000:
+    # line 13 16,467.61 limits the 20,000 of premiums. AGI 80,000 - 30,000 (Schedule 1 line 8d) - 3,532.39
+    # - 16,467.61 = 30,000.
+    f = dict(f7206_premiums=20000, f7206_line4=50000, f7206_line5=50000, files_form_2555=True, form_2555_line45=30000)
+    _, v, _ = _run(**f, f7206_line12=30000)
+    assert (v["f7206_line13"], v["f7206_line14"], v["agi"]) == (Decimal("16467.61"), Decimal("16467.61"), 30000)
+    _, _, a = _run(**f, f7206_line12=40000)   # more than Form 2555 line 45
+    assert "Form 2555 line 45" in a["agi"]

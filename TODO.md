@@ -1136,6 +1136,8 @@ Global acceptance rules (apply to every task):
   Refused by name: marketplace coverage (Form 1095-A, Pub. 974), Form 2555 (line 12), a line 5 under line 4, and a
   line 9 over Schedule 1 line 16. New sources irs-f7206 and irs-i7206 2024-2026. Box 13 code M itself (the partnership's
   premiums as guaranteed payments) is still refused with the other unsupported boxes.
+  Done 2026-12-31: Form 7206 line 12 with Form 2555, which was refused: f7206_line12, the part of Form 2555 line
+  45 attributable to the business, comes off line 10 or 11 (fed.ind.form_7206 1.3.0); it must be from 0 up to line 45.
   Part 64 done 2026-12-29: partnership box 13 code M, amounts paid for medical insurance ("On Schedule 1 (Form 1040),
   line 17, you may be allowed to deduct such amounts"): added to f7206_premiums (Form 7206 line 1), with no basis
   effect. What line 14 leaves of line 3 is a medical expense on Schedule A line 1 ("If you do itemize deductions,
@@ -3103,6 +3105,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (Form 7206 line 12, 13.16 part 63):** the Form 2555 exclusion attributable to the business.
+  Gate: 2,405 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,326 authorities, 696 snapshots.
 - **2026-12-31 (Form 8606 for each spouse, 12.22):** the second Form 8606 on a joint return.
   Gate: 2,404 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,323 authorities, 696 snapshots.
 - **2026-12-31 (student loan interest with Form 2555 or 4563):** Pub. 970 Worksheet 4-1.
