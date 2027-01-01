@@ -8623,5 +8623,25 @@
       "5 Multiply line 4 by 50% (0.50)",
       "Patron reduction. Enter the smaller of line 3 or line 5. Enter this amount on Form 8995-A, line 14, for the corresponding trade, business, or aggregation"
     ]
+  },
+  {
+    "citation": "Instructions for Form 8962 (2026)",
+    "type": "form_draft",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8962-2026-draft",
+    "verification": "verified",
+    "notes": "IRS early-release draft, marked 'DRAFT--NOT FOR FILING'; the final 2026 release had not been published when this record was made. Replace it with the final release when the IRS posts it (TODO 12.19).",
+    "id": "i8962-2026-partv",
+    "title": "Form 8962 line 9: Table 4 and Worksheet 3, alternative calculation for year of marriage eligibility (2026)",
+    "locator": "Line 9, Alternative calculation for year of marriage; Table 4; Worksheet 3",
+    "excerpts": [
+      "Were you and your spouse each unmarried on January 1, 2026?",
+      "Were you married on December 31, 2026?",
+      "Are you filing a joint return with your spouse for 2026?",
+      "Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?",
+      "Was APTC paid for anyone in your tax family during 2026?",
+      "Is line 13, column (e), less than line 13, column (f)?"
+    ]
   }
 ]

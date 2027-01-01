@@ -6,7 +6,7 @@
 ![runtime deps: 0](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![tax years](https://img.shields.io/badge/federal%201040-2024%20%C2%B7%202025%20%C2%B7%202026-1f6feb)
 [![CI](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml/badge.svg)](https://github.com/RealDealCPA-VR/IronTax/actions/workflows/ci.yml)
-![benchmark](https://img.shields.io/badge/benchmark-527%2F527-brightgreen)
+![benchmark](https://img.shields.io/badge/benchmark-528%2F528-brightgreen)
 ![offline](https://img.shields.io/badge/runs-fully%20offline-555)
 
 Most tax software gives you a number. IronTax gives you the number, the line-by-line trace that produced
@@ -33,10 +33,10 @@ can't do something, it says so. It does not guess.
 | IRS Tax Table values reproduced exactly | **24,744 / 24,744** (8,248 rows × 2024, 2025, 2026) |
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
-| Benchmark cases (expected values from outside the engine) | **527 / 527**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,341 / 1,341**, 0 unverified |
+| Benchmark cases (expected values from outside the engine) | **528 / 528**, false certification **0.0** |
+| Authority excerpts verified against stored sources | **1,346 / 1,346**, 0 unverified |
 | Official source snapshots, hash-checked | **701** |
-| Tests | **2,414** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,422** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -190,7 +190,7 @@ All three years include:
 * **Social Security:** the Social Security Benefits Worksheet (line 6b), married-filing-separately rules, repayments, and the nontaxable part added back to premium-tax-credit MAGI; the lump-sum election for earlier-year benefits (Pub. 915 Worksheets 2 and 4), the Form 2555, 4563 and 8815 add-backs, and the Pub. 590-A Appendix B worksheets for benefits with traditional IRA contributions.
 * **Self-employed retirement plans:** SEP, profit-sharing and solo 401(k) through Pub. 560's Rate Table and Deduction Worksheet for Self-Employed (deferrals, catch-up including ages 60–63, designated Roth), SIMPLE IRA with the match or 2% nonelective contribution; the deduction flows into AGI and QBI. Matches the IRS's own filled-in worksheet to the dollar.
 * **Retirement distributions:** IRA and pension amounts on lines 4a-5b, the Form 5329 10% early-distribution tax (25% for a SIMPLE IRA in its first two years) and the missed-RMD tax (10% or 25%, with a reasonable-cause waiver).
-* **Premium tax credit:** Form 8962 from the Form 1095-A totals: household income against each year's poverty line, the applicable figure (checked against every row of the IRS table), net PTC or the excess advance payment with the Table 5 cap, and the 2026 changes (400% limit back, repayment cap gone).
+* **Premium tax credit:** Form 8962 from the Form 1095-A totals: household income against each year's poverty line, the applicable figure (checked against every row of the IRS table), net PTC or the excess advance payment with the Table 5 cap, the alternative calculation for the year of marriage (Part V, Pub. 974 Worksheets I-V, 2024-2025), and the 2026 changes (400% limit back, repayment cap gone).
 * **Saver's credit:** Form 8880 with each year's rate table and the credit limit worksheet (Schedule 3 line 4).
 * **Child credits:** child tax credit, credit for other dependents and ACTC (Schedule 8812 Parts I, II-A and II-B, the three-or-more-children
   computation from withheld social security and Medicare taxes).

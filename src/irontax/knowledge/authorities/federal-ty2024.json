@@ -10823,5 +10823,48 @@
       "5 Multiply line 4 by 50% (0.50)",
       "Patron reduction. Enter the smaller of line 3 or line 5. Enter this amount on Form 8995-A, line 14, for the corresponding trade, business, or aggregation"
     ]
+  },
+  {
+    "citation": "Instructions for Form 8962 (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i8962-2024",
+    "verification": "verified",
+    "id": "i8962-2024-partv",
+    "title": "Form 8962 line 9: Table 4 and Worksheet 3, alternative calculation for year of marriage eligibility (2024)",
+    "locator": "Line 9, Alternative calculation for year of marriage; Table 4; Worksheet 3",
+    "excerpts": [
+      "Were you and your spouse each unmarried on January 1, 2024?",
+      "Were you married on December 31, 2024?",
+      "Are you filing a joint return with your spouse for 2024?",
+      "Was anyone in your tax family enrolled in a qualified health plan before your first full month of marriage?",
+      "Was APTC paid for anyone in your tax family during 2024?",
+      "Is line 13, column (e), less than line 13, column (f)?"
+    ]
+  },
+  {
+    "citation": "Publication 974 (2024)",
+    "type": "publication",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-p974-2024",
+    "verification": "verified",
+    "id": "p974-2024-marriage",
+    "title": "Alternative Calculation for Year of Marriage: Table A, Steps 1-8 and Worksheets I-V (2024)",
+    "locator": "Alternative Calculation for Year of Marriage; Worksheets I-V",
+    "excerpts": [
+      "* Your pre-marriage months include the month you got married.",
+      "One-half of household income: Divide Form 8962, line 3, by 2.0. Round to the nearest whole dollar amount",
+      "Alternative federal poverty line: Enter the federal poverty line amount as determined by your alternative family size on line 1 above and the federal poverty table you used on Form 8962, line 4",
+      "Yes. Enter 401 here and on line 4 of Worksheet I.",
+      "Alternative applicable figure: Using your line 4 percentage, locate your applicable figure in Table 2 in the Instructions for Form 8962",
+      "Multiply line 2 by line 5 and enter the result rounded to the nearest whole dollar amount",
+      "Alternative monthly contribution amount: Divide line 6 by 12.0 and enter the result rounded to the nearest whole dollar amount",
+      "Add the amounts in column E of Worksheets II and IV separately for each month and enter the total in column A below on the line for the same month.",
+      "Yes. Your alternative calculation reduces your excess APTC.",
+      "Column (e). For your pre-marriage months, enter the amounts from lines 1 through 12, column A, of Worksheet V in the boxes for the corresponding months in column (e).",
+      "Line 26. Enter -0-."
+    ]
   }
 ]
