@@ -116,3 +116,19 @@ def test_short_term_losses_line_15_worksheet():
                "ftc_passive_gross_foreign": 40000, "ftc_passive_st_gain": -1000, "ftc_general_income": 8000,
                "ftc_general_st_gain": -2000})
     assert amount(c, "ftc_passive_line7") == Decimal("12001.16") and amount(c, "ftc_general_line7") == Decimal("7926.02")
+
+
+def test_worksheet_a_with_adjusted_dividends_and_a_line_4g_election():
+    # Foreign: 30,000 of qualified dividends and a 5,000 long-term gain; U.S.: an 8,000 long-term loss and a 6,000
+    # short-term gain (Schedule D line 15 -3,000, line 16 3,000). 10,000 of the foreign dividends elected on Form 4952
+    # line 4g (line 4e 0): they go on line 1a without adjustment. Worksheet A: line 1 5,000, line 3 3,000, line 4
+    # 2,000, line 5 3,000. Line 1a = 20,000 x 0.4054 (8,108) + 10,000 + 3,000 = 21,108; line 3f 35,000 / 191,000 =
+    # 0.1832; line 7 = 21,108 - 15,750 x 0.1832 (2,885.40) = 18,222.60.
+    facts = dict(ordinary_dividends=30000, qualified_dividends=30000, schedule_d_long_term_transactions=-3000,
+                 schedule_d_short_term_transactions=6000, ftc_passive_income=35000, ftc_passive_gross_foreign=35000,
+                 ftc_passive_taxes=5000, ftc_passive_qdcg=35000, ftc_gross_income_all=191000, ftc_passive_st_gain=0,
+                 ftc_passive_lt_gain=5000, form_4952_line4g=10000, form_4952_line4e=0, ftc_passive_qdcg_4g=10000)
+    assert "ftc_passive_lt_gain_4g" in run(**facts)["missing_facts"]
+    c = run(**facts, ftc_passive_lt_gain_4g=0)
+    assert not c["missing_facts"] and amount(c, "ftc_passive_line7") == Decimal("18222.60")
+    assert "ftc_passive_line7" not in run(**facts, ftc_passive_lt_gain_4g=6000)["values"]

@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.regular_tax",
-    "version": "1.22.0",
+    "version": "1.23.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Regular income tax on taxable income (Form 1040 line 16)",
@@ -2127,6 +2127,21 @@
         "name": "sdtw_line21",
         "expr": "sd_l21",
         "line": "Exposed for Form 6251 Part III"
+      },
+      {
+        "name": "sdtw_line9",
+        "expr": "sd_l9",
+        "line": "Exposed for the Form 1116 Worksheet A tests (Schedule D Tax Worksheet line 9)"
+      },
+      {
+        "name": "sdtw_line18",
+        "expr": "max(0, taxable_income - sd_l10)",
+        "line": "Exposed for the Form 1116 Worksheet A tests (Schedule D Tax Worksheet line 18)"
+      },
+      {
+        "name": "sdtw_line45",
+        "expr": "round_cents(sd_l30 * 0.15) + round_cents(sd_l33 * 0.20) + round_cents(sd_l39 * 0.25) + round_cents(sd_l42 * 0.28) + sd_l44",
+        "line": "Exposed for the Form 1116 Worksheet A tests (Schedule D Tax Worksheet line 45)"
       },
       {
         "name": "sj_line3_for_line4",
@@ -4330,7 +4345,10 @@
       "ordinary_qd_zero_max",
       "ordinary_qd_fifteen_max",
       "qdcgtw_line3",
-      "qdcgtw_line23"
+      "qdcgtw_line23",
+      "sdtw_line9",
+      "sdtw_line18",
+      "sdtw_line45"
     ],
     "inputs": {
       "schedule_d_line18_or_19": {

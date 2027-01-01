@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.17.0",
+    "version": "1.18.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -405,6 +405,14 @@
         "default": 0,
         "assumption": "No Form 4952 line 4e amount",
         "description": "Form 4952 line 4e (net capital gain from the disposition of property held for investment), or the smaller amount entered on the dotted line next to it"
+      },
+      "ftc_passive_lt_gain_4g": {
+        "type": "money",
+        "description": "The part of ftc_passive_qdcg_4g that is foreign source long-term capital gain (the rest is qualified dividends): Form 1116 Worksheet A takes the long-term gain less it. Asked only with a Form 4952 line 4g election covering passive category amounts and Schedule D gains"
+      },
+      "ftc_general_lt_gain_4g": {
+        "type": "money",
+        "description": "The part of ftc_general_qdcg_4g that is foreign source long-term capital gain (the rest is qualified dividends): Form 1116 Worksheet A takes the long-term gain less it. Asked only with a Form 4952 line 4g election covering general category amounts and Schedule D gains"
       }
     },
     "steps": [
@@ -475,17 +483,30 @@
       },
       {
         "name": "ftc_wsa_adjusted",
-        "expr": "ftc_qdcg_adjust and ftc_qdcg_schedule_d_gains and tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' and not ftc_wsb_applies",
-        "line": "Worksheet A with adjusted foreign qualified dividends: Schedule D line 15 or 16 is zero or a loss, or QD/CG worksheet line 3 is zero or less, line 5 is zero, or line 23 is equal to or greater than line 24",
+        "expr": "ftc_qdcg_adjust and ftc_qdcg_schedule_d_gains and ((tax_method == 'Qualified Dividends and Capital Gain Tax Worksheet' and not ftc_wsb_applies) or (tax_method == 'Schedule D Tax Worksheet' and (long_term_gain_line15 <= 0 or ftc_wsb_line16 <= 0 or sdtw_line18 == 0 or sdtw_line9 <= 0 or sdtw_line45 >= tax_on_taxable_income)))",
+        "line": "Worksheet A with adjusted foreign qualified dividends: Schedule D line 15 or 16 is zero or a loss, or QD/CG worksheet line 3 is zero or less, line 5 is zero, or line 23 is equal to or greater than line 24; with the Schedule D Tax Worksheet, when Schedule D line 15 or 16 is zero or a loss, or that worksheet's line 18 is zero, line 9 is zero or less, or line 45 is equal to or greater than line 46",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
-          "i1116-2026-wsb"
+          "i1116-2026-wsb",
+          "i1116-2024-worksheet-a",
+          "i1116-2025-worksheet-a",
+          "i1116-2026-worksheet-a"
+        ]
+      },
+      {
+        "name": "ftc_passive_4g_gain",
+        "expr": "0 if ftc_passive_4g == 0 or not ftc_qdcg_schedule_d_gains else (unsupported('ftc_passive_lt_gain_4g is from 0 to the smaller of ftc_passive_qdcg_4g or the long-term gain ftc_passive_lt_gain') if ftc_passive_lt_gain_4g < 0 or ftc_passive_lt_gain_4g > min(ftc_passive_4g, max(0, ftc_passive_lt_gain)) else ftc_passive_lt_gain_4g)",
+        "line": "Form 1116, passive category: the foreign long-term capital gain elected on Form 4952 line 4g, which reduces the gain before Worksheet A and goes on line 1a without adjustment",
+        "authority": [
+          "i1116-2024-worksheet-a",
+          "i1116-2025-worksheet-a",
+          "i1116-2026-worksheet-a"
         ]
       },
       {
         "name": "ftc_wsa_passive_cg",
-        "expr": "(ftc_passive_st_gain + ftc_passive_lt_gain) if ftc_qdcg_adjust else ftc_passive_capital_gain",
+        "expr": "(ftc_passive_st_gain + ftc_passive_lt_gain - ftc_passive_4g_gain) if ftc_qdcg_adjust else ftc_passive_capital_gain",
         "line": "Form 1116 Worksheet A line 1, passive category: the short- and long-term gains combined when dividends are adjusted",
         "authority": [
           "i1116-2024-wsb",
@@ -494,8 +515,18 @@
         ]
       },
       {
+        "name": "ftc_general_4g_gain",
+        "expr": "0 if ftc_general_4g == 0 or not ftc_qdcg_schedule_d_gains else (unsupported('ftc_general_lt_gain_4g is from 0 to the smaller of ftc_general_qdcg_4g or the long-term gain ftc_general_lt_gain') if ftc_general_lt_gain_4g < 0 or ftc_general_lt_gain_4g > min(ftc_general_4g, max(0, ftc_general_lt_gain)) else ftc_general_lt_gain_4g)",
+        "line": "Form 1116, general category: the foreign long-term capital gain elected on Form 4952 line 4g, which reduces the gain before Worksheet A and goes on line 1a without adjustment",
+        "authority": [
+          "i1116-2024-worksheet-a",
+          "i1116-2025-worksheet-a",
+          "i1116-2026-worksheet-a"
+        ]
+      },
+      {
         "name": "ftc_wsa_general_cg",
-        "expr": "(ftc_general_st_gain + ftc_general_lt_gain) if ftc_qdcg_adjust else ftc_general_capital_gain",
+        "expr": "(ftc_general_st_gain + ftc_general_lt_gain - ftc_general_4g_gain) if ftc_qdcg_adjust else ftc_general_capital_gain",
         "line": "Form 1116 Worksheet A line 1, general category: the short- and long-term gains combined when dividends are adjusted",
         "authority": [
           "i1116-2024-wsb",
@@ -957,8 +988,8 @@
       },
       {
         "name": "ftc_wsa_passive_adj_line1a",
-        "expr": "0 if ftc_passive_income == 0 else (unsupported('ftc_passive_lt_gain (a gain) is more than ftc_passive_qdcg') if max(0, ftc_passive_lt_gain) > ftc_passive_qdcg else ftc_passive_income - ftc_passive_qdcg + max(0, ftc_passive_lt_gain) - ftc_wsa_passive_cg + round_cents((ftc_passive_qdcg - max(0, ftc_passive_lt_gain)) * 0.4054) + max(0, ftc_wsa_passive_cg) - ftc_wsa_passive_adjustment)",
-        "line": "Form 1116 line 1a, passive category, with Worksheet A and adjusted dividends: the foreign qualified dividends times 0.4054, and the capital gains less the Worksheet A adjustment (a net capital loss goes on line 5)",
+        "expr": "0 if ftc_passive_income == 0 else (unsupported('ftc_passive_lt_gain (a gain) is more than ftc_passive_qdcg') if max(0, ftc_passive_lt_gain) > ftc_passive_qdcg else ftc_passive_income - ftc_passive_qdcg + max(0, ftc_passive_lt_gain) - ftc_wsa_passive_cg - ftc_passive_4g_gain + round_cents((ftc_passive_qdcg - max(0, ftc_passive_lt_gain) - (ftc_passive_4g - ftc_passive_4g_gain)) * 0.4054) + ftc_passive_4g + max(0, ftc_wsa_passive_cg) - ftc_wsa_passive_adjustment)",
+        "line": "Form 1116 line 1a, passive category, with Worksheet A and adjusted dividends: the foreign qualified dividends times 0.4054, and the capital gains less the Worksheet A adjustment (a net capital loss goes on line 5); amounts elected on Form 4952 line 4g are added without adjustment",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
@@ -967,7 +998,7 @@
       },
       {
         "name": "ftc_passive_line1a",
-        "expr": "ftc_passive_income - ftc_wsa_passive_adjustment - (ftc_wsa_passive_line1 if ftc_wsa_applies and ftc_wsa_passive_line1 < 0 else 0) if not ftc_qdcg_adjust or (ftc_passive_qdcg == 0 and not ftc_qdcg_schedule_d_gains) else ((ftc_wsb_passive_line1a if ftc_wsb_applies and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else (ftc_wsa_passive_adj_line1a if ftc_wsa_adjusted and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else unsupported('foreign capital gains of a Schedule D filer with adjusted foreign qualified dividends are figured with Worksheet A or B when the QD/CG worksheet is used, every gain is taxed at 15% and there is no Form 4952 line 4g election; the Pub. 514 instructions are not figured (TODO 13.25)'))) if ftc_qdcg_schedule_d_gains else (unsupported('the foreign amounts elected on Form 4952 line 4g (ftc_passive_qdcg_4g, ftc_general_qdcg_4g) are more than form_4952_line4g') if ftc_4g_total > form_4952_line4g else (unsupported('ftc_passive_qdcg_at_0 and ftc_passive_qdcg_at_20 together are more than ftc_passive_qdcg less the part elected on Form 4952 line 4g') if ftc_passive_qdcg_0 + ftc_passive_qdcg_20 > ftc_passive_qdcg - ftc_passive_4g else ftc_passive_income - ftc_passive_qdcg + ftc_passive_4g + round_cents((ftc_passive_qdcg - ftc_passive_4g - ftc_passive_qdcg_0 - ftc_passive_qdcg_20) * 0.4054) + round_cents(ftc_passive_qdcg_20 * 0.5405))))",
+        "expr": "ftc_passive_income - ftc_wsa_passive_adjustment - (ftc_wsa_passive_line1 if ftc_wsa_applies and ftc_wsa_passive_line1 < 0 else 0) if not ftc_qdcg_adjust or (ftc_passive_qdcg == 0 and not ftc_qdcg_schedule_d_gains) else ((ftc_wsb_passive_line1a if ftc_wsb_applies and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else (ftc_wsa_passive_adj_line1a if ftc_wsa_adjusted and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 else unsupported('foreign capital gains of a Schedule D filer with adjusted foreign qualified dividends are figured with Worksheet A or B when the QD/CG worksheet is used and every gain is taxed at 15%, and with Worksheet B only with no Form 4952 line 4g election; the Pub. 514 instructions are not figured (TODO 13.25)'))) if ftc_qdcg_schedule_d_gains else (unsupported('the foreign amounts elected on Form 4952 line 4g (ftc_passive_qdcg_4g, ftc_general_qdcg_4g) are more than form_4952_line4g') if ftc_4g_total > form_4952_line4g else (unsupported('ftc_passive_qdcg_at_0 and ftc_passive_qdcg_at_20 together are more than ftc_passive_qdcg less the part elected on Form 4952 line 4g') if ftc_passive_qdcg_0 + ftc_passive_qdcg_20 > ftc_passive_qdcg - ftc_passive_4g else ftc_passive_income - ftc_passive_qdcg + ftc_passive_4g + round_cents((ftc_passive_qdcg - ftc_passive_4g - ftc_passive_qdcg_0 - ftc_passive_qdcg_20) * 0.4054) + round_cents(ftc_passive_qdcg_20 * 0.5405))))",
         "line": "Form 1116 line 1a, passive category, with the foreign qualified dividends and capital gains adjusted (x 0.4054 at 15%, x 0.5405 at 20%, left out at 0%)",
         "authority": [
           "i1116-2024",
@@ -1015,8 +1046,8 @@
       },
       {
         "name": "ftc_wsa_general_adj_line1a",
-        "expr": "0 if ftc_general_income == 0 else (unsupported('ftc_general_lt_gain (a gain) is more than ftc_general_qdcg') if max(0, ftc_general_lt_gain) > ftc_general_qdcg else ftc_general_income - ftc_general_qdcg + max(0, ftc_general_lt_gain) - ftc_wsa_general_cg + round_cents((ftc_general_qdcg - max(0, ftc_general_lt_gain)) * 0.4054) + max(0, ftc_wsa_general_cg) - ftc_wsa_general_adjustment)",
-        "line": "Form 1116 line 1a, general category, with Worksheet A and adjusted dividends: the foreign qualified dividends times 0.4054, and the capital gains less the Worksheet A adjustment (a net capital loss goes on line 5)",
+        "expr": "0 if ftc_general_income == 0 else (unsupported('ftc_general_lt_gain (a gain) is more than ftc_general_qdcg') if max(0, ftc_general_lt_gain) > ftc_general_qdcg else ftc_general_income - ftc_general_qdcg + max(0, ftc_general_lt_gain) - ftc_wsa_general_cg - ftc_general_4g_gain + round_cents((ftc_general_qdcg - max(0, ftc_general_lt_gain) - (ftc_general_4g - ftc_general_4g_gain)) * 0.4054) + ftc_general_4g + max(0, ftc_wsa_general_cg) - ftc_wsa_general_adjustment)",
+        "line": "Form 1116 line 1a, general category, with Worksheet A and adjusted dividends: the foreign qualified dividends times 0.4054, and the capital gains less the Worksheet A adjustment (a net capital loss goes on line 5); amounts elected on Form 4952 line 4g are added without adjustment",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
@@ -1025,7 +1056,7 @@
       },
       {
         "name": "ftc_general_line1a",
-        "expr": "ftc_general_income - ftc_wsa_general_adjustment - (ftc_wsa_general_line1 if ftc_wsa_applies and ftc_wsa_general_line1 < 0 else 0) if not ftc_qdcg_adjust or (ftc_general_qdcg == 0 and not ftc_qdcg_schedule_d_gains) else ((ftc_wsb_general_line1a if ftc_wsb_applies and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else (ftc_wsa_general_adj_line1a if ftc_wsa_adjusted and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else unsupported('foreign capital gains of a Schedule D filer with adjusted foreign qualified dividends are figured with Worksheet A or B when the QD/CG worksheet is used, every gain is taxed at 15% and there is no Form 4952 line 4g election; the Pub. 514 instructions are not figured (TODO 13.25)'))) if ftc_qdcg_schedule_d_gains else (unsupported('the foreign amounts elected on Form 4952 line 4g (ftc_passive_qdcg_4g, ftc_general_qdcg_4g) are more than form_4952_line4g') if ftc_4g_total > form_4952_line4g else (unsupported('ftc_general_qdcg_at_0 and ftc_general_qdcg_at_20 together are more than ftc_general_qdcg less the part elected on Form 4952 line 4g') if ftc_general_qdcg_0 + ftc_general_qdcg_20 > ftc_general_qdcg - ftc_general_4g else ftc_general_income - ftc_general_qdcg + ftc_general_4g + round_cents((ftc_general_qdcg - ftc_general_4g - ftc_general_qdcg_0 - ftc_general_qdcg_20) * 0.4054) + round_cents(ftc_general_qdcg_20 * 0.5405))))",
+        "expr": "ftc_general_income - ftc_wsa_general_adjustment - (ftc_wsa_general_line1 if ftc_wsa_applies and ftc_wsa_general_line1 < 0 else 0) if not ftc_qdcg_adjust or (ftc_general_qdcg == 0 and not ftc_qdcg_schedule_d_gains) else ((ftc_wsb_general_line1a if ftc_wsb_applies and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 and form_4952_line4g <= 0 else (ftc_wsa_general_adj_line1a if ftc_wsa_adjusted and ftc_ws18_rate0 == 0 and ftc_ws18_rate20 == 0 else unsupported('foreign capital gains of a Schedule D filer with adjusted foreign qualified dividends are figured with Worksheet A or B when the QD/CG worksheet is used and every gain is taxed at 15%, and with Worksheet B only with no Form 4952 line 4g election; the Pub. 514 instructions are not figured (TODO 13.25)'))) if ftc_qdcg_schedule_d_gains else (unsupported('the foreign amounts elected on Form 4952 line 4g (ftc_passive_qdcg_4g, ftc_general_qdcg_4g) are more than form_4952_line4g') if ftc_4g_total > form_4952_line4g else (unsupported('ftc_general_qdcg_at_0 and ftc_general_qdcg_at_20 together are more than ftc_general_qdcg less the part elected on Form 4952 line 4g') if ftc_general_qdcg_0 + ftc_general_qdcg_20 > ftc_general_qdcg - ftc_general_4g else ftc_general_income - ftc_general_qdcg + ftc_general_4g + round_cents((ftc_general_qdcg - ftc_general_4g - ftc_general_qdcg_0 - ftc_general_qdcg_20) * 0.4054) + round_cents(ftc_general_qdcg_20 * 0.5405))))",
         "line": "Form 1116 line 1a, general category, with the foreign qualified dividends and capital gains adjusted (x 0.4054 at 15%, x 0.5405 at 20%, left out at 0%)",
         "authority": [
           "i1116-2024",

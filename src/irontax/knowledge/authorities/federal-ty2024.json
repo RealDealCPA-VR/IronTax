@@ -9854,7 +9854,10 @@
       "If only one separate category has a positive amount on line 1, subtract line 4 from that positive amount.",
       "For each separate category, divide line 1 by line 2 and round off the result to at least four decimal places.",
       "For each separate category, multiply line 4 by line 6.",
-      "For each separate category, subtract line 7 from line 1. Enter the result here and include the result on line 1a of the applicable Form 1116."
+      "For each separate category, subtract line 7 from line 1. Enter the result here and include the result on line 1a of the applicable Form 1116.",
+      "you must reduce each foreign source long-term",
+      "capital gain by the amount of that gain you elected to include on Form 4952, line 4g. The gain you elected to include on Form 4952, line 4g, must be entered directly on line 1a of the applicable Form 1116 without adjustment.",
+      "You figured your tax using the Schedule D Tax Worksheet (in the Schedule D (Form 1040) instructions) and (a) line 18 is zero, (b) line 9 is zero or less, or (c) line 45 is equal to or greater than line 46."
     ],
     "verification": "verified"
   },

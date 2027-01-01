@@ -2024,6 +2024,15 @@ Global acceptance rules (apply to every task):
   to line 4e or the smaller amount on its dotted line (Form 4952 line 4g Note: attributable first to net capital
   gain, then to qualified dividends; records f4952-2024 to 2026). Hand-worked test in tests/test_foreign.py (line 7
   6,765.92; 6,965.92 with line 4e at 300).
+  Part 16 done 2027-01-01: Worksheet A with adjusted dividends when the tax is figured on the Schedule D Tax
+  Worksheet, including the usual case, a Form 4952 line 4g election. Worksheet A applies when Schedule D line 15 or
+  16 is zero or a loss, or when that worksheet's line 18 is zero, its line 9 is zero or less, or its line 45 is at
+  least line 46. Before the worksheet, each foreign long-term gain is reduced by the part elected on line 4g
+  (ftc_passive_lt_gain_4g, ftc_general_lt_gain_4g), and the amounts elected go on line 1a without adjustment
+  (fed.ind.form_1116 1.18.0; fed.ind.regular_tax 1.23.0 exposes lines 9, 18 and 45). Hand-worked test in
+  tests/test_form_1116_worksheet_b.py (line 7 18,222.60). Still refused by name: Worksheet B with the Schedule D Tax
+  Worksheet or a line 4g election, gains at 0% or 20% (Pub. 514), a section 904(f)(3) disposition and the cases
+  above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3217,6 +3226,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 Worksheet A on the Schedule D Tax Worksheet, 13.25):** adjusted dividends and line 4g.
+  Gate: 2,438 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A with a line 4g election, 13.25):** the line 4g net capital gain.
   Gate: 2,437 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 990-T trust with several businesses, 13.24):** Form 8995-A columns for a trust.
