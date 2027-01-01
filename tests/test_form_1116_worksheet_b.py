@@ -55,10 +55,9 @@ def test_two_categories_lines_8_to_12():
 
 
 def test_refused_by_name():
-    # A foreign loss goes on line 5; a Form 4952 line 4g election and gains at 0% are outside Worksheet B.
-    for facts in ({**ONE, "ftc_passive_st_gain": -500, "ftc_passive_lt_gain": 10000},
-                  {**ONE, "wages": 20000, "ftc_gross_income_all": 58000, "ftc_passive_st_gain": 2000,
-                   "ftc_passive_lt_gain": 10000}):
+    # Gains taxed at 0% are outside Worksheet B (Pub. 514).
+    for facts in ({**ONE, "wages": 20000, "ftc_gross_income_all": 58000, "ftc_passive_st_gain": 2000,
+                   "ftc_passive_lt_gain": 10000},):
         c = run(**facts)
         assert {"ftc_credit", "ftc_line35"} & set(c["abstained"]), facts
 
@@ -95,3 +94,25 @@ def test_capital_losses_go_on_line_5():
                "ftc_general_taxes": 1000, "ftc_general_st_gain": 0, "ftc_general_lt_gain": -3000,
                "ftc_gross_income_all": 200000})
     assert amount(c, "ftc_passive_line7") == Decimal("13286.90") and amount(c, "ftc_general_line7") == Decimal("7996.30")
+
+
+def test_short_term_losses_line_15_worksheet():
+    # The one-category case with a general short-term loss of 1,500 (Schedule D line 7 500, line 16 6,500): passive
+    # unchanged (line 7 13,286.90). Line 15 Worksheet: line 1 0, line 3 1,333.33; one category with a loss: line 7
+    # 166.67, line 8 67.57, line 9 1,333.33, line 10 1,400.90 on line 5. General line 7 = 10,000 - 787.50 - 1,400.90.
+    base = {**ONE, "wages": 160000, "ftc_passive_st_gain": 2000, "ftc_passive_lt_gain": 10000,
+            "ftc_general_gross_foreign": 10000, "ftc_general_taxes": 1000, "ftc_general_qdcg": 0,
+            "ftc_general_lt_gain": 0, "ftc_gross_income_all": 200000}
+    c = run(**{**base, "schedule_d_short_term_transactions": 500, "ftc_general_income": 8500,
+               "ftc_general_st_gain": -1500})
+    assert amount(c, "ftc_passive_line7") == Decimal("13286.90") and amount(c, "ftc_general_line7") == Decimal("7811.60")
+    # Both categories with short-term losses: passive -1,000 (and a 10,000 long-term gain), general -2,000; U.S. a
+    # 1,200 short-term gain and a 4,000 long-term loss (Schedule D line 7 -1,800, line 15 6,000, line 16 4,200).
+    # Line 2 Worksheet: 9,000 + (-2,000) = 7,000 less 4,200: 2,800 of passive long-term gain. Worksheet B: line 3
+    # 7,200, line 6 1,200, line 7 6,000, line 14 3,632.40; passive line 1a = 39,000 - 40,000 + 1,000 + 12,162 +
+    # 3,632.40 = 15,794.40. Line 15 Worksheet: line 1 1,200, line 14 3,000, line 16 1,800, line 18 1,929.72: passive
+    # 643.24, general 1,286.48 on line 5. Line 7: 15,794.40 - 3,150 - 643.24 = 12,001.16; 10,000 - 787.50 - 1,286.48.
+    c = run(**{**base, "schedule_d_short_term_transactions": -1800, "ftc_passive_income": 39000,
+               "ftc_passive_gross_foreign": 40000, "ftc_passive_st_gain": -1000, "ftc_general_income": 8000,
+               "ftc_general_st_gain": -2000})
+    assert amount(c, "ftc_passive_line7") == Decimal("12001.16") and amount(c, "ftc_general_line7") == Decimal("7926.02")

@@ -2004,6 +2004,14 @@ Global acceptance rules (apply to every task):
   13,286.90 and 7,996.30). Still refused by name: a short-term loss on Worksheet B (the Line 15 Worksheet), gains at 0%
   or 20% (Pub. 514), a Form 4952 line 4g election with adjusted dividends, the Schedule D Tax Worksheet with adjusted
   dividends, a section 904(f)(3) disposition and the cases above.
+  Part 14 done 2027-01-01: the Line 15 Worksheet for a short-term loss on Worksheet B (fed.ind.form_1116 1.16.0).
+  Line 1 is the U.S. net short-term gain (Schedule D line 7 less the foreign short-term amounts). With one category
+  losing, lines 5-10 take the loss up to line 3 as is and the rest times 0.4054. With both losing, line 11 applies
+  (times 0.4054 when line 1 is zero), or lines 12-22 (unadjusted when line 16 is zero or less, otherwise each
+  category's share of line 18). The result goes on line 5. Hand-worked tests in tests/test_form_1116_worksheet_b.py
+  (line 7 7,811.60; both losing 12,001.16 and 7,926.02). Still refused by name: gains at 0% or 20% (Pub. 514), a Form
+  4952 line 4g election with adjusted dividends, the Schedule D Tax Worksheet with adjusted dividends, a section
+  904(f)(3) disposition and the cases above.
 - [x] 13.26 What 13.14 refuses or takes as stated: Form 2290 Table II (logging vehicles first used after July), used
   vehicles bought from a private seller (prorated tax), the line 3 additional tax and line 5 credits (stated); Form
   720 abstracts other than the common ones (their tax is stated), the fishing rod $10 cap (IRS No. 110), air
@@ -3197,6 +3205,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1116 Line 15 Worksheet, 13.25):** short-term losses on Worksheet B.
+  Gate: 2,435 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 capital losses on line 5, 13.25):** Worksheets A and B losses.
   Gate: 2,434 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A with adjusted dividends, 13.25):** the last QD/CG-worksheet case of the capital gain adjustments.

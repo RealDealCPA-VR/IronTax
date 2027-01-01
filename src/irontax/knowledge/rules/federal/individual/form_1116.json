@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.form_1116",
-    "version": "1.15.0",
+    "version": "1.16.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Foreign tax credit (Form 1116, passive and general category income; Schedule 3 line 1)",
@@ -628,7 +628,7 @@
       },
       {
         "name": "ftc_wsb_passive_st",
-        "expr": "0 if not ftc_wsb_applies or ftc_passive_income == 0 else (unsupported('Form 1116 Worksheet B line 1 is a passive category loss: a short-term loss goes on line 5 of that Form 1116 through the Line 15 Worksheet, which is not figured (TODO 13.25)') if ftc_passive_st_gain < 0 else ftc_passive_st_gain)",
+        "expr": "0 if not ftc_wsb_applies or ftc_passive_income == 0 else ftc_passive_st_gain",
         "line": "Form 1116 Worksheet B line 1, passive category, short-term column",
         "authority": [
           "i1116-2024-wsb",
@@ -658,7 +658,7 @@
       },
       {
         "name": "ftc_wsb_general_st",
-        "expr": "0 if not ftc_wsb_applies or ftc_general_income == 0 else (unsupported('Form 1116 Worksheet B line 1 is a general category loss: a short-term loss goes on line 5 of that Form 1116 through the Line 15 Worksheet, which is not figured (TODO 13.25)') if ftc_general_st_gain < 0 else ftc_general_st_gain)",
+        "expr": "0 if not ftc_wsb_applies or ftc_general_income == 0 else ftc_general_st_gain",
         "line": "Form 1116 Worksheet B line 1, general category, short-term column",
         "authority": [
           "i1116-2024-wsb",
@@ -738,7 +738,7 @@
       },
       {
         "name": "ftc_wsb_passive_l3_st",
-        "expr": "ftc_wsb_passive_st - ftc_wsb_passive_l2_st",
+        "expr": "max(0, ftc_wsb_passive_st) - ftc_wsb_passive_l2_st",
         "line": "Worksheet B line 3, passive category, short-term",
         "authority": [
           "i1116-2024-wsb",
@@ -788,7 +788,7 @@
       },
       {
         "name": "ftc_wsb_general_l3_st",
-        "expr": "ftc_wsb_general_st - ftc_wsb_general_l2_st",
+        "expr": "max(0, ftc_wsb_general_st) - ftc_wsb_general_l2_st",
         "line": "Worksheet B line 3, general category, short-term",
         "authority": [
           "i1116-2024-wsb",
@@ -800,6 +800,66 @@
         "name": "ftc_wsb_general_l3_lt",
         "expr": "max(0, ftc_wsb_general_lt) - ftc_wsb_general_l2_lt",
         "line": "Worksheet B line 3, general category, long-term",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_l15_1",
+        "expr": "max(0, ftc_wsb_line16 - long_term_gain_line15 - ftc_wsb_passive_st - ftc_wsb_general_st)",
+        "line": "Line 15 Worksheet line 1: net short-term capital gain from U.S. sources (Schedule D line 7 less the foreign short-term amounts; zero or a loss: 0)",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_l15_3",
+        "expr": "ftc_wsb_l15_1 + ftc_wsb_passive_l3_st + ftc_wsb_general_l3_st",
+        "line": "Line 15 Worksheet lines 2-3: line 1 plus the short-term gain on Worksheet B line 3",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_l15_14",
+        "expr": "-min(0, ftc_wsb_passive_st) - min(0, ftc_wsb_general_st)",
+        "line": "Line 15 Worksheet lines 12-14: the short-term losses of both categories",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_l15_18",
+        "expr": "ftc_wsb_l15_1 + round_cents((ftc_wsb_l15_14 - ftc_wsb_l15_1) * 0.4054)",
+        "line": "Line 15 Worksheet lines 15-18: line 1 plus line 16 (line 14 less line 1) times 0.4054",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_passive_st_loss",
+        "expr": "0 if ftc_wsb_passive_st >= 0 else (round_cents(max(0, -ftc_wsb_passive_st - max(0, ftc_wsb_l15_3)) * 0.4054) + min(-ftc_wsb_passive_st, max(0, ftc_wsb_l15_3)) if ftc_wsb_general_st >= 0 else (round_cents(-ftc_wsb_passive_st * 0.4054) if ftc_wsb_l15_1 == 0 else (-ftc_wsb_passive_st if ftc_wsb_l15_14 - ftc_wsb_l15_1 <= 0 else round_cents(-ftc_wsb_passive_st / ftc_wsb_l15_14 * ftc_wsb_l15_18))))",
+        "line": "Worksheet B line 15, passive category, short-term loss (Line 15 Worksheet): one category with a loss, lines 5-10 (the loss up to line 3 as is, the rest times 0.4054); both, line 11 (times 0.4054 when line 1 is zero) or lines 12-22 (unadjusted when line 16 is zero or less, otherwise the category's share of line 18)",
+        "authority": [
+          "i1116-2024-wsb",
+          "i1116-2025-wsb",
+          "i1116-2026-wsb"
+        ]
+      },
+      {
+        "name": "ftc_wsb_general_st_loss",
+        "expr": "0 if ftc_wsb_general_st >= 0 else (round_cents(max(0, -ftc_wsb_general_st - max(0, ftc_wsb_l15_3)) * 0.4054) + min(-ftc_wsb_general_st, max(0, ftc_wsb_l15_3)) if ftc_wsb_passive_st >= 0 else (round_cents(-ftc_wsb_general_st * 0.4054) if ftc_wsb_l15_1 == 0 else (-ftc_wsb_general_st if ftc_wsb_l15_14 - ftc_wsb_l15_1 <= 0 else round_cents(-ftc_wsb_general_st / ftc_wsb_l15_14 * ftc_wsb_l15_18))))",
+        "line": "Worksheet B line 15, general category, short-term loss (Line 15 Worksheet): one category with a loss, lines 5-10 (the loss up to line 3 as is, the rest times 0.4054); both, line 11 (times 0.4054 when line 1 is zero) or lines 12-22 (unadjusted when line 16 is zero or less, otherwise the category's share of line 18)",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
@@ -1059,8 +1119,8 @@
       },
       {
         "name": "ftc_passive_cap_loss_line5",
-        "expr": "(-ftc_wsa_passive_line1 if ftc_wsa_applies and ftc_wsa_passive_line1 < 0 else 0) + (round_cents(-ftc_wsb_passive_lt * 0.4054) if ftc_wsb_applies and not ftc_wsa_adjusted and ftc_wsb_passive_lt < 0 else 0)",
-        "line": "Form 1116 line 5, passive category: a foreign capital loss from Worksheet A line 1 (as is), or a long-term loss from Worksheet B line 15 (times 0.4054)",
+        "expr": "(-ftc_wsa_passive_line1 if ftc_wsa_applies and ftc_wsa_passive_line1 < 0 else 0) + (round_cents(-min(0, ftc_wsb_passive_lt) * 0.4054) + ftc_wsb_passive_st_loss if ftc_wsb_applies and not ftc_wsa_adjusted else 0)",
+        "line": "Form 1116 line 5, passive category: a foreign capital loss from Worksheet A line 1 (as is), or from Worksheet B line 15 (a long-term loss times 0.4054; a short-term loss through the Line 15 Worksheet)",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
@@ -1069,8 +1129,8 @@
       },
       {
         "name": "ftc_general_cap_loss_line5",
-        "expr": "(-ftc_wsa_general_line1 if ftc_wsa_applies and ftc_wsa_general_line1 < 0 else 0) + (round_cents(-ftc_wsb_general_lt * 0.4054) if ftc_wsb_applies and not ftc_wsa_adjusted and ftc_wsb_general_lt < 0 else 0)",
-        "line": "Form 1116 line 5, general category: a foreign capital loss from Worksheet A line 1 (as is), or a long-term loss from Worksheet B line 15 (times 0.4054)",
+        "expr": "(-ftc_wsa_general_line1 if ftc_wsa_applies and ftc_wsa_general_line1 < 0 else 0) + (round_cents(-min(0, ftc_wsb_general_lt) * 0.4054) + ftc_wsb_general_st_loss if ftc_wsb_applies and not ftc_wsa_adjusted else 0)",
+        "line": "Form 1116 line 5, general category: a foreign capital loss from Worksheet A line 1 (as is), or from Worksheet B line 15 (a long-term loss times 0.4054; a short-term loss through the Line 15 Worksheet)",
         "authority": [
           "i1116-2024-wsb",
           "i1116-2025-wsb",
