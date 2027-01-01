@@ -25,7 +25,7 @@ Anything not listed here is **not supported**: IronTax abstains or flags it.
 | `fed.ct1x.return` | Adjusted employer's annual railroad retirement tax return (Form CT-1 X Part 3, lines 6-26) | 2024–2026 | validated | 12 / 0 |
 | `fed.eo.debt_financed` | Unrelated debt-financed income of one property (Schedule A (Form 990-T) Part V) | 2024–2026 | validated | 6 / 0 |
 | `fed.eo.form_990_series` | Which annual return an exempt organization files: Form 990, 990-EZ or 990-N | 2024–2026 | validated | 3 / 0 |
-| `fed.eo.form_990t` | Exempt organization business income tax (Form 990-T Parts I-III) | 2024–2026 | validated | 40 / 0 |
+| `fed.eo.form_990t` | Exempt organization business income tax (Form 990-T Parts I-III) | 2024–2026 | validated | 46 / 0 |
 | `fed.eo.periodical` | Advertising income of one periodical (Schedule A (Form 990-T) Part IX) | 2024–2026 | validated | 5 / 0 |
 | `fed.eo.schedule_a` | Unrelated business taxable income of one unrelated trade or business (Schedule A (Form 990-T)) | 2024–2026 | validated | 8 / 0 |
 | `fed.eo.schedule_a_lines` | Schedule A (Form 990-T) Parts I-III line by line for one trade | 2024–2026 | validated | 6 / 0 |

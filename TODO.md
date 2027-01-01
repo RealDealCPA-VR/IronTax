@@ -1886,6 +1886,11 @@ Global acceptance rules (apply to every task):
   a non-SSTB trust in the phase-in (26,920), an SSTB (9,314.32) and an SSTB past the phase-in (0). Still open: the
   section 419A account limit, the 2026 corporate limit, the 2026 section 170(b)(1)(G) limit, the 2026 worksheet and
   the guarded organizations.
+  Done 2027-01-01: a trust's qualified business net loss carryforward above the threshold, which was refused by name
+  (fed.eo.form_990t 1.9.0). Schedule C (Form 8995-A) nets it against the one business's QBI (the applicable share for
+  a specified service business) before Form 8995-A line 2, and what is left carries to next year. Hand-worked tests
+  in tests/test_990t_trust_qbi_carryforward.py: 23,460; none with 50,000 carried; an SSTB 7,930.32; 30,800 carried.
+  Still refused by name: several businesses, and the 2026 minimum deduction for a trust.
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -3166,6 +3171,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 990-T trust QBI carryforward, 13.24):** netted against the business above the threshold.
+  Gate: 2,430 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 709 snapshots.
 - **2027-01-01 (2026 finals, 12.19 part 3):** eight more IRS finals replace their drafts; the minimum QBI deduction follows the final definition of aggregate active QBI.
   Gate: 2,428 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,346 authorities, 709 snapshots.
 - **2026-12-31 (rental QBI with K-1 columns, 12.5):** the columns are asked, not filled.

@@ -108,7 +108,7 @@
   },
   {
     "id": "fed.eo.form_990t",
-    "version": "1.8.0",
+    "version": "1.9.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Exempt organization business income tax (Form 990-T Parts I-III)",
@@ -143,7 +143,10 @@
       "f8995aa-2024",
       "f8995aa-2025",
       "f8995aa-2026",
-      "pl-119-21-70105"
+      "pl-119-21-70105",
+      "f8995ac-2024",
+      "f8995ac-2025",
+      "f8995ac-2026"
     ],
     "forms": [
       "Form 990-T Part I lines 1-11",
@@ -737,8 +740,21 @@
         ]
       },
       {
+        "name": "eo_qbi_a_adjusted",
+        "expr": "max(0, eo_qbi_a_line2 - eo_trust_qbi_loss_carryforward)",
+        "line": "Schedule C (Form 8995-A): the one business's QBI less the prior-year qualified business net loss carryforward (Form 8995-A line 2, adjusted)",
+        "authority": [
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026",
+          "i8995a-2024",
+          "i8995a-2025",
+          "i8995a-2026"
+        ]
+      },
+      {
         "name": "eo_qbi_a_line3",
-        "expr": "round_cents(eo_qbi_a_line2 * 0.20)",
+        "expr": "round_cents(eo_qbi_a_adjusted * 0.20)",
         "line": "Form 8995-A line 3: 20% of line 2",
         "authority": [
           "f8995a-2024",
@@ -768,7 +784,7 @@
       },
       {
         "name": "eo_qbi_a_line15",
-        "expr": "0 if eo_qbi_a_line2 <= 0 else max(min(eo_qbi_a_line3, eo_qbi_a_line10), eo_qbi_a_line12)",
+        "expr": "0 if eo_qbi_a_adjusted <= 0 else max(min(eo_qbi_a_line3, eo_qbi_a_line10), eo_qbi_a_line12)",
         "line": "Form 8995-A line 15: qualified business income deduction component",
         "authority": [
           "f8995a-2024",
@@ -778,7 +794,7 @@
       },
       {
         "name": "eo_qbi_8995a",
-        "expr": "unsupported('Form 8995-A for a trust with QBI from more than one trade or business is not figured; state eo_trust_199a (TODO 13.24)') if eo_trust_qbi_several_businesses else (unsupported('a qualified business loss carryforward above the threshold needs Schedule C (Form 8995-A) netting, which is not figured; state eo_trust_199a (TODO 13.24)') if eo_trust_qbi_loss_carryforward > 0 else min(eo_qbi_a_line15, round_cents(max(0, eo_qbi_ti - eo_trust_net_capital_gain) * 0.20)))",
+        "expr": "unsupported('Form 8995-A for a trust with QBI from more than one trade or business is not figured; state eo_trust_199a (TODO 13.24)') if eo_trust_qbi_several_businesses else min(eo_qbi_a_line15, round_cents(max(0, eo_qbi_ti - eo_trust_net_capital_gain) * 0.20))",
         "line": "Form 8995-A lines 33-39: the component, limited to 20% of taxable income less net capital gain",
         "authority": [
           "f990t-2024",
@@ -806,14 +822,17 @@
       },
       {
         "name": "eo_trust_qbi_loss_carryforward_next_year",
-        "expr": "max(0, eo_trust_qbi_loss_carryforward - (eo_trust_qbi * eo_qbi_applicable if eo_qbi_ti > eo_qbi_threshold and eo_trust_qbi < 0 else eo_trust_qbi)) if eo_qbi_figured == 1 else 0",
+        "expr": "max(0, eo_trust_qbi_loss_carryforward - ((eo_trust_qbi * eo_qbi_applicable if eo_trust_qbi < 0 else eo_qbi_a_line2) if eo_qbi_ti > eo_qbi_threshold else eo_trust_qbi)) if eo_qbi_figured == 1 else 0",
         "line": "Form 8995 line 16: the qualified business net loss carried to next year",
         "authority": [
           "i990t-2025",
           "i990t-2026",
           "f8995-2025",
           "f8995-2026",
-          "f8995-2024"
+          "f8995-2024",
+          "f8995ac-2024",
+          "f8995ac-2025",
+          "f8995ac-2026"
         ]
       },
       {
