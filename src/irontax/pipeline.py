@@ -253,6 +253,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         _computed(facts, sale_conflicts, "rental_qbi", rentals["rental_qbi"],
                   "Schedule E Part I rentals that are a trade or business, as included in taxable income",
                   "rentals-and-return-lines")
+    if rentals.get("rental_qbi_prior_allowed"):
+        stated = facts["qbi_loss_carryforward"].value if "qbi_loss_carryforward" in facts else 0
+        facts["qbi_loss_carryforward"] = Fact(
+            Decimal(str(stated)) + rentals["rental_qbi_prior_allowed"], "computed",
+            "The QBI part of the rentals' prior unallowed losses allowed this year (QBI Loss Tracking Worksheet; a loss "
+            "from a separate trade or business, Form 8995 line 3) plus the stated carryforward")
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
     line3 = _schedule_c_line3(case, facts) if case.get("debt_financed_stock") else []
     gift_schedule = {}

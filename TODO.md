@@ -1363,6 +1363,15 @@ Global acceptance rules (apply to every task):
   (Schedule CA line 8p and form FTB 3461), and a guard says the ATNOL carryover leaves it out. Hand-worked tests in
   tests/test_form_461.py (the 2026 instructions' example, 94,000; 74,000 with an investment gain; 87,000 with a
   capital loss; 137,000 with a line 8 loss).
+  Part 89 done 2027-01-01: a prior unallowed loss on a rental that is a trade or business for the QBI deduction, which
+  was refused by name. The QBI Loss Tracking Worksheet (Instructions for Form 8995) is given by year
+  (prior_unallowed_qbi: year, amount, qbi; pre-2018 losses non-QBI). The prior loss allowed is used first, oldest
+  first (Regulations section 1.199A-3(b)(1)(iv)(A), stored as cfr-26-1.199a-3-2024, record reg-1.199a-3). Its QBI
+  part, by each year's percentage, is a loss from a separate trade or business added to Form 8995 line 3
+  (qbi_loss_carryforward). The rental's own QBI is this year's income or allowed loss, and the rows still suspended,
+  with this year's unallowed loss, roll forward. A short-term rental with material participation and a prior loss (a
+  former passive activity) is refused by name. Hand-worked tests in tests/test_rental_qbi_loss_tracking.py (QBI
+  deduction 520; 840 with 2,000 of the 2023 loss left, 1,600 of it QBI).
 - [ ] 13.17 What 13.5 refuses or guards: Form 1120 Schedule C lines 3-8, 10, 12-22 (debt-financed stock, public
   utility preferred stock, foreign dividends, subpart F and GILTI inclusions, the section 250 deduction), the
   charitable contribution limit of a corporation with an NOL carryover (section 170(d)(2)(B)), the section 382 and 384
@@ -3226,6 +3235,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (QBI Loss Tracking Worksheet for rentals, 13.16):** prior unallowed losses of a QBI rental.
+  Gate: 2,441 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,350 authorities, 710 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A on the Schedule D Tax Worksheet, 13.25):** adjusted dividends and line 4g.
   Gate: 2,438 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 211 rules, 1,349 authorities, 709 snapshots.
 - **2027-01-01 (Form 1116 Worksheet A with a line 4g election, 13.25):** the line 4g net capital gain.

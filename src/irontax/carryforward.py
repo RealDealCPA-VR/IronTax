@@ -231,6 +231,8 @@ def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]
                                 "needs": ["Form 8582"]})
         elif row is not None and row.get("unallowed"):
             nxt["prior_unallowed"] = row["unallowed"]
+            if row.get("qbi_loss_tracking_next"):   # the QBI Loss Tracking Worksheet rows still suspended
+                nxt["prior_unallowed_qbi"] = row["qbi_loss_tracking_next"]
         ws = (row or {}).get("worksheet_5_1") or {}
         if ws.get("line7a"):
             nxt["prior_operating_carryover"] = ws["line7a"]

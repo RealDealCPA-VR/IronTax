@@ -10929,5 +10929,20 @@
       "Multiply line 19 by line 18."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "reg-1.199a-3",
+    "citation": "26 CFR 1.199A-3(b)(1)(iv)(A)",
+    "title": "Previously disallowed losses allowed in the year: taken into account for QBI first-in, first-out, as losses from a separate trade or business",
+    "type": "regulation_final",
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-199A-3.pdf",
+    "source_id": "cfr-26-1.199a-3-2024",
+    "locator": "Section 1.199A-3(b)(1)(iv)(A)",
+    "verification": "verified",
+    "notes": "Quoted from the Code of Federal Regulations, 2024 edition (govinfo). Used by irontax.rentals for a trade-or-business rental's prior unallowed losses (the QBI Loss Tracking Worksheet, Instructions for Form 8995).",
+    "excerpts": [
+      "These losses are used for purposes of section 199A and this section in order from the oldest to the most recent on a first-in, first-out (FIFO) basis and are treated as losses from a separate trade or business.",
+      "Previously disallowed losses or deductions allowed in the taxable year generally are taken into account for purposes of computing QBI"
+    ]
   }
 ]

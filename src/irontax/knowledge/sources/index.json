@@ -8596,5 +8596,17 @@
   "text_sha256": "195d468f4869b2e83be32e2d62f3550a19b808763dcf9a8ddda3991388b9ffe6",
   "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
   "publisher": "Internal Revenue Service"
+ },
+ {
+  "id": "cfr-26-1.199a-3-2024",
+  "title": "26 CFR 1.199A-3, Qualified business income, qualified REIT dividends, and qualified PTP income (April 1, 2024 edition)",
+  "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title26-vol4/pdf/CFR-2024-title26-vol4-sec1-199A-3.pdf",
+  "retrieved": "2027-01-01",
+  "original_sha256": "f947505a3adfc941542db1a39879fcc52d13589111e4b6ea727f42f4cdeca62e",
+  "original_bytes": 233385,
+  "file": "cfr-26-1.199a-3-2024.txt",
+  "text_sha256": "9a13ea142fe15ac1b79abaa5496350da0ab41d733ff539353ba5875551f5cc88",
+  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
+  "publisher": "U.S. Government Publishing Office"
  }
 ]

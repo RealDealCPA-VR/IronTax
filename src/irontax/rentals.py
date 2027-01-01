@@ -68,8 +68,14 @@ participate, and nonpassive (like a real estate professional's rental, Form 461 
 asked) when you did. With longer stays it is a rental like type 1.
 
 A rental that is a trade or business for the QBI deduction adds to qualified business income what is included in
-taxable income (Instructions for Form 8995): line 21 when it is income, the loss Form 8582 allows (line 22) when it is
-a loss. Its prior unallowed losses would need the QBI Loss Tracking Worksheet and are refused by name (TODO 13.16).
+taxable income (Instructions for Form 8995): line 21 when it is income, the part of this year's loss Form 8582 allows
+when it is a loss. Its prior unallowed losses are tracked by year on the QBI Loss Tracking Worksheet
+(prior_unallowed_qbi: [{"year", "amount" (column A), "qbi" (column I, the part that was QBI; 0 before 2018)}], adding
+up to prior_unallowed). The loss allowed is used first from the prior losses, oldest first (Regulations section
+1.199A-3(b)(1)(iv)(A): first-in, first-out), and each year's part allowed is QBI by that year's percentage (column
+B). That QBI is a loss from a separate trade or business, added to the Form 8995 line 3 carryforward
+(qbi_loss_carryforward). What stays suspended, with this year's unallowed loss (all QBI), carries to next year by
+year (qbi_loss_tracking_next).
 
 A dwelling unit with personal-use days (Instructions for Schedule E, line 2; Pub. 527 chapter 5): each expense is
 multiplied by fair rental days / (fair rental days + personal-use days), to the cent. The unit is used as a home when
@@ -109,7 +115,7 @@ KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents",
         "net_investment_income", "real_estate_professional", "average_stay_7_days_or_less",
         "significant_personal_services", "material_participation", "direct_expenses", "itemizes_deductions",
         "excess_mortgage_interest", "excess_real_estate_taxes", "prior_operating_carryover",
-        "prior_depreciation_carryover", "at_risk", "prior_at_risk"}
+        "prior_depreciation_carryover", "at_risk", "prior_at_risk", "prior_unallowed_qbi"}
 WORKSHEET_5_1 = ("itemizes_deductions", "excess_mortgage_interest", "excess_real_estate_taxes",
                  "prior_operating_carryover", "prior_depreciation_carryover")
 REAL_ESTATE = (1, 2, 3, 4, 5, 7, 8)
@@ -252,6 +258,49 @@ def worksheet_5_1(p: dict, income: Decimal, divided: dict, direct: dict, share: 
     return allowed, w
 
 
+def _qbi_tracking(rows, prior: Decimal, year: int, what: str) -> list:
+    """The QBI Loss Tracking Worksheet rows still suspended (Instructions for Form 8995): [{"year", "amount", "qbi"}],
+    oldest first, adding up to the prior unallowed loss."""
+    if not isinstance(rows, list) or not rows:
+        raise ValueError(f"{what}: a prior unallowed loss on a rental that is a trade or business for the QBI deduction "
+                         f"is QBI by the year it was suspended: give prior_unallowed_qbi, the QBI Loss Tracking "
+                         f"Worksheet rows [{{\"year\", \"amount\" (column A), \"qbi\" (column I, 0 before 2018)}}] "
+                         f"adding up to prior_unallowed")
+    out = []
+    for n, r in enumerate(rows, 1):
+        w = f"{what} prior_unallowed_qbi {n}"
+        if not isinstance(r, dict) or set(r) != {"year", "amount", "qbi"} or not isinstance(r["year"], int):
+            raise ValueError(f"{w}: give year (the year suspended), amount and qbi")
+        amount, qbi = _d(r["amount"], f"{w} amount"), _d(r["qbi"], f"{w} qbi")
+        if not (amount > 0 and 0 <= qbi <= amount) or r["year"] >= year:
+            raise ValueError(f"{w}: amount is a positive loss from an earlier year, qbi from 0 to amount")
+        if r["year"] < 2018 and qbi:
+            raise ValueError(f"{w}: all pre-2018 losses are allocable to non-QBI (Instructions for Form 8995)")
+        out.append({"year": r["year"], "amount": amount, "qbi": qbi})
+    out.sort(key=lambda r: r["year"])
+    if sum((r["amount"] for r in out), Decimal(0)) != prior:
+        raise ValueError(f"{what}: prior_unallowed_qbi amounts add up to {sum((r['amount'] for r in out), Decimal(0))}, "
+                         f"not prior_unallowed ({prior})")
+    return out
+
+
+def _qbi_allowed(row: dict, prior_allowed: Decimal) -> None:
+    """Uses the prior loss allowed FIFO over the tracked years: row["qbi_prior_allowed"] (the QBI part, a positive
+    loss) and row["qbi_loss_tracking_next"], with this year's unallowed loss added."""
+    left, qbi, nxt = prior_allowed, Decimal(0), []
+    for r in row["qbi_tracking"]:
+        take = min(left, r["amount"])
+        part = r["qbi"] if take == r["amount"] else (take * r["qbi"] / r["amount"]).quantize(CENT, ROUND_HALF_UP)
+        left -= take
+        qbi += part
+        if r["amount"] - take:
+            nxt.append({"year": r["year"], "amount": r["amount"] - take, "qbi": r["qbi"] - part})
+    current = row["unallowed"] - (row["prior_unallowed"] - prior_allowed)
+    if current > 0:
+        nxt.append({"year": row["qbi_year"], "amount": current, "qbi": current})
+    row["qbi_prior_allowed"], row["qbi_loss_tracking_next"] = qbi, nxt
+
+
 def prepare(rentals: list, year: int) -> dict:
     """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
     if not isinstance(rentals, list) or not rentals:
@@ -333,8 +382,10 @@ def prepare(rentals: list, year: int) -> dict:
         if prior < 0:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
         if business and prior:
-            raise ValueError(f"{what}: a prior unallowed loss on a rental that is a trade or business for the QBI "
-                             f"deduction (the QBI Loss Tracking Worksheet) is not supported ({TODO})")
+            row["qbi_tracking"], row["qbi_year"] = _qbi_tracking(p.get("prior_unallowed_qbi"), prior, year, what), year
+        elif "prior_unallowed_qbi" in p:
+            raise ValueError(f"{what}: prior_unallowed_qbi is for a rental that is a trade or business for the QBI "
+                             f"deduction, with a prior unallowed loss")
         row["trade_or_business"] = business
         if home:
             # Pub. 527; Instructions for Form 8582, Activities That Are Not Passive Activities (item 4): renting a
@@ -379,7 +430,9 @@ def prepare(rentals: list, year: int) -> dict:
                              f"activity is not supported ({TODO})")
         if short and _flag(p, "material_participation", what):
             # Instructions for Form 8582: a trade or business activity with material participation is not passive
-            # (a prior unallowed loss was refused above with the QBI rentals)
+            if prior:
+                raise ValueError(f"{what}: a prior unallowed loss on a short-term rental in which you now materially "
+                                 f"participate (a former passive activity) is not supported ({TODO})")
             facts["rental_nonpassive_income"] += line21
             if _flag(p, "net_investment_income", what):
                 facts["rental_nonpassive_nii"] += line21
@@ -478,7 +531,19 @@ def finish(prepared: dict, activities: list | None) -> dict:
         prepared["totals"]["line43"] = sum((r["line21"] for r in rows if r.get("real_estate_professional")),
                                            Decimal(0))
     prepared["rental_passive_reported"] = reported
-    # Instructions for Form 8995: only the part of a loss included in taxable income is qualified business income
-    prepared["rental_qbi"] = sum((r["line21"] if r["line21"] >= 0 else r["line22"] for r in rows
-                                  if r.get("trade_or_business")), Decimal(0))
+    for r in rows:
+        if r.get("qbi_tracking"):
+            if r.get("former_passive"):
+                prior_allowed = min(Decimal(0), r["line21"]) - r["line22"]
+            elif r.get("nonpassive"):
+                prior_allowed = r["prior_unallowed"]
+            else:   # Regulations section 1.199A-3(b)(1)(iv)(A): the oldest losses are used first
+                prior_allowed = min(r["prior_unallowed"], -r["line22"])
+            r["prior_allowed"] = prior_allowed
+            _qbi_allowed(r, prior_allowed)
+    # Instructions for Form 8995: only the part of a loss included in taxable income is qualified business income;
+    # the prior losses allowed are a loss from a separate trade or business (line 3)
+    prepared["rental_qbi"] = sum((r["line21"] if r["line21"] >= 0 else r["line22"] + r.get("prior_allowed", 0)
+                                  for r in rows if r.get("trade_or_business")), Decimal(0))
+    prepared["rental_qbi_prior_allowed"] = sum((r.get("qbi_prior_allowed", Decimal(0)) for r in rows), Decimal(0))
     return prepared
