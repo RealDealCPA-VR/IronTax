@@ -613,6 +613,9 @@ Global acceptance rules (apply to every task):
   (fed.ind.retirement_income 1.3.0): the worksheet runs on that annuity's own payments (sm_annuity_payments) and the
   stated taxable part of the others (pension_other_taxable) is added on line 5b, as the Simplified Method Worksheet's
   "More than one pension or annuity" directs. A second partially taxable annuity and the General Rule stay refused.
+  Done 2026-12-31: a second partially taxable annuity gets its own Simplified Method Worksheet (the sm2_ facts,
+  fed.ind.retirement_income 1.4.0), its line 9 added on line 5b and its line 10 reported (sm2_line10). More than two
+  such annuities and the General Rule stay refused.
 - [x] 12.23 Form 5329 Part X (2026): the additional tax on excess contributions to a Trump account during the growth
   period — a guard flags it
   (computed from the 2026 draft with Part XI, the 100% tax on distributed earnings; Part XI makes the 2026 Form 2210
@@ -3113,6 +3116,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2026-12-31 (a second Simplified Method Worksheet, 12.22):** two annuities with after-tax contributions.
+  Gate: 2,409 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,332 authorities, 696 snapshots.
 - **2026-12-31 (Foreign Earned Income Tax Worksheet with Form 8615, 12.15):** a child with excluded foreign income.
   Gate: 2,408 tests pass; bench 527/527 (100 source-proven, 427 hand-worked); 211 rules, 1,332 authorities, 696 snapshots.
 - **2026-12-31 (several pensions on line 5a, 12.22):** the Simplified Method with other payments on line 5a.

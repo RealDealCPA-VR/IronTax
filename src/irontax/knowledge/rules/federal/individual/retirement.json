@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.ind.retirement_income",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "status": "validated",
     "kind": "calculation",
     "title": "IRA distributions and pensions and annuities (Form 1040 lines 4a-5b)",
@@ -26,7 +26,7 @@
       "Form 1099-R",
       "Simplified Method Worksheet"
     ],
-    "notes": "The IRA taxable amount is the preparer's (Form 1099-R box 2a, less rollovers and qualified charitable distributions) unless there is a Form 8606, which fed.ind.form_8606 computes. A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain. With other pensions, annuities or rollovers on line 5a, the worksheet runs on the annuity's own payments (sm_annuity_payments) and the stated taxable part of the others is added on line 5b; a second partially taxable annuity is refused.",
+    "notes": "The IRA taxable amount is the preparer's (Form 1099-R box 2a, less rollovers and qualified charitable distributions) unless there is a Form 8606, which fed.ind.form_8606 computes. A pension or annuity with after-tax contributions is figured on the Simplified Method Worksheet (lines 1-11, Tables 1 and 2) when it is the only payment on line 5a; the General Rule (Pub. 939) and several partially taxable pensions abstain. With other pensions, annuities or rollovers on line 5a, the worksheet runs on the annuity's own payments (sm_annuity_payments) and the stated taxable part of the others is added on line 5b; a second partially taxable annuity gets its own worksheet (the sm2_ facts).",
     "inputs": {
       "ira_distributions": {
         "type": "money",
@@ -109,13 +109,66 @@
       },
       "pension_other_taxable": {
         "type": "money",
-        "description": "The taxable part of the other pensions, annuities and rollovers on line 5a (Form 1099-R box 2a, less rollovers), added to the worksheet's line 10 on line 5b"
+        "description": "The taxable part of the other pensions, annuities and rollovers on line 5a, not counting the annuities with a Simplified Method Worksheet (Form 1099-R box 2a, less rollovers)"
       },
       "pension_other_partially_taxable": {
         "type": "bool",
         "default": false,
         "assumption": "No other pension or annuity on line 5a has after-tax contributions",
-        "description": "Another pension or annuity on line 5a also has after-tax contributions (a second Simplified Method Worksheet)"
+        "description": "Another pension or annuity on line 5a also has after-tax contributions: a second Simplified Method Worksheet (the sm2_ facts)"
+      },
+      "sm2_completed_last_year": {
+        "type": "bool",
+        "description": "Second annuity with after-tax contributions: You completed the Simplified Method Worksheet for this annuity last year (line 3 is skipped and last year's line 4 is used)"
+      },
+      "sm2_prior_line4": {
+        "type": "money",
+        "description": "Second annuity with after-tax contributions: Line 4 of last year's Simplified Method Worksheet (the monthly tax-free amount)"
+      },
+      "sm2_cost": {
+        "type": "money",
+        "description": "Second annuity with after-tax contributions: Simplified Method Worksheet line 2: your cost in the plan at the annuity starting date (Form 1099-R box 9b), including any death benefit exclusion for a death before August 21, 1996"
+      },
+      "sm2_table": {
+        "type": "enum",
+        "values": [
+          "table1_before_nov_19_1996",
+          "table1_after_nov_18_1996",
+          "table2_joint_after_1997"
+        ],
+        "description": "Second annuity with after-tax contributions: Which table line 3 uses: table1_before_nov_19_1996 or table1_after_nov_18_1996 by annuity starting date, or table2_joint_after_1997 when the starting date was after 1997 and the payments are for your life and your beneficiary's"
+      },
+      "sm2_age": {
+        "type": "count",
+        "description": "Second annuity with after-tax contributions: Age at the annuity starting date (the retiree's age; for Table 2, the combined ages of you and your beneficiary)"
+      },
+      "sm2_months": {
+        "type": "count",
+        "description": "Second annuity with after-tax contributions: Number of months for which this year's payments were made (line 5)"
+      },
+      "sm2_start_before_1987": {
+        "type": "bool",
+        "default": false,
+        "assumption": "Second annuity: The annuity starting date was after 1986",
+        "description": "Second annuity with after-tax contributions: Your annuity starting date was before 1987 (lines 6 and 7 are skipped)"
+      },
+      "sm2_recovered_after_1986": {
+        "type": "money",
+        "description": "Second annuity with after-tax contributions: Simplified Method Worksheet line 6: the amount recovered tax free in years after 1986 (last year's line 10); 0 in the first year"
+      },
+      "sm2_simplified_method": {
+        "type": "bool",
+        "description": "Second annuity with after-tax contributions: you must use the Simplified Method for it (same test as pension_simplified_method)"
+      },
+      "sm2_annuity_payments": {
+        "type": "money",
+        "description": "Second Simplified Method Worksheet line 1: the second annuity's payments for the year (its Form 1099-R box 1)"
+      },
+      "pension_more_than_two_partially_taxable": {
+        "type": "bool",
+        "default": false,
+        "assumption": "At most two pensions or annuities on line 5a have after-tax contributions",
+        "description": "Three or more pensions or annuities on line 5a have after-tax contributions (a Simplified Method Worksheet for each)"
       }
     },
     "steps": [
@@ -141,7 +194,7 @@
       },
       {
         "name": "sm_supported",
-        "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (True if not pension_other_payments else (unsupported('A second pension or annuity with after-tax contributions on line 5a: a Simplified Method Worksheet for each is not implemented') if pension_other_partially_taxable else (unsupported('sm_annuity_payments (Simplified Method Worksheet line 1) is part of line 5a: from 0 up to pensions_annuities') if sm_annuity_payments < 0 or sm_annuity_payments > pensions_annuities else (unsupported('pension_other_taxable is the taxable part of the other line 5a payments: from 0 up to line 5a less sm_annuity_payments') if pension_other_taxable < 0 or pension_other_taxable > pensions_annuities - sm_annuity_payments else True))))",
+        "expr": "unsupported('The General Rule (Pub. 939) for a pension or annuity with after-tax contributions is not implemented') if not pension_simplified_method else (True if not pension_other_payments else (unsupported('sm2_annuity_payments (the second worksheet line 1) is part of line 5a: from 0 up to line 5a less sm_annuity_payments') if pension_other_partially_taxable and (sm2_annuity_payments < 0 or sm2_annuity_payments > pensions_annuities - sm_annuity_payments) else (unsupported('sm_annuity_payments (Simplified Method Worksheet line 1) is part of line 5a: from 0 up to pensions_annuities') if sm_annuity_payments < 0 or sm_annuity_payments > pensions_annuities else (unsupported('pension_other_taxable is the taxable part of the other line 5a payments: from 0 up to line 5a less the annuities on a Simplified Method Worksheet') if pension_other_taxable < 0 or pension_other_taxable > pensions_annuities - sm_annuity_payments - (sm2_annuity_payments if pension_other_partially_taxable else 0) else True))))",
         "line": "Simplified Method: when it applies; more than one pension or annuity",
         "authority": [
           "i1040gi-2024-smw",
@@ -193,9 +246,87 @@
         ]
       },
       {
+        "name": "sm2_questions",
+        "expr": "every(sm2_simplified_method or True, sm2_start_before_1987 or True, sm2_completed_last_year or True, sm2_months >= 0, (sm2_prior_line4 >= 0) if sm2_completed_last_year else every(sm2_table != '', sm2_age >= 0), (sm2_cost >= 0) if not (sm2_completed_last_year and sm2_start_before_1987) else True, (sm2_recovered_after_1986 >= 0) if not sm2_start_before_1987 else True)",
+        "line": "Second Simplified Method Worksheet: Simplified Method Worksheet: the facts it needs, asked together",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ]
+      },
+      {
+        "name": "sm2_line3",
+        "expr": "sm_numbers[sm2_table][('110_or_under' if sm2_age <= 110 else ('111_120' if sm2_age <= 120 else ('121_130' if sm2_age <= 130 else ('131_140' if sm2_age <= 140 else '141_or_older')))) if sm2_table == 'table2_joint_after_1997' else ('55_or_under' if sm2_age <= 55 else ('56_60' if sm2_age <= 60 else ('61_65' if sm2_age <= 65 else ('66_70' if sm2_age <= 70 else '71_or_older'))))]",
+        "line": "Second Simplified Method Worksheet: Simplified Method Worksheet, line 3 (Table 1 or Table 2)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ]
+      },
+      {
+        "name": "sm2_line4",
+        "expr": "sm2_prior_line4 if sm2_completed_last_year else round_cents(sm2_cost / sm2_line3)",
+        "line": "Second Simplified Method Worksheet: Simplified Method Worksheet, line 4 (last year's line 4 if you completed it last year)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ]
+      },
+      {
+        "name": "sm2_line5",
+        "expr": "unsupported('More than 12 months of payments in one year') if sm2_months > 12 else round_cents(sm2_line4 * sm2_months)",
+        "line": "Second Simplified Method Worksheet: Simplified Method Worksheet, line 5",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ]
+      },
+      {
+        "name": "sm2_line8",
+        "expr": "sm2_line5 if sm2_start_before_1987 else min(sm2_line5, max(0, sm2_cost - sm2_recovered_after_1986))",
+        "line": "Second Simplified Method Worksheet: Simplified Method Worksheet, lines 6-8",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ]
+      },
+      {
+        "name": "sm2_taxable",
+        "line": "Second Simplified Method Worksheet, line 9",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ],
+        "expr": "0 if not (pension_other_payments and pension_other_partially_taxable) else (unsupported('More than two pensions or annuities with after-tax contributions on line 5a: a Simplified Method Worksheet for each is not implemented') if pension_more_than_two_partially_taxable else (unsupported('The General Rule (Pub. 939) for the second pension or annuity with after-tax contributions is not implemented') if not sm2_simplified_method else (max(0, sm2_annuity_payments - sm2_line8) if sm2_questions else 0)))"
+      },
+      {
         "name": "simplified_method_taxable",
-        "expr": "max(0, (sm_annuity_payments if pension_other_payments else pensions_annuities) - sm_line8) + (pension_other_taxable if pension_other_payments else 0) if sm_supported and sm_questions else 0",
-        "line": "Simplified Method Worksheet, line 9; with other payments on line 5a, plus their taxable part (the total of the taxable parts on line 5b)",
+        "expr": "max(0, (sm_annuity_payments if pension_other_payments else pensions_annuities) - sm_line8) + (pension_other_taxable + sm2_taxable if pension_other_payments else 0) if sm_supported and sm_questions else 0",
+        "line": "Simplified Method Worksheet, line 9; with other payments on line 5a, plus their taxable part and a second worksheet's line 9 (the total of the taxable parts on line 5b)",
         "authority": [
           "i1040gi-2024-smw",
           "i1040gi-2025-smw",
@@ -214,6 +345,19 @@
           "i1040gi-2025-smw",
           "i1040gi-2026-smw"
         ]
+      },
+      {
+        "name": "sm2_line10",
+        "line": "Second Simplified Method Worksheet, line 10 (for next year's line 6)",
+        "authority": [
+          "i1040gi-2024-smw",
+          "i1040gi-2025-smw",
+          "i1040gi-2026-smw",
+          "i1040gi-2024-smw-several",
+          "i1040gi-2025-smw-several",
+          "i1040gi-2026-smw-several"
+        ],
+        "expr": "0 if not (pension_other_payments and pension_other_partially_taxable) or sm2_start_before_1987 else sm2_recovered_after_1986 + sm2_line8"
       },
       {
         "name": "line_5b",
@@ -236,7 +380,8 @@
       "line_5b",
       "retirement_taxable",
       "simplified_method_taxable",
-      "simplified_method_line10"
+      "simplified_method_line10",
+      "sm2_line10"
     ],
     "params": {
       "sm_numbers": {

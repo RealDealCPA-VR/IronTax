@@ -54,9 +54,6 @@ def test_asks_together_and_abstains_first_on_the_general_rule(kb):
     assert r.missing == ["sm_age", "sm_cost", "sm_months", "sm_recovered_after_1986", "sm_table"]
     r = evaluate(kb.registry, 2025, {**BASE, "pension_simplified_method": False}, ["retirement_taxable"])
     assert "General Rule" in str(r.abstained["retirement_taxable"]) and not r.missing
-    r = evaluate(kb.registry, 2025, {**BASE, **FIRST, "pension_other_payments": True,
-                                     "pension_other_partially_taxable": True}, ["retirement_taxable"])
-    assert "Simplified Method Worksheet for each" in str(r.abstained["retirement_taxable"])
 
 
 def test_other_payments_on_line_5a(kb):
@@ -77,3 +74,19 @@ def test_without_after_tax_contributions_the_stated_amount_is_used(kb):
     assert r.values["retirement_taxable"] == 30000 and not r.missing
     assert evaluate(kb.registry, 2025, {**BASE, **FIRST, "sm_table": "table1_after_nov_18_1996", "sm_age": 55},
                     ["retirement_taxable"]).missing == []  # pensions_taxable_amount is not asked
+
+
+def test_two_annuities_with_after_tax_contributions(kb):
+    # A second worksheet for the other 6,000: line 4 50 from last year, line 5 600, line 8 the smaller of 600 and the
+    # 200 of cost left (10,000 - 9,800); line 9 5,800, line 10 10,000 (all the cost recovered). Line 5b 22,800 + 5,800.
+    f = {**BASE, **FIRST, "sm_table": "table1_after_nov_18_1996", "sm_age": 55, "pension_other_payments": True,
+         "sm_annuity_payments": 24000, "pension_other_partially_taxable": True, "pension_other_taxable": 0,
+         "sm2_simplified_method": True, "sm2_annuity_payments": 6000, "sm2_completed_last_year": True,
+         "sm2_prior_line4": 50, "sm2_months": 12, "sm2_start_before_1987": False, "sm2_cost": 10000,
+         "sm2_recovered_after_1986": 9800}
+    r = evaluate(kb.registry, 2025, f, ["retirement_taxable", "sm2_line10"])
+    assert (r.values["retirement_taxable"], r.values["sm2_line10"]) == (28600, 10000)
+    r = evaluate(kb.registry, 2025, {**f, "sm2_simplified_method": False}, ["retirement_taxable"])
+    assert "General Rule" in str(r.abstained["retirement_taxable"])
+    r = evaluate(kb.registry, 2025, {**f, "pension_more_than_two_partially_taxable": True}, ["retirement_taxable"])
+    assert "More than two" in str(r.abstained["retirement_taxable"])
