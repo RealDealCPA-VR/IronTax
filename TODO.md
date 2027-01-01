@@ -2373,6 +2373,12 @@ Global acceptance rules (apply to every task):
   partner's own, at the partnership's adjusted basis): the owner's property_distributions is box 19 code C, which
   reduces basis on worksheet line 8c (13.16 part 37); an S corporation owner is refused (its distributions are
   scorp_k_distributions).
+  Part 24 done 2027-01-01: Form 1065 Schedule K lines 14b and 14c (Instructions for Form 1065, 2024-2026): the
+  partnership's gross farming or fishing income and gross nonfarm income from self-employment (pship_k_gross_farming,
+  pship_k_gross_nonfarm; fed.pship.income 1.14.0) go to each individual partner's box 14 codes B and C by share, not
+  to a partner that is an estate, trust, corporation, exempt organization or IRA; a limited partner's share is
+  refused by name (their distributive share is not self-employment income, which the instructions leave open).
+  fed.pship.guard.other_items 1.17.0 no longer names them. Hand-worked tests in tests/test_flowthrough_line14bc.py.
 - [ ] 13.28 What 13.22 guards or refuses by name: Forms 941-X and 944-X COVID-era credit lines (qualified sick and
   family leave wages, the COBRA premium assistance credit), section 3509 rates, a mix of employer-share-only and
   both-share corrections on one line, and a prior-year nonadministrative Additional Medicare Tax correction (line 13);
@@ -3325,6 +3331,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 1065 Schedule K lines 14b-14c, 13.19):** box 14 codes B and C to individual partners.
+  Gate: 2,486 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,360 authorities, 712 snapshots.
 - **2027-01-01 (excess employer HSA contributions, 12.25):** other income; the HSA guard retired.
   Gate: 2,483 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,357 authorities, 712 snapshots.
 - **2027-01-01 (your spouse's Form 5329 Part VII, 12.25):** the spouse's excess HSA contributions.

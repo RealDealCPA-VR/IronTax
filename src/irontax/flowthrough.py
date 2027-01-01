@@ -69,7 +69,7 @@ PARTNERSHIP_BOXES = {"box1": "pship_line23", "box2": "pship_k_rental_real_estate
                      "box11s_short_term": "pship_k_nonportfolio_short_term",
                      "box11s_long_term": "pship_k_nonportfolio_long_term",
                      "box17a": "pship_k_amt_depreciation", "box17b": "pship_k_amt_adjusted_gain",
-                     "box17c": "pship_k_amt_depletion"}
+                     "box17c": "pship_k_amt_depletion", "box14b": "pship_k_line14b", "box14c": "pship_k_line14c"}
 S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_estate", "box3": "scorp_k_other_rental",
                        "box4": "scorp_k_interest_passed", "box5a": "scorp_k_ordinary_dividends_passed",
                        "box5b": "scorp_k_qualified_dividends", "box6": "scorp_k_royalties_passed", "box7": "scorp_k_short_term_passed",
@@ -298,6 +298,15 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
             # Not for a partner that is an estate, a trust, a corporation, an exempt organization or an IRA.
             k1["box14a"] = (Decimal(0) if o.get("owner_type", "individual") != "individual"
                             else (parts["se_base"][n] + services + capital) if o["general_partner"] else services)
+            # Schedule K lines 14b and 14c: each individual partner's share of the gross farming or fishing and gross
+            # nonfarm income from self-employment (box 14 codes B and C); a limited partner's share is not
+            # self-employment income (worksheet line 3c), which the instructions do not address for these lines.
+            if o.get("owner_type", "individual") != "individual":
+                k1["box14b"] = k1["box14c"] = Decimal(0)
+            elif not o["general_partner"] and (k1["box14b"] or k1["box14c"]):
+                raise ValueError(f"owner {o['name']}: Schedule K lines 14b and 14c for a limited partner are not "
+                                 f"supported: the instructions give each individual partner's share, but a limited "
+                                 f"partner's distributive share is not self-employment income ({TODO})")
         k1 = {key: value for key, value in k1.items() if value}
         extra = dict(o.get("k1") or {})
         clash = set(extra) & set(k1)

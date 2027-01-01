@@ -1,7 +1,7 @@
 [
   {
     "id": "fed.pship.income",
-    "version": "1.13.0",
+    "version": "1.14.0",
     "status": "validated",
     "kind": "calculation",
     "title": "Partnership ordinary business income, Schedule K and net earnings from self-employment (Form 1065)",
@@ -319,6 +319,18 @@
         "default": 0,
         "assumption": "No AMT adjustment",
         "description": "Schedule K line 17c, the depletion adjustment (other than oil and gas) for the alternative minimum tax (signed; Schedule K-1 box 17 code C)"
+      },
+      "pship_k_gross_farming": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross farming or fishing income from self-employment",
+        "description": "Schedule K line 14b: the partnership's gross farming or fishing income from self-employment (Schedule K-1 box 14 code B, for each individual partner)"
+      },
+      "pship_k_gross_nonfarm": {
+        "type": "money",
+        "default": 0,
+        "assumption": "No gross nonfarm income from self-employment",
+        "description": "Schedule K line 14c: the partnership's gross nonfarm income from self-employment (Schedule K-1 box 14 code C, for each individual partner)"
       }
     },
     "steps": [
@@ -381,6 +393,26 @@
           "f1065-2025",
           "f1065-2026"
         ]
+      },
+      {
+        "name": "pship_k_line14b",
+        "expr": "unsupported('Schedule K line 14b is gross income, zero or more') if pship_k_gross_farming < 0 else pship_k_gross_farming",
+        "line": "Schedule K line 14b: gross farming or fishing income (box 14 code B, each individual partner's distributive share)",
+        "authority": [
+          "i1065-2024-line14bc",
+          "i1065-2025-line14bc",
+          "i1065-2026-line14bc"
+        ]
+      },
+      {
+        "name": "pship_k_line14c",
+        "expr": "unsupported('Schedule K line 14c is gross income, zero or more') if pship_k_gross_nonfarm < 0 else pship_k_gross_nonfarm",
+        "line": "Schedule K line 14c: gross nonfarm income (box 14 code C, each individual partner's share)",
+        "authority": [
+          "i1065-2024-line14bc",
+          "i1065-2025-line14bc",
+          "i1065-2026-line14bc"
+        ]
       }
     ],
     "outputs": [
@@ -388,7 +420,9 @@
       "pship_line22",
       "pship_line23",
       "pship_se_base",
-      "pship_net_income"
+      "pship_net_income",
+      "pship_k_line14b",
+      "pship_k_line14c"
     ]
   },
   {
@@ -1248,7 +1282,7 @@
   },
   {
     "id": "fed.pship.guard.other_items",
-    "version": "1.16.0",
+    "version": "1.17.0",
     "status": "validated",
     "kind": "guard",
     "jurisdiction": "US",
@@ -1270,8 +1304,8 @@
       "pship_has_other_items": {
         "type": "bool",
         "default": false,
-        "assumption": "No Schedule K items other than lines 1-10, 13a-13c, 14a, 17a-17c, 18-19, 20a-20b and 21 (and line 11 involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), and line 13e deductions related to royalty income), no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing",
-        "description": "Any of: Schedule K lines 11, 12, 13d and 13e (other income other than involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), section 179, section 59(e)(2) expenditures, other deductions other than those related to royalty income), 14b-14c, 15, 16, 17d-17f or 20c; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings)"
+        "assumption": "No Schedule K items other than lines 1-10, 13a-13c, 14a, 17a-17c, 14b-14c, 18-19, 20a-20b and 21 (and line 11 involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), and line 13e deductions related to royalty income), no special allocations without substantial economic effect, no section 704(c) allocations, and no changes in interests other than under the proration method or one interim closing",
+        "description": "Any of: Schedule K lines 11, 12, 13d and 13e (other income other than involuntary conversions, section 1256 contracts, cancellation of debt, gambling gains and losses and non-portfolio capital gain (loss), section 179, section 59(e)(2) expenditures, other deductions other than those related to royalty income), 15, 16, 17d-17f or 20c; a special allocation without substantial economic effect (section 704(b); allocations stated in the partners' allocations are taken as the partnership agreement gives them) or a section 704(c) allocation for contributed property; or a change in a partner's interest during the year under the interim closing method with more than one variation or a semi-monthly or monthly convention, with extraordinary items, with allocable cash basis items (section 706(d)(2)) or in a tiered partnership (section 706(d)(3)) (Treas. Reg. 1.706-4; the proration method, and the interim closing method for one variation with the calendar day convention, are figured from the partners' holdings)"
       }
     },
     "condition": "pship_has_other_items",

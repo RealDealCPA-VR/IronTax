@@ -11005,5 +11005,24 @@
       "However, you can withdraw some or all of the excess employer contributions for 2024 and they will be treated as if they had not been contributed if:"
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i1065-2024-line14bc",
+    "citation": "Instructions for Form 1065 (2024)",
+    "title": "Schedule K lines 14b and 14c: gross farming or fishing income and gross nonfarm income from self-employment, each individual partner's share (box 14 codes B and C) (2024)",
+    "type": "form_instructions",
+    "effective_from": "2024-01-01",
+    "effective_to": "2024-12-31",
+    "source_id": "irs-i1065-2024",
+    "locator": "Schedule K, lines 14b and 14c",
+    "excerpts": [
+      "gross farming or fishing income from self-employment.",
+      "Individual partners need this amount to figure net earnings from self-employment under the farm optional method",
+      "distributive share in box 14 of Schedule K-1 using code B.",
+      "gross nonfarm income from self-employment.",
+      "Individual partners need this amount to figure net earnings from self-employment under the nonfarm optional method",
+      "share in box 14 of Schedule K-1 using code C."
+    ],
+    "verification": "verified"
   }
 ]
