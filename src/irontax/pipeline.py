@@ -273,7 +273,11 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     facts = {k: Fact.of(v) for k, v in raw_facts.items()}
     model_facts: dict[str, Any] = {}
     if case.get("text") and assistant is not None:
-        for name, value in assistant.extract_facts(case["text"], reg.inputs).items():
+        try:
+            extracted = assistant.extract_facts(case["text"], reg.inputs, return_type=return_type)
+        except TypeError:
+            extracted = assistant.extract_facts(case["text"], reg.inputs)
+        for name, value in extracted.items():
             if name not in facts:
                 facts[name] = Fact(value, "assumption", "proposed by a language model from the case text; confirm")
                 model_facts[name] = value
@@ -539,6 +543,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
 
     # 9 ── validation
     validation = _validate(kb, year, result, auth_ids)
+    invalidated_authorities = [v for v in validation if not v["ok"] and v["check"].endswith(" subsequent history")]
     jurisdiction_errors = _check_jurisdiction(jurisdiction, return_type, year, facts, result.unknown_facts, reg)
     for err in jurisdiction_errors:
         validation.append({"check": "supported jurisdiction", "ok": False, "detail": err})
@@ -563,7 +568,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             overridden_outputs=r.overridden_outputs)
         conclusions.append(Conclusion(t, r.values.get(t), level, reasons, conditions, r.authorities, r.rules_applied))
     overall = worst(c.classification for c in conclusions) if conclusions else "uncertain"
-    if guards or result.unknown_facts or result.overridden_outputs:
+    if guards or result.unknown_facts or result.overridden_outputs or invalidated_authorities:
         overall = worst([overall, "uncertain"])
     if jurisdiction_errors:
         overall = "unsupported"
@@ -602,7 +607,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             summary[k] = Decimal(0)
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
-                               jurisdiction_errors=jurisdiction_errors)
+                               jurisdiction_errors=jurisdiction_errors,
+                               invalidated_authorities=invalidated_authorities)
     escalations += (partners or {}).get("flags", [])
     niit = next((t.result for t in reversed(result.trace) if t.step == "niit"), None)
     for r in (partners or {}).get("s_corporations", []):
@@ -744,6 +750,10 @@ def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
                     "detail": rec.locator if rec.verified else f"unverified; check {rec.url}"})
         if not rec.applies_to_year(year):
             out.append({"check": f"{rec.citation} effective for {year}", "ok": False, "detail": "not effective"})
+        if rec.subsequent_history:
+            gone, _notes = kb.store._history(rec, None)
+            if gone:
+                out.append({"check": f"{rec.citation} subsequent history", "ok": False, "detail": gone})
     for r in result.rules_applied:
         rule = kb.registry.rules[r]
         out.append({"check": f"rule {r} v{rule.version} validated and effective for {year}",
@@ -755,10 +765,14 @@ def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
 
 
 def _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
-                 *, jurisdiction_errors: list[str] | None = None) -> list[dict]:
+                 *, jurisdiction_errors: list[str] | None = None,
+                 invalidated_authorities: list[dict] | None = None) -> list[dict]:
     out = []
     for err in jurisdiction_errors or ():
         out.append({"level": "required", "kind": "unsupported jurisdiction", "action": err})
+    for inv in invalidated_authorities or ():
+        out.append({"level": "required", "kind": "invalidated authority",
+                    "action": f"{inv['check']}: {inv['detail']}"})
     if not conclusions:
         out.append({"level": "required", "kind": "no conclusions",
                     "action": "No tax conclusions were triggered for this return; verify the supplied facts and return type."})

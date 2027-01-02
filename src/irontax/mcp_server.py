@@ -189,11 +189,15 @@ TOOLS = {
             "probe": {"type": "boolean", "description": "Probe for draft finals and next-year releases (default true)"},
             "workers": {"type": "integer", "minimum": 1, "maximum": 8}}}},
     "irontax_newlaw": {
-        "description": "Scan recent Internal Revenue Bulletins and Title 26 public laws and map items to IronTax "
-                       "rules (read-only; modifies nothing in knowledge/).",
+        "description": "Scan recent Internal Revenue Bulletins, Title 26 public laws, and optional Federal Register, "
+                       "IRS Newsroom, and Tax Court feeds and map items to IronTax rules (read-only; modifies nothing in knowledge/).",
         "inputSchema": {"type": "object", "properties": {
             "bulletins": {"type": "integer", "minimum": 1, "maximum": 20},
-            "year": {"type": "integer"}}}},
+            "year": {"type": "integer"},
+            "feeds": {"type": "array", "items": {"type": "string", "enum": [
+                "irb", "public_laws", "federal_register", "irs_newsroom", "tax_court"
+            ]}},
+            "include_extra_feeds": {"type": "boolean"}}}},
     "irontax_sources": {
         "description": "Inspect stored official source snapshots: list all sources, verify snapshot hashes (check), "
                        "or trace authorities/rules affected by a source (impact).",
@@ -205,7 +209,9 @@ TOOLS = {
                        "(research only; never certifies a computation).",
         "inputSchema": {"type": "object", "required": ["question"], "properties": {
             "question": {"type": "string"},
-            "top": {"type": "integer", "minimum": 1, "maximum": 25}}}},
+            "top": {"type": "integer", "minimum": 1, "maximum": 25},
+            "tax_year": {"type": "integer"},
+            "jurisdiction": {"type": "string"}}}},
     "irontax_authorities_verify": {
         "description": "Verify every stored authority excerpt against its recorded official source snapshot.",
         "inputSchema": {"type": "object", "properties": {}}},
@@ -437,7 +443,10 @@ def call_tool(name: str, args: dict) -> dict:
         from . import newlaw, watch
         count = max(1, min(int(args.get("bulletins", 4)), 20))
         year = int(args["year"]) if args.get("year") is not None else None
-        return newlaw.scan(kb, watch.fetch_url, "", count=count, year=year)
+        feeds = list(args["feeds"]) if args.get("feeds") is not None else None
+        include_extra = bool(args.get("include_extra_feeds", False))
+        return newlaw.scan(kb, watch.fetch_url, "", count=count, year=year,
+                           feeds=feeds, include_extra_feeds=include_extra)
     if name == "irontax_sources":
         from . import sources
         action = str(args.get("action") or "list")
@@ -456,7 +465,10 @@ def call_tool(name: str, args: dict) -> dict:
     if name == "irontax_research":
         from . import research
         top = max(1, min(int(args.get("top", 8)), 25))
-        return research.research(kb, str(args["question"]), top=top)
+        tax_year = int(args["tax_year"]) if args.get("tax_year") is not None else None
+        jurisdiction = str(args["jurisdiction"]) if args.get("jurisdiction") is not None else None
+        return research.research(kb, str(args["question"]), top=top,
+                                 tax_year=tax_year, jurisdiction=jurisdiction)
     if name == "irontax_authorities_verify":
         problems = kb.store.verify()
         verified = sum(1 for a in kb.store.authorities.values() if a.verified)

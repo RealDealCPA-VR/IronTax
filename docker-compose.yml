@@ -78,6 +78,8 @@ services:
       IRONTAX_CLIENTS: /data/clients
       IRONTAX_WATCH_INTERVAL_SECONDS: "${IRONTAX_WATCH_INTERVAL_SECONDS:-86400}"
       IRONTAX_NEWLAW_BULLETINS: "${IRONTAX_NEWLAW_BULLETINS:-4}"
+      IRONTAX_NEWLAW_ALL_FEEDS: "${IRONTAX_NEWLAW_ALL_FEEDS:-1}"
+      IRONTAX_NEWLAW_STATE: "${IRONTAX_NEWLAW_STATE:-/data/watch/newlaw_state.json}"
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |

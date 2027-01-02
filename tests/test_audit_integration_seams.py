@@ -1,0 +1,130 @@
+"""Cross-branch integration seam tests verifying interactions across core, rules, modules, server, and watch/law."""
+from __future__ import annotations
+
+import dataclasses
+
+from irontax import llm, mcp_server, research, rest, watch
+from irontax.knowledge import load_knowledge, reload_knowledge
+from irontax.pipeline import resolve
+from irontax.rules import Registry, parse_rule
+
+
+def test_rest_ready_and_reload_wire_knowledge_fingerprint_and_research_cache():
+    kb = load_knowledge()
+    st, ready = rest.route("GET", "/api/ready", None)
+    assert st == 200
+    assert ready["knowledge_sha256"] == kb.fingerprint()
+
+    # Populate research BM25 index cache, then verify POST /api/admin/reload clears both KB and research caches
+    res = research.search(kb, "standard deduction 2025", top=1)
+    assert res and len(research._INDEX_CACHE) >= 1
+
+    st_rel, reloaded = rest.route("POST", "/api/admin/reload", {})
+    assert st_rel == 200
+    assert reloaded["reloaded"] is True
+    assert reloaded["knowledge_sha256"] == ready["knowledge_sha256"]
+    assert len(research._INDEX_CACHE) == 0
+
+    # Direct reload_knowledge() also clears research cache cleanly
+    research.search(load_knowledge(), "standard deduction 2025", top=1)
+    assert len(research._INDEX_CACHE) >= 1
+    fresh = reload_knowledge()
+    assert len(research._INDEX_CACHE) == 0
+    assert fresh.fingerprint() == ready["knowledge_sha256"]
+
+
+def test_pipeline_forwards_return_type_to_llm_extract_facts(kb, tmp_path):
+    captured: list[dict] = []
+
+    class CaptureModel:
+        name, remote = "capture", False
+
+        def complete_json(self, system, prompt, schema):
+            captured.append(schema)
+            if "facts" in schema.get("properties", {}):
+                return {"facts": [{"name": "corp_gross_receipts", "value": "500000",
+                                   "quote": "gross receipts of $500,000"}]}
+            if "issue_ids" in schema.get("properties", {}):
+                return {"issue_ids": []}
+            return {"questions": []}
+
+    assistant = llm.Assistant(CaptureModel(), home=tmp_path)
+    wp = resolve({
+        "tax_year": 2025,
+        "return": "1120",
+        "text": "The C corporation had gross receipts of $500,000 in 2025.",
+        "facts": {},
+    }, kb, assistant=assistant)
+    assert wp.facts["model_proposed"].get("corp_gross_receipts") == 500000
+    fact_schema_enum = captured[0]["properties"]["facts"]["items"]["properties"]["name"]["enum"]
+    assert "corp_gross_receipts" in fact_schema_enum
+    assert "wages" not in fact_schema_enum
+
+
+def test_pipeline_validates_and_escalates_invalidated_subsequent_history(kb):
+    # Clone KB with a rule citing reg-1.170A-14-g-6-ii (held invalid by Valley Park Ranch, 162 T.C. No. 6 (2024))
+    extra_rule = parse_rule({
+        "id": "fed.ind.test_hist_check",
+        "kind": "calculation",
+        "version": "1",
+        "status": "validated",
+        "years": [2025, 2025],
+        "authorities": ["reg-1.170A-14-g-6-ii"],
+        "inputs": {"hist_test_in": {"type": "money", "default": 0, "description": "Test amount"}},
+        "steps": [{"name": "hist_test_out", "expr": "hist_test_in + 1", "authority": ["reg-1.170A-14-g-6-ii"]}],
+        "outputs": ["hist_test_out"],
+    })
+    reg2 = Registry(list(kb.registry.rules.values()) + [extra_rule])
+    reg2.bind_authorities(kb.store.authorities)
+
+    from irontax.issues import Issue, IssueCatalog
+    from irontax.expr import compile_expr
+    extra_issue = Issue(
+        id="fed.ind.test_hist_issue",
+        title="Test subsequent history issue",
+        triggers=[compile_expr("hist_test_in > 0")],
+        targets=["hist_test_out"],
+        years=(2025, 2025),
+        return_type="1040",
+    )
+    issues2 = IssueCatalog(list(kb.issues.issues) + [extra_issue], list(kb.issues.conflicts))
+    kb2 = dataclasses.replace(kb, registry=reg2, issues=issues2)
+
+    wp = resolve({
+        "tax_year": 2025,
+        "facts": {"filing_status": "single", "wages": 50000, "federal_withholding": 5000, "hist_test_in": 100},
+    }, kb2)
+    hist_checks = [v for v in wp.validation if v["check"].endswith(" subsequent history")]
+    assert hist_checks and hist_checks[0]["ok"] is False
+    assert "Valley Park Ranch" in hist_checks[0]["detail"]
+    assert any(e["kind"] == "invalidated authority" and e["level"] == "required" for e in wp.escalations)
+    assert wp.classification == "uncertain"
+    assert wp.releasable is False
+
+
+def test_mcp_research_and_newlaw_expose_merged_filters_and_feeds(monkeypatch):
+    # irontax_research forwards tax_year and jurisdiction filters cleanly
+    ca_res = mcp_server.call_tool("irontax_research", {
+        "question": "California standard deduction",
+        "top": 3,
+        "tax_year": 2025,
+        "jurisdiction": "US-CA",
+    })
+    assert ca_res["passages"]
+    assert all(p["source"].startswith(("ftb-", "ota-", "ca-", "ccr-")) or "ca.gov" in p["url"]
+               for p in ca_res["passages"])
+
+    # irontax_newlaw forwards feeds and include_extra_feeds cleanly
+    monkeypatch.setattr(watch, "fetch_url", lambda url: b"<html></html>")
+    nl = mcp_server.call_tool("irontax_newlaw", {
+        "bulletins": 1,
+        "year": 2026,
+        "feeds": ["irb", "federal_register"],
+    })
+    assert set(nl["feeds"]) == {"irb", "federal_register"}
+    nl_all = mcp_server.call_tool("irontax_newlaw", {
+        "bulletins": 1,
+        "year": 2026,
+        "include_extra_feeds": True,
+    })
+    assert {"irb", "public_laws", "federal_register", "irs_newsroom", "tax_court"} <= set(nl_all["feeds"])

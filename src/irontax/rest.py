@@ -104,8 +104,10 @@ def _kb_sha256(kb) -> str:
 
 def _clear_kb_cache() -> None:
     from .knowledge import load_knowledge
+    from . import research
     if hasattr(load_knowledge, "cache_clear"):
         load_knowledge.cache_clear()
+    research.clear_cache()
     with _KB_FINGERPRINT_LOCK:
         _KB_FINGERPRINT_CACHE.clear()
 
@@ -309,8 +311,10 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
         if not isinstance(body, dict):
             return 400, {"error": "JSON body must be an object"}
         if path == "/api/admin/reload":
-            _clear_kb_cache()
-            fresh = load_knowledge()
+            from .knowledge import reload_knowledge
+            with _KB_FINGERPRINT_LOCK:
+                _KB_FINGERPRINT_CACHE.clear()
+            fresh = reload_knowledge()
             return 200, {
                 "ok": True,
                 "reloaded": True,

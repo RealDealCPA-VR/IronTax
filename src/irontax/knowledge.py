@@ -68,6 +68,8 @@ def load_knowledge(root: str | None = None) -> KnowledgeBase:
 
 
 def reload_knowledge(root: str | None = None) -> KnowledgeBase:
-    """Clear the cached KnowledgeBase entries and reload freshly from disk."""
+    """Clear the cached KnowledgeBase and research index entries and reload freshly from disk."""
     load_knowledge.cache_clear()
+    from . import research
+    research.clear_cache()
     return load_knowledge(root)

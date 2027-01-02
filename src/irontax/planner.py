@@ -79,12 +79,14 @@ class Graph:
         return [n for n in self.nodes.values() if n.status == "proposed"]
 
     def order(self) -> list[str]:
-        """Proposed steps in dependency order (prerequisites first)."""
-        deps = {n.id: {b for a, r, b in self.edges if a == n.id and r == "depends_on"} for n in self.proposed()}
+        """Proposed steps in dependency order (prerequisites first, then due date, then insertion order)."""
+        proposed = self.proposed()
+        pos = {n.id: i for i, n in enumerate(proposed)}
+        deps = {n.id: {b for a, r, b in self.edges if a == n.id and r == "depends_on"} for n in proposed}
         done, out = set(), []
         while deps:
             ready = sorted((k for k, v in deps.items() if v <= done | {x for x in self.nodes if x not in deps}),
-                           key=lambda k: (self.nodes[k].attrs.get("due") or "9999-12-31", k))
+                           key=lambda k: (self.nodes[k].attrs.get("due") or "9999-12-31", pos[k]))
             if not ready:
                 raise ValueError("circular dependency between proposed steps")
             for k in ready:
