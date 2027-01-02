@@ -134,7 +134,7 @@ def test_add_from_url(kb_copy, tmp_path):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
         url = f"http://127.0.0.1:{srv.server_address[1]}/notice.txt"
-        sources.add_source(url, "test-url", "Notice", kb_copy)
+        sources.add_source(url, "test-url", "Notice", kb_copy, allow_untrusted=True)
     finally:
         srv.shutdown()
         srv.server_close()

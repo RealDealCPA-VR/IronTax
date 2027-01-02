@@ -29,13 +29,37 @@ jobs:
       - name: Install
         run: python -m pip install -e .
 
-      - name: Watch
+      - name: Watch stored sources
         id: watch
         run: python -m irontax watch --report watch-report
 
-      - name: New law
+      - name: Check new laws and IRS guidance
+        id: newlaw
+        if: ${{ success() || steps.watch.outcome == 'failure' }}
+        env:
+          IRONTAX_NEWLAW_ALL_FEEDS: "1"
+        run: python -m irontax newlaw --report watch-report
+
+      - name: Write step summary
         if: always()
-        run: python -m irontax newlaw --report watch-report || [ $? -eq 2 ]
+        run: |
+          {
+            echo "## IronTax Watch & New-Law Summary"
+            echo ""
+            echo "- **Source watch:** ${{ steps.watch.outcome }}"
+            echo "- **New-law watch:** ${{ steps.newlaw.outcome }}"
+            echo ""
+            if [ -d watch-report ]; then
+              for f in watch-report/*.md; do
+                [ -f "$f" ] || continue
+                echo "---"
+                cat "$f"
+                echo ""
+              done
+            else
+              echo "_No watch reports were generated._"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the report
         if: always()

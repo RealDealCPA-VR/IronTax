@@ -11,7 +11,7 @@ def _store(tmp_path, authorities, snapshot="The tax is 10% of the taxable income
     (tmp_path / "sources" / "s.txt").write_text(snapshot, encoding="utf-8")
     sha = hashlib.sha256(snapshot.encode()).hexdigest()
     (tmp_path / "sources" / "index.json").write_text(json.dumps([{
-        "id": "s", "title": "t", "url": "u", "retrieved": "2026-01-01", "original_sha256": "x",
+        "id": "s", "title": "t", "url": "u", "retrieved": "2026-01-01", "original_sha256": sha,
         "original_bytes": 1, "file": "s.txt", "text_sha256": sha}]), encoding="utf-8")
     (tmp_path / "authorities" / "a.json").write_text(json.dumps(authorities), encoding="utf-8")
     return AuthorityStore.load(tmp_path)

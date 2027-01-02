@@ -104,7 +104,7 @@ def test_html_sources_and_tax_court_download_links():
     text, how = _extract(page, ".htm")
     assert text.split("\n")[:2] == ["Ninth", "Alaska, Guam & Hawaii."] and "var a" not in text and "HTML" in how
     url = "https://public-api.dawson.ustaxcourt.gov/public-api/1-20/abc/public-document-download-url"
-    got = follow_link(url, b'{"url": "https://s3.example/doc"}', lambda u: b"%PDF-" + u.encode())
+    got = follow_link(url, b'{"url": "https://s3.example/doc"}', lambda u: b"%PDF-" + u.encode(), allow_untrusted=True)
     assert got == b"%PDF-https://s3.example/doc"
     assert follow_link("https://www.irs.gov/x.pdf", b"%PDF-1", None) == b"%PDF-1"
     with pytest.raises(IronTaxError, match="download link"):

@@ -13,11 +13,16 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
 from .errors import AuthorityError
+
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}\Z")
+DEFAULT_TEXT_CACHE_SIZE = 1024
 
 # type -> (rank, binding). Higher rank controls when authorities conflict.
 # "binding" = controls the question for the IRS and/or courts; the rest is interpretive or procedural.
@@ -152,11 +157,14 @@ class Authority:
 
 
 class AuthorityStore:
-    def __init__(self, sources: dict[str, Source], authorities: dict[str, Authority], source_dir: Path):
+    def __init__(self, sources: dict[str, Source], authorities: dict[str, Authority], source_dir: Path,
+                 *, max_cache_size: int = DEFAULT_TEXT_CACHE_SIZE):
         self.sources = sources
         self.authorities = authorities
         self.source_dir = source_dir
-        self._text_cache: dict[str, str] = {}
+        self._max_cache_size = max(1, max_cache_size)
+        self._cache_lock = threading.Lock()
+        self._text_cache: OrderedDict[str, str] = OrderedDict()
 
     # ------------------------------------------------------------------ loading
     @classmethod
@@ -189,16 +197,39 @@ class AuthorityStore:
             raise AuthorityError(f"unknown authority {authority_id!r}") from None
 
     def source_text(self, source_id: str) -> str:
-        if source_id not in self._text_cache:
+        with self._cache_lock:
+            cached = self._text_cache.get(source_id)
+            if cached is not None:
+                self._text_cache.move_to_end(source_id)
+                return cached
             src = self.sources[source_id]
-            self._text_cache[source_id] = (self.source_dir / src.file).read_text(encoding="utf-8")
-        return self._text_cache[source_id]
+        text = (self.source_dir / src.file).read_text(encoding="utf-8")
+        with self._cache_lock:
+            self._text_cache[source_id] = text
+            self._text_cache.move_to_end(source_id)
+            while len(self._text_cache) > self._max_cache_size:
+                self._text_cache.popitem(last=False)
+        return text
+
+    def clear_text_cache(self, source_id: str | None = None) -> None:
+        """Evict one source (or all sources) from the in-memory text cache."""
+        with self._cache_lock:
+            if source_id is None:
+                self._text_cache.clear()
+            else:
+                self._text_cache.pop(source_id, None)
 
     # ------------------------------------------------------------------ verification
     def verify(self) -> list[str]:
         """Return a list of problems; empty means every record checks out against its source."""
         problems: list[str] = []
         for s in self.sources.values():
+            if not _SHA256_RE.match(s.original_sha256 or ""):
+                problems.append(f"source {s.id}: invalid original_sha256 format {s.original_sha256!r} "
+                                f"(expected 64 lowercase hex characters)")
+            if not _SHA256_RE.match(s.text_sha256 or ""):
+                problems.append(f"source {s.id}: invalid text_sha256 format {s.text_sha256!r} "
+                                f"(expected 64 lowercase hex characters)")
             path = self.source_dir / s.file
             if not path.exists():
                 problems.append(f"source {s.id}: snapshot file {s.file} is missing")
@@ -220,12 +251,19 @@ class AuthorityStore:
                 problems.append(f"{where}: circuit must be one of {', '.join(sorted(CIRCUITS))}")
             for h in a.subsequent_history:
                 problems += self._check_history(a, h)
-            for d in (a.effective_from, a.effective_to, a.decided):
+            parsed_dates: dict[str, date] = {}
+            for field_name, d in (("effective_from", a.effective_from),
+                                  ("effective_to", a.effective_to),
+                                  ("decided", a.decided)):
                 if d:
                     try:
-                        date.fromisoformat(d)
+                        parsed_dates[field_name] = date.fromisoformat(d)
                     except ValueError:
                         problems.append(f"{where}: bad date {d!r}")
+            if "effective_from" in parsed_dates and "effective_to" in parsed_dates:
+                if parsed_dates["effective_from"] > parsed_dates["effective_to"]:
+                    problems.append(f"{where}: effective_from ({a.effective_from}) is after "
+                                    f"effective_to ({a.effective_to})")
             if a.verification == "verified":
                 if not a.source_id or a.source_id not in self.sources:
                     problems.append(f"{where}: verified but source {a.source_id!r} is unknown")
@@ -265,56 +303,121 @@ class AuthorityStore:
         return out
 
     # ------------------------------------------------------------------ conflicts
-    def _history(self, a: Authority, circuit: str | None) -> tuple[str | None, list[str]]:
+    def _history(self, a: Authority, circuit: str | None,
+                 _visited: frozenset[str] = frozenset()) -> tuple[str | None, list[str]]:
         """(why a later decision takes ``a`` out for this circuit, or None; notes on the rest of its history).
 
-        A Supreme Court decision binds everywhere and a circuit court only within its circuit. A Tax Court
-        decision that overrules a case or holds a regulation invalid binds the Tax Court, except where the
-        taxpayer's own circuit decided the other way: the Tax Court follows that circuit (the Golsen rule)."""
+        Evaluates the full chronological subsequent history rather than returning on the first lower-court
+        negative holding:
+        * A later higher-court ``upheld``/``affirmed`` (e.g. Supreme Court or binding Circuit Court) supersedes an
+          earlier lower-court ``held_invalid``/``overruled``/``reversed``.
+        * A decision that was itself reversed/overruled/vacated for this circuit cannot knock out ``a``.
+        * Under the Golsen rule, a Tax Court decision yields to a binding positive ruling from the taxpayer's own
+          circuit (or the Supreme Court).
+        """
         from .courts import circuit_name
-        hist = sorted(((h, self.get(h["by"])) for h in a.subsequent_history), key=lambda x: x[1].decided or "")
-        own = [b for h, b in hist if h["relation"] in POSITIVE and b.type == "circuit_court" and circuit
-               and b.circuit == circuit]
-        notes = []
+        if a.id in _visited:
+            return None, []
+        seen = _visited | {a.id}
+        hist = sorted(((h, self.get(h["by"])) for h in a.subsequent_history),
+                      key=lambda x: (x[1].decided or "", x[1].rank))
+
+        def _binds_here(b: Authority) -> bool:
+            if b.type == "supreme_court":
+                return True
+            if b.type == "circuit_court":
+                return bool(circuit and b.circuit == circuit)
+            if b.type == "tax_court":
+                return True
+            if b.type in ("ota_precedential", "boe_precedential"):
+                return b.jurisdiction == a.jurisdiction
+            return False
+
+        # Track the active binding negative holding: (reason, court_rank, decided)
+        invalidated: tuple[str, int, str] | None = None
+        # Track the highest-rank still-valid binding positive ruling: (court_rank, decided, authority)
+        strongest_positive: tuple[int, str, Authority] | None = None
+        notes: list[str] = []
+
         for h, b in hist:
             what = h["relation"].replace("_", " ") + (f" ({h['scope']})" if h.get("scope") else "")
+            b_gone, _ = self._history(b, circuit, _visited=seen)
+            if b_gone:
+                notes.append(f"{a.citation}: {what} by {b.citation} (subsequently {b_gone})")
+                continue
+            binds = _binds_here(b)
+            b_date = b.decided or ""
+
             if h["relation"] in POSITIVE:
                 notes.append(f"{a.citation}: {what} by {b.citation}")
-            elif b.type == "supreme_court":
-                return f"{what} by {b.citation}", notes
-            elif b.type == "circuit_court":
-                if circuit and b.circuit == circuit:
-                    return f"{what} by {b.citation}, which binds the {circuit_name(circuit)}", notes
-                notes.append(f"{a.citation}: {what} by {b.citation}, which binds only the {circuit_name(b.circuit)}")
-            elif b.type == "tax_court":
-                if own:
-                    notes.append(f"{a.citation}: {what} by {b.citation}, but in the {circuit_name(circuit)} the Tax "
-                                 f"Court follows {own[0].citation} (Golsen rule)")
+                if binds:
+                    if strongest_positive is None or (b.rank, b_date) >= (strongest_positive[0], strongest_positive[1]):
+                        strongest_positive = (b.rank, b_date, b)
+                    if invalidated is not None and (
+                        b.rank > invalidated[1] or (b.rank == invalidated[1] and b_date >= invalidated[2])
+                    ):
+                        notes.append(
+                            f"{a.citation}: {what} by {b.citation}, superseding earlier {invalidated[0]}"
+                        )
+                        invalidated = None
+                continue
+
+            # NEGATIVE relation
+            if not binds:
+                if b.type == "circuit_court":
+                    notes.append(f"{a.citation}: {what} by {b.citation}, which binds only the {circuit_name(b.circuit)}")
                 else:
-                    return f"{what} by {b.citation}", notes
-            elif b.type in ("ota_precedential", "boe_precedential") and b.jurisdiction == a.jurisdiction:
-                return f"{what} by {b.citation}", notes
+                    notes.append(f"{a.citation}: {what} by {b.citation}, which is not precedent")
+                continue
+
+            # Golsen / hierarchy check: a lower court cannot invalidate what a higher binding court upheld.
+            if strongest_positive is not None and b.rank < strongest_positive[0]:
+                sup = strongest_positive[2]
+                if b.type == "tax_court" and sup.type == "circuit_court" and circuit:
+                    notes.append(f"{a.citation}: {what} by {b.citation}, but in the {circuit_name(circuit)} the Tax "
+                                 f"Court follows {sup.citation} (Golsen rule)")
+                else:
+                    notes.append(f"{a.citation}: {what} by {b.citation}, superseded by {sup.citation}")
+                continue
+
+            if b.type == "circuit_court" and circuit:
+                reason = f"{what} by {b.citation}, which binds the {circuit_name(circuit)}"
             else:
-                notes.append(f"{a.citation}: {what} by {b.citation}, which is not precedent")
-        return None, notes
+                reason = f"{what} by {b.citation}"
+
+            # Keep the higher-rank invalidation reason when already invalidated by a higher court (e.g. 11th Cir > TC).
+            if invalidated is None or b.rank > invalidated[1] or (b.rank == invalidated[1] and b_date >= invalidated[2]):
+                invalidated = (reason, b.rank, b_date)
+
+        return (invalidated[0] if invalidated is not None else None), notes
 
     def resolve_conflict(self, ids: list[str], tax_year: int, jurisdiction: str = "US",
                          circuit: str | None = None, place: str | None = None) -> dict:
         """Pick the controlling authority among ones that speak to the same point.
 
-        Steps: drop authorities not effective for the year or from another jurisdiction; drop a circuit
-        court decision outside the taxpayer's circuit (``circuit``, or the circuit of ``place``, the
-        taxpayer's legal residence or principal place of business: IRC 7482(b)(1), 28 U.S.C. 41), or
-        every one when the circuit is not known; drop what a later binding decision reversed, vacated,
-        overruled or held invalid (``_history``); then the highest rank controls; among equal ranks the
-        later one controls.
+        Steps: drop authorities not effective for the year or from another jurisdiction; for federal conflicts,
+        resolve/validate ``place`` and ``circuit`` (IRC 7482(b)(1), 28 U.S.C. 41) and drop out-of-circuit
+        decisions; drop what a later binding decision reversed, vacated, overruled or held invalid (``_history``);
+        verified authorities always outrank unverified ones; then the highest rank controls; among equal ranks
+        the later one controls.
         """
         from .courts import circuit_for, circuit_name
         reasoning, notes = [], []
-        if place and not circuit:
-            circuit = circuit_for(place, self)
-            reasoning.append(f"{place} is in the {circuit_name(circuit)} (28 U.S.C. 41): a Tax Court decision is "
-                             f"appealable there (IRC 7482(b)(1))")
+        is_federal = jurisdiction == "US"
+        if is_federal:
+            if place:
+                place_circuit = circuit_for(place, self)
+                if circuit and circuit != place_circuit:
+                    raise AuthorityError(
+                        f"conflicting circuit {circuit!r} and place {place!r} ({circuit_name(place_circuit)})"
+                    )
+                if not circuit:
+                    circuit = place_circuit
+                    reasoning.append(f"{place} is in the {circuit_name(circuit)} (28 U.S.C. 41): a Tax Court decision is "
+                                     f"appealable there (IRC 7482(b)(1))")
+        else:
+            # Federal 28 U.S.C. 41 judicial circuits do not govern state authority conflicts.
+            circuit = None
         considered, excluded = [], []
         for i in ids:
             a = self.get(i)
@@ -335,21 +438,31 @@ class AuthorityStore:
                     excluded.append({"id": i, "reason": gone})
                 else:
                     considered.append(a)
-        considered.sort(key=lambda a: (a.rank, a.decided or a.effective_from or ""), reverse=True)
+        considered.sort(key=lambda a: (1 if a.verified else 0, a.rank, a.decided or a.effective_from or ""),
+                        reverse=True)
         if considered:
             top = considered[0]
             reasoning.append(f"{top.citation} controls: rank {top.rank} ({top.type})"
-                             + (", binding" if top.binding else ", interpretive only"))
+                             + (", binding" if top.binding else ", interpretive only")
+                             + ("" if top.verified else ", unverified"))
             for other in considered[1:]:
-                why = "lower in the hierarchy" if other.rank < top.rank else "earlier in time"
+                if top.verified and not other.verified:
+                    why = "unverified; yields to verified authority"
+                elif other.rank < top.rank:
+                    why = "lower in the hierarchy"
+                else:
+                    why = "earlier in time"
                 reasoning.append(f"{other.citation} yields: {why}")
             if not top.binding:
                 reasoning.append("no binding authority among those considered: treat the point as unsettled")
-            own = [a for a in considered if a.type == "circuit_court"]
-            if own and any(a.type in ("tax_court", "tax_court_memo") for a in considered):
-                reasoning.append(f"the Tax Court follows {own[0].citation}, squarely in point in the "
-                                 f"{circuit_name(circuit)} where appeal lies (Golsen rule)")
-        if not circuit and any(e["reason"].endswith("circuit is not known") for e in excluded):
+            if not top.verified:
+                reasoning.append("no verified authority among those considered: verify sources before relying")
+            if is_federal:
+                own = [a for a in considered if a.type == "circuit_court"]
+                if own and any(a.type in ("tax_court", "tax_court_memo") for a in considered):
+                    reasoning.append(f"the Tax Court follows {own[0].citation}, squarely in point in the "
+                                     f"{circuit_name(circuit)} where appeal lies (Golsen rule)")
+        if is_federal and not circuit and any(e["reason"].endswith("circuit is not known") for e in excluded):
             reasoning.append("circuit court decisions were set aside: give the taxpayer's circuit or state, "
                              "since the answer can differ by circuit")
         return {

@@ -8466,18 +8466,6 @@
   "publisher": "Internal Revenue Service"
  },
  {
-  "id": "irs-i8995a-2026-draft",
-  "title": "Instructions for Form 8995-A (2026) (proof of December 30, 2026)",
-  "url": "https://www.irs.gov/pub/irs-pdf/i8995a.pdf",
-  "retrieved": "2026-12-31",
-  "original_sha256": "f0d09939d8ae429fa9cd542ff18edda9b520ac4ab8f8129b1d3c899629f23131",
-  "original_bytes": 287870,
-  "file": "irs-i8995a-2026-draft.txt",
-  "text_sha256": "195d468f4869b2e83be32e2d62f3550a19b808763dcf9a8ddda3991388b9ffe6",
-  "extracted_with": "pdftotext -raw -enc UTF-8, CRLF -> LF",
-  "publisher": "Internal Revenue Service"
- },
- {
   "id": "irs-f8995ac-2022",
   "title": "Schedule C (Form 8995-A) (Rev. December 2022), Loss Netting and Carryforward",
   "url": "https://www.irs.gov/pub/irs-pdf/f8995ac.pdf",
