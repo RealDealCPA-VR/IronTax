@@ -255,8 +255,7 @@ def test_trust_qbi_loss_carryforward_and_refusals():
     wp = run(year=2025, eo_org_type="trust", eo_ubti_trades=50000, eo_gross_income=60000, eo_trust_qbi=5000,
              eo_trust_qbi_loss_carryforward=8000)
     assert value(wp, "eo_trust_199a_figured") == 0 and value(wp, "eo_trust_qbi_loss_carryforward_next_year") == 3000
-    for year, facts in [(2024, {"eo_trust_qbi": 5000}),
-                        (2026, {"eo_trust_qbi": 1500, "eo_ubti_trades": 1500, "eo_gross_income": 1500})]:
+    for year, facts in [(2024, {"eo_trust_qbi": 5000})]:   # the 2026 minimum: tests/test_990t_trust_qbi_minimum.py
         wp = run(year=year, **{"eo_org_type": "trust", "eo_ubti_trades": 50000, "eo_gross_income": 60000,
                                "eo_trust_qbi": 50000, **facts})
         assert refused(wp, "eo_trust_199a_figured"), (year, facts)

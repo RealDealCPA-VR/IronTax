@@ -8914,5 +8914,37 @@
       "the trust, and not the income beneficiary, is treated as the owner of the S corporation stock for figuring and attributing the tax results of a disposition of the stock."
     ],
     "verification": "verified"
+  },
+  {
+    "id": "i8995-2026-line17-990t",
+    "citation": "Instructions for Form 8995 (2026)",
+    "title": "Form 8995 lines 16-17 (2026): the $400 minimum deduction for active QBI, entered on Form 990-T line 9",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8995-2026",
+    "locator": "Lines 16 and 17",
+    "excerpts": [
+      "Passive activity income, as determined under section 469, does not qualify for the minimum deduction.",
+      "An active qualified trade or business means, with respect to any taxpayer for any tax year, any qualified trade or business of the taxpayer in which the taxpayer materially participates within the meaning of section 469(h).",
+      "Line 17 Enter the greater of line 15 or line 16.",
+      "Form 990-T, line 9;"
+    ],
+    "verification": "verified"
+  },
+  {
+    "id": "i8995a-2026-line41-990t",
+    "citation": "Instructions for Form 8995-A (2026)",
+    "title": "Form 8995-A line 41 (2026): the greater of line 39 or line 40, entered on Form 990-T Part I line 9",
+    "type": "form_instructions",
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "source_id": "irs-i8995a-2026",
+    "locator": "Line 41",
+    "excerpts": [
+      "Line 41. Enter the greater of line 39 or line 40.",
+      "Form 990-T, Part I, line 9;"
+    ],
+    "verification": "verified"
   }
 ]

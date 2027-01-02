@@ -1986,6 +1986,12 @@ Global acceptance rules (apply to every task):
   Done 2027-01-01: five to eight trades or businesses, which were refused by name (fed.eo.form_990t 1.11.0, columns
   5-8 like columns 1-4). Hand-worked test in tests/test_990t_trust_qbi_columns.py (five columns: line 16
   34,111.50). Refused by name: nine or more businesses.
+  Done 2027-01-01: the 2026 minimum deduction for a trust, which was refused by name (fed.eo.form_990t 1.12.0):
+  Form 8995 line 16 (Form 8995-A line 40) is $400 when the trust's active qualified business income, from businesses
+  in which it materially participates (section 469(h)), is at least $1,000 (eo_trust_qbi_active_income, asked only
+  when the figured deduction is under $400), and line 9 takes the greater (Instructions for Form 8995 and 8995-A,
+  2026: "Form 990-T, line 9"). Hand-worked tests in tests/test_990t_trust_qbi_minimum.py (400; 100; 2025 100;
+  several businesses netting to 0: 400; below-threshold net QBI 500 or 0 with active QBI supplied: 400).
 - [ ] 13.25 What 13.13 refuses or guards: foreign source losses on Form 1116 (separate limitation loss allocation and
   the overall foreign loss recapture), foreign qualified dividends and capital gains that need adjusting (the Worksheet
   for Line 18), the categories other than passive and general (section 951A, foreign branch, section 901(j), treaty
@@ -3366,6 +3372,8 @@ Global acceptance rules (apply to every task):
 - **2026-12-26 (EIC investment income, 12.17 done):** Pub. 596 Worksheets 1 and 2 from the stored 2024, 2025 and
   2026 publications. EIC investment income is now worksheet line 14 for every return. 228/228 benchmark cases;
   487 tests pass.
+- **2027-01-01 (Form 990-T 2026 minimum QBI deduction, 13.24):** $400 for a trust's active QBI of $1,000 or more.
+  Gate: 2,506 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,395 authorities, 712 snapshots.
 - **2027-01-01 (QSSTs, 13.18):** the S corporation income is the beneficiary's; the trust's other items figured.
   Gate: 2,499 tests pass; bench 528/528 (101 source-proven, 427 hand-worked); 210 rules, 1,393 authorities, 712 snapshots.
 - **2027-01-01 (partly grantor trusts, 13.18):** the non-grantor part on Form 1041 under normal rules.
