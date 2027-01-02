@@ -37,7 +37,7 @@ can't do something, it says so. It does not guess.
 | Executable rules & coverage guards | **212** (177 calculation rules, 35 coverage guards) |
 | Authority excerpts verified against stored sources | **1,395 / 1,395**, 0 unverified |
 | Official source snapshots, hash-checked | **711** |
-| Tests | **2,677+** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Tests | **2,766** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -476,7 +476,7 @@ It also re-runs every row of the 2024, 2025 and 2026 IRS Tax Tables, every cell 
 2026 EIC Tables, and every row of the 2024 and 2025 California Tax Tables (63,716 published table cells in total)
 through the full engine. The 2026 Tax Table comes from the IRS draft instructions, and the 2026 EIC Table from the
 final Pub. 596. For quick local iteration across all 528 cases without the 63,716 table cells, run
-`irontax bench --no-table`; full `irontax bench` checks every case, evidence quote, and published table cell and
+`irontax bench --no-table` (~9s); full `irontax bench` (~49s) checks every case, evidence quote, and published table cell and
 exits with code 2 if any check fails. CI runs it, with the tests and every validator, on each push.
 
 ## Layout

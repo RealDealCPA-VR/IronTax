@@ -290,7 +290,7 @@ def test_mixed_verified_and_unverified_authority_is_flagged(kb):
     r = parse_rule({
         "id": "fed.ind.test_mixed", "version": "1", "status": "validated", "years": [2024, 2024],
         "authorities": ["f1040-2024", "test-unverified"],
-        "inputs": {"wages": {"type": "money", "default": 0, "assumption": "no wages"}},
+        "inputs": {"wages": {"type": "money", "default": 0, "assumption": kb.registry.inputs["wages"].assumption}},
         "steps": [{"name": "test_mixed_out", "expr": "wages + 1", "authority": ["f1040-2024", "test-unverified"]}],
         "outputs": ["test_mixed_out"],
     })

@@ -43,7 +43,7 @@ class InputSpec:
     values: list[str] = field(default_factory=list)
 
     def signature(self) -> tuple:
-        return (self.type, tuple(self.values), self.has_default, str(self.default), self.election)
+        return (self.type, tuple(self.values), self.has_default, str(self.default), self.election, self.assumption)
 
 
 @dataclass

@@ -155,10 +155,32 @@ def test_docker_compose_watch_healthcheck_disabled_and_clean_json_logs():
     watch_svc = compose["services"]["irontax-watch"]
     assert watch_svc.get("healthcheck") == {"disable": True}
     cmd = "\n".join(watch_svc["command"])
-    assert ">/data/watch/latest-watch.json 2>/data/watch/latest-watch.log" in cmd
-    assert ">/data/watch/latest-newlaw.json 2>/data/watch/latest-newlaw.log" in cmd
+    assert ">/data/watch/latest-watch.json.tmp 2>/data/watch/latest-watch.log" in cmd
+    assert "mv -f /data/watch/latest-watch.json.tmp /data/watch/latest-watch.json" in cmd
+    assert ">/data/watch/latest-newlaw.json.tmp 2>/data/watch/latest-newlaw.log" in cmd
+    assert "mv -f /data/watch/latest-newlaw.json.tmp /data/watch/latest-newlaw.json" in cmd
     assert "latest-watch.json 2>&1" not in cmd
     assert "latest-newlaw.json 2>&1" not in cmd
+
+
+def test_input_spec_signature_rejects_conflicting_assumptions():
+    import pytest
+    from irontax.errors import RuleError
+
+    r1 = parse_rule({
+        "id": "fed.ind.test_assump_1", "kind": "calculation", "version": "1", "status": "validated",
+        "years": [2025, 2025], "authorities": ["irc-1"],
+        "inputs": {"shared_in": {"type": "money", "default": 0, "assumption": "Assumes A"}},
+        "steps": [{"name": "out_a1", "expr": "shared_in"}], "outputs": ["out_a1"],
+    })
+    r2 = parse_rule({
+        "id": "fed.ind.test_assump_2", "kind": "calculation", "version": "1", "status": "validated",
+        "years": [2025, 2025], "authorities": ["irc-1"],
+        "inputs": {"shared_in": {"type": "money", "default": 0, "assumption": "Assumes B"}},
+        "steps": [{"name": "out_a2", "expr": "shared_in"}], "outputs": ["out_a2"],
+    })
+    with pytest.raises(RuleError, match="declared differently"):
+        Registry([r1, r2])
 
 
 def test_llm_core_1040_rules_exist_and_scope_includes_core_facts(kb):
