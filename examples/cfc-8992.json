@@ -1,4 +1,6 @@
 {
+  "id": "example-cfc-8992",
+  "question": "2025 individual U.S. shareholder with controlled foreign corporations (Forms 8992 and 5471)",
   "tax_year": 2025,
   "facts": {
     "filing_status": "single",

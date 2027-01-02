@@ -1,4 +1,6 @@
 {
+  "id": "example-excise-720",
+  "question": "2026 Form 720 quarterly federal excise tax return (fuels, indoor tanning, and PCOR fee)",
   "tax_year": 2026,
   "return": "720",
   "facts": {

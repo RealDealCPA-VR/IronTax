@@ -1,4 +1,5 @@
 {
+  "id": "example-payroll-household",
   "tax_year": 2025,
   "household": true,
   "employees": [
@@ -39,10 +40,12 @@
     }
   ],
   "case": {
+    "id": "example-payroll-household-1040",
+    "question": "Single filer with two household employees (Schedule H) and $150,000 in wages for 2025",
     "facts": {
       "filing_status": "single",
       "wages": 150000,
-      "federal_withholding": 25000
+      "federal_withholding": 27000
     }
   }
 }

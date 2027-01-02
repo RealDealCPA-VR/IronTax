@@ -3560,7 +3560,7 @@
     },
     "condition": "ftc_other_situation",
     "provision": "Form 1116 categories a, b, e, f and g; line 13 beyond one group; line 22",
-    "message": "Foreign tax credit categories other than passive and general, more than one high-tax kickout group (or one reclassified to another category) and the section 960(c) increase are not figured (TODO 13.25).",
+    "message": "Foreign tax credit categories other than passive and general, more than one high-tax kickout group (or one reclassified to another category) and the section 960(c) increase are not figured.",
     "todo": "13.25",
     "affects": [
       "ftc_credit"

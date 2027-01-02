@@ -82,7 +82,6 @@
     "condition": "uses_itemized and not schedule_a_from_lines and (itemized_includes_charitable_contributions or agi > top_bracket_start[filing_status])",
     "provision": "2026 limits on itemized deductions: 0.5% floor on charitable contributions (IRC §170(b)(1)(I)) and the 2/37 reduction at the 37% bracket (IRC §68)",
     "message": "From 2026 an itemizer deducts only the charitable contributions above 0.5% of the contribution base, and itemized deductions are reduced by 2/37 of the lesser of the itemized deductions or the taxable income (increased by them) above the start of the 37% bracket. When Schedule A is given as a total, IronTax takes it as given and applies neither limit; AGI above the start of the 37% bracket for the filing status is used as a screen for the second. Give the Schedule A line facts instead and IronTax computes both.",
-    "todo": "12.3",
     "affects": [
       "deduction",
       "uses_itemized",
@@ -116,7 +115,6 @@
     "condition": "has_net_qualified_disaster_loss",
     "provision": "Net qualified disaster loss claimed with the standard deduction (Form 4684, Schedule A)",
     "message": "A net qualified disaster loss can be added to the standard deduction (for 2026, as a separate deduction figured on Schedule A and entered on line 12e). IronTax figures it only from a casualties list whose events give qualified_disaster: a loss stated otherwise is not added to the deduction, which can also change whether itemizing is better. List the events as casualties instead.",
-    "todo": "12.3",
     "affects": [
       "standard_deduction",
       "deduction",
@@ -165,7 +163,7 @@
     "condition": "schedule_a_from_lines and uses_itemized and mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098 > 0 and (mortgage_proceeds_not_all_for_home or mortgage_debt_exceeds_home_value or (not mortgage_limit_computed and (mortgage_debt_over_limit or supplied(mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average))))",
     "provision": "Home mortgage interest limits (Pub. 936, IRC §163(h)(3)(F))",
     "message": "Home mortgage interest is deductible only on qualified home debt up to the Pub. 936 limits, and interest on proceeds not used to buy, build or improve the home is not home mortgage interest. For 2024 and 2025 IronTax runs Pub. 936 Table 1 when the average mortgage balances are stated; it does not model debt above the home's value or proceeds used for other purposes, and Pub. 936 for 2026 is not yet published.",
-    "todo": "12.3",
+    "todo": "12.19",
     "affects": [
       "deduction",
       "uses_itemized",
@@ -202,7 +200,7 @@
     "condition": "schedule_a_from_lines and uses_itemized and (charitable_carryover > 0 if charitable_limits_computed else (supplied(charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org) or gifts_by_cash_or_check + gifts_other_than_cash + charitable_carryover > 0.30 * agi or gifts_other_than_cash > 0.20 * agi or (gifts_other_than_cash > 0 and noncash_gifts_include_appreciated_property)))",
     "provision": "Percentage limits on charitable contributions (Pub. 526, IRC §170(b)(1))",
     "message": "The Schedule A instructions send a filer to Pub. 526 when cash or ordinary income property gifts are more than 30% of AGI, gifts of capital gain property are more than 20% of AGI, or gifts were of appreciated property or the use of property. For 2024 and 2025 IronTax runs Pub. 526 Worksheet 2 when contributions are stated by its categories, except with a carryover from an earlier year (the worksheet does not apply). Otherwise it applies no percentage limit and screens all gifts and the carryover against 30% of AGI and noncash gifts against 20%; Pub. 526 for 2026 is not yet published.",
-    "todo": "12.3",
+    "todo": "12.19",
     "affects": [
       "deduction",
       "uses_itemized",
@@ -236,7 +234,6 @@
     "condition": "not supplied(prior_year_tax_2210) and ((estimated_payments > 0 and not estimated_tax_installments_sufficient) or (amount_owed >= 1000 and federal_withholding + additional_medicare_withholding < 0.90 * total_tax))",
     "provision": "Estimated tax penalty (Form 2210, Form 1040 line 38)",
     "message": "The balance due is at least $1,000 and withholding is less than 90% of the tax shown on the return, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 needs the prior-year tax: state prior_year_tax_2210 (and the estimated payments by due date) to compute the required annual payment, the underpayments and the line 38 penalty.",
-    "todo": "12.13",
     "affects": [
       "refund",
       "amount_owed"
@@ -407,7 +404,6 @@
     "condition": "has_business_casualty_or_theft",
     "provision": "A casualty, theft or involuntary conversion of business or income-producing property stated without a casualties list (Form 4684 Section B, Form 4797)",
     "message": "List business and income-producing casualties in the case's casualties (use business or income_producing) and IronTax figures Form 4684 Section B. It also figures a gain on depreciated property (line 33 and the Form 4797 Part III recapture), employee property (a loss is not deducted; a gain is netted like any other) and a Ponzi-type scheme loss under Revenue Procedure 2009-20 (Section C). Condemned business property goes in property_sales with condemnation true (and replacement_cost to postpone the gain under section 1033). A casualty property may give replacement_cost too. A postponed gain follows section 1033(i) for replacement property bought from a related person and section 1250(d)(4) for depreciated section 1250 property. A casualty stated only as this fact is not figured: the Form 4797 netting and total income leave it out. A Ponzi-type loss outside Revenue Procedure 2009-20 is a theft under Section B.",
-    "todo": "13.15",
     "affects": [
       "total_income"
     ]
@@ -500,6 +496,37 @@
       "qualified_business_income",
       "qbi_deduction_line",
       "taxable_income"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.excess_ira_contributions",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2024,
+      2026
+    ],
+    "title": "Traditional IRA contributions may exceed the annual contribution limit (Form 5329 Part III)",
+    "authorities": [
+      "f5329-2024-other",
+      "f5329-2025-other",
+      "f5329-2026-other",
+      "i5329-2024",
+      "i5329-2025",
+      "i5329-2026",
+      "i1040gi-2024-ira",
+      "i1040gi-2025-ira",
+      "i1040gi-2026-ira"
+    ],
+    "condition": "not f5329_part3 and (ira_contributions_you > 0 or (filing_status == 'mfj' and ira_contributions_spouse > 0)) and ((ira_contributions_you > 0 and ira_contributions_you > ira_limit_a) or (filing_status == 'mfj' and ira_contributions_spouse > 0 and ira_contributions_spouse > ira_limit_b) or (ira_contributions_you + (ira_contributions_spouse if filing_status == 'mfj' else 0) > ira_line10) or (ira_roth_contributions_too and ((supplied(ira_roth_you) and ira_contributions_you + ira_roth_you > 0 and ira_contributions_you + ira_roth_you > ira_limit_a) or (filing_status == 'mfj' and supplied(ira_roth_spouse) and ira_contributions_spouse + ira_roth_spouse > 0 and ira_contributions_spouse + ira_roth_spouse > ira_limit_b) or ((supplied(ira_roth_you) or (filing_status == 'mfj' and supplied(ira_roth_spouse))) and (ira_contributions_you + (ira_contributions_spouse if filing_status == 'mfj' else 0) + (ira_roth_you if supplied(ira_roth_you) else 0) + (ira_roth_spouse if filing_status == 'mfj' and supplied(ira_roth_spouse) else 0) > ira_line10)))))",
+    "provision": "Excess contributions to traditional IRAs (IRC §4973, Form 5329 Part III)",
+    "message": "Traditional IRA contributions (combined with any Roth IRA contributions) exceed the annual statutory contribution limit ($7,000, or $8,000 age 50+, for 2024-2025; $7,500, or $8,600 age 50+, for 2026) or taxable compensation (IRA Deduction Worksheet line 10). Unless timely withdrawn with earnings by the return due date including extensions, or covered by a statutory exclusion (such as difficulty-of-care payments or qualified reservist repayments), a 6% excess contribution tax applies on Form 5329 Part III (file a separate Form 5329 for each spouse on a joint return if both have excess contributions). Set f5329_part3 true and provide the Part III lines to compute the tax.",
+    "affects": [
+      "f5329_excess_contribution_tax",
+      "retirement_additional_tax",
+      "total_tax"
     ]
   }
 ]

@@ -246,6 +246,12 @@
           "guards": [
             "fed.ind.guard.excess_business_loss_amt"
           ]
+        },
+        {
+          "form": "Direct-input traditional IRA contributions exceeding the statutory contribution limit or taxable compensation (Form 5329 Part III)",
+          "guards": [
+            "fed.ind.guard.excess_ira_contributions"
+          ]
         }
       ],
       "out_of_scope": [
@@ -262,12 +268,8 @@
           "note": "no TODO item yet"
         },
         {
-          "form": "NOL carrybacks and a loss year's ATNOL",
+          "form": "NOL carrybacks (farming losses, Form 1045), a loss year's ATNOL with a section 1202 exclusion, and an AMT loss in a year with no regular NOL",
           "todo": "13.20"
-        },
-        {
-          "form": "Credits with carryforwards (Forms 3800, 5695, 8801, 8839, 8396 and 1116) and their carryforwards",
-          "todo": "13.21"
         }
       ]
     },
@@ -359,7 +361,7 @@
       ],
       "out_of_scope": [
         {
-          "form": "related-party installment sales (Form 6252 Part III) and exchanges (Form 8824 Part II); the pledge rule and section 453A interest; multi-asset exchanges; dispositions of listed property and section 197 intangibles",
+          "form": "Form 6252 contingent payments, line 25 recapture with a related party or section 1250 property, and a reduced selling price in 2026; Form 8824 multi-asset exchanges and exchanges of a property used partly as a home or with a section 121 exclusion and depreciation; dispositions of a second unrecognized section 197 loss in one year or fully amortized retained intangibles; and sales of passenger automobiles past their recovery period",
           "todo": "13.30"
         },
         {
@@ -367,7 +369,7 @@
           "todo": "13.17"
         },
         {
-          "form": "Schedule K-1 (Form 1041) for each beneficiary (DNI by class of income), the 2026 Schedule D Tax Worksheet (instructions not yet published), Schedule I alternative minimum tax, the net operating loss of an estate or trust, and what the Form 1041 guards report",
+          "form": "The 2026 Schedule D Tax Worksheet (instructions not yet published), Schedule J accumulation distributions, an ESBT's S portion with qualified dividends or capital gain, the estate and trust AMT foreign tax credit, an estate's or trust's NOL deduction in a later year (stated without the 80% limit), and what the Form 1041 guards report",
           "todo": "13.18"
         },
         {

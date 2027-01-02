@@ -498,7 +498,7 @@
       "Form 5329, Parts I-XI (Parts X and XI from 2026)",
       "Schedule 2 (Form 1040), line 8 (2026: lines 5 and 18)"
     ],
-    "notes": "Line 1 and the exception amount on line 2 are the preparer's (Form 1099-R code 1 and the instructions' exception list). The waiver amounts are the reasonable-cause amounts requested on the dotted lines next to 54a and 54b. Parts II-VIII are not computed (fed.ind.guard.form_5329_other_parts).",
+    "notes": "Line 1 and the exception amount on line 2 are the preparer's (Form 1099-R code 1 and the instructions' exception list). The waiver amounts are the reasonable-cause amounts requested on the dotted lines next to 54a and 54b. Parts I-XI are computed (Parts X and XI from 2026).",
     "inputs": {
       "early_distributions": {
         "type": "money",
@@ -1382,16 +1382,6 @@
         "line": "Lines 1a-1b and the age-50 limits (asked together)"
       },
       {
-        "name": "ira_supported",
-        "expr": "True",
-        "authority": [
-          "i1040gi-2024-ira",
-          "i1040gi-2025-ira",
-          "i1040gi-2026-ira"
-        ],
-        "line": "Joint returns with Roth contributions follow Pub. 590-A (ira_kbh)"
-      },
-      {
         "name": "ira_you_covered",
         "expr": "ira_covered_you or (filing_status == 'mfs' and not mfs_lived_apart_all_year and ira_covered_spouse)",
         "line": "Line 1a (married filing separately: covered through the spouse unless living apart)",
@@ -1678,7 +1668,9 @@
       "ira_deduction",
       "ira_line7a",
       "ira_line7b",
-      "ira_line10"
+      "ira_line10",
+      "ira_limit_a",
+      "ira_limit_b"
     ]
   },
   {

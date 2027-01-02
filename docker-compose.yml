@@ -15,6 +15,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=256m
     volumes:
@@ -37,6 +43,9 @@ services:
       IRONTAX_LOCAL_URL: "${IRONTAX_LOCAL_URL:-http://host.docker.internal:8000/v1}"
       IRONTAX_LLM_BASE_URL: "${IRONTAX_LLM_BASE_URL:-}"
       IRONTAX_LLM_API_KEY: "${IRONTAX_LLM_API_KEY:-}"
+      IRONTAX_LLM_TIMEOUT: "${IRONTAX_LLM_TIMEOUT:-120}"
+      IRONTAX_LLM_MAX_TOKENS: "${IRONTAX_LLM_MAX_TOKENS:-4096}"
+      GUNICORN_CMD_ARGS: "${GUNICORN_CMD_ARGS:---workers 2 --threads 4 --timeout 180 --graceful-timeout 30 --error-logfile -}"
       IRONTAX_ZERO_DATA_RETENTION: "${IRONTAX_ZERO_DATA_RETENTION:-1}"
       IRONTAX_ANTHROPIC_MODEL: "${IRONTAX_ANTHROPIC_MODEL:-claude-opus-5-5}"
       ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
@@ -69,6 +78,12 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    pids_limit: 256
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
     tmpfs:
       - /tmp:rw,noexec,nosuid,size=64m
     volumes:
@@ -86,13 +101,15 @@ services:
     command:
       - |
         set -u
+        trap 'exit 0' TERM INT
         INTERVAL="$${IRONTAX_WATCH_INTERVAL_SECONDS:-86400}"
         BULLETINS="$${IRONTAX_NEWLAW_BULLETINS:-4}"
         mkdir -p /data/watch
         while true; do
           echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax watch"
-          irontax watch --report /data/watch --json >/data/watch/latest-watch.json 2>/data/watch/latest-watch.log
+          irontax watch --report /data/watch --json >/data/watch/latest-watch.json.tmp 2>/data/watch/latest-watch.log
           RC=$$?
+          mv -f /data/watch/latest-watch.json.tmp /data/watch/latest-watch.json
           if [ "$$RC" -eq 0 ]; then
             echo "[irontax-watch] watch clean (no source changes)"
           elif [ "$$RC" -eq 2 ]; then
@@ -102,8 +119,9 @@ services:
           fi
 
           echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax newlaw"
-          irontax newlaw --bulletins "$$BULLETINS" --report /data/watch --json >/data/watch/latest-newlaw.json 2>/data/watch/latest-newlaw.log
+          irontax newlaw --bulletins "$$BULLETINS" --report /data/watch --json >/data/watch/latest-newlaw.json.tmp 2>/data/watch/latest-newlaw.log
           NRC=$$?
+          mv -f /data/watch/latest-newlaw.json.tmp /data/watch/latest-newlaw.json
           if [ "$$NRC" -eq 0 ]; then
             echo "[irontax-watch] newlaw clean"
           elif [ "$$NRC" -eq 2 ]; then
@@ -113,7 +131,8 @@ services:
           fi
 
           echo "[irontax-watch] sleeping $${INTERVAL}s"
-          sleep "$$INTERVAL"
+          sleep "$$INTERVAL" &
+          wait $$!
         done
 
 volumes:

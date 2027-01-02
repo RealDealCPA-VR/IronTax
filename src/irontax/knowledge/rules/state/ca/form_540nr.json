@@ -1968,19 +1968,6 @@
         ]
       },
       {
-        "name": "ca_nr_5805ai_22d",
-        "line": "Form FTB 5805 Part III line 22, column (d) (Form 540NR)",
-        "expr": "max(0, ca_nr_5805ai_21d - ca_nr_5805ai_18d)",
-        "authority": [
-          "ftb-5805-annualized-2024",
-          "ftb-5805-annualized-2025",
-          "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025",
-          "ftb-5805-annualized-540nr-2024",
-          "ftb-5805-annualized-540nr-2025"
-        ]
-      },
-      {
         "name": "ca_nr_5805ai_23d",
         "line": "Form FTB 5805 Part III line 23, column (d) (Form 540NR): the required installment",
         "expr": "min(ca_nr_5805ai_18d, ca_nr_5805ai_21d)",

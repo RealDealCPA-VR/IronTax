@@ -4,7 +4,9 @@ Dated entries for choices that are not obvious from the code.
 
 ## 2026-12-25 — Standard library only at runtime
 Same rule as IronTools and IronXL. Everything the engine needs (Decimal, ast, json, sqlite3,
-http.server, urllib) is in the standard library. Optional extras (`pypdf`) are imported lazily.
+http.server, urllib) is in the standard library. Optional extras (`pypdf` for `[pdf]`, `anthropic`
+for `[llm]`, `cryptography` for `[crypto]`, and `gunicorn` for `[server]`) are imported lazily and
+never required by the deterministic calculation engine.
 
 ## 2026-12-25 — Rules are JSON with a Python-syntax expression subset, not a new DSL
 A custom grammar would need its own parser, error messages and documentation. Python's `ast`
@@ -59,4 +61,5 @@ Every 2026 amount in a rule comes from a final document; the drafts are cited on
 the worksheet layouts and eligibility text, and they back the 2026 Tax Table benchmark. Such records get their
 own authority type, `form_draft` (rank 25, below final forms and instructions), a note saying they are drafts,
 and a TODO (12.19) to replace them with the final release, so a draft can never pass for a final document.
-Schedule 3-A, which exists only as a draft, is a guard rather than a computed rule.
+Schedule 3-A initially entered as a guard and was later implemented as a computed rule (`fed.ind.schedule_3a`,
+TODO 12.18) citing the `form_draft` authority until the final IRS release replaces the draft (TODO 12.19).

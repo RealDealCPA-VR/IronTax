@@ -2756,7 +2756,7 @@
       },
       {
         "name": "home_mortgage_interest",
-        "expr": "max(0, (mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098) * (qualified_loan_share if mortgage_limit_computed else 1) - mic_line3)",
+        "expr": "max(0, round_cents((mortgage_interest_form_1098 + mortgage_interest_not_on_1098 + points_not_on_1098) * (qualified_loan_share if mortgage_limit_computed else 1)) - mic_line3)",
         "line": "Schedule A, lines 8a-8c (Pub. 936 Table 1, line 15), less Form 8396 line 3",
         "authority": [
           "f1040sa-2024",
@@ -2812,7 +2812,7 @@
       },
       {
         "name": "gifts_deduction",
-        "expr": "min(gifts_total, max(0, gifts_total - max(0, agi) * charitable_floor_rate))",
+        "expr": "min(gifts_total, max(0, gifts_total - round_cents(max(0, agi) * charitable_floor_rate)))",
         "line": "Schedule A, line 14 (2026: line 15)",
         "authority": [
           "f1040sa-2024",
@@ -3209,12 +3209,12 @@
       },
       {
         "name": "salt_reduced_limit",
-        "expr": "max(salt_applicable_limit - salt_phasedown_rate * max(0, salt_magi - (salt_threshold / 2 if filing_status == 'mfs' else salt_threshold)), salt_floor)",
+        "expr": "max(salt_applicable_limit - round_cents(salt_phasedown_rate * max(0, salt_magi - (salt_threshold / 2 if filing_status == 'mfs' else salt_threshold))), salt_floor)",
         "line": "Worksheet, lines 1 and 5-9"
       },
       {
         "name": "salt_deduction_phased",
-        "expr": "salt_total_5d if salt_total_5d <= (salt_floor / 2 if filing_status == 'mfs' else salt_floor) else min(salt_total_5d, salt_reduced_limit / 2 if filing_status == 'mfs' else salt_reduced_limit)",
+        "expr": "salt_total_5d if salt_total_5d <= (salt_floor / 2 if filing_status == 'mfs' else salt_floor) else min(salt_total_5d, round_cents(salt_reduced_limit / 2) if filing_status == 'mfs' else salt_reduced_limit)",
         "line": "Worksheet, line 10 (Schedule A, line 5e)",
         "note": "At or under $10,000 ($5,000 MFS) the worksheet is not needed; half the limit if married filing separately"
       }
@@ -3295,7 +3295,7 @@
       },
       {
         "name": "mip_deduction",
-        "expr": "mortgage_insurance_premiums - mortgage_insurance_premiums * mip_reduction_share",
+        "expr": "mortgage_insurance_premiums - round_cents(mortgage_insurance_premiums * mip_reduction_share)",
         "line": "Worksheet, lines 6-7 (Schedule A, line 8d)"
       }
     ],
@@ -3355,7 +3355,7 @@
       },
       {
         "name": "schedule_a_overall_reduction",
-        "expr": "overall_rate * min(schedule_a_before_overall_limit, overall_excess)",
+        "expr": "round_cents(overall_rate * min(schedule_a_before_overall_limit, overall_excess))",
         "line": "Worksheet, lines 7-8",
         "authority": [
           "i1040sca-2026-overall"

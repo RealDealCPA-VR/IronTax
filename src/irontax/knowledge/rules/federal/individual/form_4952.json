@@ -56,13 +56,13 @@
       "form_4952_line4e": {
         "type": "money",
         "default": 0,
-        "assumption": "No net capital gain from investment property",
+        "assumption": "No Form 4952 line 4e amount",
         "description": "Form 4952 line 4e: the smaller of line 4d or the net capital gain from the disposition of property held for investment"
       },
       "form_4952_line4g": {
         "type": "money",
         "default": 0,
-        "assumption": "No Form 4952 line 4g election",
+        "assumption": "No Form 4952 line 4g election to treat qualified dividends or net capital gain as investment income",
         "description": "Form 4952 line 4g: qualified dividends and net capital gain elected to be included in investment income"
       },
       "f4952_line5": {

@@ -279,7 +279,7 @@
       "dependent_care_mfs_lived_apart": {
         "type": "bool",
         "default": false,
-        "assumption": "A married person filing separately does not meet the exception",
+        "assumption": "Married filing separately without the lived-apart exception",
         "description": "Married filing separately and you lived apart from your spouse during the last six months, kept up the home and the qualifying person lived there more than half the year (FTB 3506 Section E)"
       },
       "ca_care_outside_california_3506": {
@@ -333,61 +333,61 @@
       "tax_exempt_interest": {
         "type": "money",
         "default": 0,
+        "assumption": "No tax-exempt interest (Form 1040 line 2a)",
         "description": "Form 1040 line 2a"
-      },
-      "child_tax_exempt_interest_8814": {
-        "type": "money",
-        "default": 0,
-        "description": "Form 8814 line 1b: the child's tax-exempt interest"
       },
       "medical_dental_expenses": {
         "type": "money",
         "default": 0,
+        "assumption": "No medical and dental expenses",
         "description": "Schedule A line 1: medical and dental expenses paid, not reimbursed or paid by others"
-      },
-      "salt_income_or_sales_taxes": {
-        "type": "money",
-        "default": 0,
-        "description": "Schedule A line 5a: state and local income taxes, or general sales taxes if elected instead"
       },
       "salt_real_estate_taxes": {
         "type": "money",
         "default": 0,
+        "assumption": "No state and local real estate taxes",
         "description": "Schedule A line 5b: state and local real estate taxes"
       },
       "salt_personal_property_taxes": {
         "type": "money",
         "default": 0,
+        "assumption": "No state and local personal property taxes",
         "description": "Schedule A line 5c: state and local personal property taxes"
       },
       "other_deductible_taxes": {
         "type": "money",
         "default": 0,
+        "assumption": "No other deductible taxes (Schedule A line 6)",
         "description": "Schedule A line 6: other taxes"
       },
       "investment_interest": {
         "type": "money",
         "default": 0,
+        "assumption": "No investment interest",
         "description": "Schedule A line 9: deductible investment interest"
       },
       "casualty_theft_losses": {
         "type": "money",
         "default": 0,
+        "assumption": "No casualty or theft loss from a declared disaster",
         "description": "Schedule A line 15: casualty and theft losses"
       },
       "gifts_by_cash_or_check": {
         "type": "money",
         "default": 0,
+        "assumption": "No gifts to charity by cash or check",
         "description": "Schedule A line 11: gifts to charity by cash or check"
       },
       "gifts_other_than_cash": {
         "type": "money",
         "default": 0,
+        "assumption": "No noncash gifts to charity",
         "description": "Schedule A line 12: gifts to charity other than by cash or check"
       },
       "charitable_carryover": {
         "type": "money",
         "default": 0,
+        "assumption": "No charitable contribution carryover from a prior year",
         "description": "Schedule A line 13: charitable contribution carryover from a prior year"
       },
       "ca_part2_column_b": {
@@ -435,6 +435,7 @@
       "other_adjustments": {
         "type": "money",
         "default": 0,
+        "assumption": "No other adjustments to income",
         "description": "Schedule 1 Part II adjustments other than lines 15, 16, 20 and 21"
       },
       "ca_us_obligation_interest": {
@@ -8987,17 +8988,6 @@
         ]
       },
       {
-        "name": "ca_5805ai_22d",
-        "line": "Form FTB 5805 Part III line 22, column (d)",
-        "expr": "max(0, ca_5805ai_21d - ca_5805ai_18d)",
-        "authority": [
-          "ftb-5805-annualized-2024",
-          "ftb-5805-annualized-2025",
-          "ftb-5805-annualized-instructions-2024",
-          "ftb-5805-annualized-instructions-2025"
-        ]
-      },
-      {
         "name": "ca_5805ai_23d",
         "line": "Form FTB 5805 Part III line 23, column (d): the required installment",
         "expr": "min(ca_5805ai_18d, ca_5805ai_21d)",
@@ -9210,7 +9200,7 @@
     "condition": "ca_resident or ca_part_year_or_nonresident",
     "provision": "California Form 540 and Form 540NR (2026)",
     "message": "California Forms 540 and 540NR for 2026 are not figured: the FTB had not published the 2026 tax table, rate schedules, standard deduction and exemption credits (its 2026 Form 540-ES worksheet uses the 2025 ones).",
-    "todo": "14.2",
+    "todo": "14.4",
     "affects": [
       "ca_line64",
       "ca_nr_line74"

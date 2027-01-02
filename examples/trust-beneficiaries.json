@@ -14,7 +14,10 @@
     "fid_fiduciary_fees": 3300,
     "fid_charity_paid": 27950,
     "fid_charity_tax_exempt": 4300,
-    "fid_adjusted_tax_exempt_interest": 15100
+    "fid_adjusted_tax_exempt_interest": 15100,
+    "fid_agi": 19900,
+    "fid_nii": 111300,
+    "fid_nii_deductions": 91300
   },
   "dni_classes": {
     "box1": 7850,
@@ -31,8 +34,11 @@
         "active_participation": false
       },
       "case": {
+        "id": "trust-beneficiary-w",
+        "question": "Beneficiary W's 2025 Form 1040 with Schedule K-1 (Form 1041) from the testamentary trust",
         "facts": {
-          "filing_status": "single"
+          "filing_status": "single",
+          "federal_withholding": 3500
         }
       }
     },

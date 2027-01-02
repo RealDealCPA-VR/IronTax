@@ -1,4 +1,6 @@
 {
+  "id": "example-exempt-990t",
+  "question": "2025 Form 990-T exempt organization unrelated business income tax with multiple siloed trades",
   "tax_year": 2025,
   "return": "990T",
   "facts": {

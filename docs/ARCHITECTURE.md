@@ -17,7 +17,7 @@ facts. It is not a chatbot: an LLM is optional and is never the thing that certi
  pipeline.py   ten stages → WorkProduct (issues, authorities, calculations + trace,
     │            alternatives, challenges, validation, classified conclusions, escalations)
     ▼
- interfaces    SDK (irontax/__init__) · CLI · MCP (stdio) · REST + local GUI
+ interfaces    SDK (irontax/__init__) · CLI · MCP (stdio + Streamable HTTP /mcp) · REST (WSGI/Gunicorn) + local GUI
 ```
 
 ## Core ideas
@@ -49,10 +49,18 @@ facts. It is not a chatbot: an LLM is optional and is never the thing that certi
 | `engine.py` | Fact model and lazy evaluation over the rule registry |
 | `knowledge.py` | Load the packaged knowledge base; knowledge assets and regression |
 | `issues.py` | Issue catalog and deterministic issue spotting |
-| `compliance.py` | Conclusion classification, firm policies, client decision log |
+| `compliance.py`, `positions.py` | Conclusion classification, firm policies, client decision log, Circular 230 §10.34 / §6694 position review |
 | `pipeline.py` | The ten-stage case resolution pipeline and the work product |
 | `planner.py` | Transaction graph, planning actions, bounded search and ranking |
-| `llm.py` | Optional model providers, redaction, cache |
-| `bench.py` | Benchmark runner and metrics |
+| `carryforward.py`, `multiyear.py` | Year-to-year carryforward extraction and consecutive multi-year return simulation |
+| `flowthrough.py`, `fiduciary_k1.py` | Entity-to-owner simulation for Forms 1065, 1120-S, and 1041 Schedules K-1 |
+| `payroll.py`, `rentals.py` | Full-year payroll orchestration (Forms 941/944/940/W-2/W-3/Schedule H) and Schedule E Part I rentals |
+| `documents.py` | Fillable IRS PDF form extraction (W-2, 1098, 1099-*, 1099-B) with provenance |
+| `sources.py`, `watch.py`, `newlaw.py` | Source snapshot ingestion/impact, IRS/state source watchdog, IRB & Title 26 new-law monitor |
+| `research.py`, `mining.py` | BM25 passage retrieval over stored snapshots, quote-verified synthesis, draft-rule pattern mining |
+| `capabilities.py`, `explain.py` | Generated capability/coverage matrix, fact schema filtering, rule decision trees and constraints |
+| `workspace.py`, `review.py` | Encrypted per-client workspaces (MultiFernet + per-tenant HKDF), reviewer sign-off, printable HTML memos |
+| `llm.py` | Optional model providers (Anthropic, vLLM, Ollama, OpenAI-compatible), PII redaction, cache, zero-retention enforcement |
+| `bench.py` | Benchmark runner and metrics (cases + full IRS/CA published tables) |
 | `integrations.py` | IronTrace and IronXL exports |
-| `cli.py`, `mcp_server.py`, `rest.py`, `ui/` | Interfaces |
+| `cli.py`, `mcp_server.py`, `rest.py`, `ui/` | CLI (`irontax`), stdio & Streamable HTTP MCP (`/mcp`), WSGI/Gunicorn REST API, and local web GUI |

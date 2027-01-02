@@ -1,4 +1,6 @@
 {
+  "id": "example-foreign-tax-credit",
+  "question": "2025 Form 1040 with general-category foreign tax credit (Form 1116)",
   "tax_year": 2025,
   "facts": {
     "filing_status": "single",

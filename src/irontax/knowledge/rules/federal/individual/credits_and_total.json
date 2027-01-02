@@ -6728,7 +6728,7 @@
     "timing": [
       "Form 1040 is due April 15 after the tax year unless extended (calendar-year individual): April 15, 2025 for 2024, April 15, 2026 for 2025, April 15, 2027 for 2026"
     ],
-    "notes": "Line 18 comes from fed.ind.form_1040_line_18 (regular tax plus the excess advance premium tax credit repayment, Form 8962, and the AMT, Form 6251). For 2026: total tax is line 24a; line 24b (the Form 1062 installment of tax on a sale of farmland to a qualified farmer, an election) is not modeled, so line 24c equals line 24a, and guard fed.ind.guard.form_1062 flags it; line 32b (Schedule 3-A, the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit that is not received) is taken as zero and flagged by guard fed.ind.guard.federal_public_benefit.",
+    "notes": "Line 18 comes from fed.ind.form_1040_line_18 (regular tax plus the excess advance premium tax credit repayment, Form 8962, and the AMT, Form 6251). For 2026: total tax is line 24a; line 24b (the Form 1062 installment of tax on a sale of farmland to a qualified farmer, an election) is computed by fed.ind.form_1062; line 32b (Schedule 3-A, the refunded part of the EIC, ACTC, refundable AOTC and refundable adoption credit that is not received) is computed by fed.ind.schedule_3a.",
     "inputs": {
       "other_taxes": {
         "type": "money",

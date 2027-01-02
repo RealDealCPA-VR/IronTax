@@ -1,4 +1,6 @@
 {
+  "id": "example-estate-706",
+  "question": "2025 Form 706 estate tax return with marital deduction, prior taxable gifts, and DSUE portability",
   "tax_year": 2025,
   "return": "706",
   "facts": {

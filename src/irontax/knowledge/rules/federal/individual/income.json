@@ -39,7 +39,7 @@
       "Schedule C books and records: gross receipts and substantiation of each expense",
       "Forms 1099-B and Form 8949 / Schedule D for capital gains and losses"
     ],
-    "notes": "Lines 4b and 5b come from fed.ind.retirement_income; line 6b (social security) is not computed and a coverage guard flags it. Line 7 is taken as entered on Form 1040; Schedule D and Form 8949 are not prepared.",
+    "notes": "Lines 4b and 5b come from fed.ind.retirement_income; line 6b (social security) is computed in fed.ind.social_security and added in fed.ind.total_income. Line 7 comes from fed.ind.schedule_d (and Form 8949 transactions when supplied) or from capital_gain_or_loss when stated directly.",
     "inputs": {
       "filing_status": {
         "type": "enum",
@@ -434,7 +434,7 @@
     "forms": [
       "Schedule D (Form 1040)"
     ],
-    "notes": "Used when any Schedule D line, a capital loss carryover, or Form 8949 transactions are stated (the transactions are totaled into lines 1a-3 and 8a-10 by holding period); otherwise Form 1040 line 7 is taken as stated. Lines 18-19 (28% rate gain, unrecaptured section 1250 gain) are not computed: the Schedule D Tax Worksheet abstains.",
+    "notes": "Used when any Schedule D line, a capital loss carryover, or Form 8949 transactions are stated (the transactions are totaled into lines 1a-3 and 8a-10 by holding period); otherwise Form 1040 line 7 is taken as stated. Lines 18-19 (28% rate gain and unrecaptured section 1250 gain) are computed by fed.ind.rate_28_gain_worksheet and fed.ind.unrecaptured_1250_worksheet and taxed via the Schedule D Tax Worksheet in fed.ind.regular_tax.",
     "inputs": {
       "schedule_d_short_term_transactions": {
         "type": "money",

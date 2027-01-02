@@ -24,7 +24,7 @@
     "forms": [
       "Form 945"
     ],
-    "notes": "Form 945 reports federal income tax withheld from nonpayroll payments (pensions, annuities, IRAs, gambling winnings) and backup withholding. Line 3 is lines 1 + 2; line 5 is the balance due and line 6a the overpayment. A monthly schedule depositor with $2,500 or more on line 3 gives the month-by-month liability on lines 7a-7l, whose total (line 7m) must equal line 3; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f945.guard.form_945a. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
+    "notes": "Form 945 reports federal income tax withheld from nonpayroll payments (pensions, annuities, IRAs, gambling winnings) and backup withholding. Line 3 is lines 1 + 2; line 5 is the balance due and line 6a the overpayment. A monthly schedule depositor with $2,500 or more on line 3 gives the month-by-month liability on lines 7a-7l, whose total (line 7m) must equal line 3. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f945_line1": {
         "type": "money",

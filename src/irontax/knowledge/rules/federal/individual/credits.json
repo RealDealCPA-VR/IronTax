@@ -31,7 +31,7 @@
       "dependent_care_mfs_lived_apart": {
         "type": "bool",
         "default": false,
-        "assumption": "Married filing separately without the lived-apart exception: no dependent care credit",
+        "assumption": "Married filing separately without the lived-apart exception",
         "description": "Married filing separately and you meet the exception in the instructions (lived apart from your spouse during the last 6 months, the qualifying person lived with you more than half the year, and you paid more than half the cost of keeping up your home)"
       },
       "dependent_care_line_9b": {
@@ -834,7 +834,7 @@
       "Form 8863, line 19",
       "Form 8880, lines 11-12"
     ],
-    "notes": "Credit limits start from Form 1040 line 18 (regular tax; line 17 is not computed and is guarded). Schedule 3 credits given as one stated amount (schedule3_nonrefundable_credits) are taken before the computed ones; guard fed.ind.guard.schedule_3_credit_order flags when that order could change a limit.",
+    "notes": "Credit limits start from Form 1040 line 18 (regular tax plus Schedule 2 Part I line 3 — AMT and excess APTC repayment — via fed.ind.form_1040_line_18). Schedule 3 credits given as one stated amount (schedule3_nonrefundable_credits) are taken before the computed ones; guard fed.ind.guard.schedule_3_credit_order flags when that order could change a limit.",
     "steps": [
       {
         "name": "s3_tax_after_other_credits",

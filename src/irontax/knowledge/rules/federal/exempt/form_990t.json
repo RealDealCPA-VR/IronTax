@@ -2241,7 +2241,7 @@
       }
     },
     "provision": "Exempt organization returns: private foundations, supporting and sponsoring organizations, consolidated returns, multiple specific deductions and other special cases",
-    "message": "This organization's return involves rules IronTax does not figure (TODO 13.24).",
+    "message": "This organization's return involves rules IronTax does not figure: private foundations (Form 990-PF), churches or organizations not required to file, supporting or sponsoring organizations, controlling organizations under section 512(b)(13), black lung trusts, political organizations (Form 1120-POL), section 4947(a)(1) trusts, dioceses claiming multiple specific deductions, consolidated Form 990-T returns, a trust's 2026 section 170(b)(1)(G) cash limit, or section 965/1062 amounts (Part III line 5).",
     "todo": "13.24",
     "affects": [
       "eo_line4",

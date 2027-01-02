@@ -300,12 +300,6 @@
         "default": 0,
         "assumption": "No capital gains included in the charitable deduction"
       },
-      "fid_accounting_income": {
-        "type": "money",
-        "description": "Schedule B line 8 (complex trusts): accounting income under the governing instrument and local law",
-        "default": 0,
-        "assumption": "Accounting income not given (used only to compare with total distributions)"
-      },
       "fid_income_required": {
         "type": "money",
         "description": "Schedule B line 9: income required to be distributed currently (first-tier distributions)",

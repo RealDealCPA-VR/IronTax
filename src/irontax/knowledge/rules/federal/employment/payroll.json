@@ -24,7 +24,7 @@
     "forms": [
       "Form 941 Part 1"
     ],
-    "notes": "Lines 5a-5d column 1 are the quarter's taxable amounts: `irontax payroll` figures them from the employees' pay (the social security wage base and the $200,000 Additional Medicare Tax withholding threshold apply per employee for the year), or a preparer states them. Part 2: a monthly schedule depositor's liability by month (f941_part2 'monthly') must total line 12 when line 12 is $2,500 or more; a semiweekly schedule depositor's Schedule B is reported by guard fed.f941.guard.schedule_b. A semiweekly schedule depositor's Schedule B (Form 941) is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
+    "notes": "Lines 5a-5d column 1 are the quarter's taxable amounts: `irontax payroll` figures them from the employees' pay (the social security wage base and the $200,000 Additional Medicare Tax withholding threshold apply per employee for the year), or a preparer states them. Part 2: a monthly schedule depositor's liability by month (f941_part2 'monthly') must total line 12 when line 12 is $2,500 or more. A semiweekly schedule depositor's Schedule B (Form 941) is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f941_line2": {
         "type": "money",
@@ -293,7 +293,7 @@
     "forms": [
       "Form 944 Part 1"
     ],
-    "notes": "Form 944 is the annual form for employers the IRS notified to file it; its lines 4a-4d are figured like Form 941 lines 5a-5d for the whole year. Part 2: a monthly schedule depositor's liability by month (f944_part2 'monthly') must total line 9 when line 9 is $2,500 or more; a semiweekly schedule depositor's Form 945-A is reported by guard fed.f944.guard.form_945a. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
+    "notes": "Form 944 is the annual form for employers the IRS notified to file it; its lines 4a-4d are figured like Form 941 lines 5a-5d for the whole year. Part 2: a monthly schedule depositor's liability by month (f944_part2 'monthly') must total line 9 when line 9 is $2,500 or more. A semiweekly schedule depositor's Form 945-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f944_line1": {
         "type": "money",

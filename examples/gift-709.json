@@ -1,4 +1,6 @@
 {
+  "id": "example-gift-709",
+  "question": "2025 Form 709 gift tax return with gift splitting, future interests, charity, and spousal gifts",
   "tax_year": 2025,
   "return": "709",
   "split_gifts": true,

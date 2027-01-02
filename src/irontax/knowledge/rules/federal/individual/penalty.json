@@ -2579,16 +2579,6 @@
         ]
       },
       {
-        "name": "f2210_l16d",
-        "expr": "(f2210_l16c + f2210_l17c) - f2210_l13d if f2210_l15d == 0 else 0",
-        "line": "Line 16, column (d)",
-        "authority": [
-          "f2210-2024",
-          "f2210-2025",
-          "f2210-2026"
-        ]
-      },
-      {
         "name": "f2210_l17d",
         "expr": "max(0, f2210_req_d - f2210_l15d)",
         "line": "Line 17, column (d)",
@@ -2597,11 +2587,6 @@
           "f2210-2025",
           "f2210-2026"
         ]
-      },
-      {
-        "name": "f2210_l18d",
-        "expr": "max(0, f2210_l15d - f2210_req_d)",
-        "line": "Line 18, column (d)"
       }
     ],
     "outputs": [
@@ -3038,7 +3023,7 @@
     "forms": [
       "Form 1040, lines 35a, 37 and 38"
     ],
-    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Estimated payments made on other dates than the due dates (est_paid_1..8 with their dates) and withholding on the dates it was actually withheld (box D, wh_paid_1..8) go in the line 11 column for their period, and the Penalty Worksheet runs each part of an underpayment from its due date to the day paid, earliest underpayment first. Box C uses Schedule AI (fed.ind.form_2210_schedule_ai) for the line 10 required installments. Abstains for a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
+    "notes": "Zero when Part I shows no penalty (line 4 or line 7 under $1,000, or line 9 not more than the withholding) or no installment was underpaid. Estimated payments made on other dates than the due dates (est_paid_1..8 with their dates) and withholding on the dates it was actually withheld (box D, wh_paid_1..8) go in the line 11 column for their period, and the Penalty Worksheet runs each part of an underpayment from its due date to the day paid, earliest underpayment first. Box C uses Schedule AI (computed in fed.ind.form_2210) for the line 10 required installments. Abstains for a 2026 underpayment (the 2026 instructions with the rates through April 15, 2027 are not published). amount_owed and refund stay the Form 1040 line 37 and line 34 amounts before the penalty; balance_due_with_penalty and refund_after_penalty apply line 38 as the instructions direct. Farmers and fishers (farmer_or_fisherman_2210f) use Form 2210-F (fed.ind.form_2210f): line 16 is the line 13 underpayment x line 15 days / 365 x 7% (2024 and 2025). A waiver request (form_2210_waiver): box A of Form 2210 (form_2210_waiver_entire) leaves the penalty unfigured and line 38 at 0; box B, and box A of Form 2210-F, subtract the amount you ask to have waived (form_2210_waiver_amount) from the penalty figured without it (estimated_tax_penalty_before_waiver), as the instructions say. The IRS decides whether to grant it.",
     "inputs": {
       "form_2210_waiver": {
         "type": "bool",

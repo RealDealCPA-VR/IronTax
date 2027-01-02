@@ -24,7 +24,7 @@
     "forms": [
       "Form 943"
     ],
-    "notes": "Form 943 from stated lines: the preparer applies the $150 and $2,500 tests and the social security wage base per employee to state lines 2, 4 and 6. Line 13 can't be less than zero; line 15 is the balance due and line 16a (line 16 on the 2024 form) the overpayment. A monthly schedule depositor with line 13 of $2,500 or more gives the liability by month (line 17), whose total must equal line 13; Form 943-A is reported by guard fed.f943.guard.form_943a. A semiweekly schedule depositor's Form 943-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
+    "notes": "Form 943 from stated lines: the preparer applies the $150 and $2,500 tests and the social security wage base per employee to state lines 2, 4 and 6. Line 13 can't be less than zero; line 15 is the balance due and line 16a (line 16 on the 2024 form) the overpayment. A monthly schedule depositor with line 13 of $2,500 or more gives the liability by month (line 17), whose total must equal line 13. A semiweekly schedule depositor's Form 943-A is figured from its month totals (each the month's daily liabilities, entered on the numbered day the wages were paid), whose total must equal the return.",
     "inputs": {
       "f943_line2": {
         "type": "money",

@@ -34,9 +34,10 @@ can't do something, it says so. It does not guess.
 | EIC Table cells reproduced exactly | **32,966 / 32,966** (10,712 + 10,998 + 11,256) |
 | California Tax Table values reproduced exactly | **6,006 / 6,006** (1,001 rows × 3 columns × 2024, 2025) |
 | Benchmark cases (expected values from outside the engine) | **528 / 528**, false certification **0.0** |
-| Authority excerpts verified against stored sources | **1,393 / 1,393**, 0 unverified |
-| Official source snapshots, hash-checked | **712** |
-| Tests | **2,499** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
+| Executable rules & coverage guards | **212** (177 calculation rules, 35 coverage guards) |
+| Authority excerpts verified against stored sources | **1,395 / 1,395**, 0 unverified |
+| Official source snapshots, hash-checked | **711** |
+| Tests | **2,677+** passing; CI runs them on Linux and Windows, Python 3.11–3.13 |
 | Language-model calls needed | **0** |
 
 ## See it work
@@ -52,23 +53,31 @@ total_tax: 2823
 refund: 3277
 
 trace (excerpt):
-  fed.ind.charitable_nonitemizer Form 1040, line 12f: min(nonitemizer_cash_contributions, nonitemizer_charitable_cap['mfj' if filing_status == 'mfj' else 'other']) = 1500
-  fed.ind.taxable_income Form 1040, line 15: max(0, agi - deduction - charitable_deduction_12f - qbi - schedule_1a) = 64300
+  fed.ind.deduction Form 1040, line 12f (from 2026): 0 if uses_itemized else (nonitemizer_charitable_deduction if form_has_line_12f else 0) = 1500
+  fed.ind.taxable_income Form 1040, line 15: max(0, taxable_income_before_floor) if adoption_part3_ok else 0 = 64300.00
   fed.ind.regular_tax Form 1040, line 16: ... = 7223
-  fed.ind.total_tax Form 1040, line 22: max(0, tax_before_credits - nonrefundable_credits) = 2823
-  fed.ind.total_tax Form 1040, line 34: max(0, total_payments - total_tax) = 3277
+  fed.ind.total_tax Form 1040, line 24 (2026: line 24a): income_tax_after_credits + other_taxes_total = 2823.00
+  fed.ind.payments Form 1040, line 34: max(0, total_payments - tax_line24c) = 3277.00
 ```
 
-`irontax resolve` turns a case into a full **work product**. Here a 2024 joint return with $150,000 of
-wages comes back *not releasable*, and the work product says why:
+`irontax resolve` turns a case into a full **work product**. Running `irontax resolve examples/mfj-two-children.json`
+(a 2024 joint return with $150,000 of wages and two children) resolves as **conditional** (`releasable: yes`):
+`$12,066` total tax, `$66` owed, with 235 stated default conditions listed for the preparer to confirm with the client.
+
+When a coverage guard fires — for example, a 2025 single filer under age 50 who contributes `$9,000` to a
+traditional IRA (above the `$7,000` statutory limit) without Form 5329 Part III — the work product comes back
+*not releasable* and explains why:
 
 ```
-| total_tax  | $12,066 | Uncertain or dependent on additional facts |
-| amount_owed| $66     | Uncertain or dependent on additional facts |
+| ira_deduction | $7,000 | Supported subject to specified conditions |
+| total_tax     | $7,515 | Uncertain or dependent on additional facts |
+| refund        | $4,485 | Uncertain or dependent on additional facts |
 
-- [required] unsupported provision: A preparer must evaluate Additional Medicare Tax (Form 8959,
-  Schedule 2 line 11) (IronTax TODO 12.6): Wages plus self-employment earnings exceed $125,000, ...
-- [recommended] confirm conditions: Confirm 23 stated conditions with the client.
+- [required] unsupported provision: A preparer must evaluate Excess contributions to traditional IRAs
+  (IRC §4973, Form 5329 Part III): Traditional IRA contributions (combined with any Roth IRA contributions)
+  exceed the annual statutory contribution limit ($7,000, or $8,000 age 50+, for 2024-2025; ...) ...
+- [required] policy no-release-with-uncertain: Uncertain conclusions must be resolved (facts obtained,
+  provisions computed by a preparer) before release.
 ```
 
 The work product also contains the cited authorities with their verification status, an independent
@@ -306,6 +315,7 @@ pip install -e ".[dev]"     # + pytest
 pip install -e ".[llm]"     # + the official anthropic SDK, only for the optional Claude provider
 pip install -e ".[crypto]"  # + cryptography, only to encrypt client workspaces at rest (IRONTAX_KEY)
 pip install -e ".[pdf]"     # + pypdf, only to read W-2, 1098 and 1099 PDFs (irontax extract)
+pip install -e ".[server]"  # + gunicorn>=22, only for multi-worker WSGI / Docker deployment
 ```
 
 Python 3.11 or later. The tests also run without installing: `python -m pytest -q`.
@@ -313,12 +323,13 @@ Python 3.11 or later. The tests also run without installing: `python -m pytest -
 ## Use
 
 ```
-irontax resolve examples/single-w2.json           # ten-stage work product (Markdown; --json for JSON)
+irontax resolve examples/single-w2.json           # ten-stage work product (Markdown; --json / --compact)
 irontax resolve examples/stock-sales.json         # Form 8949 from sales, Schedule D, the carryover to next year
 irontax resolve case.json --ask --save-case case.json   # asks for each missing fact, then resolves again
 irontax extract w2.pdf 1099-int.pdf --spouse w2-spouse.pdf --ira 1099-r.pdf --case case.json  # facts from forms
 irontax calc --year 2024 --facts '{"filing_status":"single","wages":50000}' --target total_tax --trace
 irontax plan examples/mfj-two-children.json       # ranked, proposed alternatives
+irontax doctor [--json] [--check-llm] [--url ...] # KB health, fingerprint, extras, env & LLM/server diagnostics
 irontax rules list | show <id> | validate
 irontax rules tree <id>                           # the rule as if/then/else branches, for a human reviewer
 irontax rules constraints [<id>]                  # every predicate, and when a rule abstains
@@ -329,16 +340,16 @@ irontax newlaw [--bulletins N] [--year Y] [--report [DIR]]  # new IRB items and 
 irontax research "<question>" [--top N] [--model M]  # stored-source passages; optional synthesis, quotes verified
 irontax knowledge mine [--min-count N] [--write]   # recurring research questions proposed as draft rules
 irontax authorities list | show <id> | verify | conflict <id> <id> --year 2024 [--circuit N | --state XX]
-irontax bench                                     # benchmark metrics (full IRS Tax Table included)
+irontax bench [--no-table]                        # benchmark metrics (full IRS/CA tables, or --no-table for fast run)
 irontax capabilities --write                      # regenerate docs/CAPABILITIES.md
 irontax export examples/single-w2.json --format irontrace|workpaper|html
 irontax knowledge save <case> --issue <id> --verified-by "<name>" | list | regress
-irontax client init <id> | list | show <id> | keygen  # per-client folders under clients/ (git-ignored)
+irontax client init <id> | list | show <id> | keygen | rotate <id>  # per-client folders under clients/ (git-ignored)
 irontax resolve case.json --client <id>           # also store the case and work product there
 irontax signoff <name> --client <id> --reviewer "<name>" --decision approved|changes_requested|rejected
 irontax signoff <name> --client <id> --status     # sign-offs go stale if the work product changes
 irontax memo <name> --client <id> --out memo.html # printable memo with its sign-offs
-irontax serve                                     # REST API + local GUI on http://127.0.0.1:8765
+irontax serve                                     # REST API + Streamable HTTP MCP (/mcp) + local GUI on 127.0.0.1:8765
 irontax mcp                                       # MCP server over stdio
 ```
 
@@ -388,35 +399,67 @@ Claude Desktop (`claude_desktop_config.json`):
 { "mcpServers": { "irontax": { "command": "irontax", "args": ["mcp"] } } }
 ```
 
-Tools: `irontax_fact_schema`, `irontax_calculate`, `irontax_resolve`, `irontax_plan`, `irontax_rules`,
-`irontax_authority`, `irontax_capabilities`. None of them writes files or reaches the network.
+**20 MCP tools** (available over both stdio `irontax mcp` and authenticated Streamable HTTP `POST /mcp`):
+* **Computation & simulation:** `irontax_calculate`, `irontax_resolve` (supports `compact: true` to trim default assumptions and full trace for lean agent context), `irontax_plan`, `irontax_extract`, `irontax_simulate`, `irontax_payroll`, `irontax_multiyear`, `irontax_rollforward`.
+* **Schema, rules & explanation:** `irontax_fact_schema`, `irontax_rules`, `irontax_explain`, `irontax_constraints`, `irontax_authority`, `irontax_capabilities`, `irontax_kb_status`, `irontax_sources`, `irontax_research`, `irontax_authorities_verify`.
+* **Tax-law watch (on-demand network checks):** `irontax_watch`, `irontax_newlaw`.
+
+Schema, rule, authority, and source listing tools support filtering and pagination (`return_type`, `search`, `prefix`, `limit`, `offset`). The server also exposes read-only MCP `resources` (`irontax://kb/status`, `irontax://capabilities/summary`, `irontax://facts/{return_type}`) and workflow `prompts` (`prepare_return`, `review_work_product`).
 `irontax_resolve` takes the whole case, the same JSON as a case file: facts plus lists such as `partnership_k1s`,
 `s_corporation_k1s`, `estate_trust_k1s`, `rentals` and `assets`. The server's instructions tell the agent to
 ask the user for every missing fact IronTax reports and never to guess one.
 
 ### REST and GUI
 
-`irontax serve` binds to 127.0.0.1, refuses non-local `Host` headers (DNS rebinding), and serves a
-single-page GUI at `/`. Endpoints: `GET /api/health | capabilities | facts | rules | rules/<id> | authorities/<id>`,
-`POST /api/calculate | resolve | plan`. `POST /api/resolve` takes the whole case, the same JSON as a case file. The GUI takes the case lists too (paste them or load a case file) and opens its work product with the questions IronTax needs answered, each with an input; answer them and resolve again.
+`irontax serve` binds to `127.0.0.1`, refuses non-local `Host` headers (DNS rebinding), supports optional Bearer
+authentication (`IRONTAX_API_KEY` / `IRONTAX_REQUIRE_AUTH=1`), GZip compression (`Accept-Encoding: gzip`), ETag
+caching, and `HEAD` requests, and serves a single-page GUI at `/`. For multi-worker production serving, mount the
+WSGI application `irontax.rest:wsgi_app` under Gunicorn (`pip install -e ".[server]"`).
+
+Endpoints:
+* **Discovery & health:** `GET /api`, `GET /api/openapi.json`, `GET /api/health` (liveness), `GET /api/ready` (readiness + KB SHA-256).
+* **Inspection:** `GET /api/capabilities`, `GET /api/facts`, `GET /api/rules`, `GET /api/rules/<id>`, `GET /api/explain/<id>`, `GET /api/authorities`, `GET /api/authorities/<id>`.
+* **Computation & ops:** `POST /api/calculate`, `POST /api/resolve`, `POST /api/plan`, `POST /api/extract`, `POST /api/simulate`, `POST /api/payroll`, `POST /api/multiyear`, `POST /api/rollforward`, `POST /api/research`, `POST /api/admin/reload`, and Streamable HTTP `POST /mcp`.
+
+`POST /api/resolve` takes the whole case, the same JSON as a case file (plus optional `compact`, `include_trace`, and `include_excerpts`). The GUI takes the case lists too (paste them or load a case file) and opens its work product with the questions IronTax needs answered, each with an input; answer them and resolve again.
+
+### Server & Docker deployment (Ubuntu / RTX 6000 Ada)
+
+IronTax ships with a hardened non-root `Dockerfile`, `docker-compose.yml` (Gunicorn WSGI + optional scheduled
+`irontax-watch` service), and `.env.example` designed for Ubuntu Linux servers paired with a local NVIDIA RTX 6000
+Ada GPU running vLLM or Ollama:
+
+```bash
+cp .env.example .env && chmod 600 .env   # set IRONTAX_API_KEY and IRONTAX_KEY
+docker compose up -d irontax             # hardened REST + Streamable HTTP MCP on 127.0.0.1:8765
+docker compose --profile watch up -d     # optional daily IRS / IRB / Title 26 watchdog
+```
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full production guide, MCP client configs (Claude Code,
+Claude Desktop, Cursor, Antigravity, OpenWebUI), RTX 6000 Ada vLLM/Ollama + UFW setup, Caddy/Nginx TLS snippets,
+key rotation, and troubleshooting.
 
 ## Optional language model
 
 ```
-irontax ask "I'm single and earned $62,500 in wages" --model ollama:llama3.1     # model on this machine
-IRONTAX_ALLOW_REMOTE=1 irontax resolve case.json --model anthropic               # Claude (claude-opus-5-6)
+irontax ask "I'm single and earned $62,500 in wages" --model ollama:llama3.1         # Ollama on this machine
+irontax ask "I'm single and earned $62,500 in wages" --model vllm:Qwen/Qwen2.5-32B-Instruct  # local vLLM
+IRONTAX_ALLOW_REMOTE=1 irontax resolve case.json --model anthropic                   # Claude (claude-opus-5-5)
 ```
 
-* **Local first.** `ollama:<model>` and `local:<model>` (`IRONTAX_LOCAL_URL`) talk to a server on this
-  machine. A remote provider must be enabled explicitly with `IRONTAX_ALLOW_REMOTE=1`.
+* **Local first.** `ollama:<model>`, `vllm:<model>`, `local:<model>` (`IRONTAX_LOCAL_URL`), and `openai:<model>`
+  talk to OpenAI-compatible `/v1` endpoints (`IRONTAX_LLM_TIMEOUT` and `IRONTAX_LLM_MAX_TOKENS` configure request
+  limits). Any non-loopback or cloud provider must be enabled explicitly with `IRONTAX_ALLOW_REMOTE=1`.
 * **Redaction.** SSNs/ITINs, EINs, emails, phone and account numbers are replaced before any call.
   Every remote call is appended, as sent, to `.irontax/audit.jsonl`.
 * **No repeat inference.** Answers are cached by a hash of the request in `.irontax/cache/`.
 * **Validated output.** Model-proposed facts must name a known input, quote the case text and pass
   type checks; they enter the case as assumptions, and the default policy sends the work product to review.
-* **Claude credentials:** `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`.
-  The default model, `claude-opus-5-6`, requires 30-day data retention. Under zero data retention,
-  use `--model anthropic:claude-opus-5-5`. Requests opt in to Anthropic's server-side refusal fallback.
+* **Claude credentials & zero data retention:** `ant auth login` (or set `ANTHROPIC_API_KEY`).
+  The default model under `make_model("anthropic")` is **`claude-opus-5-5`**, which complies with
+  `IRONTAX_ZERO_DATA_RETENTION=1` (on by default in server/Docker mode; models requiring 30-day retention such as
+  `claude-opus-5-6` are refused while zero data retention is enforced). Requests opt in to Anthropic's server-side
+  refusal fallback.
 
 ## Benchmarks
 
@@ -429,25 +472,30 @@ IRS source (and checked against that snapshot), or worked by hand with the deriv
 * citation validity and tax-year applicability;
 * inference calls.
 
-It also re-runs every row of the 2024, 2025 and 2026 IRS Tax Tables and every cell of the 2024, 2025 and
-2026 EIC Tables through the full engine. The 2026 Tax Table comes from the IRS draft instructions, and the
-2026 EIC Table from the final Pub. 596. A full run takes about 25 seconds, and it exits with code 2 if any case,
-evidence quote or table value fails. CI runs it, with the tests and every validator, on each push.
+It also re-runs every row of the 2024, 2025 and 2026 IRS Tax Tables, every cell of the 2024, 2025 and
+2026 EIC Tables, and every row of the 2024 and 2025 California Tax Tables (63,716 published table cells in total)
+through the full engine. The 2026 Tax Table comes from the IRS draft instructions, and the 2026 EIC Table from the
+final Pub. 596. For quick local iteration across all 528 cases without the 63,716 table cells, run
+`irontax bench --no-table`; full `irontax bench` checks every case, evidence quote, and published table cell and
+exits with code 2 if any check fails. CI runs it, with the tests and every validator, on each push.
 
 ## Layout
 
 ```
 src/irontax/
-  expr.py engine.py rules.py      safe expression language, lazy traced evaluator, rule IR
-  authority.py knowledge.py       authority store (hierarchy, conflicts, verification), loader
-  issues.py compliance.py         issue spotting, conflicts, classification, firm policies
-  pipeline.py planner.py          ten-stage resolution; backward planning over a transaction graph
-  bench.py capabilities.py        benchmarks and the generated capability matrix
-  llm.py assets.py integrations.py optional model; verified knowledge assets; IronTrace/IronXL export
-  explain.py sources.py           rule decision trees and constraints; source ingestion and impact
-  workspace.py review.py          client workspaces (optional encryption); sign-off and HTML memo
-  cli.py mcp_server.py rest.py ui/ interfaces
-  knowledge/                      sources, authorities, rules, issues, policies, planning, assets
+  expr.py engine.py rules.py          safe expression language, lazy traced evaluator, rule IR
+  authority.py knowledge.py           authority store (hierarchy, conflicts, verification), loader
+  issues.py compliance.py positions.py issue spotting, conflicts, classification, policies, Cir. 230
+  pipeline.py planner.py              ten-stage resolution; backward planning over a transaction graph
+  carryforward.py multiyear.py        year-to-year carryovers and consecutive multiyear simulation
+  flowthrough.py payroll.py rentals.py entity-to-owner K-1s, Form 941/940/Sch H payroll, Schedule E
+  documents.py research.py mining.py  fillable PDF extraction, BM25 source search, draft-rule mining
+  watch.py newlaw.py sources.py       source watchdog, IRB/Title 26 law watch, source ingestion/impact
+  bench.py capabilities.py explain.py benchmarks, generated capability matrix, rule trees/constraints
+  llm.py assets.py integrations.py    optional model; verified knowledge assets; IronTrace/IronXL export
+  workspace.py review.py              encrypted client workspaces (MultiFernet/HKDF); sign-off & memo
+  cli.py mcp_server.py rest.py ui/    CLI, stdio & Streamable HTTP MCP, WSGI/REST API, local GUI
+  knowledge/                          sources, authorities, rules, issues, policies, planning, coverage
 benchmarks/  docs/  examples/  tests/
 ```
 
