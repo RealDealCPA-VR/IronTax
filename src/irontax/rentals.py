@@ -107,7 +107,9 @@ Schedule E lines pro rata (Pub. 527 lets you allocate them any way you wish; a c
 """
 from __future__ import annotations
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
+
+from .money import D
 
 EXPENSES = ("advertising", "auto_travel", "cleaning_maintenance", "commissions", "insurance", "legal_professional",
             "management", "mortgage_interest", "other_interest", "repairs", "supplies", "taxes", "utilities",
@@ -118,7 +120,7 @@ KEYS = {"description", "type", "fair_rental_days", "personal_use_days", "rents",
         "net_investment_income", "real_estate_professional", "average_stay_7_days_or_less",
         "significant_personal_services", "material_participation", "direct_expenses", "itemizes_deductions",
         "excess_mortgage_interest", "excess_real_estate_taxes", "prior_operating_carryover",
-        "prior_depreciation_carryover", "at_risk", "prior_at_risk", "prior_unallowed_qbi"}
+        "prior_depreciation_carryover", "at_risk", "prior_at_risk", "prior_at_risk_qbi", "prior_unallowed_qbi"}
 WORKSHEET_5_1 = ("itemizes_deductions", "excess_mortgage_interest", "excess_real_estate_taxes",
                  "prior_operating_carryover", "prior_depreciation_carryover")
 REAL_ESTATE = (1, 2, 3, 4, 5, 7, 8)
@@ -128,15 +130,15 @@ TODO = "TODO 13.16"
 
 
 def _d(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not an amount (must be finite)") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not an amount")
-    return d
 
 
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases")   # and part_iii (irontax.schedule_k1.part_iii)
@@ -212,13 +214,29 @@ def _short_term(p: dict, kind, what: str) -> bool:
 
 
 def _spread(amounts: dict, limit: Decimal) -> dict:
-    """``limit`` spread over ``amounts`` pro rata, to the cent, the rounding on the largest."""
+    """``limit`` spread over ``amounts`` pro rata, to the cent, adjusting remainders without negative shares."""
     total = sum(amounts.values(), Decimal(0))
     if total <= limit:
         return dict(amounts)
     out = {k: (v * limit / total).quantize(CENT, ROUND_HALF_UP) for k, v in amounts.items()}
-    if out:
-        out[max(out, key=lambda k: amounts[k])] += limit - sum(out.values(), Decimal(0))
+    target = limit.quantize(CENT, ROUND_FLOOR)
+    diff = target - sum(out.values(), Decimal(0))
+    if diff < 0:
+        for k in sorted(out, key=lambda x: (out[x], amounts[x]), reverse=True):
+            if diff >= 0:
+                break
+            take = min(-diff, out[k])
+            if take > 0:
+                out[k] -= take
+                diff += take
+    elif diff > 0:
+        for k in sorted(out, key=lambda x: (amounts[x] - out[x], amounts[x]), reverse=True):
+            if diff <= 0:
+                break
+            give = min(diff, max(Decimal(0), amounts[k] - out[k]))
+            if give > 0:
+                out[k] += give
+                diff -= give
     return out
 
 
@@ -307,14 +325,33 @@ def fifo_qbi(tracking: list, prior_allowed: Decimal) -> tuple:
     return qbi, nxt
 
 
-def _qbi_allowed(row: dict, prior_allowed: Decimal) -> None:
+def _fifo_split(tracking: list, prior_allowed: Decimal) -> tuple[Decimal, list, list]:
+    """FIFO over QBI Loss Tracking Worksheet rows: returns (qbi_part, freed_rows, remaining_rows)."""
+    left, qbi, freed, nxt = prior_allowed, Decimal(0), [], []
+    for r in tracking:
+        take = min(left, r["amount"])
+        part = r["qbi"] if take == r["amount"] else (take * r["qbi"] / r["amount"]).quantize(CENT, ROUND_HALF_UP)
+        left -= take
+        qbi += part
+        if take:
+            freed.append({"year": r["year"], "amount": take, "qbi": part})
+        if r["amount"] - take:
+            nxt.append({"year": r["year"], "amount": r["amount"] - take, "qbi": r["qbi"] - part})
+    return qbi, freed, nxt
+
+
+def _qbi_allowed(row: dict, prior_allowed: Decimal, extra_prior: list | None = None,
+                 extra_prior_total: Decimal = Decimal(0)) -> None:
     """Uses the prior loss allowed FIFO over the tracked years: row["qbi_prior_allowed"] (the QBI part, a positive
     loss) and row["qbi_loss_tracking_next"], with this year's unallowed loss added."""
-    qbi, nxt = fifo_qbi(row["qbi_tracking"], prior_allowed)
-    current = row["unallowed"] - (row["prior_unallowed"] - prior_allowed)
+    tracking = sorted((row.get("qbi_tracking") or []) + list(extra_prior or []), key=lambda x: x["year"])
+    qbi, _, nxt = _fifo_split(tracking, prior_allowed)
+    prior_total = row["prior_unallowed"] + extra_prior_total
+    current = row["unallowed"] - (prior_total - prior_allowed)
     if current > 0:
         nxt.append({"year": row["qbi_year"], "amount": current, "qbi": current})
-    row["qbi_prior_allowed"], row["qbi_loss_tracking_next"] = qbi, nxt
+    row["qbi_prior_allowed"] = row.get("at_risk_qbi_absorbed", Decimal(0)) + qbi
+    row["qbi_loss_tracking_next"] = nxt
 
 
 def prepare(rentals: list, year: int) -> dict:
@@ -337,7 +374,7 @@ def prepare(rentals: list, year: int) -> dict:
         seen_descriptions.add(desc)
         kind = p.get("type")
         if kind not in REAL_ESTATE + (6,):
-            raise ValueError(f"{what}: type is 1, 2, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
+            raise ValueError(f"{what}: type is 1, 2, 3, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
         if "less_than_30_percent_depreciable" in p and kind != 5:
             raise ValueError(f"{what}: less_than_30_percent_depreciable is for type 5")
         professional = _professional(p, kind, what)
@@ -370,7 +407,7 @@ def prepare(rentals: list, year: int) -> dict:
             if rented + personal > 366:
                 raise ValueError(f"{what}: fair_rental_days + personal_use_days ({rented + personal}) cannot exceed 366")
             if personal and kind not in DWELLING:
-                raise ValueError(f"{what}: personal-use days are for a dwelling unit (type 1, 2 or 8)")
+                raise ValueError(f"{what}: personal-use days are for a dwelling unit (type 1, 2, 3 or 8)")
             if personal:
                 # Instructions for Schedule E, line 2: expenses are allocated by days of personal use to total use
                 share = Decimal(rented) / Decimal(rented + personal)
@@ -386,7 +423,7 @@ def prepare(rentals: list, year: int) -> dict:
         divided = lines
         lines = {k: lines.get(k, Decimal(0)) + direct.get(k, Decimal(0)) for k in sorted(set(lines) | set(direct))}
         line20 = sum(lines.values(), Decimal(0))
-        line21 = income - line20
+        raw_line21 = line21 = income - line20
         row = {"description": str(p.get("description", f"Property {chr(64 + n)}")), "type": kind,
                "line3": income if kind != 6 else Decimal(0), "line4": income if kind == 6 else Decimal(0),
                "expenses": {line: lines[line] for line in sorted(lines)},
@@ -397,7 +434,8 @@ def prepare(rentals: list, year: int) -> dict:
                 row.update(line21=line21, form_6198=at_risk, at_risk_carryforward=at_risk["carryforward"])
         if kind == 6:
             if set(p) & {"fair_rental_days", "personal_use_days", "active_participation", "prior_unallowed",
-                         "trade_or_business", "direct_expenses", *WORKSHEET_5_1}:
+                         "trade_or_business", "direct_expenses", "prior_at_risk_qbi", "prior_unallowed_qbi",
+                         *WORKSHEET_5_1}:
                 raise ValueError(f"{what}: royalties take only description, type, rents, expenses, all_at_risk, at_risk "
                                  "and prior_at_risk")
             facts["rental_royalty_income"] += line21
@@ -406,6 +444,30 @@ def prepare(rentals: list, year: int) -> dict:
             rows.append(row)
             continue
         business = _flag(p, "trade_or_business", what)
+        prior_ar = _d(p.get("prior_at_risk", 0), f"{what} prior_at_risk")
+        if business and prior_ar > 0:
+            ar_tracking = _qbi_tracking(p.get("prior_at_risk_qbi"), prior_ar, year, what,
+                                        key="prior_at_risk_qbi", total="prior_at_risk")
+        elif "prior_at_risk_qbi" in p:
+            raise ValueError(f"{what}: prior_at_risk_qbi is for a rental that is a trade or business for the QBI "
+                             f"deduction, with a prior at-risk loss")
+        else:
+            ar_tracking = []
+        if business and row.get("form_6198"):
+            ar_carry = row["at_risk_carryforward"]
+            ar_current_loss = max(Decimal(0), -raw_line21)
+            ar_total_allowed = prior_ar + ar_current_loss - ar_carry
+            ar_prior_allowed = min(prior_ar, ar_total_allowed)
+            ar_current_allowed = ar_total_allowed - ar_prior_allowed
+            ar_qbi_freed, ar_freed_rows, ar_nxt = _fifo_split(ar_tracking, ar_prior_allowed)
+            if ar_current_loss - ar_current_allowed > 0:
+                ar_nxt.append({"year": year, "amount": ar_current_loss - ar_current_allowed,
+                               "qbi": ar_current_loss - ar_current_allowed})
+            row["at_risk_qbi_tracking_next"] = ar_nxt
+            row["_ar_qbi"] = {"raw_line21": raw_line21, "prior_allowed": ar_prior_allowed,
+                              "qbi_freed": ar_qbi_freed, "freed_rows": ar_freed_rows,
+                              "current_allowed": ar_current_allowed}
+            row["qbi_year"] = year
         prior = _d(p.get("prior_unallowed", 0), f"{what} prior_unallowed")
         if prior < 0:
             raise ValueError(f"{what}: prior_unallowed is a positive amount")
@@ -424,7 +486,8 @@ def prepare(rentals: list, year: int) -> dict:
             if professional or business:
                 raise ValueError(f"{what}: {'real_estate_professional' if professional else 'trade_or_business'} "
                                  f"true is for a rental not used as a home")
-            carried = p.get("prior_operating_carryover") or p.get("prior_depreciation_carryover")
+            carried = (_d(p.get("prior_operating_carryover", 0), f"{what} prior_operating_carryover")
+                       or _d(p.get("prior_depreciation_carryover", 0), f"{what} prior_depreciation_carryover"))
             if line21 < 0 or carried:
                 # Pub. 527 Worksheet 5-1: rental expenses limited to the rents
                 allowed, ws = worksheet_5_1(p, income, divided, direct, share, what)
@@ -585,19 +648,54 @@ def finish(prepared: dict, activities: list | None) -> dict:
         prepared["totals"]["line43"] = sum((r["line21"] for r in rows if r.get("real_estate_professional")),
                                            Decimal(0))
     prepared["rental_passive_reported"] = reported
+    rental_qbi = Decimal(0)
     for r in rows:
-        if r.get("qbi_tracking"):
-            if r.get("former_passive"):
-                prior_allowed = min(Decimal(0), r["line21"]) - r["line22"]
-            elif r.get("nonpassive"):
-                prior_allowed = r["prior_unallowed"]
-            else:   # Regulations section 1.199A-3(b)(1)(iv)(A): the oldest losses are used first
-                prior_allowed = min(r["prior_unallowed"], -r["line22"])
-            r["prior_allowed"] = prior_allowed
-            _qbi_allowed(r, prior_allowed)
+        ar = r.pop("_ar_qbi", None)
+        if ar is not None:
+            raw21 = ar["raw_line21"]
+            if r.get("nonpassive") or r.get("former_passive") or r["line21"] >= 0:
+                # All freed prior at-risk losses are allowed immediately (not suspended by Form 8582).
+                r["at_risk_qbi_absorbed"] = ar["qbi_freed"]
+                if r.get("qbi_tracking"):
+                    if r.get("former_passive"):
+                        prior_allowed = min(Decimal(0), r["line21"]) - r["line22"]
+                    elif r.get("nonpassive"):
+                        prior_allowed = r["prior_unallowed"]
+                    else:
+                        prior_allowed = min(r["prior_unallowed"], -r["line22"])
+                    r["prior_allowed"] = prior_allowed
+                    _qbi_allowed(r, prior_allowed)
+                else:
+                    r["qbi_prior_allowed"] = ar["qbi_freed"]
+                if r.get("trade_or_business"):
+                    rental_qbi += raw21 if raw21 >= 0 else -ar["current_allowed"]
+            else:
+                # Passive loss on line 21: current-year profit (if any) absorbs oldest freed at-risk losses immediately;
+                # any remaining freed at-risk losses enter Form 8582 alongside prior_unallowed.
+                absorbed = min(max(Decimal(0), raw21), ar["prior_allowed"])
+                qbi_abs, _, ar_to_8582 = _fifo_split(ar["freed_rows"], absorbed)
+                r["at_risk_qbi_absorbed"] = qbi_abs
+                extra_total = sum((x["amount"] for x in ar_to_8582), Decimal(0))
+                prior_total = r["prior_unallowed"] + extra_total
+                prior_allowed = min(prior_total, -r["line22"])
+                r["prior_allowed"] = prior_allowed
+                _qbi_allowed(r, prior_allowed, ar_to_8582, extra_total)
+                if r.get("trade_or_business"):
+                    rental_qbi += raw21 if raw21 >= 0 else r["line22"] + prior_allowed
+        else:
+            if r.get("qbi_tracking"):
+                if r.get("former_passive"):
+                    prior_allowed = min(Decimal(0), r["line21"]) - r["line22"]
+                elif r.get("nonpassive"):
+                    prior_allowed = r["prior_unallowed"]
+                else:   # Regulations section 1.199A-3(b)(1)(iv)(A): the oldest losses are used first
+                    prior_allowed = min(r["prior_unallowed"], -r["line22"])
+                r["prior_allowed"] = prior_allowed
+                _qbi_allowed(r, prior_allowed)
+            if r.get("trade_or_business"):
+                rental_qbi += r["line21"] if r["line21"] >= 0 else r["line22"] + r.get("prior_allowed", Decimal(0))
     # Instructions for Form 8995: only the part of a loss included in taxable income is qualified business income;
     # the prior losses allowed are a loss from a separate trade or business (line 3)
-    prepared["rental_qbi"] = sum((r["line21"] if r["line21"] >= 0 else r["line22"] + r.get("prior_allowed", 0)
-                                  for r in rows if r.get("trade_or_business")), Decimal(0))
+    prepared["rental_qbi"] = rental_qbi
     prepared["rental_qbi_prior_allowed"] = sum((r.get("qbi_prior_allowed", Decimal(0)) for r in rows), Decimal(0))
     return prepared

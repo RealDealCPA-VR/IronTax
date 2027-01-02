@@ -111,7 +111,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from .schedule_k1 import ccf, fold_debt_financed_interest, CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, credits, fold_code_s, new_totals, part_iii, place
+from .schedule_k1 import ccf, fold_debt_financed_interest, CREDITS, MONEY as K1065_MONEY, _cents, _d, _flag, _pro_rata_cents, credits, fold_code_s, new_totals, part_iii, place
 
 TODO = "TODO 13.16"
 MONEY = ("box1", "box2", "box3", "box4", "box5a", "box5b", "box6", "box7", "box8a", "box8b", "box8c", "box9", "box10b_business_loss", "box10b_income_producing_loss",
@@ -167,15 +167,8 @@ DEDUCTIONS = {**CONTRIBUTIONS, "investment_interest": "box12h", "foreign_taxes":
 
 
 def _pro_rata(wanted: dict, limit: Decimal) -> dict:
-    """Allocate ``limit`` over ``wanted`` in proportion, rounded to cents, with the rounding on the largest."""
-    total = sum(wanted.values(), Decimal(0))
-    if total <= limit:
-        return dict(wanted)
-    out = {c: _cents(v * limit / total) for c, v in wanted.items()}
-    diff = limit - sum(out.values(), Decimal(0))
-    if diff:
-        out[max(out, key=lambda c: wanted[c])] += diff
-    return out
+    """Allocate ``limit`` over ``wanted`` in proportion, rounded to cents without negative shares."""
+    return _pro_rata_cents(wanted, limit)
 
 
 def loans_of(k1: dict, what: str) -> list:
@@ -228,10 +221,10 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
         raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
                          f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
-    v = {k: _d(at.get(k, 0)) for k in AT_RISK[:3]}
+    v = {k: _d(at.get(k, 0), f"{what} at_risk {k}") for k in AT_RISK[:3]}
     if v["increases"] < 0 or v["decreases"] < 0:
         raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
-    prior = _d(k1.get("prior_at_risk", 0))
+    prior = _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk")
     if prior < 0:
         raise ValueError(f"{what}: prior_at_risk is a positive amount")
     line1 = ordinary - prior
@@ -245,7 +238,7 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
 
 def form_7203(k1: dict, what: str = "K-1") -> dict:
     """Form 7203 Parts I-III for one S corporation K-1."""
-    a = {k: _d(k1.get(k, 0)) for k in MONEY}
+    a = {k: _d(k1.get(k, 0), f"{what} {k}") for k in MONEY}
     for k in ("beginning_stock_basis", "contributions", "box4", "box5a", "box5b", "box6", "box16a", "box16b",
               "box16c", "box16d", "box16e", "wages_from_corporation", "box17a", "box17b", "box10b_gain", "box10e", "box10f", "box10g", "box10k_gains", "box10j", "box10j_taxable", *DEDUCTIONS.values()):
         if a[k] < 0:
@@ -253,7 +246,7 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     if a["box10b_gain"] and a["box10b_gain"] >= a["box10b_business_loss"] + a["box10b_income_producing_loss"]:
         raise ValueError(f"{what}: box 10 code B is a net loss from involuntary conversions (a net gain is on the "
                          f"corporation's Form 4797 line 3, so in box 9): box10b_gain must be less than the losses")
-    prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
+    prior = {k: _d(v, f"{what} prior_suspended {k}") for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
         if (k not in BOXES and k not in DEDUCTIONS) or v < 0:
             raise ValueError(f"{what}: prior_suspended {k} must be one of {', '.join((*BOXES, *DEDUCTIONS))}, "
@@ -283,10 +276,11 @@ def form_7203(k1: dict, what: str = "K-1") -> dict:
     # Part II, lines 16-27, one column per loan.
     cols = []
     for n, loan in enumerate(loans, 1):
-        c = {"line16": _d(loan.get("balance_begin", 0)), "line17": _d(loan.get("advances", 0)),
-             "line19": _d(loan.get("repayment", 0))}
+        c = {"line16": _d(loan.get("balance_begin", 0), f"{what} loan {n} balance_begin"),
+             "line17": _d(loan.get("advances", 0), f"{what} loan {n} advances"),
+             "line19": _d(loan.get("repayment", 0), f"{what} loan {n} repayment")}
         c["line18"] = c["line16"] + c["line17"]
-        c["line21"] = _d(loan.get("debt_basis_begin", loan.get("balance_begin", 0)))
+        c["line21"] = _d(loan.get("debt_basis_begin", loan.get("balance_begin", 0)), f"{what} loan {n} debt_basis_begin")
         if min(c["line16"], c["line17"], c["line19"], c["line21"]) < 0 or c["line21"] > c["line16"] or \
                 c["line19"] > c["line18"]:
             raise ValueError(f"{what}: loan {n}: the amounts must be zero or more, debt_basis_begin at most "
@@ -375,7 +369,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                              "the corporation's tax year) is required")
         k1, code_s_nii = fold_code_s(k1, what, ("box10s_short_term", "box10s_long_term", "box7", "box8a"))
         k1 = fold_debt_financed_interest(k1, what, "box12ac", "box12h")
-        a7 = {k: _d(k1.get(k, 0)) for k in MONEY}
+        a7 = {k: _d(k1.get(k, 0), f"{what} {k}") for k in MONEY}
         if a7["box12l"] and year >= 2027:
             raise ValueError(f"{what}: box 12 code L (deductions, portfolio income (other)) is supported for "
                              f"2024-2026 (Schedule K-1 (Form 1120-S) instructions for {year} are not stored)")
@@ -405,7 +399,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
 
         def at_risk_rule(net, loss_allowed, other_ded=Decimal(0), k1=k1, a=a, what=what):
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
-            if loss_allowed or _d(k1.get("prior_at_risk", 0)) or (other_ded and k1.get("all_at_risk") is False):
+            if loss_allowed or _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk") or (other_ded and k1.get("all_at_risk") is False):
                 if not _flag(k1, "all_at_risk", what):
                     for box in ("box10e", "box10f", "box10g"):
                         if a7[box]:

@@ -55,6 +55,7 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
 from .form8949 import holding_term
+from .money import D
 
 RULE = "fed.ind.form_4562"
 PERSONAL = ("3", "5", "7", "10", "15", "20")
@@ -70,15 +71,15 @@ DISPOSED_KEYS = {"date", "gross_sales_price", "expense_of_sale", "net_investment
 
 
 def _d(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not a number")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not a finite number") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not a number") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not a finite number")
-    return d
 
 
 def _date(v, what: str) -> date:
@@ -107,6 +108,8 @@ def _rate(table: list, recovery_year: int) -> Decimal:
 def prepare(assets: list[dict], year: int, registry, *, filing_status: str | None = None,
             elect_40_percent: bool = False) -> dict:
     """Rows per asset, the Form 4562 lines, and the facts for rule fed.ind.form_4562."""
+    if not isinstance(assets, list):
+        raise ValueError("assets must be a list of asset objects")
     p = _params(registry, year)
     tables, rates = p["macrs_tables"], p["special_allowance"]
     if elect_40_percent and not rates["election_40"]:
@@ -118,7 +121,10 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
         what = f"asset {n} ({a.get('description', '')})"
         unknown = set(a) - ASSET_KEYS
         if unknown:
-            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(ASSET_KEYS)}")
+        for flag in ("special_allowance", "listed", "passenger_auto", "suv"):
+            if flag in a and not isinstance(a[flag], bool):
+                raise ValueError(f"{what}: {flag} must be true or false")
         cls = str(a.get("property_class", ""))
         if cls not in PERSONAL and cls not in REAL and cls != "197":
             raise ValueError(f"{what}: property_class {cls!r} is not one of {', '.join(PERSONAL + tuple(REAL))} or 197")
@@ -146,7 +152,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 raise ValueError(f"{what}: disposed must give date, gross_sales_price and net_investment_income")
             unknown_d = set(disposed) - DISPOSED_KEYS
             if unknown_d:
-                raise ValueError(f"{what}: unknown disposed keys {sorted(unknown_d)}")
+                raise ValueError(f"{what}: unknown disposed keys {sorted(unknown_d)}; valid keys: {sorted(DISPOSED_KEYS)}")
             disposed = dict(disposed, when=_date(disposed.get("date"), f"{what} disposed date"))
             if disposed["when"].year != year:
                 raise ValueError(f"{what}: disposed of in {disposed['when'].year}, not {year}")
@@ -191,6 +197,8 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
             raise ValueError(f"{i['what']}: section 179 on a passenger automobile (with the depreciation limits) is "
                              "not supported yet")
         first_bu = _d(i["a"].get("first_year_business_use", i["bu"]), f"{i['what']} first_year_business_use")
+        if not 0 < first_bu <= 1:
+            raise ValueError(f"{i['what']}: first_year_business_use must be more than 0 and at most 1")
         if i["listed"] and first_bu > Decimal("0.5") >= i["bu"]:
             raise ValueError(f"{i['what']}: listed property whose business use fell to 50% or less must recapture "
                              "excess depreciation; that is not supported yet")
@@ -261,6 +269,8 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                 if conv not in ("HY", "MQ1", "MQ2", "MQ3", "MQ4"):
                     raise ValueError(f"{i['what']}: give the convention used in its first year (HY or MQ1-MQ4)")
                 pct = _d(a.get("special_allowance_percent", ""), f"{i['what']} special_allowance_percent")
+                if not 0 <= pct <= 100:
+                    raise ValueError(f"{i['what']}: special_allowance_percent must be between 0 and 100")
             row["convention"] = conv
             row["special_allowance_percent"] = pct
             remaining = basis - i["s179"]
@@ -366,8 +376,12 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
             if i["bu"] != 1:   # Pub. 544: the personal part is figured separately; its loss is not deductible
                 p_basis = _d(a.get("cost"), f"{i['what']} cost") - basis + (expense - bu_expense)
                 gain = price - bu_price - p_basis
+                try:
+                    p_term = holding_term(acquired, sold["when"], a.get("term"))
+                except ValueError as e:
+                    raise ValueError(f"{i['what']}: {e}") from None
                 personal.append({"description": a.get("description", ""), "proceeds": price - bu_price,
-                                 "basis": p_basis, "gain": gain, "term": holding_term(acquired, sold["when"], a.get("term")),
+                                 "basis": p_basis, "gain": gain, "term": p_term,
                                  "deductible": gain > 0})
             sale = {"description": a.get("description", ""), "property_type": "1250" if real else "1245",
                           "macrs_real_property": cls in REAL, "date_acquired": acquired,
@@ -433,11 +447,17 @@ def _increases_this_year(i: dict, year: int) -> Decimal:
         if not isinstance(inc, dict) or set(inc) != {"amount", "month", "months"}:
             raise ValueError(f"{what}: give amount, month (YYYY-MM) and months (the rest of the 15-year period)")
         start = _months(_date(f"{inc['month']}-01", f"{what} month"))
-        months = int(inc["months"])
+        raw_months = inc["months"]
+        if isinstance(raw_months, bool) or not isinstance(raw_months, int):
+            raise ValueError(f"{what}: months must be a whole number")
+        months = raw_months
         if i["cls"] != "197" or not 0 < months <= 180 or start + months != _months(i["placed"]) + 180:
             raise ValueError(f"{what}: a basis increase of a section 197 intangible runs to the end of its 180 months")
+        amt = _d(inc["amount"], f"{what} amount")
+        if amt < 0:
+            raise ValueError(f"{what}: amount cannot be negative")
         used = max(0, min(start + months, year * 12 + 12) - max(start, year * 12))
-        total += _cents(_d(inc["amount"], f"{what} amount") * used / months)
+        total += _cents(amt * used / months)
     return total
 
 
@@ -446,8 +466,13 @@ def _increases_before(a: dict, year: int, what: str) -> tuple[Decimal, Decimal]:
     month from the first day of each increase's month (Regulations section 1.197-2(f)(2)(i))."""
     amount = prior = Decimal(0)
     for n, inc in enumerate(a.get("basis_increases") or [], 1):
-        start, months = _months(_date(f"{inc['month']}-01", f"{what} basis_increases {n} month")), int(inc["months"])
+        raw_months = inc["months"]
+        if isinstance(raw_months, bool) or not isinstance(raw_months, int):
+            raise ValueError(f"{what} basis_increases {n}: months must be a whole number")
+        start, months = _months(_date(f"{inc['month']}-01", f"{what} basis_increases {n} month")), raw_months
         value = _d(inc["amount"], f"{what} basis_increases {n} amount")
+        if value < 0:
+            raise ValueError(f"{what} basis_increases {n}: amount cannot be negative")
         amount += value
         prior += _cents(value * max(0, min(start + months, year * 12) - start) / months)
     return amount, prior
@@ -497,8 +522,19 @@ def _retained_197(items: list, rows: list, lines: dict) -> None:
         total = sum(bases, Decimal(0))
         if total <= 0:
             raise ValueError(f"{i['what']}: the retained intangibles have no adjusted basis left (TODO 13.30)")
+        target = _cents(loss)
         shares = [_cents(loss * b / total) for b in bases]
-        shares[max(range(len(kept)), key=lambda n: bases[n])] += loss - sum(shares, Decimal(0))
+        diff = target - sum(shares, Decimal(0))
+        if diff < 0:
+            for idx in sorted(range(len(shares)), key=lambda n: (shares[n], bases[n]), reverse=True):
+                if diff >= 0:
+                    break
+                take = min(-diff, shares[idx])
+                if take > 0:
+                    shares[idx] -= take
+                    diff += take
+        elif diff > 0:
+            shares[max(range(len(kept)), key=lambda n: bases[n])] += diff
         for (j, r), share in zip(kept, shares):
             if not share:
                 continue
@@ -526,18 +562,27 @@ def _one_1245_property(sales: list, year: int) -> list:
         if len(group) == 1:
             out.extend(group)
             continue
-        if any(holding_term(g["date_acquired"], date.fromisoformat(g["date_sold"])) == "short" for g in group) \
-                or len({g["net_investment_income"] for g in group}) > 1 or len({g["date_sold"] for g in group}) > 1:
+        try:
+            any_short = any(
+                holding_term(g["date_acquired"], date.fromisoformat(g["date_sold"]), g.get("term")) == "short"
+                for g in group)
+        except ValueError as e:
+            raise ValueError(f"section 197 intangibles ({label}): {e}") from None
+        if any_short or len({g["net_investment_income"] for g in group}) > 1 or len({g["date_sold"] for g in group}) > 1:
             raise ValueError(f"section 197 intangibles disposed of together ({label}) held one year or less, sold on "
                              "different dates or with different net_investment_income answers are not supported as one "
                              "section 1245 property (TODO 13.30)")
-        out.append({"description": f"Section 197 intangibles ({label}), one section 1245 property (section 1245(b)(8))",
-                    "property_type": "1245", "date_acquired": min(g["date_acquired"] for g in group),
+        earliest = min(g["date_acquired"] for g in group)
+        combined = {"description": f"Section 197 intangibles ({label}), one section 1245 property (section 1245(b)(8))",
+                    "property_type": "1245", "date_acquired": earliest,
                     "date_sold": group[0]["date_sold"],
                     "gross_sales_price": sum((g["gross_sales_price"] for g in group), Decimal(0)),
                     "cost": sum((g["cost"] for g in group), Decimal(0)),
                     "depreciation": sum((g["depreciation"] for g in group), Decimal(0)),
-                    "net_investment_income": group[0]["net_investment_income"]})
+                    "net_investment_income": group[0]["net_investment_income"]}
+        if earliest[5:] == "02-29":
+            combined["term"] = "long"
+        out.append(combined)
     return out
 
 

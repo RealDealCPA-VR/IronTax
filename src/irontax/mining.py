@@ -13,6 +13,8 @@ quotes its authorities from stored sources and validates it (CLAUDE.md rules 1 a
 """
 from __future__ import annotations
 
+import bisect
+import contextlib
 import datetime as _dt
 import hashlib
 import json
@@ -20,10 +22,41 @@ import os
 import re
 from pathlib import Path
 
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
+
 from .research import terms
 
 LOG = "research.jsonl"
 SIMILAR = 0.5
+
+
+@contextlib.contextmanager
+def _file_lock(f):
+    """Cross-platform advisory exclusive file lock for concurrent research.jsonl appends."""
+    if fcntl is not None:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            f.flush()
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        yield
 
 
 def home(path: str | Path | None = None) -> Path:
@@ -32,15 +65,19 @@ def home(path: str | Path | None = None) -> Path:
 
 def log(rep: dict, directory: str | Path | None = None) -> Path | None:
     """Append a synthesized research answer to the log. Answers without a verified citation are not logged."""
-    if not rep.get("answer") or not rep.get("citations"):
+    if not isinstance(rep, dict) or not rep.get("question") or not rep.get("answer") or not rep.get("citations"):
         return None
     d = home(directory)
     d.mkdir(parents=True, exist_ok=True)
     rec = {"time": _dt.datetime.now().isoformat(timespec="seconds"), "question": rep["question"],
            "answer": rep["answer"], "citations": rep["citations"]}
     path = d / LOG
-    with open(path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    line = json.dumps(rec, ensure_ascii=False) + "\n"
+    with open(path, "a+", encoding="utf-8") as f:
+        with _file_lock(f):
+            f.seek(0, os.SEEK_END)
+            f.write(line)
+            f.flush()
     return path
 
 
@@ -72,22 +109,49 @@ def _similar(a: dict, b: dict) -> bool:
 
 
 def _groups(records: list[dict]) -> list[list[dict]]:
-    """Connected groups under ``_similar`` (union-find)."""
-    parent = list(range(len(records)))
+    """Connected groups under ``_similar`` (union-find with inverted indices for quotes and words)."""
+    n = len(records)
+    parent = list(range(n))
     word_sets = [set(terms(r["question"])) for r in records]
-    quote_sets = [{(c["source"], c["quote"]) for c in r["citations"]} for r in records]
+    by_word: dict[str, list[int]] = {}
+    by_quote: dict[tuple[str, str], list[int]] = {}
+    for i, r in enumerate(records):
+        for w in word_sets[i]:
+            by_word.setdefault(w, []).append(i)
+        for q in {(c["source"], c["quote"]) for c in r["citations"]}:
+            by_quote.setdefault(q, []).append(i)
 
-    def find(i):
+    def find(i: int) -> int:
         while parent[i] != i:
             parent[i] = parent[parent[i]]
             i = parent[i]
         return i
-    for i in range(len(records)):
-        wi, qi = word_sets[i], quote_sets[i]
-        for j in range(i + 1, len(records)):
-            wj = word_sets[j]
-            if (wi and wj and len(wi & wj) / len(wi | wj) >= SIMILAR) or bool(qi & quote_sets[j]):
-                parent[find(i)] = find(j)
+
+    for idxs in by_quote.values():
+        if len(idxs) > 1:
+            root = find(idxs[0])
+            for j in idxs[1:]:
+                rj = find(j)
+                if rj != root:
+                    parent[rj] = root
+    for i, wi in enumerate(word_sets):
+        if not wi:
+            continue
+        ri = find(i)
+        shared: dict[int, int] = {}
+        for w in wi:
+            postings = by_word[w]
+            pos = bisect.bisect_right(postings, i)
+            for j in postings[pos:]:
+                if find(j) != ri:
+                    shared[j] = shared.get(j, 0) + 1
+        len_i = len(wi)
+        for j, inter in shared.items():
+            if inter / (len_i + len(word_sets[j]) - inter) >= SIMILAR:
+                rj = find(j)
+                if rj != ri:
+                    parent[ri] = rj
+                    ri = rj
     by: dict[int, list[dict]] = {}
     for i, r in enumerate(records):
         by.setdefault(find(i), []).append(r)
@@ -107,13 +171,15 @@ def mine(kb, directory: str | Path | None = None, min_count: int = 3) -> list[di
         common = [w for w, n in sorted(words.items(), key=lambda kv: (-kv[1], kv[0])) if n * 2 >= len(group)][:5]
         slug = "-".join(common) or "question"
         digest = hashlib.sha256("\n".join(sorted(r["question"] for r in group)).encode()).hexdigest()[:8]
-        auths = sorted({a for r in group for c in r["citations"] for a in c.get("authorities", [])
-                        if a in kb.store.authorities})
-        quotes = []
+        auths = sorted({a for r in group for c in r["citations"] if isinstance(c.get("authorities"), list)
+                        for a in c["authorities"] if isinstance(a, str) and a in kb.store.authorities})
+        quotes, seen_quotes = [], set()
         for r in group:
             for c in r["citations"]:
-                if (c["source"], c["quote"]) not in quotes and c["source"] in kb.store.sources:
-                    quotes.append((c["source"], c["quote"]))
+                key = (c["source"], c["quote"])
+                if key not in seen_quotes and c["source"] in kb.store.sources:
+                    seen_quotes.add(key)
+                    quotes.append(key)
         proposals.append({
             "id": f"draft.mined.{re.sub(r'[^a-z0-9]+', '_', slug)}.{digest}",
             "version": "0.0.1", "status": "draft", "kind": "calculation",

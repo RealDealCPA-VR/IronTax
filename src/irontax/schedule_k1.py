@@ -244,7 +244,9 @@ self-employment loss of a K-1 whose losses are limited.
 from __future__ import annotations
 
 import re
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
+
+from .money import D
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11j", "box11j_taxable", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
@@ -330,19 +332,47 @@ TODO = "TODO 13.16"
 
 
 def _d(v, what: str = "amount") -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not a number")
     try:
-        d = Decimal(str(v))
-    except (InvalidOperation, ValueError):
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not a finite number") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not a number") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not a finite number")
-    return d
 
 
 def _cents(v: Decimal) -> Decimal:
     return v.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def _pro_rata_cents(wanted: dict, limit: Decimal) -> dict:
+    """Allocate ``limit`` over ``wanted`` in proportion to cents (ROUND_HALF_UP), adjusting remainders without
+    driving any share below 0 or above its wanted amount."""
+    total = sum(wanted.values(), Decimal(0))
+    if total <= limit:
+        return dict(wanted)
+    out = {c: _cents(v * limit / total) for c, v in wanted.items()}
+    target = limit.quantize(Decimal("0.01"), rounding=ROUND_FLOOR)
+    diff = target - sum(out.values(), Decimal(0))
+    if diff < 0:
+        for c in sorted(out, key=lambda k: (out[k], wanted[k]), reverse=True):
+            if diff >= 0:
+                break
+            take = min(-diff, out[c])
+            if take > 0:
+                out[c] -= take
+                diff += take
+    elif diff > 0:
+        for c in sorted(out, key=lambda k: (wanted[k] - out[k], wanted[k]), reverse=True):
+            if diff <= 0:
+                break
+            give = min(diff, max(Decimal(0), wanted[c] - out[c]))
+            if give > 0:
+                out[c] += give
+                diff -= give
+    return out
 
 
 def _flag(k1: dict, key: str, what: str) -> bool:
@@ -353,8 +383,8 @@ def _flag(k1: dict, key: str, what: str) -> bool:
 
 def basis(k1: dict, what: str = "K-1") -> dict:
     """The Worksheet for Adjusting the Basis of a Partner's Interest, lines 1-18, for one K-1."""
-    a = {k: _d(k1.get(k, 0)) for k in MONEY}
-    prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
+    a = {k: _d(k1.get(k, 0), f"{what} {k}") for k in MONEY}
+    prior = {k: _d(v, f"{what} prior_suspended {k}") for k, v in (k1.get("prior_suspended") or {}).items()}
     for k, v in prior.items():
         if k not in CLASSES and k not in DEDUCTIONS and k != "nondeductible":
             raise ValueError(f"{what}: prior_suspended {k} is not supported ({TODO})")
@@ -402,15 +432,7 @@ def basis(k1: dict, what: str = "K-1") -> dict:
     if any(a[f"box13{c}"] for c in "cdefg") and not _flag(k1, "property_basis_equals_amount", what):
         raise ValueError(f"{what}: a contribution of property (box 13 codes C-G) whose adjusted basis differs from the "
                          f"amount deducted reduces basis by the adjusted basis, which is not supported ({TODO})")
-    total = sum(col_c.values(), Decimal(0))
-    if total <= line14:
-        allowed = dict(col_c)
-    else:
-        allowed = {c: _cents(v * line14 / total) for c, v in col_c.items()}
-        diff = line14 - sum(allowed.values(), Decimal(0))
-        if diff:  # keep column D's total equal to line 14 after rounding to cents
-            big = max(allowed, key=lambda c: col_c[c])
-            allowed[big] += diff
+    allowed = _pro_rata_cents(col_c, line14)
     line16 = sum(allowed.values(), Decimal(0))
     return {"line1": a["beginning_basis"], "line2": a["contributions"], "line3e": line3e, "line4o": line4o,
             "line7": line7, "line8c": line8c, "line8d": line8d, "line9c": line9c, "line10": line10, "line11a": line11a,
@@ -486,7 +508,7 @@ def part_iii(at: dict, line10b: Decimal, what: str) -> dict:
     if not isinstance(p3, dict) or set(p3) - set(PART_III) or "line15" not in p3:
         raise ValueError(f"{what}: at_risk part_iii gives line15 (the amount at risk at the effective date, or the "
                          "prior year's line 19b), line16 (increases) and line18 (decreases)")
-    v = {k: _d(p3.get(k, 0)) for k in PART_III}
+    v = {k: _d(p3.get(k, 0), f"{what} at_risk part_iii {k}") for k in PART_III}
     if min(v.values()) < 0:
         raise ValueError(f"{what}: at_risk part_iii amounts are not negative")
     line17 = v["line15"] + v["line16"]
@@ -511,7 +533,8 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
         raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
                          "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
-    nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
+    nr_begin = _d(at.get("nonrecourse_begin", 0), f"{what} at_risk nonrecourse_begin")
+    nr_end = _d(at.get("nonrecourse_end", 0), f"{what} at_risk nonrecourse_end")
     if not (0 <= nr_begin <= a["liabilities_begin"] and 0 <= nr_end <= a["liabilities_end"]):
         raise ValueError(f"{what}: the nonrecourse share must be between zero and the share of liabilities")
     prior = _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk")
@@ -627,7 +650,7 @@ def qbi_after_basis(k1: dict, what: str, allowed: dict, col_c: dict, amount: Dec
     whose QBI part is a loss from a separate trade or business on Form 8995 line 3; the rest is the year's loss, whose
     QBI counts in proportion. Returns (this year's QBI, the pending record with the prior QBI allowed and the rows
     still suspended)."""
-    prior = {k: _d(v) for k, v in (k1.get("prior_suspended") or {}).items()}
+    prior = {k: _d(v, f"{what} prior_suspended {k}") for k, v in (k1.get("prior_suspended") or {}).items()}
     if any(v for c, v in col_c.items() if c not in QBI_BASIS_CLASSES) or \
             any(v for c, v in prior.items() if c not in QBI_BASIS_CLASSES):
         raise ValueError(f"{what}: QBI from a K-1 whose losses basis limits is figured when the losses are only box 1, "
@@ -644,7 +667,7 @@ def qbi_after_at_risk(k1: dict, what: str, a: dict, at_risk: dict, amount: Decim
     oldest first by the QBI Loss Tracking Worksheet rows (prior_at_risk_qbi); the rest of the year's QBI loss counts in
     proportion. With ``basis`` (the box 1 loss basis allows, and the earlier rows basis frees), Form 6198 takes the
     loss basis allows, and the rows basis frees keep their year among the at-risk carryover's."""
-    p = _d(k1.get("prior_at_risk", 0))
+    p = _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk")
     if basis:
         allowed, freed = basis
         current = allowed - sum((r["amount"] for r in freed), Decimal(0))
@@ -695,7 +718,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     mapped onto them); ``allowed`` and ``col_c`` are the losses by class after and before the basis limit."""
     f, activities = t["facts"], t["passive"]
     limited = sum(allowed.values(), Decimal(0)) < sum(col_c.values(), Decimal(0))
-    prior_passive = {k: _d(v) for k, v in (k1.get("prior_passive") or {}).items()}
+    prior_passive = {k: _d(v, f"{what} prior_passive {k}") for k, v in (k1.get("prior_passive") or {}).items()}
     for k, v in prior_passive.items():
         if k not in ("ordinary", "rental_real_estate", "other_rental") or v < 0:
             raise ValueError(f"{what}: prior_passive {k} must be ordinary, rental_real_estate or other_rental, "
@@ -906,12 +929,19 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     f["eic_ws1_royalty_rental_income"] += a["box7"]
     q = k1.get("qbi")
     if q is not None:
+        if not isinstance(q, dict):
+            raise ValueError(f"{what}: qbi must be an object with {', '.join(QBI_KEYS)}")
         for key in q:
             if key not in QBI_KEYS:
                 raise ValueError(f"{what}: qbi {key} is not supported ({TODO})")
-        amount, entry = _d(q.get("amount", 0)), dict(q)
+        for key in ("w2_wages", "ubia"):
+            if key in q and _d(q[key], f"{what} qbi {key}") < 0:
+                raise ValueError(f"{what}: qbi {key} can't be negative")
+        if "sstb" in q and not isinstance(q["sstb"], bool):
+            raise ValueError(f"{what}: qbi sstb must be true or false")
+        amount, entry = _d(q.get("amount", 0), f"{what} qbi amount"), dict(q)
         basis_qbi = None
-        by_basis = limited or any(_d(v) for v in (k1.get("prior_suspended") or {}).values())
+        by_basis = limited or any(_d(v, f"{what} prior_suspended {k}") for k, v in (k1.get("prior_suspended") or {}).items())
         # A passive K-1: the losses basis or the at-risk rules allow go on to Form 8582, and the earlier losses they
         # free keep their QBI Loss Tracking Worksheet year there (Regulations section 1.199A-3(b)(1)(iv)(A): a loss
         # counts in the year it is allowed under all of sections 465, 469, 704(d) and 1366(d)).
@@ -921,7 +951,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
             chain = None
             if by_basis:   # section 704(d) first, then section 465 on the loss basis allows
                 if any(v for c, v in list(col_c.items()) + [
-                        (c, _d(v)) for c, v in (k1.get("prior_suspended") or {}).items()] if c != "ordinary"):
+                        (c, _d(v, f"{what} prior_suspended {c}")) for c, v in (k1.get("prior_suspended") or {}).items()] if c != "ordinary"):
                     raise ValueError(f"{what}: QBI from a K-1 whose losses both basis and the at-risk rules limit is "
                                      f"figured when box 1 is the only loss; other losses are not supported ({TODO})")
                 amount, by_704d = qbi_after_basis(k1, what, allowed, col_c, amount, t.get("year"))
@@ -934,7 +964,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
         elif "prior_at_risk_qbi" in k1:
             raise ValueError(f"{what}: prior_at_risk_qbi is for a K-1 with QBI and an at-risk carryover")
         if by_basis and not at_risk:
-            if passive_k1 and any(v for c, v in list(col_c.items()) + [(c, _d(v)) for c, v in
+            if passive_k1 and any(v for c, v in list(col_c.items()) + [(c, _d(v, f"{what} prior_suspended {c}")) for c, v in
                                                                    (k1.get("prior_suspended") or {}).items()]
                                   if c != "ordinary"):
                 raise ValueError(f"{what}: QBI from a passive K-1 whose losses basis limits is figured when the losses "
@@ -990,7 +1020,7 @@ def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: 
     """Box 13 code AC (S corporation box 12 code AC), interest expense allocated to debt-financed distributions, by the
     use of the proceeds: investment interest (added to ``investment_box``) or personal interest (``code`` + "_personal",
     which only reduces basis). Returns the K-1 with ``code`` folded in."""
-    amount = _d(k1.get(code, 0))
+    amount = _d(k1.get(code, 0), f"{what} {code}")
     if not amount:
         return k1
     if amount < 0:
@@ -1005,26 +1035,27 @@ def fold_debt_financed_interest(k1: dict, what: str, code: str, investment_box: 
                          f"material participation and passive activity rules, which is not supported ({TODO})")
     folded = {k: v for k, v in k1.items() if k != code}
     key = investment_box if use == "investment" else code + "_personal"
-    folded[key] = _d(k1.get(key, 0)) + amount
+    folded[key] = _d(k1.get(key, 0), f"{what} {key}") + amount
     return folded
 
 
 def fold_code_q(k1: dict, what: str) -> dict:
     """Box 11 code Q, Fannie Mae or Freddie Mac qualified preferred stock: Schedule D line 5 or 12, as boxes 8 and 9a."""
-    st, lt = _d(k1.get("box11q_short_term", 0)), _d(k1.get("box11q_long_term", 0))
+    st = _d(k1.get("box11q_short_term", 0), f"{what} box11q_short_term")
+    lt = _d(k1.get("box11q_long_term", 0), f"{what} box11q_long_term")
     if not (st or lt):
         return k1
     if _flag(k1, "financial_institution", what):
         raise ValueError(f"{what}: a financial institution reports box 11 code Q under the Instructions for Form 4797 "
                          f"and Rev. Proc. 2008-64, which is not supported ({TODO})")
     for amount, box in ((st, "box8"), (lt, "box9a")):
-        other = _d(k1.get(box, 0))
+        other = _d(k1.get(box, 0), f"{what} {box}")
         if amount and other and (amount > 0) != (other > 0):
             raise ValueError(f"{what}: box 11 code Q of the opposite sign to {box} is not supported: how basis limits "
                              f"the netted amount is not given ({TODO})")
     folded = {k: v for k, v in k1.items() if k not in ("box11q_short_term", "box11q_long_term")}
-    folded["box8"] = _d(k1.get("box8", 0)) + st
-    folded["box9a"] = _d(k1.get("box9a", 0)) + lt
+    folded["box8"] = _d(k1.get("box8", 0), f"{what} box8") + st
+    folded["box9a"] = _d(k1.get("box9a", 0), f"{what} box9a") + lt
     return folded
 
 
@@ -1034,11 +1065,11 @@ def fold_code_s(k1: dict, what: str, boxes: tuple) -> tuple:
     to those boxes. ``boxes`` is (code S short-term key, code S long-term key, short-term box, long-term box). Returns
     the K-1 with them added and the amount Form 8960 line 5b takes out of net investment income."""
     s_st, s_lt, st_box, lt_box = boxes
-    st, lt = _d(k1.get(s_st, 0)), _d(k1.get(s_lt, 0))
+    st, lt = _d(k1.get(s_st, 0), f"{what} {s_st}"), _d(k1.get(s_lt, 0), f"{what} {s_lt}")
     if not (st or lt):
         return k1, Decimal(0)
     for amount, box in ((st, st_box), (lt, lt_box)):
-        other = _d(k1.get(box, 0))
+        other = _d(k1.get(box, 0), f"{what} {box}")
         if amount and other and (amount > 0) != (other > 0):
             raise ValueError(f"{what}: a non-portfolio capital gain (loss) (code S) of the opposite sign to {box} is "
                              f"not supported: how basis limits the netted amount is not given ({TODO})")
@@ -1050,8 +1081,8 @@ def fold_code_s(k1: dict, what: str, boxes: tuple) -> tuple:
         raise ValueError(f"{what}: a non-portfolio capital loss (code S) from a trade or business that is not trading "
                          f"comes out of Form 8960 on line 5b with the capital loss limit, which is not supported ({TODO})")
     folded = {k: v for k, v in k1.items() if k not in (s_st, s_lt)}
-    folded[st_box] = _d(k1.get(st_box, 0)) + st
-    folded[lt_box] = _d(k1.get(lt_box, 0)) + lt
+    folded[st_box] = _d(k1.get(st_box, 0), f"{what} {st_box}") + st
+    folded[lt_box] = _d(k1.get(lt_box, 0), f"{what} {lt_box}") + lt
     return folded, (Decimal(0) if trading else st + lt)
 
 
@@ -1097,7 +1128,10 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
             raise ValueError(f"{what}: clean renewable energy bond credits from more than {CREB_SLOTS} interests are "
                              f"not figured ({TODO})")
         f[f"f8912_creb{free[0]}_credit"] = a["box15ap"]
-        f[f"f8912_creb{free[0]}_taxable_income"] = _d(k1["creb_taxable_income"])
+        f[f"f8912_creb{free[0]}_taxable_income"] = _d(k1["creb_taxable_income"], f"{what} creb_taxable_income")
+    for flag in ("active_participation", "passive_credits_from_rental_real_estate"):
+        if flag in k1 and not isinstance(k1[flag], bool):
+            raise ValueError(f"{what}: {flag} must be given as true or false")
     passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", "box15bc", *BOND_CREDITS}) and _flag(
         k1, "credits_from_passive_activity", what)
     before_1990 = False
@@ -1109,8 +1143,14 @@ def credits(f: dict, k1: dict, a: dict, what: str, year: int) -> dict:
                              f"24) is not figured ({TODO})")
     # Form 8582-CR line 1a (rental real estate with active participation) or line 4a ("All Other Passive Activity
     # Credits"), by the Form 3800 line they are allowed on.
-    line = "1a" if passive and k1.get("active_participation") is True and _flag(
-        k1, "passive_credits_from_rental_real_estate", what) else "4a"
+    general_passive = bool(set(amounts) - {"box15o", "box15h", "box15ap", "box15bc", *BOND_CREDITS,
+                                           "box15a", "box15b", "box15c", "box15d", "box15e", "box15f", "box15g", "box20d"})
+    line = "4a"
+    if passive and general_passive:
+        if k1.get("passive_credits_from_rental_real_estate") is True:
+            line = "1a" if _flag(k1, "active_participation", what) else "4a"
+        elif k1.get("active_participation") is True:
+            line = "1a" if _flag(k1, "passive_credits_from_rental_real_estate", what) else "4a"
     to = {"gbc_current_nonpassive": f"f8582cr_line{line}_other",
           "gbc_specified_current": f"f8582cr_line{line}_specified"} if passive else {}
     hl = "2a" if before_1990 else "3a"
@@ -1188,7 +1228,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
             raise ValueError(f"{what}: beginning_basis (worksheet line 1, the basis at the end of the prior year) "
                              "is required")
         k1, code_s_nii = _fold_k1(k1, what)
-        a = {k: _d(k1.get(k, 0)) for k in MONEY}
+        a = {k: _d(k1.get(k, 0), f"{what} {k}") for k in MONEY}
         if a["box13n"] < 0:
             raise ValueError(f"{what}: box13n (educational assistance benefits) can't be negative")
         if a["box13m"] < 0:
@@ -1207,7 +1247,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
 
         def at_risk_rule(net, loss_allowed, other_ded=Decimal(0), k1=k1, a=a, what=what):
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
-            if loss_allowed or _d(k1.get("prior_at_risk", 0)) or (other_ded and k1.get("all_at_risk") is False):
+            if loss_allowed or _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk") or (other_ded and k1.get("all_at_risk") is False):
                 if not _flag(k1, "all_at_risk", what):
                     return form_6198(k1, a, net["ordinary"], what)
                 if "at_risk" in k1 or k1.get("prior_at_risk"):

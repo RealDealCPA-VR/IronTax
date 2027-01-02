@@ -23,6 +23,8 @@ fed.ind.form_8863). A student gets one credit or the other, never both (Form 886
 from __future__ import annotations
 from decimal import Decimal
 
+from .money import D
+
 AOTC, LLC = "american_opportunity", "lifetime_learning"
 FIRST_SSN_YEAR = 2026          # identification requirement (i8863-2026, draft)
 SUPPORTED_YEARS = (2024, 2026)
@@ -39,14 +41,15 @@ def authorities(tax_year: int) -> list[str]:
 
 
 def _money(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        d = D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not a finite amount") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not a finite amount")
     if d < 0:
         raise ValueError(f"{what}: {v!r} is negative")
     return d
@@ -69,6 +72,8 @@ def aotc_amount(expenses: Decimal) -> Decimal:
 
 def prepare(students: list[dict], tax_year: int) -> dict:
     """One Part III row per student, and the facts aotc_line1 (sum of line 30) and llc_line10 (sum of line 31)."""
+    if not isinstance(students, list):
+        raise ValueError("students must be a list of student objects")
     auths = authorities(tax_year)
     rows = []
     line1 = line10 = Decimal(0)
@@ -78,7 +83,7 @@ def prepare(students: list[dict], tax_year: int) -> dict:
         where = f"student {i} ({s.get('name', '')})"
         unknown = set(s) - STUDENT_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(STUDENT_KEYS)}")
         expenses = _money(s.get("qualified_expenses"), f"{where}: qualified_expenses")
         if tax_year >= FIRST_SSN_YEAR and not _bool(s, "valid_ssn", where):
             rows.append({"name": s.get("name", ""), "credit": None, "expenses": expenses, "line30": Decimal(0),

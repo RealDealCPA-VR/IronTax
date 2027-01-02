@@ -38,10 +38,11 @@ fed.eo.schedule_a_lines totals them.
 """
 from __future__ import annotations
 
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_FLOOR, ROUND_HALF_UP, Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 TRADE_KEYS = {"activity", "code", "income", "expenses", "deductions", "nol_carryover", "schedule_a"}
 SA_LINES = {"gross_receipts": "eosa_line1a", "returns": "eosa_line1b", "capital_gain": "eosa_line4a", "form_4797": "eosa_line4b",
@@ -52,7 +53,6 @@ SA_LINES = {"gross_receipts": "eosa_line1a", "returns": "eosa_line1b", "capital_
             "other_deductions": "eosa_p2_line14"}
 COGS = {"beginning_inventory": "eosa_inv_begin", "purchases": "eosa_purchases", "labor": "eosa_labor",
         "section_263a_costs": "eosa_263a", "other_costs": "eosa_other_costs", "ending_inventory": "eosa_inv_end"}
-NOT_FIGURED: dict = {}
 EXPLOITED = {"description": None, "gross_income": "eosa_p8_line2", "expenses": "eosa_p8_line3",
              "exempt_income": "eosa_p8_line5", "exempt_expenses": "eosa_p8_line6"}
 LISTS = {"rents": {"property", "personal_property_rent", "real_and_personal_rent", "deductions"},
@@ -66,16 +66,23 @@ FIGURED = {"eo_ubti_trades", "eo_gross_income", "eo_nol_post2017", "eo_nol_coord
 LINES = ["ut_line13c", "ut_line16", "ut_line17", "ut_line18"]
 
 
+SA_KEYS = set(SA_LINES) | set(LISTS) | {"cost_of_goods_sold", "investment_income", "exploited_activity"}
+
+
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
+
+
+def _eval_err(v) -> str:
+    return "; ".join(map(str, v.abstained.values())) if v.abstained else f"missing {', '.join(sorted(v.missing))}"
 
 
 def prepare(case: dict, year: int, registry) -> dict:
@@ -93,7 +100,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"unrelated trade {i} ({t['activity']})"
         unknown = set(t) - TRADE_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(TRADE_KEYS)}")
         detail = None
         if "schedule_a" in t:
             if {"income", "expenses", "deductions"} & set(t):
@@ -119,7 +126,7 @@ def prepare(case: dict, year: int, registry) -> dict:
             r.update(_schedule_a(registry, year, r, a))
         del r["where"]
     facts = {"eo_ubti_trades": sum((max(Decimal(0), r["ut_line18"]) for r in rows), Decimal(0)),
-             "eo_gross_income": sum((r["income"] for r in rows), Decimal(0)),
+             "eo_gross_income": sum((max(Decimal(0), r["income"]) for r in rows), Decimal(0)),
              "eo_nol_post2017": sum((r["nol_carryover"] for r in rows), Decimal(0)),
              "eo_nol_coordinated": True}
     return {"facts": facts, "rows": rows,
@@ -130,13 +137,9 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     """A trade's Schedule A Parts I-V and X from its lines (rules fed.eo.debt_financed and fed.eo.schedule_a_lines)."""
     if not isinstance(sa, dict):
         raise ValueError(f"{where}: schedule_a is an object of Schedule A lines")
-    refused = sorted(set(sa) & set(NOT_FIGURED))
-    if refused:
-        raise ValueError(f"{where}: Schedule A {NOT_FIGURED[refused[0]]} is not figured from its lines; give the "
-                         "trade's totals (income, expenses, deductions) instead (TODO 13.24)")
-    unknown = set(sa) - set(SA_LINES) - set(LISTS) - {"cost_of_goods_sold", "investment_income", "exploited_activity"}
+    unknown = set(sa) - SA_KEYS
     if unknown:
-        raise ValueError(f"{where}: unknown schedule_a keys {sorted(unknown)}")
+        raise ValueError(f"{where}: unknown schedule_a keys {sorted(unknown)}; valid keys: {sorted(SA_KEYS)}")
     facts = {SA_LINES[k]: Fact.of(_d(v, f"{where} {k}")) for k, v in sa.items() if k in SA_LINES}
     cogs = sa.get("cost_of_goods_sold") or {}
     if not isinstance(cogs, dict) or set(cogs) - set(COGS):
@@ -152,6 +155,8 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     rents = [{"property": str(x.get("property", "")), "line2a": num(x, "personal_property_rent", "rent"),
               "line2b": num(x, "real_and_personal_rent", "rent"), "line4": num(x, "deductions", "rent")}
              for x in lists["rents"]]
+    if any(r["line4"] < 0 for r in rents):
+        raise ValueError(f"{where}: rent deductions cannot be negative")
     facts["eosa_rent_income"] = Fact.of(sum((r["line2a"] + r["line2b"] for r in rents), Decimal(0)))
     facts["eosa_rent_deductions"] = Fact.of(sum((r["line4"] for r in rents), Decimal(0)))
     dfp = []
@@ -165,7 +170,7 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
         v = Evaluation(registry, year, {k: Fact.of(a) for k, a in f.items()}).run(
             ["dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9"], guards=False)
         if v.unresolved or v.abstained:
-            raise ValueError(f"{where}: {what}: {v.abstained or v.missing}")
+            raise ValueError(f"{where}: {what}: {_eval_err(v)}")
         dfp.append({"property": str(x.get("property", "")), **f, **{k: v.values[k] for k in
                                                                    ("dfp_line3c", "dfp_line6", "dfp_line7", "dfp_line9")}})
     facts["eosa_dfp_income"] = Fact.of(sum((p["dfp_line7"] for p in dfp), Decimal(0)))
@@ -196,7 +201,7 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
         v = Evaluation(registry, year, {k: Fact.of(a) for k, a in f.items()}).run(
             ["per_line4", "per_line7", "per_line8"], guards=False)
         if v.unresolved or v.abstained:
-            raise ValueError(f"{where}: {what}: {v.abstained or v.missing}")
+            raise ValueError(f"{where}: {what}: {_eval_err(v)}")
         periodicals.append({"name": str(x.get("name", "")), **f, **{k: v.values[k] for k in
                                                                    ("per_line4", "per_line7", "per_line8")}})
     if len(periodicals) > 4:
@@ -226,6 +231,8 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
             row = {"description": str(x.get("description", "")), "income": num(x, "income", "investment income"),
                    "deductions": num(x, "deductions", "investment income"),
                    "set_asides": num(x, "set_asides", "investment income")}
+            if row["deductions"] < 0 or row["set_asides"] < 0:
+                raise ValueError(f"{where}: investment_income deductions and set_asides cannot be negative")
             row["total"] = row["deductions"] + row["set_asides"]
             p7_rows.append(row)
         if sub != "501(c)(7)" and any(r["set_asides"] for r in p7_rows) and p7.get("exempt_employers") is not True:
@@ -237,12 +244,14 @@ def _lines(registry, year: int, sa: Any, where: str) -> dict:
     facts["eosa_p7_deductions"] = Fact.of(sum((r["total"] for r in p7_rows), Decimal(0)))
     officers = [{"name": str(x.get("name", "")), "title": str(x.get("title", "")), "time_percent": x.get("time_percent"),
                  "compensation": num(x, "compensation", "officer")} for x in lists["officers"]]
+    if any(o["compensation"] < 0 for o in officers):
+        raise ValueError(f"{where}: officer compensation cannot be negative")
     facts["eosa_officers"] = Fact.of(sum((o["compensation"] for o in officers), Decimal(0)))
     outs = ["eosa_line1c", "eosa_line2", "eosa_line3", "eosa_line13a", "eosa_line13b", "eosa_p2_line8b", "eosa_p2_line15",
             "eosa_p8_line4", "eosa_p8_line7", "eosa_p2_line13"]
     v = Evaluation(registry, year, facts).run(outs, guards=False)
     if v.unresolved or v.abstained:
-        raise ValueError(f"{where}: Schedule A lines: {v.abstained or v.missing}")
+        raise ValueError(f"{where}: Schedule A lines: {_eval_err(v)}")
     return {**{k: v.values[k] for k in outs}, "rents": rents, "debt_financed": dfp, "officers": officers,
             "periodicals": periodicals, "investment_income": p7_rows, "controlled_organizations": controlled,
             "rent_income": facts["eosa_rent_income"].value, "dfp_income": facts["eosa_dfp_income"].value,
@@ -265,7 +274,7 @@ def _schedule_a(registry, year: int, row: dict, allocated: Decimal) -> dict:
                                     "ut_nol_carryover": Fact.of(row["nol_carryover"]),
                                     "ut_pre2018_allocated": Fact.of(allocated)}).run(LINES, guards=False)
     if v.unresolved or v.abstained:
-        raise ValueError(f"{row['where']}: could not figure Schedule A ({v.missing or v.abstained})")
+        raise ValueError(f"{row['where']}: could not figure Schedule A ({_eval_err(v)})")
     return {k: v.values[k] for k in LINES}
 
 
@@ -284,7 +293,7 @@ def _allocate(pre: Decimal, rows: list[dict]) -> list[Decimal]:
         take = min(income[i] - alloc[i], left)
         alloc[i], left = alloc[i] + take, left - take
     cent = Decimal("0.01")
-    target = cap.quantize(cent, ROUND_HALF_UP)
+    target = cap.quantize(cent, ROUND_FLOOR)
     rounded = [a.quantize(cent, ROUND_HALF_UP) for a in alloc]
     diff = target - sum(rounded, Decimal(0))
     if diff < 0:
@@ -299,7 +308,7 @@ def _allocate(pre: Decimal, rows: list[dict]) -> list[Decimal]:
         for i in range(len(rounded) - 1, -1, -1):
             if diff <= 0:
                 break
-            room = max(Decimal(0), income[i].quantize(cent, ROUND_HALF_UP) - rounded[i])
+            room = max(Decimal(0), income[i].quantize(cent, ROUND_FLOOR) - rounded[i])
             give = min(diff, room)
             if give > 0:
                 rounded[i] += give

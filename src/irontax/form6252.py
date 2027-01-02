@@ -116,36 +116,53 @@ from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
 from .form8949 import holding_term
+from .money import D
 
 TYPES = ("capital", "nondepreciable", "1245", "1250")
+SALE_KEYS = {"description", "property_type", "date_acquired", "date_sold", "related_party", "buyer_can_depreciate",
+             "no_tax_avoidance", "second_disposition", "net_investment_income", "selling_price", "debt_assumed",
+             "cost", "depreciation", "expenses", "excluded_home_gain", "home_office_within_dwelling",
+             "contingent_payments", "like_kind_fmv", "like_kind_deferred_gain", "payments", "prior_payments",
+             "macrs_real_property", "pledged", "pledge_proceeds", "payments_before_pledge", "section_453a_interest",
+             "section_453a_exception", "section_453a_percentage", "line_25_recapture", "reduced_selling_price", "term"}
 ZERO = Decimal(0)
 PLEDGE_AND_453A_PRICE = Decimal(150000)   # "a sales price of over $150,000" (Form 6252 instructions, quoted in i6252-Y)
 OUTSTANDING_453A = Decimal(5000000)       # "more than $5 million" (same)
 
 
 def _d(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not an amount (must be finite)") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not an amount")
-    return d
 
 
 def prepare(sales: list[dict], year: int) -> dict:
     """Lines per sale, and the totals for Form 4797, Schedule D, the section 1250 worksheet and Form 8960."""
+    if not isinstance(sales, list):
+        raise ValueError("installment_sales must be a list of installment sales")
     totals = {"f4797_section_1231": ZERO, "f4797_ordinary": ZERO, "f6252_schedule_d_short": ZERO,
               "f6252_schedule_d_long": ZERO, "f6252_unrecaptured_1250": ZERO, "f8960_line5b": ZERO,
               "unrecaptured_1250_other": ZERO}
     rows, arising = [], ZERO
     for n, s in enumerate(sales, 1):
+        if not isinstance(s, dict):
+            raise ValueError(f"installment sale {n}: must be an object")
         what = f"installment sale {n} ({s.get('description', '')})"
+        unknown = set(s) - SALE_KEYS
+        if unknown:
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(SALE_KEYS)}")
         kind = str(s.get("property_type", ""))
         if kind not in TYPES:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
+        for flag in ("no_tax_avoidance", "macrs_real_property", "pledged", "section_453a_interest"):
+            if flag in s and not isinstance(s[flag], bool):
+                raise ValueError(f"{what}: {flag} must be true or false")
         related = s.get("related_party")
         if not isinstance(related, bool):
             raise ValueError(f"{what}: give related_party true or false (a sale to a related party, line 3)")
@@ -202,10 +219,16 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: date_sold {s.get('date_sold')!r} is not a date (YYYY-MM-DD)") from None
         if sold.year > year:
             raise ValueError(f"{what}: sold in {sold.year}, after {year}")
-        term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
+        try:
+            term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
+        except ValueError as e:
+            raise ValueError(f"{what}: {e}") from None
         amt = {k: _d(s.get(k, 0), f"{what} {k}") for k in ("debt_assumed", "depreciation", "expenses",
                                                            "excluded_home_gain", "payments", "prior_payments",
                                                            "like_kind_fmv", "like_kind_deferred_gain")}
+        for k, val in amt.items():
+            if val < 0:
+                raise ValueError(f"{what}: {k} cannot be negative")
         if no_maximum:
             row = _no_maximum(s, what, year, sold, kind, term, amt)
             nii = s.get("net_investment_income")
@@ -216,6 +239,8 @@ def prepare(sales: list[dict], year: int) -> dict:
             rows.append(row)
             continue
         price, cost = _d(s.get("selling_price"), f"{what} selling_price"), _d(s.get("cost"), f"{what} cost")
+        if price < 0 or cost < 0:
+            raise ValueError(f"{what}: selling_price and cost cannot be negative")
         dep = amt["depreciation"]
         home_office = s.get("home_office_within_dwelling")
         if home_office not in (None, True, False):
@@ -315,6 +340,8 @@ def prepare(sales: list[dict], year: int) -> dict:
             wb = {1: _d(reduced["selling_price"], f"{what} reduced selling_price"), 5: line[13],
                   7: _d(reduced["prior_income"], f"{what} reduced prior_income"),
                   9: _d(reduced["future_installments"], f"{what} reduced future_installments")}
+            if wb[7] < 0:
+                raise ValueError(f"{what}: reduced_selling_price prior_income cannot be negative")
             if not 0 < wb[1] < price:
                 raise ValueError(f"{what}: the reduced selling price must be more than 0 and less than selling_price")
             contract = line[18] - (price - wb[1])
@@ -351,6 +378,8 @@ def prepare(sales: list[dict], year: int) -> dict:
         if s.get("pledged"):   # the net proceeds of the secured debt are a payment, up to the unpaid contract price
             proceeds = _d(s.get("pledge_proceeds"), f"{what} pledge_proceeds")
             before = _d(s.get("payments_before_pledge", 0), f"{what} payments_before_pledge")
+            if proceeds < 0 or before < 0:
+                raise ValueError(f"{what}: pledge_proceeds and payments_before_pledge cannot be negative")
             if before > amt["payments"]:
                 raise ValueError(f"{what}: payments_before_pledge is more than payments")
             pledge = min(proceeds, max(ZERO, line[18] - line[20] - amt["prior_payments"] - before))
@@ -380,6 +409,8 @@ def prepare(sales: list[dict], year: int) -> dict:
                     raise ValueError(f"{what}: second_disposition exception is a line 29 box, a through e")
                 if second_exception is None:
                     line[30] = _d(second.get("amount_realized"), f"{what} second_disposition amount_realized")
+                    if line[30] < 0:
+                        raise ValueError(f"{what}: second_disposition amount_realized cannot be negative")
                     line[31] = line[18]
                     line[32] = min(line[30], line[31])
                     line[33] = line[22] + line[23]
@@ -484,7 +515,10 @@ def _no_maximum(s: dict, what: str, year: int, sold: date, kind: str, term: str,
         raise ValueError(f"{what}: fixed_period_years is a whole number of years, or null when the agreement fixes no "
                          "period")
     k = year - sold.year + 1                     # the year of the agreement this is, the year of sale being year 1
-    basis = _d(s.get("cost"), f"{what} cost") + amt["expenses"]   # "basis (inclusive of selling expenses)"
+    cost_val = _d(s.get("cost"), f"{what} cost")
+    if cost_val < 0:
+        raise ValueError(f"{what}: cost cannot be negative")
+    basis = cost_val + amt["expenses"]   # "basis (inclusive of selling expenses)"
     recovered = _d(c["basis_recovered"], f"{what} basis_recovered")
     if k == 1 and (recovered or amt["prior_payments"]):
         raise ValueError(f"{what}: basis_recovered and prior_payments are 0 in the year of sale")

@@ -11,32 +11,38 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
-KEYS = {"description", "amount", "owned_20_or_more", "average_indebtedness_pct", "allocable_interest", "foreign",
-        "us_source_portion"}
+from .money import D
+
+KEYS = {"description", "amount", "owned_20_or_more", "owned_10_or_more", "average_indebtedness_pct",
+        "allocable_interest", "foreign", "us_source_portion"}
 CENT = Decimal("0.01")
 
 
 def _d(value, what: str) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def prepare(items: list[dict]) -> dict:
     """The debt-financed stock list -> one row per stock and the column (a) and (c) totals by ownership class."""
+    if not isinstance(items, list):
+        raise ValueError("debt_financed_stock must be a list of objects")
     rows = []
     totals = {"less_than_20": [Decimal(0), Decimal(0)], "20_or_more": [Decimal(0), Decimal(0)]}
     for n, s in enumerate(items, 1):
         what = f"debt-financed stock {n}"
+        if not isinstance(s, dict):
+            raise ValueError(f"{what}: must be an object")
         unknown = set(s) - KEYS
         if unknown:
-            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         for key in ("amount", "owned_20_or_more", "average_indebtedness_pct", "allocable_interest"):
             if key not in s:
                 raise ValueError(f"{what} needs {key}")
@@ -45,19 +51,35 @@ def prepare(items: list[dict]) -> dict:
         amount = _d(s["amount"], f"{what} amount")
         pct = _d(s["average_indebtedness_pct"], f"{what} average_indebtedness_pct")
         interest = _d(s["allocable_interest"], f"{what} allocable_interest")
-        if amount <= 0 or interest < 0 or not 0 <= pct <= 1:
-            raise ValueError(f"{what}: amount must be more than zero, allocable_interest zero or more, and "
-                             "average_indebtedness_pct a decimal from 0 to 1 (0.40 for 40%)")
+        if amount <= 0:
+            raise ValueError(f"{what}: amount ({amount}) must be more than zero")
+        if interest < 0:
+            raise ValueError(f"{what}: allocable_interest ({interest}) must be zero or more")
+        if not 0 <= pct <= 1:
+            raise ValueError(f"{what}: average_indebtedness_pct ({pct}) must be a decimal from 0 to 1 (0.40 for 40%)")
         if s.get("foreign"):
+            if not s["owned_20_or_more"]:
+                if not isinstance(s.get("owned_10_or_more"), bool):
+                    raise ValueError(f"{what}: for a less-than-20%-owned foreign corporation, give owned_10_or_more "
+                                     "true or false (section 245(a)(2) requires at least 10% ownership by vote and value)")
+                if not s["owned_10_or_more"]:
+                    raise ValueError(f"{what}: dividends from a less-than-10%-owned foreign corporation do not qualify "
+                                     "for the section 245(a) dividends-received deduction (section 245(a)(2)); leave "
+                                     "this stock off Form 1120 Schedule C line 3")
+            elif "owned_10_or_more" in s:
+                raise ValueError(f"{what}: owned_10_or_more is only for a foreign corporation with owned_20_or_more: false")
             if "us_source_portion" not in s:
                 raise ValueError(f"{what}: a foreign corporation's dividends need their us_source_portion "
                                  "(section 245(a)(3))")
             base = _d(s["us_source_portion"], f"{what} us_source_portion")
             if not 0 <= base <= amount:
                 raise ValueError(f"{what}: us_source_portion must be from zero to the amount")
-        elif "us_source_portion" in s:
-            raise ValueError(f"{what}: us_source_portion is for a foreign corporation (give foreign: true)")
         else:
+            if "us_source_portion" in s:
+                raise ValueError(f"{what}: us_source_portion is for a foreign corporation (give foreign: true)")
+            if "owned_10_or_more" in s:
+                raise ValueError(f"{what}: owned_10_or_more is for a foreign corporation with owned_20_or_more: false "
+                                 "(give foreign: true)")
             base = amount
         cls = "20_or_more" if s["owned_20_or_more"] else "less_than_20"
         rate = Decimal("0.65") if s["owned_20_or_more"] else Decimal("0.50")

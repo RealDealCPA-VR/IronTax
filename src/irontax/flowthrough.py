@@ -51,6 +51,7 @@ from typing import Any
 
 from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
+from .money import D
 
 TODO = "TODO 13.19"
 CENT = Decimal("0.01")
@@ -100,24 +101,38 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
 
 
 def _d(value, what: str) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def split(amount: Decimal, shares: list[Decimal], total: Decimal = Decimal(100)) -> list[Decimal]:
-    """``amount`` times each share of ``total`` (percent by default), to the cent; the rounding goes to the largest share
-    so the parts add up."""
-    parts = [(amount * s / total).quantize(CENT, ROUND_HALF_UP) for s in shares]
-    if parts:
-        parts[shares.index(max(shares))] += amount - sum(parts)
-    return parts
+    """``amount`` times each share of ``total`` (percent by default), to the cent; rounding remainders are adjusted
+    so the parts add up without flipping any share's sign."""
+    if not shares:
+        return []
+    sign = Decimal(-1) if amount < 0 else Decimal(1)
+    mag = abs(amount)
+    parts = [(mag * s / total).quantize(CENT, ROUND_HALF_UP) for s in shares]
+    target = mag.quantize(CENT, ROUND_HALF_UP)
+    diff = target - sum(parts, Decimal(0))
+    if diff < 0:
+        for i in sorted(range(len(parts)), key=lambda j: (parts[j], shares[j], -j), reverse=True):
+            if diff >= 0:
+                break
+            take = min(-diff, parts[i])
+            if take > 0:
+                parts[i] -= take
+                diff += take
+    elif diff > 0:
+        parts[shares.index(max(shares))] += diff
+    return [sign * p for p in parts]
 
 
 def _date(value, what: str) -> datetime.date:
@@ -131,7 +146,10 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
     """Daily-basis allocation (section 1377(a)(1)): each owner's share-days, checked to add up to 100% on every day.
 
     Returns copies of the owners with "share" (item G, the day-weighted percentage) and "weight" (share-days)."""
-    vi = case.get("varying_interests") or {}
+    vi = case.get("varying_interests")
+    if vi is not None and not isinstance(vi, dict):
+        raise ValueError("varying_interests must be an object")
+    vi = vi or {}
     interim = (vi.get("method") == "interim_closing" and vi.get("convention") == "calendar_day"
                and vi.get("extraordinary_items") is False and set(vi) == {"method", "convention", "extraordinary_items",
                                                                           "date", "first_part_facts"})
@@ -154,11 +172,16 @@ def _holdings(case: dict, owners: list[dict]) -> list[dict]:
             o["holdings"] = [{"from": first.isoformat(), "to": last.isoformat(), "share": o.get("share")}]
         elif "share" in o:
             raise ValueError(f"owner {o['name']}: give share or holdings, not both")
+        if not isinstance(o["holdings"], list) or not o["holdings"]:
+            raise ValueError(f"owner {o['name']}: holdings must be a non-empty list of {{from, to, share}}")
         weight, held = Decimal(0), set()
         for h in o["holdings"]:
+            if not isinstance(h, dict):
+                raise ValueError(f"owner {o['name']}: each holding period must be an object {{from, to, share}}")
             unknown = set(h) - {"from", "to", "share"}
             if unknown:
-                raise ValueError(f"owner {o['name']}: unknown holdings keys {sorted(unknown)}")
+                raise ValueError(f"owner {o['name']}: unknown holdings keys {sorted(unknown)}; "
+                                 "valid keys: ['from', 'share', 'to']")
             start, end = _date(h.get("from"), f"owner {o['name']} holdings from"), _date(h.get("to"), f"owner {o['name']} holdings to")
             if not first <= start <= end <= last:
                 raise ValueError(f"owner {o['name']}: each holding period must fall in the calendar tax year {year}, "
@@ -206,14 +229,16 @@ def _allocations(case: dict, owners: list[dict]) -> None:
 
 
 def _owners(case: dict) -> list[dict]:
-    owners = case.get("owners") or []
-    if not owners:
+    owners = case.get("owners")
+    if not isinstance(owners, list) or not owners:
         raise ValueError("a flow-through simulation needs the case's owners list")
     names = set()
     for i, o in enumerate(owners, 1):
+        if not isinstance(o, dict):
+            raise ValueError(f"owner {i}: must be an object")
         unknown = set(o) - OWNER_KEYS
         if unknown:
-            raise ValueError(f"owner {i}: unknown keys {sorted(unknown)} ({TODO})")
+            raise ValueError(f"owner {i}: unknown keys {sorted(unknown)}; valid keys: {sorted(OWNER_KEYS)} ({TODO})")
         if not o.get("name") or o["name"] in names:
             raise ValueError(f"owner {i} needs a name of its own")
         names.add(o["name"])
@@ -470,6 +495,8 @@ def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: d
         c = case["varying_interests"]
     else:
         c = case["closing_of_books"]
+        if not isinstance(c, dict):
+            raise ValueError('closing_of_books must be an object with "election", "date" and "first_part_facts"')
         unknown = set(c) - {"election", "date", "first_part_facts"}
         if unknown or c.get("election") not in ("section_1377a2", "qualifying_disposition"):
             raise ValueError('closing_of_books takes "election" (section_1377a2 or qualifying_disposition), "date" and '
@@ -487,7 +514,24 @@ def _closed_parts(case: dict, owners: list[dict], facts: dict, v: dict, boxes: d
     if v.get("scorp_enpi_tax") or _d(facts.get("scorp_builtin_gains_tax", 0), "scorp_builtin_gains_tax"):
         raise ValueError("the excess net passive income tax or the built-in gains tax with a closing of the books is "
                          f"not figured ({TODO})")
-    part_facts = dict(c.get("first_part_facts") or {})
+    raw_pf = c.get("first_part_facts")
+    if raw_pf is not None and not isinstance(raw_pf, dict):
+        raise ValueError("first_part_facts must be an object of facts for the first segment")
+    part_facts = dict(raw_pf or {})
+    if partnership:
+        total_gp = _d(facts.get("pship_guaranteed_payments", 0), "pship_guaranteed_payments")
+        if total_gp > 0:
+            if "pship_guaranteed_payments" not in part_facts:
+                raise ValueError("varying_interests first_part_facts must give pship_guaranteed_payments "
+                                 f"(the part of the year's {total_gp} guaranteed payments in the first segment)")
+            part_gp = _d(part_facts["pship_guaranteed_payments"], "first_part_facts pship_guaranteed_payments")
+            if not Decimal(0) <= part_gp <= total_gp:
+                raise ValueError(f"first_part_facts pship_guaranteed_payments ({part_gp}) must be between 0 and the "
+                                 f"year's total guaranteed payments ({total_gp})")
+        elif "pship_guaranteed_payments" in part_facts and _d(
+                part_facts["pship_guaranteed_payments"], "first_part_facts pship_guaranteed_payments") != 0:
+            raise ValueError("first_part_facts pship_guaranteed_payments must be 0 when the partnership has no "
+                             "guaranteed payments for the year")
     ev = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in part_facts.items()}).run(
         sorted(set(boxes.values())), guards=False)
     missing = sorted(n for n in set(boxes.values()) if n not in ev.values)

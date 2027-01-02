@@ -12,20 +12,21 @@ from __future__ import annotations
 from decimal import ROUND_CEILING, Decimal
 
 from .engine import Evaluation, Fact
+from .money import D
 
 KEYS = {"model", "mpg", "sold"}
 
 
 def _number(value, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def line(mpg: Decimal) -> str:
@@ -51,7 +52,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"automobile {i}" + (f" ({a['model']})" if a.get("model") else "")
         unknown = set(a) - KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         for k in ("mpg", "sold"):
             if k not in a:
                 raise ValueError(f"{where} needs {k}")
@@ -64,7 +65,8 @@ def prepare(case: dict, year: int, registry) -> dict:
         r = Evaluation(registry, year, {"gg_mpg": Fact.of(mpg), "gg_line": Fact.of(n), "gg_cars": Fact.of(sold)}
                        ).run(["gg_tax"], guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+            detail = "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
+            raise ValueError(f"{where}: {detail}")
         rows.append({"model": str(a.get("model", "")), "mpg": mpg, "line": n, "sold": sold, "tax": r.values["gg_tax"]})
     return {"facts": {"ex_gas_guzzler_tax": sum((r["tax"] for r in rows), Decimal(0))}, "rows": rows,
             "authorities": [f"f6197-{year}"]}

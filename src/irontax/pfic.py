@@ -21,6 +21,7 @@ from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 KEYS = {"qef": {"ordinary_earnings": "pf_line6a", "excluded_ordinary": "pf_line6b",
                 "net_capital_gain": "pf_line7a", "excluded_capital_gain": "pf_line7b"},
@@ -31,15 +32,15 @@ OUT = ["pf_line6c", "pf_line7c", "pf_mtm_gain", "pf_mtm_loss_allowed", "pf_ordin
 
 
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def prepare(case: dict, year: int, registry) -> dict:
@@ -65,7 +66,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         allowed = set(KEYS[kind]) | {"name", "kind"} | ({"disposed"} if kind == "mtm" else set())
         unknown = set(f) - allowed
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)} for kind {kind!r}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)} for kind {kind!r}; valid keys: {sorted(allowed)}")
         missing = [k for k in REQUIRED[kind] if k not in f]
         if missing:
             raise ValueError(f"{where} needs {missing}")
@@ -78,8 +79,10 @@ def prepare(case: dict, year: int, registry) -> dict:
                 raise ValueError(f"{where}: excluded_ordinary cannot exceed ordinary_earnings")
             if amounts.get("excluded_capital_gain", Decimal(0)) > amounts["net_capital_gain"]:
                 raise ValueError(f"{where}: excluded_capital_gain cannot exceed net_capital_gain")
-        if kind == "mtm" and amounts.get("unreversed_inclusions", Decimal(0)) < 0:
-            raise ValueError(f"{where}: unreversed_inclusions is not negative")
+        if kind == "mtm":
+            for k in ("fmv", "basis", "unreversed_inclusions"):
+                if amounts.get(k, Decimal(0)) < 0:
+                    raise ValueError(f"{where}: {k} is not negative")
         disposed = f.get("disposed", False)
         if not isinstance(disposed, bool):
             raise ValueError(f"{where}: disposed is true or false")
@@ -91,7 +94,9 @@ def prepare(case: dict, year: int, registry) -> dict:
             facts.update({"pf_line6a": Fact.of(Decimal(0)), "pf_line7a": Fact.of(Decimal(0))})
         v = Evaluation(registry, year, facts).run(OUT, guards=False)
         if v.unresolved or v.abstained:
-            raise ValueError(f"{where}: {'; '.join(map(str, v.abstained.values())) if v.abstained else v.missing}")
+            detail = ("; ".join(map(str, v.abstained.values())) if v.abstained
+                      else f"missing {', '.join(sorted(v.missing))}")
+            raise ValueError(f"{where}: {detail}")
         rows.append({"name": str(f["name"]), "kind": kind, "disposed": disposed, **amounts,
                      **{k: v.values[k] for k in OUT}})
     figured = {"pfic_ordinary_income": sum((r["pf_ordinary"] for r in rows), Decimal(0)),

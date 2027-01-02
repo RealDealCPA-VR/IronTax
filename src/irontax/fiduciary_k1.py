@@ -68,20 +68,25 @@ from __future__ import annotations
 
 from decimal import ROUND_HALF_UP, Decimal
 
+from .money import D
+from .schedule_k1_1041 import SCHEDULE_A
+
 CLASSES = ("box1", "box2a", "box3", "box4a", "box5", "box6", "box7", "box8", "box14a")
+BENEFICIARY_KEYS = {"name", "income_required", "other_amounts", "case", "owner_type", "k1", "accounting_income",
+                    "succeeding_share"}
 CENT = Decimal("0.01")
 
 
 def _d(value, what: str) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def _cents(x: Decimal) -> Decimal:
@@ -99,10 +104,9 @@ def beneficiaries(case: dict) -> list[dict]:
         if name in names:
             raise ValueError(f"two beneficiaries are named {name!r}")
         names.add(name)
-        extra = set(b) - {"name", "income_required", "other_amounts", "case", "owner_type", "k1", "accounting_income",
-                          "succeeding_share"}
+        extra = set(b) - BENEFICIARY_KEYS
         if extra:
-            raise ValueError(f"beneficiary {name}: unknown keys {sorted(extra)}")
+            raise ValueError(f"beneficiary {name}: unknown keys {sorted(extra)}; valid keys: {sorted(BENEFICIARY_KEYS)}")
         req, other = _d(b.get("income_required", 0), "income_required"), _d(b.get("other_amounts", 0), "other_amounts")
         if req < 0 or other < 0:
             raise ValueError(f"beneficiary {name}: income_required and other_amounts cannot be negative")
@@ -125,10 +129,12 @@ def _classes(case: dict) -> dict[str, Decimal]:
     if not isinstance(raw, dict) or not raw:
         raise ValueError("a Form 1041 simulation needs dni_classes: DNI by Schedule K-1 box after the deductions are "
                          "allocated among the classes of income")
-    unknown = set(raw) - set(CLASSES) - {"box2b"}
+    valid_boxes = set(CLASSES) | {"box2b"}
+    unknown = set(raw) - valid_boxes
     if unknown:
-        raise ValueError(f"dni_classes: unknown boxes {sorted(unknown)} (box 9 is given as the case's depreciation, "
-                         f"depletion and amortization; box 11 final-year items are not figured)")
+        raise ValueError(f"dni_classes: unknown boxes {sorted(unknown)}; valid keys: {sorted(valid_boxes)} "
+                         "(box 9 is given as the case's depreciation, depletion and amortization; box 11 final-year "
+                         "items are given as final_year)")
     out = {k: _d(raw.get(k, 0), k) for k in CLASSES + ("box2b",)}
     negative = [k for k in CLASSES if k != "box14a" and out[k] < 0]
     if negative:
@@ -161,7 +167,9 @@ def allocate(case: dict, values: dict) -> list[dict]:
         raise ValueError("say whether the governing instrument or local law allocates different classes of income to "
                          "different beneficiaries (governing_instrument_allocates_classes: true or false; Treas. Reg. "
                          "1.652(b)-2(a) and 1.662(b)-1)")
-    if specific is not False:
+    if not isinstance(specific, bool):
+        raise ValueError("governing_instrument_allocates_classes must be true or false")
+    if specific is True:
         raise ValueError("classes of income allocated to particular beneficiaries by the governing instrument or local "
                          "law (Treas. Reg. 1.662(b)-1) are not figured: only the proportional allocation is")
     dni = Decimal(str(values["fid_sch_b_line7"]))
@@ -219,7 +227,12 @@ def _shares(shares, bens: list[dict]) -> list[tuple]:
     for i, share in enumerate(shares, 1):
         if not isinstance(share, dict) or set(share) - {"name", "beneficiaries", "dni_classes"}:
             raise ValueError(f"separate share {i}: give name, beneficiaries (their names) and dni_classes")
-        names = share.get("beneficiaries") or []
+        names = share.get("beneficiaries")
+        if not isinstance(names, list) or not names:
+            raise ValueError(f"separate share {share.get('name', i)}: beneficiaries must be a non-empty list of "
+                             "beneficiary names")
+        if len(names) != len(set(names)):
+            raise ValueError(f"separate share {share.get('name', i)}: duplicate beneficiary in beneficiaries")
         unknown = [n for n in names if n not in by_name]
         if unknown:
             raise ValueError(f"separate share {share.get('name', i)}: {unknown} are not among the beneficiaries")
@@ -268,6 +281,9 @@ def _final_year(final: dict, bens: list[dict], values: dict) -> list[dict]:
     if not isinstance(b11b, dict):
         raise ValueError("final_year box11b is an object by the Schedule A fact each non-miscellaneous itemized "
                          "deduction goes to")
+    unknown_11b = set(b11b) - set(SCHEDULE_A)
+    if unknown_11b:
+        raise ValueError(f"final_year box11b: unknown keys {sorted(unknown_11b)}; valid keys: {sorted(SCHEDULE_A)}")
     b11b = {k: _d(x, f"final_year box11b {k}") for k, x in b11b.items()}
     if any(x < 0 for x in list(money.values()) + list(b11b.values())):
         raise ValueError("final_year amounts cannot be negative")
@@ -346,4 +362,23 @@ def _apportion(kind: str, item: dict, bens: list[dict]) -> list[Decimal]:
         raise ValueError(f"{kind}: the beneficiaries' shares of the income cannot be negative or add up to more than "
                          "accounting_income less the reserve")
     rest = max(Decimal(0), amount - reserve)
-    return [_cents(rest * x / (fai - reserve)) for x in allocable]
+    denom = fai - reserve
+    shares = [_cents(rest * x / denom) for x in allocable]
+    total_alloc = sum(allocable, Decimal(0))
+    if rest and total_alloc > 0:
+        target = _cents(rest) if total_alloc == denom else _cents(rest * total_alloc / denom)
+        diff = target - sum(shares, Decimal(0))
+        if diff < 0:
+            for i in sorted(range(len(shares)), key=lambda j: (shares[j], allocable[j]), reverse=True):
+                if diff >= 0:
+                    break
+                take = min(-diff, shares[i])
+                if take > 0:
+                    shares[i] -= take
+                    diff += take
+        elif diff > 0:
+            eligible = [j for j in range(len(shares)) if allocable[j] > 0]
+            if eligible:
+                best = max(eligible, key=lambda j: (allocable[j], -j))
+                shares[best] += diff
+    return shares

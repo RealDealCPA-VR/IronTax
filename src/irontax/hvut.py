@@ -30,6 +30,7 @@ from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 KEYS = {"vin", "weight", "first_used", "logging", "suspended", "agricultural", "expected_miles", "private_used"}
 INCREASE_KEYS = {"vin", "month", "from_weight", "to_weight", "logging"}
@@ -40,15 +41,19 @@ CATEGORIES = "BCDEFGHIJKLMNOPQRSTU"
 
 
 def _number(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
+
+
+def _eval_err(r) -> str:
+    return "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
 
 
 def category(weight: Decimal) -> str:
@@ -88,7 +93,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"vehicle {i} ({v['vin']})"
         unknown = set(v) - KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         if "weight" not in v:
             raise ValueError(f"{where} needs its taxable gross weight (weight, in pounds)")
         weight = _number(v["weight"], f"{where} weight")
@@ -105,10 +110,13 @@ def prepare(case: dict, year: int, registry) -> dict:
                  "hv_logging": Fact.of(flags["logging"]), "hv_suspended": Fact.of(flags["suspended"]),
                  "hv_agricultural": Fact.of(flags["agricultural"]), "hv_private_used": Fact.of(flags["private_used"])}
         if "expected_miles" in v:
-            facts["hv_expected_miles"] = Fact.of(_number(v["expected_miles"], f"{where} expected_miles"))
+            expected_miles = _number(v["expected_miles"], f"{where} expected_miles")
+            if expected_miles < 0:
+                raise ValueError(f"{where}: expected_miles cannot be negative")
+            facts["hv_expected_miles"] = Fact.of(expected_miles)
         r = Evaluation(registry, year, facts).run(["hv_tax"], guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+            raise ValueError(f"{where}: {_eval_err(r)}")
         rows.append({"vin": str(v["vin"]), "weight": weight, "category": cat, "first_used": v.get("first_used", "July"),
                      "logging": flags["logging"], "tax": r.values["hv_tax"]})
     facts = {"hvut_line2": sum((r["tax"] for r in rows), Decimal(0))} if rows or "hvut_line2" not in (case.get("facts") or {}) else {}
@@ -119,7 +127,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"weight increase {i} ({w['vin']})"
         unknown = set(w) - INCREASE_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(INCREASE_KEYS)}")
         for k in ("month", "from_weight", "to_weight"):
             if k not in w:
                 raise ValueError(f"{where} needs {k}")
@@ -135,7 +143,7 @@ def prepare(case: dict, year: int, registry) -> dict:
                                         "hvw_new_category": Fact.of(new), "hvw_logging": Fact.of(logging)}
                        ).run(["hvw_additional_tax"], guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+            raise ValueError(f"{where}: {_eval_err(r)}")
         increased.append({"vin": str(w["vin"]), "month": w["month"], "from": old, "to": new,
                           "tax": r.values["hvw_additional_tax"]})
     if increased:
@@ -154,7 +162,7 @@ def _credit(i: int, c, year: int, registry) -> dict:
     where = f"credit {i} ({c['vin']})"
     unknown = set(c) - CREDIT_KEYS
     if unknown:
-        raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(CREDIT_KEYS)}")
     reason = c.get("reason")
     if reason not in ("sold", "destroyed", "stolen", "low_mileage"):
         raise ValueError(f"{where}: reason is sold, destroyed, stolen or low_mileage")
@@ -168,12 +176,23 @@ def _credit(i: int, c, year: int, registry) -> dict:
     weight = _number(c["weight"], f"{where} weight")
     if weight < 55000:
         raise ValueError(f"{where}: a vehicle under 55,000 pounds taxable gross weight is not reported on Form 2290")
-    facts = {"hvc_reason": Fact.of(reason), "hvc_tax_paid": Fact.of(_number(c["tax_paid"], f"{where} tax_paid")),
+    tax_paid = _number(c["tax_paid"], f"{where} tax_paid")
+    if tax_paid < 0:
+        raise ValueError(f"{where}: tax_paid cannot be negative")
+    facts = {"hvc_reason": Fact.of(reason), "hvc_tax_paid": Fact.of(tax_paid),
              "hvc_category": Fact.of(category(weight)),
              "hvc_logging": Fact.of(flags["logging"]), "hvc_agricultural": Fact.of(flags["agricultural"])}
     if reason == "low_mileage":
-        facts["hvc_miles"] = Fact.of(_number(c["miles"], f"{where} miles"))
+        bad = {"month", "first_used"} & set(c)
+        if bad:
+            raise ValueError(f"{where}: {sorted(bad)} are for sold, destroyed or stolen credits, not low_mileage")
+        miles = _number(c["miles"], f"{where} miles")
+        if miles < 0:
+            raise ValueError(f"{where}: miles cannot be negative")
+        facts["hvc_miles"] = Fact.of(miles)
     else:
+        if "miles" in c:
+            raise ValueError(f"{where}: miles is for low_mileage credits, not {reason}")
         first, month = c.get("first_used", "July"), c["month"]
         if first not in PERIOD or month not in PERIOD:
             raise ValueError(f"{where}: first_used and month are months of the period (July to June)")
@@ -185,5 +204,5 @@ def _credit(i: int, c, year: int, registry) -> dict:
         facts["hvc_months_used"] = Fact.of(str(months))
     r = Evaluation(registry, year, facts).run(["hvc_credit"], guards=False)
     if r.unresolved or r.abstained:
-        raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+        raise ValueError(f"{where}: {_eval_err(r)}")
     return {"vin": str(c["vin"]), "reason": reason, "credit": r.values["hvc_credit"]}

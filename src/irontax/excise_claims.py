@@ -10,8 +10,8 @@ Each entry is one Schedule C line. On lines 1-10 the claim is the gallons times 
 equivalents, as on Part I. Line 6 with type of use 5 (certain intercity and local buses) takes the instructions'
 type of use 5 rate. The lines whose printed rate is marked "See instructions to ensure correct rate" (2a-2c, 4f,
 5b, 5d, 9c, 9e, 11a and 11b) and the other claims on line 14 (and lines 12-13 in 2024) take their "amount" as
-stated. type_of_use is given, and checked against the instructions' allowable uses, on lines 1a, 2d, 3a, 4a, 4e,
-5c, 5e and 6; the other lines name their use. The total is Part III line 4. The minimum claims are checked:
+stated. type_of_use is given, and checked against the instructions' allowable uses, on lines 1a, 2b, 2d, 3a, 4a, 4e,
+4f, 5c, 5d, 5e and 6; the other lines name their use. The total is Part III line 4. The minimum claims are checked:
 $750 for lines 1-6 with 14b-14d, $200 for lines 7-9, $100 for lines 8-9 and $200 for lines 10-11.
 
 A Form 8849 case ("return": "8849") gives the same list for Schedule 1 (Form 8849), Nontaxable Use of Fuels
@@ -37,12 +37,16 @@ from datetime import date
 from decimal import Decimal
 
 from .engine import Evaluation, Fact
+from .money import D
 
 KEYS = {"line", "gallons", "amount", "type_of_use", "description"}
+S5_KEYS = {"line", "gallons", "date", "tax_paid", "description"}
+S6_KEYS = {"crn", "amount", "gallons", "description"}
 STATED = re.compile(r"^(2[abc]|4f|5[bd]|9[ce]|11[ab]|14[a-k])$")
 STATED_2024 = re.compile(r"^(12[abc]|13[a-h])$")   # 2024 only: the mixture and alternative fuel credits
-USES = {"1a": {2, 4, 5, 7, 12}, "2d": {9}, "3a": {2, 6, 7, 8, 12}, "4a": {2, 6, 7, 8, 12}, "4e": {2},
-        "5c": {1, 9, 10, 11, 13, 15, 16}, "5e": {9}, **{f"6{c}": {1, 2, 4, 5, 6, 7, 11, 13, 14, 15} for c in "abcdefgh"}}
+USES = {"1a": {2, 4, 5, 7, 12}, "2b": {9, 10, 16}, "2d": {9}, "3a": {2, 6, 7, 8, 12}, "4a": {2, 6, 7, 8, 12},
+        "4e": {2}, "4f": {2}, "5c": {1, 9, 10, 11, 13, 15, 16}, "5d": {1, 9, 10, 11, 13, 15, 16}, "5e": {9},
+        **{f"6{c}": {1, 2, 4, 5, 6, 7, 11, 13, 14, 15} for c in "abcdefgh"}}
 MINIMUMS = (("lines 1-6 and 14b-14d", ("1", "2", "3", "4", "5", "6", "14b", "14c", "14d"), 750),
             ("lines 7, 8 and 9", ("7", "8", "9"), 200), ("lines 8 and 9", ("8", "9"), 100),
             ("lines 10 and 11", ("10", "11"), 200))
@@ -66,17 +70,22 @@ NO_RATE = {3: ("2d", "3d")}
 
 
 def _number(value, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        n = Decimal(str(value))
-    except Exception:
+        n = D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not n.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if n < 0:
         raise ValueError(f"{what} cannot be negative")
     return n
+
+
+def _eval_err(r) -> str:
+    return "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
 
 
 def _group(line: str, prefixes) -> bool:
@@ -101,7 +110,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"fuel_claims {i} (line {line or '?'})"
         unknown = set(e) - KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         if line in seen:
             raise ValueError(f"{where}: give each Schedule C line once (its gallons for the period of claim)")
         seen.add(line)
@@ -120,7 +129,7 @@ def prepare(case: dict, year: int, registry) -> dict:
             r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["sc_rate", "sc_amount"],
                                                                                          guards=False)
             if r.unresolved or r.abstained:
-                raise ValueError(f"{where}: {r.abstained or r.missing}")
+                raise ValueError(f"{where}: {_eval_err(r)}")
             rows.append({"line": line, "type_of_use": use, "gallons": gallons, "rate": r.values["sc_rate"],
                          "amount": r.values["sc_amount"], "stated": False, "description": str(e.get("description", ""))})
         elif STATED.match(line) or (year == 2024 and STATED_2024.match(line)):
@@ -176,7 +185,8 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
         where = f"fuel_claims {i} (Schedule {n} line {line or '?'})"
         unknown = set(e) - (KEYS - {"amount"})
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)} (Schedule {n} figures every line from gallons)")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS - {'amount'})} "
+                             f"(Schedule {n} figures every line from gallons)")
         if line not in rates and line not in NO_RATE.get(n, ()):
             raise ValueError(f"{where}: not a line of Schedule {n} (Form 8849): lines {', '.join(rates)}")
         if line in seen:
@@ -199,7 +209,7 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
         r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run([f"{p}_rate", f"{p}_amount"],
                                                                                      guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {r.abstained or r.missing}")
+            raise ValueError(f"{where}: {_eval_err(r)}")
         rows.append({"line": line, "type_of_use": use, "gallons": gallons, "rate": r.values[f"{p}_rate"],
                      "amount": r.values[f"{p}_amount"], "stated": False, "description": str(e.get("description", "")),
                      "schedule": n})
@@ -232,9 +242,9 @@ def _schedule_5(entries: list, year: int, registry) -> dict:
             raise ValueError(f"fuel_claims {i} must be an object")
         line = str(e.get("line", "")).strip()
         where = f"fuel_claims {i} (Schedule 5 line {line or '?'})"
-        unknown = set(e) - {"line", "gallons", "date", "tax_paid", "description"}
+        unknown = set(e) - S5_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(S5_KEYS)}")
         if line not in S5_FUELS:
             raise ValueError(f"{where}: line is the Schedule 5 Part I line of the fuel, 1 to 10")
         kinds.add("section 6435" if line in ("9", "10") else "section 4081(e)")
@@ -258,7 +268,7 @@ def _schedule_5(entries: list, year: int, registry) -> dict:
         r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s5_rate", "s5_amount"],
                                                                                      guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {r.abstained or r.missing}")
+            raise ValueError(f"{where}: {_eval_err(r)}")
         rows.append({"line": line, "type_of_use": None, "gallons": facts.get("s5_gallons"), "rate": r.values["s5_rate"],
                      "amount": r.values["s5_amount"], "stated": line == "6", "schedule": 5, "date": when.isoformat(),
                      "description": str(e.get("description", "")) or S5_FUELS[line]})
@@ -283,9 +293,9 @@ def _schedule_6(entries: list, year: int, registry) -> dict:
             raise ValueError(f"fuel_claims {i} must be an object")
         crn = str(e.get("crn", "")).strip()
         where = f"fuel_claims {i} (Schedule 6 CRN {crn or '?'})"
-        unknown = set(e) - {"crn", "amount", "gallons", "description"}
+        unknown = set(e) - S6_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(S6_KEYS)}")
         if crn not in taxes:
             raise ValueError(f"{where}: crn is a CRN the Schedule 6 instructions list: {', '.join(sorted(taxes))}")
         if crn == "310":
@@ -300,7 +310,7 @@ def _schedule_6(entries: list, year: int, registry) -> dict:
             facts = {"s6_crn": crn, "s6_amount": _number(e["amount"], f"{where} amount")}
         r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(["s6_refund"], guards=False)
         if r.unresolved or r.abstained:
-            raise ValueError(f"{where}: {r.abstained or r.missing}")
+            raise ValueError(f"{where}: {_eval_err(r)}")
         rows.append({"line": crn, "type_of_use": None, "gallons": facts.get("s6_gallons"),
                      "rate": emulsion_rate if crn == "310" else None, "amount": r.values["s6_refund"],
                      "stated": crn != "310", "schedule": 6, "description": str(e.get("description", "")) or taxes[crn]})

@@ -21,6 +21,7 @@ from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 SCHEDULE_A = {"tested_income": "cfc_tested_income", "tested_loss": "cfc_tested_loss", "qbai": "cfc_qbai",
               "tested_interest_income": "cfc_interest_income", "tested_interest_expense": "cfc_interest_expense"}
@@ -32,16 +33,19 @@ TODO = "TODO 13.25"
 
 
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        d = D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if d < 0:
-        raise ValueError(f"{what} is not negative (give a tested loss as tested_loss)")
+        if what.endswith(" tested_income"):
+            raise ValueError(f"{what} is not negative (give a tested loss as tested_loss)")
+        raise ValueError(f"{what} is not negative")
     return d
 
 
@@ -63,7 +67,7 @@ def prepare(case: dict, year: int, registry) -> dict:
         where = f"CFC {i} ({c['name']})"
         unknown = set(c) - KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         if c.get("section_962"):
             raise ValueError(f"{where}: the section 962 election (tax at corporate rates) is not figured ({TODO})")
         if c.get("consolidated_group"):
@@ -81,7 +85,8 @@ def prepare(case: dict, year: int, registry) -> dict:
     totals = {k: sum((r[k] for r in rows), Decimal(0)) for k in SCHEDULE_A}
     v = Evaluation(registry, year, {SCHEDULE_A[k]: Fact.of(x) for k, x in totals.items()}).run(OUT, guards=False)
     if v.unresolved or v.abstained:
-        raise ValueError(f"Form 8992: {'; '.join(map(str, v.abstained.values())) if v.abstained else v.missing}")
+        detail = "; ".join(map(str, v.abstained.values())) if v.abstained else f"missing {', '.join(sorted(v.missing))}"
+        raise ValueError(f"Form 8992: {detail}")
     form_8992 = {k: v.values[k] for k in OUT}
     facts = {"section_951a_inclusion": form_8992["f8992_inclusion"],
              "section_951_inclusion": sum((r["subpart_f"] for r in rows), Decimal(0)),

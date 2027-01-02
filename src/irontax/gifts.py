@@ -51,11 +51,13 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
+from itertools import groupby
 from typing import Any
 
 from .engine import Evaluation, Fact
 from .expr import bracket_tax
+from .money import D
 
 TODO = "TODO 13.23"
 KINDS = ("individual", "charity", "spouse", "noncitizen_spouse")
@@ -65,15 +67,19 @@ FIGURED = {"gift_sch_a_line1", "gift_sch_a_line2", "gift_charitable", "gift_mari
 
 
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
+
+
+def _eval_err(v) -> str:
+    return "; ".join(map(str, v.abstained.values())) if v.abstained else f"missing {', '.join(sorted(v.missing))}"
 
 
 def _gifts(rows: Any, whose: str) -> list[dict]:
@@ -86,7 +92,7 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
             raise ValueError(f"{where} needs a donee")
         unknown = set(g) - GIFT_KEYS
         if unknown:
-            raise ValueError(f"{where} ({g['donee']}): unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where} ({g['donee']}): unknown keys {sorted(unknown)}; valid keys: {sorted(GIFT_KEYS)}")
         kind = g.get("kind", "individual")
         if kind not in KINDS:
             raise ValueError(f"{where} ({g['donee']}): kind is one of {', '.join(KINDS)}")
@@ -146,6 +152,8 @@ def _gifts(rows: Any, whose: str) -> list[dict]:
                                          "beneficiary during the beneficiary's life and the trust would be in the "
                                          "beneficiary's gross estate (section 2642(c)(2)), else false")
                     row["trust_2642c2"] = g["trust_2642c2"]
+            elif "trust_2642c2" in g:
+                raise ValueError(f"{where} ({g['donee']}): trust_2642c2 is for a direct skip in trust (give in_trust: true)")
             try:
                 row["date"] = date.fromisoformat(str(g.get("date")))
             except ValueError:
@@ -226,7 +234,7 @@ def prepare(case: dict, year: int, registry) -> dict:
                                         "gd_kind": Fact.of(row["kind"])}).run(["gd_exclusion", "gd_charitable"],
                                                                               guards=False)
         if v.unresolved or v.abstained:
-            raise ValueError(f"donee {row['donee']}: could not figure the annual exclusion ({v.missing or v.abstained})")
+            raise ValueError(f"donee {row['donee']}: could not figure the annual exclusion ({_eval_err(v)})")
         rows.append({**row, "exclusion": v.values["gd_exclusion"], "charitable": v.values["gd_charitable"],
                      "taxable": row["total"] - v.values["gd_exclusion"] - v.values["gd_charitable"]})
     facts = {"gift_sch_a_line1": sum((r["total"] for r in rows), Decimal(0)),
@@ -283,7 +291,7 @@ def _credit_worksheet(periods: Any, name: str, keys: set, last: int, rates: list
             raise ValueError(f"each of the {name} gives its period and taxable_gifts")
         unknown = set(p) - keys
         if unknown:
-            raise ValueError(f"prior period {p['period']}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"prior period {p['period']}: unknown keys {sorted(unknown)}; valid keys: {sorted(keys)}")
         key = _period(p["period"], last)
         if key in seen:
             raise ValueError(f"prior period {p['period']} is given twice")
@@ -315,7 +323,7 @@ def _credit_worksheet(periods: Any, name: str, keys: set, last: int, rates: list
     rows.sort(key=lambda r: r["key"])
 
     def tax(amount: Decimal) -> Decimal:
-        return bracket_tax(amount, rates).quantize(Decimal("0.01"))
+        return bracket_tax(amount, rates).quantize(Decimal("0.01"), ROUND_HALF_UP)
 
     prior_d = prior_f = used = Decimal(0)
     for r in rows:
@@ -370,13 +378,13 @@ def schedule_b(case: dict, year: int, registry) -> dict:
 def _taxable_gift_amount(tax: Decimal, rates: list) -> Decimal:
     """The Taxable Gift Amount Table: the taxable amount whose Table A tax is ``tax`` (column C plus the excess over
     column A divided by column D)."""
-    start, found = Decimal(0), (Decimal(0), Decimal(0), Decimal(str(rates[0]["rate"])))
+    found = (Decimal(0), Decimal(0), Decimal(str(rates[0]["rate"])))
     for row in rates:
         at = bracket_tax(Decimal(row["over"]), rates)
         if at <= tax:
             found = (Decimal(row["over"]), at, Decimal(str(row["rate"])))
     over, at, rate = found
-    return (over + (tax - at) / rate).quantize(Decimal("0.01"))
+    return (over + (tax - at) / rate).quantize(Decimal("0.01"), ROUND_HALF_UP)
 
 
 def estate_worksheets(case: dict, year: int, registry) -> dict:
@@ -446,7 +454,7 @@ def schedule_r1(case: dict, year: int, registry) -> dict:
             raise ValueError("each Schedule R-1 gives its trust and value")
         unknown = set(t) - R1_KEYS
         if unknown:
-            raise ValueError(f"Schedule R-1 for {t['trust']}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"Schedule R-1 for {t['trust']}: unknown keys {sorted(unknown)}; valid keys: {sorted(R1_KEYS)}")
         if not isinstance(t.get("bears_tax", True), bool):
             raise ValueError(f"Schedule R-1 for {t['trust']}: bears_tax is true or false")
         if not t.get("bears_tax", True):
@@ -458,7 +466,7 @@ def schedule_r1(case: dict, year: int, registry) -> dict:
             raise ValueError(f"Schedule R-1 for {t['trust']}: amounts cannot be negative")
         v = Evaluation(registry, year, facts).run(["sr1_line6", "sr1_line8", "sr1_line9"], guards=False)
         if v.unresolved or v.abstained:
-            raise ValueError(f"Schedule R-1 for {t['trust']}: {v.abstained or v.missing}")
+            raise ValueError(f"Schedule R-1 for {t['trust']}: {_eval_err(v)}")
         rows.append({"trust": str(t["trust"]), "value": facts["sr1_value"].value, "charges": facts["sr1_charges"].value,
                      "line6": v.values["sr1_line6"], "exemption": facts["sr1_exemption"].value,
                      "line8": v.values["sr1_line8"], "tax": v.values["sr1_line9"]})
@@ -500,56 +508,76 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
     parts3 = []
     events = sorted(skips + indirect, key=lambda s: (s["date"], s["made_by"] != "donor", bool(s.get("indirect_skip"))))
     n = 0
-    for s in events:
-        if s.get("indirect_skip"):   # Schedule A Part 3: no GST tax now; the exemption allocated to it
+    for day, day_iter in groupby(events, key=lambda s: s["date"]):
+        day_events = list(day_iter)
+        day_prepared = []
+        for s in day_events:
+            if s.get("indirect_skip"):
+                day_prepared.append((s, Decimal(0), s["share"]))
+            else:
+                if s.get("in_trust") and not s.get("trust_2642c2"):   # section 2642(c)(2): not a nontaxable gift
+                    nontaxable = Decimal(0)
+                else:
+                    nontaxable = min(s["share"], left[s["donee"]])
+                    left[s["donee"]] -= nontaxable
+                day_prepared.append((s, nontaxable, s["share"] - nontaxable))
+        stated_total = Decimal(0)
+        for s, _, net in day_prepared:
             if "gst_exemption" in s:
-                allocated, how = s["gst_exemption"], "stated"
-                if allocated > s["share"]:
-                    raise ValueError(f"indirect skip to {s['donee']} on {s['date']}: gst_exemption ({allocated}) is "
-                                     f"more than the transfer ({s['share']})")
-                line6 += allocated
-            elif s["gst_election_out"]:
-                allocated, how = Decimal(0), "election out"
-            else:   # IRC 2632(c)(1): to the extent necessary to make the inclusion ratio zero
-                allocated, how, automatic = min(s["share"], unused), "automatic", True
-                line5 += allocated
-            if allocated > unused:
-                raise ValueError("the GST exemption allocated is more than the exemption available "
-                                 f"({line3}, Schedule D Part 2 line 3)")
-            unused -= allocated
-            parts3.append({"donee": s["donee"], "date": s["date"].isoformat(), "made_by": s["made_by"],
-                           "value": s["share"], "exemption": allocated, "allocation": how})
-            continue
-        n += 1
-        if s.get("in_trust") and not s.get("trust_2642c2"):   # section 2642(c)(2): not a nontaxable gift
-            nontaxable = Decimal(0)
-        else:
-            nontaxable = min(s["share"], left[s["donee"]])
-            left[s["donee"]] -= nontaxable
-        net = s["share"] - nontaxable
-        if "gst_exemption" in s:
-            allocated = s["gst_exemption"]
-            if allocated > net:
-                raise ValueError(f"direct skip to {s['donee']} on {s['date']}: gst_exemption ({allocated}) is more "
-                                 f"than the net transfer ({net})")
-        elif s["gst_election_out"]:
-            allocated = Decimal(0)
-        else:   # IRC 2632(b)(1): to the extent necessary to make the inclusion ratio zero, or all that is left
-            allocated, automatic = min(net, unused), True
-        if allocated > unused:
+                kind_label = "indirect skip" if s.get("indirect_skip") else "direct skip"
+                cap_label = "transfer" if s.get("indirect_skip") else "net transfer"
+                if s["gst_exemption"] > net:
+                    raise ValueError(f"{kind_label} to {s['donee']} on {s['date']}: gst_exemption ({s['gst_exemption']}) "
+                                     f"is more than the {cap_label} ({net})")
+                stated_total += s["gst_exemption"]
+        if stated_total > unused:
             raise ValueError(f"the GST exemption allocated is more than the exemption available ({line3}, Schedule D "
                              "Part 2 line 3)")
-        unused -= allocated
-        v = Evaluation(registry, year, {"gst_net_transfer": Fact.of(net), "gst_exemption_allocated": Fact.of(allocated)}
-                       ).run(["gst_col_d", "gst_inclusion_ratio", "gst_applicable_rate", "gst_tax"], guards=False)
-        if v.unresolved or v.abstained:
-            raise ValueError(f"direct skip to {s['donee']}: could not figure the GST tax ({v.missing or v.abstained})")
-        items.append({"item": n, "donee": s["donee"], "date": s["date"].isoformat(),
-                      "made_by": s["made_by"], "value": s["share"], "nontaxable": nontaxable, "net_transfer": net,
-                      "exemption": allocated, "col_d": v.values["gst_col_d"],
-                      "inclusion_ratio": v.values["gst_inclusion_ratio"],
-                      "applicable_rate": v.values["gst_applicable_rate"], "tax": v.values["gst_tax"],
-                      "election_out": s["gst_election_out"]})
+        unused_for_auto = unused - stated_total
+        auto_needing = [(s, net) for s, _, net in day_prepared
+                        if "gst_exemption" not in s and not s["gst_election_out"] and net > 0]
+        auto_total = sum((net for _, net in auto_needing), Decimal(0))
+        if len(auto_needing) >= 2 and 0 < unused_for_auto < auto_total:
+            names = ", ".join(s["donee"] for s, _ in auto_needing)
+            raise ValueError(f"same-date GST transfers on {day.isoformat()} ({names}): {len(auto_needing)} transfers "
+                             f"rely on automatic GST exemption allocation totaling {auto_total}, exceeding the "
+                             f"{unused_for_auto} unused exemption available; Treasury Regulation 26.2632-1(b) does not "
+                             "prescribe a same-day tie-breaker for lifetime transfers, so give explicit gst_exemption "
+                             "(or gst_election_out: true) on each same-date transfer")
+        for s, nontaxable, net in day_prepared:
+            if s.get("indirect_skip"):   # Schedule A Part 3: no GST tax now; the exemption allocated to it
+                if "gst_exemption" in s:
+                    allocated, how = s["gst_exemption"], "stated"
+                    line6 += allocated
+                elif s["gst_election_out"]:
+                    allocated, how = Decimal(0), "election out"
+                else:   # IRC 2632(c)(1): to the extent necessary to make the inclusion ratio zero
+                    allocated, how, automatic = min(net, unused_for_auto), "automatic", True
+                    unused_for_auto -= allocated
+                    line5 += allocated
+                unused -= allocated
+                parts3.append({"donee": s["donee"], "date": s["date"].isoformat(), "made_by": s["made_by"],
+                               "value": s["share"], "exemption": allocated, "allocation": how})
+                continue
+            n += 1
+            if "gst_exemption" in s:
+                allocated = s["gst_exemption"]
+            elif s["gst_election_out"]:
+                allocated = Decimal(0)
+            else:   # IRC 2632(b)(1): to the extent necessary to make the inclusion ratio zero, or all that is left
+                allocated, automatic = min(net, unused_for_auto), True
+                unused_for_auto -= allocated
+            unused -= allocated
+            v = Evaluation(registry, year, {"gst_net_transfer": Fact.of(net), "gst_exemption_allocated": Fact.of(allocated)}
+                           ).run(["gst_col_d", "gst_inclusion_ratio", "gst_applicable_rate", "gst_tax"], guards=False)
+            if v.unresolved or v.abstained:
+                raise ValueError(f"direct skip to {s['donee']}: could not figure the GST tax ({_eval_err(v)})")
+            items.append({"item": n, "donee": s["donee"], "date": s["date"].isoformat(),
+                          "made_by": s["made_by"], "value": s["share"], "nontaxable": nontaxable, "net_transfer": net,
+                          "exemption": allocated, "col_d": v.values["gst_col_d"],
+                          "inclusion_ratio": v.values["gst_inclusion_ratio"],
+                          "applicable_rate": v.values["gst_applicable_rate"], "tax": v.values["gst_tax"],
+                          "election_out": s["gst_election_out"]})
     line4 = sum((i["exemption"] for i in items), Decimal(0))
     line6 += late
     line7 = line4 + line5 + line6

@@ -85,31 +85,49 @@ depreciation with section 1245 depreciation, a section 121 exclusion or a holdin
 """
 from __future__ import annotations
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from .form4797 import section_1250_d4
 from .form8949 import holding_term
+from .money import D
 
 ZERO = Decimal(0)
+CENT = Decimal("0.01")
 USES = ("business", "investment")
 EXCHANGE_KEYS = {"description", "real_property", "property_use", "date_acquired", "date_transferred", "date_identified",
-                 "date_received", "related_party", "related_disposition", "exception", "related_party_sold_in",
-                 "net_investment_income", "adjusted_basis", "like_kind_received_fmv", "cash_received",
-                 "received_properties", "section_121_exclusion", "installment_note", "liabilities_relieved",
-                 "liabilities_assumed", "cash_paid", "exchange_expenses", "section_1245_depreciation", "depreciation",
-                 "received_section_1250_fmv", "additional_depreciation", "other_property_given",
-                 "related_party_disposition", "multi_asset", "partly_home", "term"}
+                 "date_received", "return_extended", "related_party", "related_disposition", "exception",
+                 "related_party_sold_in", "net_investment_income", "adjusted_basis", "like_kind_received_fmv",
+                 "cash_received", "received_properties", "section_121_exclusion", "installment_note",
+                 "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
+                 "section_1245_depreciation", "depreciation", "received_section_1250_fmv", "additional_depreciation",
+                 "other_property_given", "related_party_disposition", "multi_asset", "partly_home", "term"}
 
 
 def _d(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not an amount (must be finite)") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not an amount")
+
+
+def _is_legal_holiday(d: date) -> bool:
+    """IRC section 7503 federal/DC legal holidays affecting April 15 / October 15 return due dates."""
+    if d.month == 4:
+        emanc = date(d.year, 4, 16)
+        observed = date(d.year, 4, 15) if emanc.weekday() == 5 else (
+            date(d.year, 4, 17) if emanc.weekday() == 6 else emanc)
+        return d == observed
+    return False
+
+
+def _next_business_day(d: date) -> date:
+    while d.weekday() >= 5 or _is_legal_holiday(d):
+        d += timedelta(days=1)
     return d
 
 
@@ -122,6 +140,8 @@ def _date(v, what: str) -> date:
 
 def prepare(exchanges: list[dict], year: int) -> dict:
     """Lines 15-25 per exchange, and the totals for Form 4797, Schedule D, the section 1250 amounts and Form 8960."""
+    if not isinstance(exchanges, list):
+        raise ValueError("like_kind_exchanges must be a list of exchanges")
     totals = {"f4797_section_1231": ZERO, "f4797_ordinary": ZERO, "f8824_schedule_d_short": ZERO,
               "f8824_schedule_d_long": ZERO, "f8824_unrecaptured_1250": ZERO, "f8960_line5b": ZERO}
     rows, installment_sales = [], []
@@ -129,17 +149,23 @@ def prepare(exchanges: list[dict], year: int) -> dict:
         if not isinstance(x, dict):
             raise ValueError(f"exchange {n}: must be an object")
         what = f"exchange {n} ({x.get('description', '')})"
-        if x.get("related_party_disposition"):
+        rpd = x.get("related_party_disposition", False)
+        if not isinstance(rpd, bool):
+            raise ValueError(f"{what}: related_party_disposition must be true or false")
+        if rpd:
             rows.append(_deferred_gain_recognized(x, what, year, totals))
             continue
         unknown = set(x) - EXCHANGE_KEYS
         if unknown:
-            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(EXCHANGE_KEYS)}")
         if x.get("real_property") is not True:
             raise ValueError(f"{what}: section 1031 applies only to real property; give real_property true")
         use = x.get("property_use")
         if use not in USES:
             raise ValueError(f"{what}: property_use must be business or investment")
+        for key in ("related_party_sold_in", "multi_asset", "partly_home", "return_extended"):
+            if key in x and not isinstance(x[key], bool):
+                raise ValueError(f"{what}: {key} must be true or false")
         related = x.get("related_party")
         if not isinstance(related, bool):
             raise ValueError(f"{what}: give related_party true or false (an exchange with a related party, line 7)")
@@ -162,15 +188,46 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: transferred in {transferred.year}, not {year}")
         identified = _date(x.get("date_identified"), f"{what} date_identified")
         received = _date(x.get("date_received"), f"{what} date_received")
+        if identified < transferred or received < transferred:
+            raise ValueError(f"{what}: date_identified and date_received cannot be before date_transferred "
+                             "(reverse exchanges under Rev. Proc. 2000-37 are not supported)")
         if identified > transferred + timedelta(days=45) or received > transferred + timedelta(days=180):
             raise ValueError(f"{what}: the replacement must be identified within 45 days and received within 180 "
                              "days of the transfer; this exchange does not qualify (report it as a sale)")
-        term = holding_term(str(x.get("date_acquired")), transferred, x.get("term"))
+        due_unextended = _next_business_day(date(year + 1, 4, 15))
+        if received > due_unextended:
+            if not isinstance(x.get("return_extended"), bool):
+                raise ValueError(f"{what}: date_received ({received}) is after the {year} return due date "
+                                 f"({due_unextended}); under section 1031(a)(3)(B)(ii) the replacement must be "
+                                 "received by the earlier of 180 days or the return due date including extensions — "
+                                 "give return_extended true or false")
+            if not x["return_extended"]:
+                raise ValueError(f"{what}: date_received ({received}) is after the unextended {year} return due date "
+                                 f"({due_unextended}); under section 1031(a)(3)(B)(ii) this exchange does not qualify "
+                                 "(report it as a sale)")
+            due_extended = _next_business_day(date(year + 1, 10, 15))
+            if received > due_extended:
+                raise ValueError(f"{what}: date_received ({received}) is after the extended {year} return due date "
+                                 f"({due_extended}); under section 1031(a)(3)(B)(ii) this exchange does not qualify "
+                                 "(report it as a sale)")
+        try:
+            term = holding_term(str(x.get("date_acquired")), transferred, x.get("term"))
+        except ValueError as e:
+            raise ValueError(f"{what}: {e}") from None
         a = {k: _d(x.get(k, 0), f"{what} {k}") for k in (
             "cash_received", "liabilities_relieved", "liabilities_assumed", "cash_paid", "exchange_expenses",
             "section_1245_depreciation")}
+        for k, val in a.items():
+            if val < 0:
+                raise ValueError(f"{what}: {k} cannot be negative")
+        if a["cash_received"] > 0 and a["cash_paid"] > 0:
+            raise ValueError(f"{what}: give net cash as either cash_received or cash_paid, not both "
+                             "(enter the net cash received or paid, not gross closing debits and credits)")
         basis = _d(x.get("adjusted_basis"), f"{what} adjusted_basis")
+        if basis < 0:
+            raise ValueError(f"{what}: adjusted_basis cannot be negative")
         note = x.get("installment_note")
+        note_payments = ZERO
         if note is not None:
             if not isinstance(note, dict) or "face" not in note or set(note) - {
                     "face", "payments", "pledged", "pledge_proceeds", "payments_before_pledge",
@@ -187,12 +244,17 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             face = _d(note["face"], f"{what} installment_note face")
             if face <= 0:
                 raise ValueError(f"{what}: installment_note face must be more than 0")
+            note_payments = _d(note.get("payments", 0), f"{what} installment_note payments")
+            if note_payments < 0:
+                raise ValueError(f"{what}: installment_note payments cannot be negative")
         props = _received(x, what)
         if props:
             received_fmv = sum((q["fmv"] for q in props if q["like_kind"]), ZERO)
             a["cash_received"] += sum((q["fmv"] for q in props if not q["like_kind"]), ZERO)
         else:
             received_fmv = _d(x.get("like_kind_received_fmv"), f"{what} like_kind_received_fmv")
+            if received_fmv < 0:
+                raise ValueError(f"{what}: like_kind_received_fmv cannot be negative")
         if use == "business":
             if "depreciation" not in x:
                 raise ValueError(f"{what}: give depreciation (the section 1250 depreciation allowed or allowable on "
@@ -201,6 +263,8 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or "
                                  "false (held in a nonpassive trade or business; Form 8960 line 5b)")
         dep = _d(x.get("depreciation", 0), f"{what} depreciation")
+        if dep < 0:
+            raise ValueError(f"{what}: depreciation cannot be negative")
         if use == "investment" and (dep or a["section_1245_depreciation"]):
             raise ValueError(f"{what}: depreciated property is business property; give property_use business")
         other = _other_given(x.get("other_property_given"), what, transferred, totals)
@@ -238,10 +302,12 @@ def prepare(exchanges: list[dict], year: int) -> dict:
             if "received_section_1250_fmv" not in x:
                 raise ValueError(f"{what}: give received_section_1250_fmv (the FMV of the section 1250 property "
                                  "received) for the section 1250 recapture on line 21")
+            fmv_1250 = _d(x["received_section_1250_fmv"], f"{what} received_section_1250_fmv")
+            if fmv_1250 < 0:
+                raise ValueError(f"{what}: received_section_1250_fmv cannot be negative")
             if line[19] > 0:   # Instructions for Form 8824, line 21, section 1250 property; section 1250(d)(4)
                 _, line[21], unrecaptured, carried = section_1250_d4(
-                    line[19], line[20], dep, additional,
-                    _d(x["received_section_1250_fmv"], f"{what} received_section_1250_fmv"), ZERO)
+                    line[19], line[20], dep, additional, fmv_1250, ZERO)
                 d4 = (unrecaptured, carried)
         line[22] = max(ZERO, line[20] - line[21])
         line[23] = line[21] + line[22]
@@ -258,8 +324,7 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                 sale = {"description": row["description"], "property_type": "capital" if use == "investment"
                         else "nondepreciable", "date_acquired": str(x.get("date_acquired")),
                         "date_sold": str(transferred), "related_party": False, "selling_price": line[17],
-                        "cost": basis, "payments": a["cash_received"] + _d(note.get("payments", 0),
-                                                                            f"{what} installment_note payments"),
+                        "cost": basis, "payments": a["cash_received"] + note_payments,
                         "like_kind_fmv": line[16], "like_kind_deferred_gain": line[24],
                         **({"term": x["term"]} if "term" in x else {}),
                         **{k: note[k] for k in ("pledged", "pledge_proceeds", "payments_before_pledge",
@@ -289,6 +354,8 @@ def prepare(exchanges: list[dict], year: int) -> dict:
                     raise ValueError(f"{what}: give received_section_1250_fmv (the FMV of the section 1250 property "
                                      "received) to figure the unrecaptured section 1250 gain")
                 fmv_1250 = _d(x["received_section_1250_fmv"], f"{what} received_section_1250_fmv")
+                if fmv_1250 < 0:
+                    raise ValueError(f"{what}: received_section_1250_fmv cannot be negative")
                 all_dep = min(dep, max(ZERO, line[19] - line[21]))
                 would_be_ordinary = min(all_dep, max(line[20] - line[21], all_dep - fmv_1250))
                 row["unrecaptured_1250"] = max(ZERO, min(line[22], would_be_ordinary))
@@ -322,19 +389,26 @@ def _received(x: dict, what: str) -> list:
 
 
 def _allocate(props: list, basis: Decimal) -> list:
-    """Regulations section 1.1031(j)-1(c): the exchange group's basis to each like-kind property by FMV (the last takes
-    the rounding), and each other property received its FMV."""
+    """Regulations section 1.1031(j)-1(c): the exchange group's basis to each like-kind property by FMV (with safe
+    cent-rounding adjustment so no share goes negative), and each other property received its FMV."""
     like = [q for q in props if q["like_kind"]]
     total = sum((q["fmv"] for q in like), ZERO)
-    out, left = [], basis
-    for q in props:
-        if not q["like_kind"]:
-            out.append({"description": q["description"], "basis": q["fmv"]})
-            continue
-        share = left if q is like[-1] else (basis * q["fmv"] / total).quantize(Decimal("0.01")) if total else ZERO
-        left -= share
-        out.append({"description": q["description"], "basis": share})
-    return out
+    target = basis.quantize(CENT, ROUND_HALF_UP)
+    shares = [(basis * q["fmv"] / total).quantize(CENT, ROUND_HALF_UP) if total else ZERO for q in like]
+    diff = target - sum(shares, ZERO)
+    if diff < 0 and like:
+        for i in sorted(range(len(like)), key=lambda j: (shares[j], like[j]["fmv"]), reverse=True):
+            if diff >= 0:
+                break
+            take = min(-diff, max(ZERO, shares[i]))
+            if take > 0:
+                shares[i] -= take
+                diff += take
+    elif diff > 0 and like:
+        best = max(range(len(like)), key=lambda j: like[j]["fmv"])
+        shares[best] += diff
+    it = iter(shares)
+    return [{"description": q["description"], "basis": next(it) if q["like_kind"] else q["fmv"]} for q in props]
 
 
 FOLLOWUP_KEYS = {"description", "related_party_disposition", "property_use", "date_acquired", "date_transferred",
@@ -346,8 +420,9 @@ def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> di
     """A year after a related-party exchange in which you or the related party disposed of the property within 2 years
     (lines 9-10) with no line 11 exception: the deferred gain or (loss) from the exchange's line 24 is reported as if
     the exchange had been a sale (Instructions for Form 8824, line 7)."""
-    if set(x) - FOLLOWUP_KEYS:
-        raise ValueError(f"{what}: a related party disposition takes {sorted(FOLLOWUP_KEYS)}")
+    unknown = set(x) - FOLLOWUP_KEYS
+    if unknown:
+        raise ValueError(f"{what}: unknown keys {sorted(unknown)}; a related party disposition takes {sorted(FOLLOWUP_KEYS)}")
     transferred = _date(x.get("date_transferred"), f"{what} date_transferred")
     if not transferred.year < year <= transferred.year + 2:
         raise ValueError(f"{what}: a related party disposition is reported in one of the 2 years after the exchange")
@@ -362,9 +437,14 @@ def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> di
     gain = _d(x.get("deferred_gain"), f"{what} deferred_gain")
     dep = _d(x.get("depreciation", 0), f"{what} depreciation")
     dep_1245 = _d(x.get("section_1245_depreciation", 0), f"{what} section_1245_depreciation")
+    if dep < 0 or dep_1245 < 0:
+        raise ValueError(f"{what}: depreciation and section_1245_depreciation cannot be negative")
     if use == "investment" and (dep or dep_1245):
         raise ValueError(f"{what}: depreciated property is business property; give property_use business")
-    term = holding_term(str(x.get("date_acquired")), transferred, x.get("term"))
+    try:
+        term = holding_term(str(x.get("date_acquired")), transferred, x.get("term"))
+    except ValueError as e:
+        raise ValueError(f"{what}: {e}") from None
     row = {"description": x.get("description", ""), "property_use": use, "term": term, "related_party_disposition": True,
            "lines": {24: gain}, "unrecaptured_1250": ZERO}
     if (dep or dep_1245) and term == "long" and gain > 0:
@@ -372,6 +452,8 @@ def _deferred_gain_recognized(x: dict, what: str, year: int, totals: dict) -> di
         # (its lines 19 and 21 and the unrecaptured section 1250 gain in line 22)
         known = {k: _d(x.get(k), f"{what} {k} (from the exchange year's Form 8824)")
                  for k in ("realized_gain", "ordinary_reported", "unrecaptured_1250_reported")}
+        if known["ordinary_reported"] < 0 or known["unrecaptured_1250_reported"] < 0:
+            raise ValueError(f"{what}: ordinary_reported and unrecaptured_1250_reported cannot be negative")
         if gain > known["realized_gain"]:
             raise ValueError(f"{what}: deferred_gain is more than the realized gain (line 19)")
         as_sale_1245 = min(dep_1245, known["realized_gain"])
@@ -403,17 +485,25 @@ def _other_given(o, what: str, transferred: date, totals: dict) -> dict:
     """Lines 12-14 for other (non-like-kind) property given up; line 14 is reported as if the property were sold."""
     if not o:
         return {}
-    if not isinstance(o, dict) or set(o) - OTHER_KEYS:
-        raise ValueError(f"{what}: other_property_given keys are {sorted(OTHER_KEYS)}")
+    if not isinstance(o, dict):
+        raise ValueError(f"{what}: other_property_given must be an object; other_property_given keys are {sorted(OTHER_KEYS)}")
+    unknown = set(o) - OTHER_KEYS
+    if unknown:
+        raise ValueError(f"{what}: unknown other_property_given keys {sorted(unknown)}; valid keys: {sorted(OTHER_KEYS)}")
     ow = f"{what} other property given up"
     kind = o.get("property_type")
     fmv, cost = _d(o.get("fmv"), f"{ow} fmv"), _d(o.get("cost"), f"{ow} cost")
     dep = _d(o.get("depreciation", 0), f"{ow} depreciation")
+    if fmv < 0 or cost < 0 or dep < 0:
+        raise ValueError(f"{ow}: fmv, cost and depreciation cannot be negative")
     lines = {12: fmv, 13: cost - dep, 14: fmv - (cost - dep)}
     if kind == "capital":
         if dep:
             raise ValueError(f"{ow}: a capital asset has no depreciation")
-        term = holding_term(str(o.get("date_acquired")), transferred, o.get("term"))
+        try:
+            term = holding_term(str(o.get("date_acquired")), transferred, o.get("term"))
+        except ValueError as e:
+            raise ValueError(f"{ow}: {e}") from None
         totals["f8824_schedule_d_short" if term == "short" else "f8824_schedule_d_long"] += lines[14]
         return lines
     from . import form4797

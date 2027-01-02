@@ -52,6 +52,7 @@ from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 EVENT_KEYS = {"event", "declared_disaster", "long_term", "qualified_disaster", "properties", "ponzi_scheme"}
 PONZI_KEYS = {"qualified_investor", "initial_investment", "subsequent_investments", "income_reported", "withdrawals",
@@ -66,23 +67,29 @@ FIGURED = {"f4684_line13", "f4684_line14", "f4684_qualified_line12"}
 
 
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        d = D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if d < 0:
         raise ValueError(f"{what} is not negative")
     return d
 
 
+def _prop_label(j: int) -> str:
+    return f"Property {chr(65 + j)}" if j < 26 else f"Property {j + 1}"
+
+
 def _run(registry, year, facts, targets, where):
     r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(targets, guards=False)
     if r.unresolved or r.abstained:
-        raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+        detail = "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
+        raise ValueError(f"{where}: {detail}")
     return r.values
 
 
@@ -140,21 +147,25 @@ def _prepare(case: dict, year: int, registry, involuntary: Decimal, k1: dict | N
         where = f"casualty {i} ({e['event']})"
         unknown = set(e) - EVENT_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(EVENT_KEYS)}")
         if "ponzi_scheme" in e:
             business.append(_section_c(registry, year, e, where))
             continue
-        if not isinstance(e.get("qualified_disaster", False), bool):
-            raise ValueError(f"{where}: qualified_disaster is true or false")
-        if e.get("qualified_disaster") and e.get("declared_disaster") is not True:
-            raise ValueError(f"{where}: a qualified disaster loss is attributable to a federally declared disaster; "
-                             "give declared_disaster true")
-        if not isinstance(e.get("declared_disaster"), bool):
-            raise ValueError(f"{where}: declared_disaster is true or false (attributable to a federally declared"
-                             f"{' or state-declared' if year >= 2026 else ''} disaster)")
         props = e.get("properties")
         if not isinstance(props, list) or not props:
             raise ValueError(f"{where} needs its properties")
+        if not isinstance(e.get("qualified_disaster", False), bool):
+            raise ValueError(f"{where}: qualified_disaster is true or false")
+        if "declared_disaster" in e and not isinstance(e["declared_disaster"], bool):
+            raise ValueError(f"{where}: declared_disaster is true or false (attributable to a federally declared"
+                             f"{' or state-declared' if year >= 2026 else ''} disaster)")
+        if e.get("qualified_disaster") and e.get("declared_disaster") is not True:
+            raise ValueError(f"{where}: a qualified disaster loss is attributable to a federally declared disaster; "
+                             "give declared_disaster true")
+        has_personal = any(isinstance(p, dict) and p.get("use", "personal") == "personal" for p in props)
+        if has_personal and not isinstance(e.get("declared_disaster"), bool):
+            raise ValueError(f"{where}: declared_disaster is true or false (attributable to a federally declared"
+                             f"{' or state-declared' if year >= 2026 else ''} disaster)")
         lines = []
         for j, p in enumerate(props):
             pw = f"{where} property {j}"
@@ -168,20 +179,28 @@ def _prepare(case: dict, year: int, registry, involuntary: Decimal, k1: dict | N
                                  "with a business use)")
             if not isinstance(p.get("collectible", False), bool):
                 raise ValueError(f"{pw}: collectible is true or false")
-            if p.get("collectible") and e.get("long_term") is not True:
-                raise ValueError(f"{pw}: a collectible held one year or less has no collectibles (28% rate) gain; "
-                                 "leave collectible out")
+            if p.get("collectible"):
+                if e.get("long_term") is None:
+                    raise ValueError(f"{pw}: collectible requires long_term: true on the event (held more than one year)")
+                if e.get("long_term") is not True:
+                    raise ValueError(f"{pw}: a collectible held one year or less has no collectibles (28% rate) gain; "
+                                     "leave collectible out")
             if "basis" not in p:
                 raise ValueError(f"{pw} needs its basis (line 2)")
             facts = {f"cl_{k}": _d(p[k], f"{pw} {k}") for k in ("basis", "insurance", "fmv_before", "fmv_after") if k in p}
-            if facts.get("cl_insurance", Decimal(0)) <= facts["cl_basis"] and not {"cl_fmv_before", "cl_fmv_after"} <= set(facts):
-                raise ValueError(f"{pw} needs fmv_before and fmv_after (lines 5-6)")
+            if facts.get("cl_insurance", Decimal(0)) <= facts["cl_basis"]:
+                if not {"cl_fmv_before", "cl_fmv_after"} <= set(facts):
+                    raise ValueError(f"{pw} needs fmv_before and fmv_after (lines 5-6)")
+                if facts["cl_fmv_after"] > facts["cl_fmv_before"]:
+                    raise ValueError(f"{pw}: fmv_after ({facts['cl_fmv_after']}) exceeds fmv_before "
+                                     f"({facts['cl_fmv_before']}); check whether the values were swapped or omit FMV "
+                                     "if there was no casualty loss")
             facts.setdefault("cl_fmv_before", Decimal(0))
             facts.setdefault("cl_fmv_after", Decimal(0))
             v = _run(registry, year, facts, ["cl_line4", "cl_line9"], pw)
             line4, postponed = _postpone(p, pw, v["cl_line4"], facts.get("cl_insurance", Decimal(0)),
                                          involuntary=involuntary)
-            lines.append({"description": str(p.get("description", f"Property {chr(65 + j)}")), **{k[3:]: x for k, x in facts.items()},
+            lines.append({"description": str(p.get("description", _prop_label(j))), **{k[3:]: x for k, x in facts.items()},
                           "line4": line4, "line9": v["cl_line9"], "collectible": bool(p.get("collectible")), **postponed})
         if not lines:
             continue
@@ -281,8 +300,9 @@ def _postpone(p: dict, pw: str, gain: Decimal, realized: Decimal, kind: str = "n
 
 def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
     """Section B Part I lines 20-27 for one business or income-producing property."""
-    if set(p) - BUSINESS_KEYS:
-        raise ValueError(f"{pw}: unknown keys {sorted(set(p) - BUSINESS_KEYS)}")
+    unknown_b = set(p) - BUSINESS_KEYS
+    if unknown_b:
+        raise ValueError(f"{pw}: unknown keys {sorted(unknown_b)}; valid keys: {sorted(BUSINESS_KEYS)}")
     if "basis" not in p:
         raise ValueError(f"{pw} needs its basis (line 20)")
     term = p.get("long_term", e.get("long_term"))
@@ -299,6 +319,9 @@ def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
     gain = facts.get("cb_insurance", Decimal(0)) > facts["cb_basis"]
     if not gain and not destroyed and not {"cb_fmv_before", "cb_fmv_after"} <= set(facts):
         raise ValueError(f"{pw} needs fmv_before and fmv_after (lines 23-24), or destroyed true")
+    if not gain and "cb_fmv_before" in facts and "cb_fmv_after" in facts and facts["cb_fmv_after"] > facts["cb_fmv_before"]:
+        raise ValueError(f"{pw}: fmv_after ({facts['cb_fmv_after']}) exceeds fmv_before ({facts['cb_fmv_before']}); "
+                         "check whether the values were swapped or omit FMV if there was no casualty loss")
     dep = _d(p.get("depreciation", 0), f"{pw} depreciation")
     facts["cb_destroyed"] = destroyed
     v = _run(registry, year, facts, ["cb_line22", "cb_line27"], pw)
@@ -307,7 +330,7 @@ def _section_b(registry, year, e, p, pw, j, involuntary=Decimal(0)) -> dict:
         raise ValueError(f"{pw}: to postpone a gain on depreciated property give property_type 1245 or 1250")
     line22, postponed = _postpone(p, pw, v["cb_line22"], facts.get("cb_insurance", Decimal(0)), kind or "", dep,
                                   involuntary)
-    row = {"event": str(e["event"]), "description": str(p.get("description", f"Property {chr(65 + j)}")),
+    row = {"event": str(e["event"]), "description": str(p.get("description", _prop_label(j))),
            "use": p["use"], "long_term": term, "net_investment_income": nii,
            **{k[3:]: x for k, x in facts.items()}, "line22": line22, "line27": v["cb_line27"], **postponed}
     if p["use"] == "employee" and v["cb_line22"] <= 0:

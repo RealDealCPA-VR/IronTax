@@ -50,6 +50,7 @@ from datetime import date
 from decimal import Decimal
 
 from .form8949 import holding_term
+from .money import D
 
 TYPES = ("1245", "1250", "nondepreciable")
 REPLACEMENT_KEYS = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person",
@@ -61,15 +62,15 @@ RELATED_GAIN_LIMIT = Decimal(100000)   # section 1033(i)(2)(C)
 
 
 def _d(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not an amount (must be finite)") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not an amount")
-    return d
 
 
 def part3_split(kind: str, gain: Decimal, dep: Decimal, additional: Decimal = Decimal(0)) -> tuple:
@@ -188,6 +189,8 @@ def _condemnation(s: dict, what: str, kind: str, price: Decimal, gain: Decimal, 
 def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Decimal(0)) -> dict:
     """Rows per sale, the Form 4797 totals and the facts for rule fed.ind.form_4797. other_involuntary_gain is the
     realized gain on the year's casualties and thefts with a gain (Form 4684), for the section 1033(i) test."""
+    if not isinstance(sales, list):
+        raise ValueError("property_sales must be a list of sales")
     involuntary = Decimal(0)
     if any(isinstance(s, dict) and s.get("replacement_from_related_person") for s in sales):
         involuntary = other_involuntary_gain + condemned_gains(sales, year)
@@ -201,10 +204,13 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
         what = f"sale {n} ({s.get('description', '')})"
         unknown = set(s) - SALE_KEYS
         if unknown:
-            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(SALE_KEYS)}")
         kind = str(s.get("property_type", ""))
         if kind not in TYPES:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
+        for flag in ("casualty", "installment", "like_kind_exchange", "macrs_real_property"):
+            if flag in s and not isinstance(s[flag], bool):
+                raise ValueError(f"{what}: {flag} must be true or false")
         if s.get("casualty"):
             raise ValueError(f"{what}: a casualty or theft goes in the case's casualties list (Form 4684 Section B), "
                              "not property_sales")
@@ -219,7 +225,10 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
             raise ValueError(f"{what}: date_sold {s.get('date_sold')!r} is not a date (YYYY-MM-DD)") from None
         if sold.year != year:
             raise ValueError(f"{what}: sold in {sold.year}, not {year}")
-        term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
+        try:
+            term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
+        except ValueError as e:
+            raise ValueError(f"{what}: {e}") from None
         price = _d(s.get("gross_sales_price"), f"{what} gross_sales_price")
         cost = _d(s.get("cost"), f"{what} cost")
         dep = _d(s.get("depreciation", 0), f"{what} depreciation")
@@ -227,6 +236,12 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
             raise ValueError(f"{what}: gross_sales_price, cost and depreciation cannot be negative")
         if kind == "nondepreciable" and dep:
             raise ValueError(f"{what}: nondepreciable property has no depreciation")
+        if "additional_depreciation" in s:
+            if kind != "1250":
+                raise ValueError(f"{what}: additional_depreciation is only for section 1250 property")
+            if s.get("macrs_real_property"):
+                raise ValueError(f"{what}: straight-line MACRS real property (macrs_real_property: true) has no "
+                                 "additional_depreciation; leave it out or set macrs_real_property false")
         additional = Decimal(0)
         if kind == "1250" and not s.get("macrs_real_property"):
             if "additional_depreciation" not in s:

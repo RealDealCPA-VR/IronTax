@@ -76,7 +76,7 @@ from typing import Any
 
 from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
-from .money import round_half_up, to_jsonable
+from .money import D, round_half_up, to_jsonable
 
 TODO = "TODO 13.28"
 NO_FORM_940 = {"AS", "GU", "MP"}   # American Samoa, Guam, Northern Mariana Islands: guard fed.f940.guard.territory
@@ -89,6 +89,12 @@ NOT_FUTA_EMPLOYMENT = (
 QUARTER_KEYS = {"wages", "tips", "withholding", "box1_wages", "futa_exempt", "fica_exempt", "ss_withheld",
                 "medicare_withheld", "state", "suta_excluded"}
 HOUSEHOLD_KEYS = {"wages", "withholding"}
+EMPLOYEE_KEYS = {"name", "state", "quarters", "family", "parent_exception", "under_18_exception", "family_business",
+                 "turned_18_or_21_in_year", "predecessor_wages", "predecessor_medicare_wages", "us_citizen"}
+CASE_KEYS = {"id", "tax_year", "employer_return", "state", "employees", "quarter_facts", "annual_facts",
+             "futa_facts", "w3", "household", "american_employer"}
+HOUSEHOLD_CASE_KEYS = {"id", "tax_year", "household", "employees", "prior_year_quarter_1000", "case",
+                       "schedule_h_facts"}
 W3_BOXES = ("box1", "box2", "box3", "box4", "box5", "box6", "box7")
 FIGURED_941 = {"f941_line2", "f941_line3", "f941_line5a", "f941_line5b", "f941_line5c", "f941_line5d", "f941_line7"}
 FIGURED_944 = {"f944_line1", "f944_line2", "f944_line4a", "f944_line4b", "f944_line4c", "f944_line4d", "f944_line6"}
@@ -97,22 +103,24 @@ ZERO = Decimal(0)
 
 
 def _d(value: Any, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def _calc(kb: KnowledgeBase, year: int, facts: dict, targets: list[str], what: str) -> dict:
     res = Evaluation(kb.registry, year, {k: Fact.of(v) for k, v in facts.items()}).run(targets, guards=False)
     if res.unresolved or res.abstained:
-        raise ValueError(f"{what}: could not figure {sorted(res.unresolved) + sorted(res.abstained)} "
-                         f"({res.missing or list(res.abstained.values())})")
+        detail = ("; ".join(map(str, res.abstained.values())) if res.abstained
+                  else f"missing {', '.join(sorted(res.missing))}")
+        raise ValueError(f"{what}: could not figure {', '.join(sorted(res.unresolved) + sorted(res.abstained))} "
+                         f"({detail})")
     return res.values
 
 
@@ -125,11 +133,9 @@ def _employees(case: dict, keys: set[str]) -> list[dict]:
         if not isinstance(e, dict) or not e.get("name") or e["name"] in names:
             raise ValueError(f"employee {i} needs a name of its own")
         names.add(e["name"])
-        extra = set(e) - {"name", "state", "quarters", "family", "parent_exception", "under_18_exception",
-                          "family_business", "turned_18_or_21_in_year", "predecessor_wages",
-                          "predecessor_medicare_wages", "us_citizen"}
+        extra = set(e) - EMPLOYEE_KEYS
         if extra:
-            raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}")
+            raise ValueError(f"employee {e['name']}: unknown keys {sorted(extra)}; valid keys: {sorted(EMPLOYEE_KEYS)}")
         if "us_citizen" in e and not isinstance(e["us_citizen"], bool):
             raise ValueError(f"employee {e['name']}: us_citizen is true or false")
         quarters = e.get("quarters")
@@ -176,16 +182,21 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     from .pipeline import resolve   # the pipeline is imported lazily, as in irontax.flowthrough
 
     kb = kb or load_knowledge()
-    year = int(case["tax_year"])
-    if case.get("household"):
+    if not isinstance(case, dict) or "tax_year" not in case or isinstance(case["tax_year"], bool) \
+            or not isinstance(case["tax_year"], int):
+        raise ValueError("payroll case needs an integer tax_year")
+    year = case["tax_year"]
+    household = case.get("household", False)
+    if not isinstance(household, bool):
+        raise ValueError("household must be true or false")
+    if household:
         return _household(case, kb, year)
     form = str(case.get("employer_return", "941"))
     if form not in ("941", "944"):
         raise ValueError('employer_return is "941" (quarterly) or "944" (annual)')
-    unknown = set(case) - {"id", "tax_year", "employer_return", "state", "employees", "quarter_facts", "annual_facts",
-                           "futa_facts", "w3", "household", "american_employer"}
+    unknown = set(case) - CASE_KEYS
     if unknown:
-        raise ValueError(f"unknown payroll case keys {sorted(unknown)}")
+        raise ValueError(f"unknown payroll case keys {sorted(unknown)}; valid keys: {sorted(CASE_KEYS)}")
     employees = _employees(case, QUARTER_KEYS)
     if "american_employer" in case and not isinstance(case["american_employer"], bool):
         raise ValueError("american_employer is true or false (IRC 3306(j)(3))")
@@ -345,14 +356,15 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         schedule_a.append({"state": state, "futa_wages": futa_by_state[state], "rate": reductions[state],
                            "credit_reduction": cr})
     futa_facts = dict(case.get("futa_facts") or {})
-    paid_in = {r.get("state") for e in employees for q in range(1, 5) for r in _payments(e, q) if r}
+    has_pay = lambda r: bool(r) and (_d(r.get("wages", 0), "wages") + _d(r.get("tips", 0), "tips")) > 0
     places = {r.get("state") or e.get("state") or employer_state
-              for e in employees for q in range(1, 5) for r in _payments(e, q) if r}
+              for e in employees for q in range(1, 5) for r in _payments(e, q) if has_pay(r)}
+    paid_employees = [e for e in employees if any(has_pay(r) for q in range(1, 5) for r in _payments(e, q))]
     # IRC 3306(c) and (j): service in AS, GU or MP is FUTA employment only when a U.S. citizen performs it for an
     # American employer. When no payment is FUTA employment there is no Form 940.
     no_940 = bool(places) and places <= NO_FORM_940 and (
         case.get("american_employer") is False
-        or (case.get("american_employer") is True and all(e.get("us_citizen") is False for e in employees)))
+        or (case.get("american_employer") is True and all(e.get("us_citizen") is False for e in paid_employees)))
     if no_940:
         if case.get("futa_facts"):
             raise ValueError("futa_facts are Form 940 lines, and there is no Form 940: no payment is FUTA employment")
@@ -361,7 +373,7 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                              "FUTA employment")
         form_940 = {"form": "Form 940", "not_required": NOT_FUTA_EMPLOYMENT, "case": None, "schedule_a": [],
                     "work_product": None}
-    elif {employer_state, *(e.get("state") for e in employees), *paid_in} & NO_FORM_940:
+    elif (places & NO_FORM_940) or (not places and employer_state in NO_FORM_940):
         futa_facts["f940_employer_as_gu_mp"] = True   # reported by guard fed.f940.guard.territory
     if not no_940:
         form_940 = _form_940(kb, year, case, futa_facts, quarters, schedule_a, line3_940, line4_940)
@@ -386,10 +398,15 @@ def _finish(kb, year, case, form, employees, quarters, returns, form_940, w2s, n
     w3_figured = {b: sum((w[b] for w in w2s), ZERO) for b in W3_BOXES}
     stated = case.get("w3")
     if stated is not None:
+        if not isinstance(stated, dict):
+            raise ValueError("w3 must be an object with box2, box3, box4, box5, box6 and box7 (box1 optional)")
         unknown = set(stated) - set(W3_BOXES)
         if unknown or not {"box2", "box3", "box4", "box5", "box6", "box7"} <= set(stated):
-            raise ValueError("w3 gives the W-3 as filed: box2, box3, box4, box5, box6 and box7 (box1 optional)")
+            raise ValueError(f"w3 gives the W-3 as filed: box2, box3, box4, box5, box6 and box7 (box1 optional); "
+                             f"valid keys: {sorted(W3_BOXES)}")
         w3 = {b: _d(stated[b], f"w3 {b}") for b in stated}
+        if any(v < 0 for v in w3.values()):
+            raise ValueError("w3 box amounts cannot be negative")
     else:
         w3 = w3_figured
     years = {k: sum((t[k] for t in quarters), ZERO) for k in ("line3", "line5a", "line5b", "line5c")}
@@ -481,10 +498,9 @@ def _family(e: dict) -> tuple[bool, bool]:
 def _household(case: dict, kb: KnowledgeBase, year: int) -> dict:
     from .pipeline import resolve
 
-    unknown = set(case) - {"id", "tax_year", "household", "employees", "prior_year_quarter_1000", "case",
-                           "schedule_h_facts"}
+    unknown = set(case) - HOUSEHOLD_CASE_KEYS
     if unknown:
-        raise ValueError(f"unknown household payroll case keys {sorted(unknown)}")
+        raise ValueError(f"unknown household payroll case keys {sorted(unknown)}; valid keys: {sorted(HOUSEHOLD_CASE_KEYS)}")
     employees = _employees(case, HOUSEHOLD_KEYS)
     if any("family_business" in e or "turned_18_or_21_in_year" in e for e in employees):
         raise ValueError("family_business and turned_18_or_21_in_year are for a business employer; a household "

@@ -93,7 +93,7 @@ def test_report_shows_schedule_e(kb):
 
 
 @pytest.mark.parametrize("kw, message", [
-    ({"type": 9}, "type is 1, 2, 4, 5, 6, 7 or 8"),
+    ({"type": 9}, "type is 1, 2, 3, 4, 5, 6, 7 or 8"),
     ({"all_at_risk": False}, "not at risk"),
     ({"all_at_risk": True, "prior_at_risk": 100}, "can't be given"),
     ({"all_at_risk": False, "at_risk": {"adjusted_basis_begin": 1, "line_15": 2}}, "part_iii"),

@@ -3,28 +3,28 @@
 Payments go first to the earliest installment still unpaid, whatever period they were meant for (IRC 6654(b)(3)
 and the Form 2210 instructions, Section B); each part of an underpayment runs from its due date to the day it was
 paid, or to the end of the last rate period, and is figured in each rate period it spans, rounded to cents as the
-worksheet lines are. A payment made on the next day that is not a Saturday or Sunday after a due date that falls on
-one counts as made on the due date.
+worksheet lines are. A payment made on the next day that is not a Saturday, Sunday or legal holiday after a due date
+that falls on one counts as made on the due date (IRC 7503; Form 2210 instructions, Table 1 note).
 """
 from __future__ import annotations
 
 from datetime import date, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from .errors import Abstain, ExprError
-from .money import round_half_up
+from .money import D, round_half_up
 
 
 def _dec(value, what: str = "amount") -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ExprError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except (InvalidOperation, ValueError):
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ExprError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ExprError(f"{what}: {e}") from None
         raise ExprError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ExprError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def iso(text) -> date:
@@ -34,11 +34,26 @@ def iso(text) -> date:
         raise ExprError(f"expected a date as YYYY-MM-DD, got {text!r}") from None
 
 
+def _is_legal_holiday(day: date) -> bool:
+    """IRC section 7503 federal/DC/CA legal holidays affecting estimated-tax due dates: Martin Luther King Jr. Day
+    (3rd Monday of January) and DC Emancipation Day (April 16; observed Friday April 15 if Saturday, Monday April 17
+    if Sunday; CA FTB also conforms on April 15 extensions and observes MLK Day)."""
+    if day.month == 1 and day.weekday() == 0 and 15 <= day.day <= 21:
+        return True
+    if day.month == 4:
+        emanc = date(day.year, 4, 16)
+        observed = date(day.year, 4, 15) if emanc.weekday() == 5 else (
+            date(day.year, 4, 17) if emanc.weekday() == 6 else emanc)
+        return day == observed
+    return False
+
+
 def _deemed_due(day: date, due: list[date]) -> date:
-    """A payment on the first weekday after a due date that fell on a Saturday or Sunday counts as on the due date."""
+    """A payment on the next day that is not a Saturday, Sunday or legal holiday after a due date that fell on one
+    counts as made on the due date (IRC 7503; Form 2210 instructions, Table 1 note)."""
     for d in due:
         nxt = d
-        while nxt.weekday() >= 5:
+        while nxt.weekday() >= 5 or _is_legal_holiday(nxt):
             nxt += timedelta(days=1)
         if d < day <= nxt:
             return d
@@ -49,8 +64,15 @@ def in_column(text, column, due_dates) -> bool:
     """True when a payment dated ``text`` belongs on Form 2210 line 11 of ``column`` (0-3): paid after the previous
     due date and by this one."""
     due = [iso(d) for d in due_dates]
+    if isinstance(column, bool):
+        raise ExprError(f"column must be an integer 0-{len(due) - 1}, not {column!r}")
+    try:
+        k = int(column)
+    except (TypeError, ValueError):
+        raise ExprError(f"column must be an integer 0-{len(due) - 1}, not {column!r}") from None
+    if not 0 <= k < len(due):
+        raise ExprError(f"column {k} out of range (expected 0 to {len(due) - 1})")
     day = _deemed_due(iso(text), due)
-    k = int(column)
     return (k == 0 or day > due[k - 1]) and day <= due[k]
 
 
@@ -83,8 +105,14 @@ def installment_penalty(required, credits, due_dates, period_ends, rates, year_d
                     column_period[key] = column_period.get(key, Decimal(0)) + raw
         return total
 
-    events = sorted(((_deemed_due(iso(d), due), _dec(a, "payment")) for d, a in credits if _dec(a, "payment") > 0),
-                    key=lambda e: e[0])
+    events = []
+    for d, a in credits:
+        amt = _dec(a, "payment")
+        if amt < 0:
+            raise ExprError("payment amount cannot be negative")
+        if amt > 0:
+            events.append((_deemed_due(iso(d), due), amt))
+    events.sort(key=lambda e: e[0])
     open_: list[list] = []          # [due date, unpaid amount], earliest first
     pool = Decimal(0)               # paid ahead of the next installment
     nxt = 0
@@ -124,6 +152,8 @@ def _pairs(pairs) -> list[tuple]:
     out = []
     for i in range(0, len(pairs), 2):
         amt = _dec(pairs[i + 1], "dated payment amount")
+        if amt < 0:
+            raise ExprError("dated payment amount cannot be negative")
         if amt > 0:
             out.append((pairs[i], amt))
     return out
@@ -149,7 +179,10 @@ def dated_penalty(req_a, req_b, req_c, req_d, withheld_each, dates, rates, year_
 
 def on_due(column, dates) -> str:
     """The due date of ``column`` (0-3) from the rule parameter, for a payment made on it."""
-    return dates["due"][int(column)]
+    due = dates["due"]
+    if isinstance(column, bool) or not 0 <= int(column) < len(due):
+        raise ExprError(f"column {column!r} out of range (expected 0 to {len(due) - 1})")
+    return due[int(column)]
 
 
 def ca_dated_penalty(dates, rates, req_a, req_b, req_c, req_d, wh_a, wh_b, wh_c, wh_d, *pairs) -> Decimal:

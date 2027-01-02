@@ -20,10 +20,11 @@ of each child's FTB 3803 line 6 from its federal Form 8814 line 6 (ca_3803_more_
 """
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
+from .money import D
 
 KEYS = {"name": None, "taxable_interest": "child_taxable_interest_8814",
         "tax_exempt_interest": "child_tax_exempt_interest_8814", "ordinary_dividends": "child_ordinary_dividends_8814",
@@ -38,14 +39,15 @@ LINES = {"form_8814_line9": "f8814_more_line9", "form_8814_line10": "f8814_more_
 
 
 def _d(value: Any, what: str, signed: bool = False) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be an amount, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except (InvalidOperation, ValueError):
+        d = D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite amount, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be an amount, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite amount, not {value!r}")
     if d < 0 and not signed:
         raise ValueError(f"{what} can't be negative")
     return d
@@ -62,9 +64,11 @@ def prepare(children: list, year: int, registry, california: bool = False) -> di
             raise ValueError(f"{where} must be an object")
         unknown = set(child) - set(KEYS)
         if unknown:
-            raise ValueError(f"{where}: unknown {', '.join(sorted(unknown))} (give {', '.join(KEYS)})")
+            raise ValueError(f"{where}: unknown {', '.join(sorted(unknown))}; valid keys: {sorted(KEYS)}")
         rows.append({**{v: Decimal(0) for v in KEYS.values() if v},   # an amount not given is 0
                      **{KEYS[k]: _d(v, f"{where} {k}", KEYS[k] in SIGNED) for k, v in child.items() if KEYS[k]}})
+    if not california and any(r["ca_child_interest_difference_3803"] != 0 for r in rows):
+        raise ValueError("ca_interest_difference is for California form FTB 3803 (give ca_resident: true)")
     more = len(rows) > 1
     facts = {"files_form_8814": True, "form_8814_more_than_one": more, "f8814_listed": True,
              "f8814_any_alaska": more and any(r["child_alaska_pfd_8814"] > 0 for r in rows),
@@ -78,8 +82,8 @@ def prepare(children: list, year: int, registry, california: bool = False) -> di
         targets = list(LINES) + (["ca_3803_tax", "ca_3803_subtraction", "ca_3803_addition"] if california else [])
         r = Evaluation(registry, year, {k: Fact.of(v) for k, v in given.items()}).run(targets, guards=False)
         if r.abstained or r.unresolved:
-            raise ValueError(f"form_8814_children[{i}]: "
-                             f"{'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+            detail = "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
+            raise ValueError(f"form_8814_children[{i}]: {detail}")
         for line, total in LINES.items():
             facts[total] += Decimal(str(r.values[line]))
         facts["f8814_more_tax_exempt"] += row["child_tax_exempt_interest_8814"]

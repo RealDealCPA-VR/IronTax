@@ -24,6 +24,8 @@ import calendar
 from datetime import date
 from decimal import Decimal
 
+from .money import D
+
 SHORT_LINES = {"A": "1b", "G": "1b", "B": "2", "H": "2", "C": "3", "I": "3"}
 LONG_LINES = {"D": "8b", "J": "8b", "E": "9", "K": "9", "F": "10", "L": "10"}
 FIRST_1099_DA_YEAR = 2025      # Form 8949 boxes G-L and Form 1099-DA begin with tax year 2025 (f8949-2025-boxes)
@@ -43,15 +45,15 @@ def authorities(tax_year: int) -> list[str]:
 
 
 def _money(v, what: str) -> Decimal:
-    if isinstance(v, bool) or v is None:
-        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        d = Decimal(str(v))
-    except Exception:
+        return D(v)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what}: {v!r} is not an amount (must be finite)") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what}: {v!r} is not an amount") from None
-    if not d.is_finite():
-        raise ValueError(f"{what}: {v!r} is not an amount")
-    return d
 
 
 def _date(v, what: str) -> date:
@@ -63,15 +65,20 @@ def _date(v, what: str) -> date:
 
 def holding_term(acquired: str, sold: date, stated: str | None = None) -> str:
     """'short' or 'long'. A stated term is used only where the dates cannot decide it."""
-    if str(acquired).upper() == "INHERITED":
+    text = str(acquired)
+    if text.upper() == "INHERITED":
         return "long"
-    if str(acquired).upper() == "VARIOUS" or str(acquired)[5:] == "02-29":
+    if text.upper() == "VARIOUS":
         if stated not in ("short", "long"):
             raise ValueError(f"date acquired {acquired!r}: state term 'short' or 'long'")
         return stated
     got = _date(acquired, "date_acquired")
     if got > sold:
         raise ValueError(f"date acquired {acquired} is after the date sold {sold}")
+    if got.month == 2 and got.day == 29:
+        if stated not in ("short", "long"):
+            raise ValueError(f"date acquired {acquired!r}: state term 'short' or 'long'")
+        return stated
     # Held more than 1 year: sold after the anniversary of the acquisition date.
     # Rev. Rul. 66-7: property acquired on the last day of a month has a 1-year period ending on the last day of the
     # same month in the following year (so Feb 28 of a non-leap year -> Feb 29 of a leap year is short-term).
@@ -100,6 +107,8 @@ def box(term: str, reported_on: str, basis_reported: bool, digital_asset: bool, 
 
 def prepare(sales: list[dict], tax_year: int) -> dict:
     """Form 8949 rows and totals by check box, and the Schedule D facts they produce."""
+    if not isinstance(sales, list):
+        raise ValueError("transactions must be a list of sales")
     auths = authorities(tax_year)
     rows, boxes = [], {}
     st_total = lt_total = Decimal(0)
@@ -110,7 +119,7 @@ def prepare(sales: list[dict], tax_year: int) -> dict:
         where = f"sale {i} ({s.get('description', '')})"
         unknown = set(s) - SALE_KEYS
         if unknown:
-            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(SALE_KEYS)}")
         sold = _date(s.get("date_sold"), f"{where}: date_sold")
         if sold.year != tax_year:
             raise ValueError(f"{where}: sold {sold}, not in tax year {tax_year}")

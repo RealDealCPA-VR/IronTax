@@ -88,7 +88,9 @@ The amounts are positive (box 12 codes A and G-I are signed). Every other box is
 
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
+
+from .money import D
 
 TODO = "TODO 13.18"
 # Box -> the fact its amount is added to.
@@ -143,6 +145,8 @@ FACTS = tuple(dict.fromkeys(BOXES.values())) + ("beneficiary_lt_loss_carryover",
                                                 "f8582cr_line3a_specified", "f8582cr_line4a_other",
                                                 "f8582cr_line4a_specified") + SCHEDULE_A[:4]
 QBI_KEYS = ("amount", "w2_wages", "ubia", "sstb", "section_199a_dividends")
+ACCEPTED = set(BOXES) | set(ACTIVITY) | set(CREDITS) | set(AMT_GAIN_PARTS) | set(FLAGS) | {
+    "estate_or_trust", "box9", "box11b", "box12j", "box14b", "box14f", "box14i"}
 
 
 def _flag(k1: dict, key: str, what: str) -> bool:
@@ -152,15 +156,15 @@ def _flag(k1: dict, key: str, what: str) -> bool:
 
 
 def _d(value, what: str) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except (InvalidOperation, ValueError):
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a number, not {value!r}")
-    return d
 
 
 def prepare(k1s: list, year: int) -> dict:
@@ -179,13 +183,13 @@ def prepare(k1s: list, year: int) -> dict:
             raise ValueError(f"estate_trust_k1s entry {n} needs estate_or_trust, the name of the estate or trust")
         what = f"Schedule K-1 (Form 1041) {n} ({name})"
         for key in k1:
-            if key in ("estate_or_trust", "box9", "box11b", "box12j", "box14b", "box14f", "box14i") or key in AMT_GAIN_PARTS or key in CREDITS or key in FLAGS or key in BOXES or key in ACTIVITY:
+            if key in ACCEPTED:
                 continue
             # box11a, box13a, box14 ... : the longest refused box the key starts with
             base = next((b for b in sorted(REFUSED, key=len, reverse=True) if key.startswith(b)), None)
             if base:
                 raise ValueError(f"{what}: {REFUSED[base]} is not supported ({TODO})")
-            raise ValueError(f"{what}: unknown key {key!r}; the supported boxes are {', '.join(BOXES)}")
+            raise ValueError(f"{what}: unknown key {key!r}; valid keys: {sorted(ACCEPTED)}")
         a = {box: _d(k1.get(box, 0), f"{what} {box}") for box in BOXES}
         for box, value in a.items():
             if box in ("box12a", "box12g", "box12h", "box12i"):   # signed
@@ -252,6 +256,9 @@ def prepare(k1s: list, year: int) -> dict:
         facts["f8582_line2a"] += act["box8"]
         passive += act["box8"]
         a.update(act)
+        for flag in ("active_participation", "passive_credits_from_rental_real_estate"):
+            if flag in k1 and not isinstance(k1[flag], bool):
+                raise ValueError(f"{what}: say whether {ASK[flag]} ({flag}: true or false)")
         credits = {box: _d(k1.get(box, 0), f"{what} {box}") for box in CREDITS}
         if any(v < 0 for v in credits.values()):
             raise ValueError(f"{what}: box 13 credits can't be negative (recapture is code R)")
@@ -261,9 +268,13 @@ def prepare(k1s: list, year: int) -> dict:
                 # Form 8582-CR: line 3a (Part IV) for the low-income housing credit, line 1a (Part II) for rental real
                 # estate with active participation, line 4a for all other passive activity credits.
                 hl = "2a" if credits["box13c"] and _flag(k1, "low_income_housing_before_1990", what) else "3a"
-                line = "1a" if k1.get("active_participation") is True and any(
-                    v for b, v in credits.items() if b != "box13c") and _flag(
-                    k1, "passive_credits_from_rental_real_estate", what) else "4a"
+                general_passive = any(v for b, v in credits.items() if b != "box13c")
+                line = "4a"
+                if general_passive:
+                    if k1.get("passive_credits_from_rental_real_estate") is True:
+                        line = "1a" if _flag(k1, "active_participation", what) else "4a"
+                    elif k1.get("active_participation") is True:
+                        line = "1a" if _flag(k1, "passive_credits_from_rental_real_estate", what) else "4a"
                 to = {b: {"gbc_current_nonpassive": f"f8582cr_line{hl if b == 'box13c' else line}_other",
                           "gbc_specified_current": f"f8582cr_line{hl if b == 'box13c' else line}_specified"}[fact]
                       for b, fact in CREDITS.items()}
@@ -306,10 +317,7 @@ def prepare(k1s: list, year: int) -> dict:
         facts["est_payment_q4"] += a["box13a"]
         row = {"estate_or_trust": name, **{box: value for box, value in a.items() if value}}
         if k1.get("box12j") is not None:
-            j = _d(k1["box12j"], f"{what} box12j")
-            if j < 0:
-                raise ValueError(f"{what}: box12j can't be negative")
-            row["box12j"] = j   # exclusion items: for next year's Form 8801
+            row["box12j"] = _d(k1["box12j"], f"{what} box12j")   # exclusion items (signed): for next year's Form 8801
         for box in ("box14b", "box14f"):
             if k1.get(box) is not None:
                 amount = _d(k1[box], f"{what} {box}")

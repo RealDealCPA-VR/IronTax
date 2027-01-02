@@ -34,6 +34,9 @@ def save_asset(case: dict, verified_by: str | None, issue: str | None, counterex
     issue_ids = {i.id for i in kb.issues.issues}
     if issue not in issue_ids:
         raise IronTaxError(f"unknown issue {issue!r}; choose from {sorted(issue_ids)}")
+    if not isinstance(case, dict) or "tax_year" not in case or isinstance(case["tax_year"], bool) \
+            or not isinstance(case["tax_year"], int):
+        raise IronTaxError("case must be an object with an integer tax_year")
     wp = resolve(case, kb)
     calc = wp.calculation
     if not calc["complete"]:
@@ -97,11 +100,15 @@ def _check(asset: dict, kb: KnowledgeBase) -> tuple[bool, str]:
         return False, "; ".join(diffs)
     expected_got = {k: got.get(k) for k in expected}
     for i, cx in enumerate(asset.get("counterexamples", [])):
+        if not isinstance(cx, dict):
+            return False, f"counterexample {i + 1}: must be an object"
         cx_case = copy.deepcopy(base_case)
         for k, v in cx.items():
             if k == "note":
                 continue
             if k == "facts":
+                if not isinstance(v, dict):
+                    return False, f"counterexample {i + 1} ({cx.get('note', '')}): facts must be an object"
                 cx_case["facts"].update(v)
             else:
                 cx_case[k] = copy.deepcopy(v)

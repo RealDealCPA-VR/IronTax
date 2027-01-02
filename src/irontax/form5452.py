@@ -16,6 +16,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
+from .money import D
+
 TODO = "TODO 13.17"
 KEYS = {"date", "amount", "current_ep_to_date", "description", "class"}
 CLASSES = ("preferred", "common")
@@ -23,26 +25,30 @@ CENT = Decimal("0.01")
 
 
 def _money(value, what: str) -> Decimal:
-    if isinstance(value, bool) or value is None:
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        d = Decimal(str(value))
-    except Exception:
+        return D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not d.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
-    return d
 
 
 def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: Decimal, year: int) -> dict:
     """Split each distribution into its part from current and from accumulated earnings and profits and the
     nondividend rest. Raises ValueError for what is not supported."""
+    if not isinstance(distributions, list):
+        raise ValueError("distributions must be a list of distribution objects")
     rows = []
     for i, d in enumerate(distributions, 1):
         what = f"distribution {i}"
+        if not isinstance(d, dict):
+            raise ValueError(f"{what}: must be an object")
         unknown = set(d) - KEYS
         if unknown:
-            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS)}")
         cls = d.get("class", "common")
         if cls not in CLASSES:
             raise ValueError(f"{what}: class must be preferred or common, not {cls!r}")
@@ -115,13 +121,13 @@ def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: 
         balance, accrued = accumulated, Decimal(0)
         for n, r in enumerate(rows, 1):
             if r["to_date"] is None:
-                raise ValueError(f"current year earnings and profits are negative ({current_ep}): give each "
-                                 f"distribution the part of the deficit prorated to its date as current_ep_to_date "
-                                 f"(Pub. 542, Used without current year earnings and profits)")
-            to_date = _money(r["to_date"], f"distribution {n} current_ep_to_date")
+                raise ValueError(f"distribution {n} ({r['date']}): current year earnings and profits are negative "
+                                 f"({current_ep}): give each distribution the part of the deficit prorated to its date "
+                                 "as current_ep_to_date (Pub. 542, Used without current year earnings and profits)")
+            to_date = _money(r["to_date"], f"distribution {n} ({r['date']}) current_ep_to_date")
             if not current_ep <= to_date <= accrued:
-                raise ValueError(f"distribution {n} current_ep_to_date {to_date} must be between the year's deficit "
-                                 f"{current_ep} and the amount given for the distribution before it ({accrued})")
+                raise ValueError(f"distribution {n} ({r['date']}) current_ep_to_date {to_date} must be between the "
+                                 f"year's deficit {current_ep} and the amount given for the distribution before it ({accrued})")
             balance += to_date - accrued
             accrued = to_date
             r["from_current"] = Decimal(0)

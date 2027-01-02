@@ -24,6 +24,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from .engine import Evaluation, Fact
+from .money import D
 
 LISTS = ("chemicals", "imported_substances", "odcs", "odc_products", "odc_floor_stocks")
 FACT = {"chemicals": "ex_chemical_tax", "imported_substances": "ex_imported_substances_tax", "odcs": "ex_odc_tax", "odc_products": "ex_odc_products_tax",
@@ -34,14 +35,15 @@ KEYS = {"chemicals": {"line", "tons", "chemical"}, "odcs": {"odc", "pounds"},
 
 
 def _number(value, what: str) -> Decimal:
-    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
-        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        n = Decimal(str(value))
-    except Exception:
+        n = D(value)
+    except ValueError as e:
+        msg = str(e)
+        if "non-finite" in msg:
+            raise ValueError(f"{what} must be a finite number, not {value!r}") from None
+        if "out of supported range" in msg:
+            raise ValueError(f"{what}: {e}") from None
         raise ValueError(f"{what} must be a number, not {value!r}") from None
-    if not n.is_finite():
-        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if n < 0:
         raise ValueError(f"{what} cannot be negative")
     return n
@@ -50,7 +52,8 @@ def _number(value, what: str) -> Decimal:
 def _run(registry, year, facts: dict, target: str, where: str):
     r = Evaluation(registry, year, {k: Fact.of(v) for k, v in facts.items()}).run([target], guards=False)
     if r.unresolved or r.abstained:
-        raise ValueError(f"{where}: {'; '.join(map(str, r.abstained.values())) if r.abstained else r.missing}")
+        detail = "; ".join(map(str, r.abstained.values())) if r.abstained else f"missing {', '.join(sorted(r.missing))}"
+        raise ValueError(f"{where}: {detail}")
     return r.values[target]
 
 
@@ -61,7 +64,7 @@ def _entry(kind: str, i: int, e) -> str:
     where = f"{kind} {i}" + (f" ({label})" if label else "")
     unknown = set(e) - KEYS[kind]
     if unknown:
-        raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
+        raise ValueError(f"{where}: unknown keys {sorted(unknown)}; valid keys: {sorted(KEYS[kind])}")
     return where
 
 

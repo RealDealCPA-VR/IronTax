@@ -292,8 +292,7 @@ def test_amt_codes_g_to_i_and_exclusion_items(kb):
     assert (v["regular_tax"], v["amt"]) == (37067, 18027)
     p = schedule_k1_1041.prepare([_k1(box12g=-300, box12j=5000)], 2025)
     assert p["facts"]["amt_other_adjustments"] == -300 and p["rows"][0]["box12j"] == 5000
-    with pytest.raises(ValueError, match="box12j can't be negative"):
-        schedule_k1_1041.prepare([_k1(box12j=-1)], 2025)
+    assert schedule_k1_1041.prepare([_k1(box12j=-500)], 2025)["rows"][0]["box12j"] == -500
 
 
 def test_amt_capital_gain_parts_refigure_part_iii(kb):
