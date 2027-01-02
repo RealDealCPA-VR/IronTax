@@ -6,53 +6,112 @@
 <title>IronTax</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5b6470; --line:#dde1e6; --accent:#1f5fbf;
-          --ok:#1d7a46; --cond:#9a6a00; --unc:#b4531a; --bad:#b42318; }
+          --ok:#1d7a46; --cond:#9a6a00; --unc:#b4531a; --bad:#b42318;
+          --warn-bg:#fff8e6; --warn-border:#e0a800; --err-bg:#fef2f2; --err-border:#dc2626;
+          --info-bg:#eff6ff; --info-border:#2563eb; }
   * { box-sizing:border-box; }
   body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
-  header h1 { margin:0; font-size:18px; } header span { color:var(--muted); }
-  main { display:grid; grid-template-columns:360px 1fr; gap:20px; padding:20px 24px; align-items:start; }
+  header { padding:12px 24px; background:var(--card); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:18px; } header .tagline { color:var(--muted); font-size:13px; }
+  .authbar { display:flex; align-items:center; gap:6px; }
+  .authbar input { width:200px; padding:5px 8px; font-size:12px; }
+  .authbar button { margin-top:0; padding:5px 10px; font-size:12px; }
+  main { display:grid; grid-template-columns:380px 1fr; gap:20px; padding:20px 24px; align-items:start; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; }
   label { display:block; font-size:12px; color:var(--muted); margin:10px 0 3px; }
-  input, select, textarea { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
-  textarea { font-family:ui-monospace, Consolas, monospace; font-size:12px; min-height:90px; }
+  label.inline { display:flex; align-items:center; gap:6px; margin-top:8px; color:var(--ink); }
+  input:not([type="checkbox"]), select, textarea { width:100%; padding:7px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; background:#fff; }
+  input[type="checkbox"] { width:auto; margin:0; }
+  textarea { font-family:ui-monospace, Consolas, monospace; font-size:12px; min-height:84px; }
   .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  button { margin-top:14px; padding:8px 14px; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  .btnbar { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  button { padding:8px 14px; border:0; border-radius:6px; background:var(--accent); color:#fff; font:inherit; cursor:pointer; }
+  button:disabled { opacity:0.55; cursor:wait; }
   button.secondary { background:#e8edf5; color:var(--accent); }
-  h2 { font-size:15px; margin:22px 0 8px; } h2:first-child { margin-top:0; }
-  table { width:100%; border-collapse:collapse; } th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; color:var(--muted); font-weight:600; } td.num { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  button.ghost { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .toolbar .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  .toolbar button { padding:5px 10px; font-size:12px; }
+  h2 { font-size:15px; margin:20px 0 8px; } h2:first-child { margin-top:0; }
+  h3 { font-size:13px; margin:14px 0 6px; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; margin-bottom:8px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
   .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; color:#fff; }
   .established { background:var(--ok); } .conditional { background:var(--cond); } .uncertain { background:var(--unc); } .unsupported { background:var(--bad); }
+  .banner { padding:10px 12px; border-radius:6px; border:1px solid var(--warn-border); background:var(--warn-bg); margin:10px 0; font-size:13px; }
+  .banner.danger { border-color:var(--err-border); background:var(--err-bg); }
+  .esc-list { list-style:none; padding:0; margin:6px 0; display:flex; flex-direction:column; gap:6px; }
+  .esc-item { padding:8px 10px; border-radius:6px; border-left:4px solid var(--info-border); background:var(--info-bg); font-size:13px; }
+  .esc-item.esc-required { border-left-color:var(--err-border); background:var(--err-bg); }
+  .esc-item.esc-review { border-left-color:var(--warn-border); background:var(--warn-bg); }
+  .esc-item.esc-recommended { border-left-color:var(--info-border); background:var(--info-bg); }
+  .hidden { display:none; }
   ul { margin:4px 0; padding-left:20px; } li { margin:3px 0; }
   .muted { color:var(--muted); } .small { font-size:12px; }
   code { font-family:ui-monospace, Consolas, monospace; font-size:12px; }
-  details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); }
-  #status { margin-top:10px; color:var(--muted); min-height:1em; }
+  details { margin-top:10px; } summary { cursor:pointer; color:var(--accent); font-weight:500; }
+  .facts-controls { display:grid; grid-template-columns:1fr 110px; gap:6px; margin:8px 0; }
+  #status { margin-top:10px; color:var(--muted); min-height:1em; font-size:13px; }
   @media (max-width: 900px) { main { grid-template-columns:1fr; } }
+  @media print {
+    header .authbar, #sidebar, .toolbar .actions, button { display:none !important; }
+    main { display:block; padding:0; }
+    .card { border:0; padding:0; }
+  }
 </style>
 </head>
 <body>
-<header><h1>IronTax</h1><span>Local-first tax intelligence · nothing leaves this machine</span></header>
+<header>
+  <div class="brand"><h1>IronTax</h1><span class="tagline">Local-first tax intelligence · nothing leaves this machine</span></div>
+  <div class="authbar">
+    <input id="apikey" type="password" placeholder="Bearer API key (optional)" autocomplete="off" aria-label="Bearer API key">
+    <button id="connect" type="button" class="secondary">Connect</button>
+  </div>
+</header>
 <main>
-  <section class="card">
+  <section class="card" id="sidebar">
     <h2>Case</h2>
     <label for="question">Question (optional)</label>
-    <input id="question" placeholder="e.g. What is our 2024 federal tax?">
+    <input id="question" placeholder="e.g. What is our 2026 federal tax?">
     <div class="row">
-      <div><label for="year">Tax year</label><input id="year" type="number" value="2025"></div>
-      <div><label for="filing_status">Filing status</label>
-        <select id="filing_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option>
-          <option value="mfs">Married filing separately</option><option value="hoh">Head of household</option>
-          <option value="qss">Qualifying surviving spouse</option></select></div>
+      <div><label for="year">Tax year</label><input id="year" type="number" value="2026"></div>
+      <div><label for="return_type">Return type</label>
+        <select id="return_type">
+          <option value="1040">1040 — Individual</option>
+          <option value="1120">1120 — C Corporation</option>
+          <option value="1065">1065 — Partnership</option>
+          <option value="1120S">1120-S — S Corporation</option>
+          <option value="1041">1041 — Estate / Trust</option>
+          <option value="990T">990-T — Exempt Org</option>
+          <option value="709">709 — Gift Tax</option>
+          <option value="706">706 — Estate Tax</option>
+          <option value="941">941 — Quarterly Payroll</option>
+          <option value="944">944 — Annual Payroll</option>
+          <option value="940">940 — FUTA</option>
+          <option value="945">945 — Nonpayroll Withholding</option>
+          <option value="943">943 — Agricultural Payroll</option>
+          <option value="CT1">CT-1 — Railroad Retirement</option>
+          <option value="2290">2290 — Heavy Vehicle Use</option>
+          <option value="720">720 — Excise Tax</option>
+          <option value="8849">8849 — Excise Refund Claim</option>
+        </select></div>
     </div>
-    <div class="row">
-      <div><label for="wages">Wages (1040 line 1z)</label><input id="wages" type="number" step="0.01"></div>
-      <div><label for="federal_withholding">Federal withholding</label><input id="federal_withholding" type="number" step="0.01"></div>
-      <div><label for="taxable_interest">Taxable interest</label><input id="taxable_interest" type="number" step="0.01"></div>
-      <div><label for="ordinary_dividends">Ordinary dividends</label><input id="ordinary_dividends" type="number" step="0.01"></div>
-      <div><label for="schedule_c_net_profit">Schedule C net profit</label><input id="schedule_c_net_profit" type="number" step="0.01"></div>
-      <div><label for="qualifying_children_under_17">Children under 17</label><input id="qualifying_children_under_17" type="number" min="0"></div>
+    <div id="ind1040_fields">
+      <label for="filing_status">Filing status (Form 1040)</label>
+      <select id="filing_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option>
+        <option value="mfs">Married filing separately</option><option value="hoh">Head of household</option>
+        <option value="qss">Qualifying surviving spouse</option></select>
+      <div class="row">
+        <div><label for="wages">Wages (1040 line 1z)</label><input id="wages" type="number" step="0.01"></div>
+        <div><label for="federal_withholding">Federal withholding</label><input id="federal_withholding" type="number" step="0.01"></div>
+        <div><label for="taxable_interest">Taxable interest</label><input id="taxable_interest" type="number" step="0.01"></div>
+        <div><label for="ordinary_dividends">Ordinary dividends</label><input id="ordinary_dividends" type="number" step="0.01"></div>
+        <div><label for="schedule_c_net_profit">Schedule C net profit</label><input id="schedule_c_net_profit" type="number" step="0.01"></div>
+        <div><label for="qualifying_children_under_17">Children under 17</label><input id="qualifying_children_under_17" type="number" min="0"></div>
+      </div>
     </div>
     <label for="more">More facts (JSON) — see the fact list below</label>
     <textarea id="more" placeholder='{"ss_wages": 50000, "qbi_deduction": 4000}'></textarea>
@@ -64,13 +123,27 @@
       PDFs (the facts are added to More facts, each with its form, box and file)</label>
     <div class="row">
       <div><select id="docowner"><option value="taxpayer">Taxpayer's</option><option value="spouse">Spouse's</option></select></div>
-      <div><label><input id="docira" type="checkbox"> a Form 1099-R from an IRA</label></div>
+      <div><label class="inline"><input id="docira" type="checkbox"> <span>a Form 1099-R from an IRA</span></label></div>
     </div>
     <input id="docs" type="file" multiple accept=".pdf,application/pdf">
-    <button id="resolve">Resolve</button>
-    <button id="plan" class="secondary">Plan alternatives</button>
+    <div class="btnbar">
+      <button id="resolve" type="button">Resolve</button>
+      <button id="plan" type="button" class="secondary">Plan alternatives</button>
+      <button id="reset" type="button" class="ghost">Reset</button>
+    </div>
     <div id="status"></div>
-    <details><summary>Available facts</summary><div id="facts" class="small"></div></details>
+    <details id="facts_panel">
+      <summary id="facts_summary">Available facts</summary>
+      <div class="facts-controls">
+        <input id="fact_search" type="search" placeholder="Search fact name or meaning…">
+        <select id="fact_filter">
+          <option value="all">All facts</option>
+          <option value="required">Required only</option>
+          <option value="elections">Elections only</option>
+        </select>
+      </div>
+      <div id="facts" class="small muted">Expand to search facts.</div>
+    </details>
   </section>
   <section class="card" id="out"><p class="muted">Enter facts and press Resolve. Every number comes with its trace,
     its authority, and a classification; anything IronTax does not implement is named, never guessed.</p></section>
@@ -91,10 +164,36 @@ const NUMERIC_INPUTS = ["wages", "federal_withholding", "taxable_interest", "ord
                         "schedule_c_net_profit", "qualifying_children_under_17"];
 
 let SCHEMA = {};
+let LAST_RESULT = null;
+let FACT_LIMIT = 80;
+
+// Session-only Bearer token (cleared when the browser tab closes)
+try {
+  const savedKey = sessionStorage.getItem("irontax_api_key");
+  if (savedKey) $("apikey").value = savedKey;
+} catch {}
+
+function authHeaders(extra = {}) {
+  const hdrs = {...extra};
+  const key = ($("apikey").value || "").trim();
+  if (key) hdrs["Authorization"] = "Bearer " + key;
+  return hdrs;
+}
+
+function syncReturnUI() {
+  const is1040 = ($("return_type").value || "1040") === "1040";
+  $("ind1040_fields").classList.toggle("hidden", !is1040);
+}
+$("return_type").onchange = syncReturnUI;
+syncReturnUI();
+
 function gatherFacts() {
-  const facts = {filing_status: $("filing_status").value};
-  for (const id of NUMERIC_INPUTS) {
-    const v = $(id).value.trim(); if (v !== "") facts[id] = Number(v);
+  const rt = $("return_type").value || "1040";
+  const facts = rt === "1040" ? {filing_status: $("filing_status").value} : {};
+  if (rt === "1040") {
+    for (const id of NUMERIC_INPUTS) {
+      const v = $(id).value.trim(); if (v !== "") facts[id] = Number(v);
+    }
   }
   const more = $("more").value.trim();
   if (more) Object.assign(facts, JSON.parse(more));
@@ -108,8 +207,13 @@ function gatherLists() {
   for (const k of ["tax_year", "facts", "question"]) delete parsed[k];
   return parsed;
 }
+
 async function post(path, body) {
-  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const r = await fetch(path, {
+    method: "POST",
+    headers: authHeaders({"Content-Type": "application/json"}),
+    body: JSON.stringify(body),
+  });
   const text = await r.text();
   let data = {};
   if (text) {
@@ -124,36 +228,202 @@ function list(title, items, render) {
   return [el("h2", {}, title), el("ul", {}, ...items.map(i => el("li", {}, render(i))))];
 }
 
+function buildActionBar(titleText, badgeNode, filenamePrefix) {
+  const copyBtn = el("button", {type: "button", class: "secondary"}, "Copy JSON");
+  copyBtn.onclick = async () => {
+    if (!LAST_RESULT) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(LAST_RESULT, null, 2));
+      $("status").textContent = "Copied JSON to clipboard.";
+    } catch (err) {
+      $("status").textContent = "Copy failed: " + err.message;
+    }
+  };
+  const dlBtn = el("button", {type: "button", class: "secondary"}, "Export JSON");
+  dlBtn.onclick = () => {
+    if (!LAST_RESULT) return;
+    const blob = new Blob([JSON.stringify(LAST_RESULT, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${filenamePrefix}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  const printBtn = el("button", {type: "button", class: "ghost"}, "Print");
+  printBtn.onclick = () => window.print();
+  const titleEl = el("h2", {}, titleText);
+  if (badgeNode) titleEl.append(" ", badgeNode);
+  return el("div", {class: "toolbar"}, titleEl, el("div", {class: "actions"}, copyBtn, dlBtn, printBtn));
+}
+
+function renderSchedules(out, wp) {
+  const schedules = [
+    ["form_8949", "Form 8949: capital asset sales"],
+    ["form_8863", "Form 8863: education credits"],
+    ["schedule_k1", "Schedule K-1 carryforwards"],
+    ["schedule_e", "Schedule E Part I: rentals & royalties"],
+    ["owner_k1s", "Owner / beneficiary K-1 allocations"],
+    ["gift_schedule", "Form 709 / 706 gift & GST schedules"],
+    ["unrelated_trades", "Form 990-T Schedule A: unrelated trades"],
+    ["form_8621", "Form 8621: PFICs"],
+    ["form_4684", "Form 4684: casualties & thefts"],
+    ["form_2290", "Form 2290 Schedule 1: vehicles"],
+    ["form_8992", "Form 8992 / 5471: CFCs"],
+    ["form_720_claims", "Form 720 / 8849 fuel claims"],
+    ["schedule_c_line3", "Schedule C line 3: debt-financed stock"],
+    ["form_5452", "Form 5452: distributions & E&P"],
+  ];
+  for (const [key, title] of schedules) {
+    const val = wp[key];
+    if (!val || (Array.isArray(val) && !val.length) || (typeof val === "object" && !Object.keys(val).length)) continue;
+    const rows = Array.isArray(val) ? val : (Array.isArray(val.rows) ? val.rows : null);
+    let body;
+    if (rows && rows.length && typeof rows[0] === "object") {
+      const cols = Object.keys(rows[0]).filter(c => typeof rows[0][c] !== "object" || rows[0][c] === null).slice(0, 8);
+      const tbl = el("table", {}, el("tr", {}, ...cols.map(c => el("th", {}, c))));
+      for (const r of rows) {
+        tbl.append(el("tr", {}, ...cols.map(c => el("td", {class: typeof r[c] === "number" ? "num" : "small"},
+          typeof r[c] === "number" ? money(r[c]) : (r[c] == null ? "—" : String(r[c]))))));
+      }
+      body = tbl;
+    } else {
+      body = el("pre", {class: "small"}, JSON.stringify(val, null, 2));
+    }
+    out.append(el("details", {open: ""}, el("summary", {}, title), body));
+  }
+}
+
 function showWork(wp) {
+  LAST_RESULT = wp;
   const out = $("out"); out.replaceChildren();
-  out.append(el("h2", {}, "Work product · tax year " + wp.meta.tax_year, " "), badge(wp.classification),
-    el("p", {class: "small muted"}, wp.releasable ? "Releasable under firm policy." : "Not releasable: blocked by firm policy until the escalations are resolved."));
+  const rtLabel = (wp.meta && wp.meta.return && wp.meta.return !== "1040") ? ` · Form ${wp.meta.return}` : "";
+  out.append(
+    buildActionBar(`Work product · tax year ${wp.meta.tax_year}${rtLabel}`, badge(wp.classification),
+                   `irontax-workproduct-TY${wp.meta.tax_year}`),
+    el("p", {class: "small muted"},
+      (wp.releasable ? "Releasable under firm policy." : "Not releasable: blocked by firm policy until the escalations are resolved.")
+      + (wp.meta.jurisdiction ? ` · Jurisdiction: ${wp.meta.jurisdiction}` : ""))
+  );
+
+  // Draft authorities warning banner (e.g. TY 2026 early-release IRS drafts)
+  const drafts = (wp.meta && wp.meta.draft_authorities) || [];
+  if (drafts.length) {
+    out.append(el("div", {class: "banner"},
+      el("strong", {}, `Draft IRS authorities used (${drafts.length}): `),
+      "Early-release draft forms/instructions are not for filing; verify against final releases before filing. ",
+      el("span", {class: "small muted"}, drafts.slice(0, 8).join(", ") + (drafts.length > 8 ? ` (+${drafts.length - 8} more)` : ""))
+    ));
+  }
+
   askMissing(out, wp.missing_facts);   // first: what IronTax needs from you
+
+  // Unrecognized facts + typo suggestions
+  const unknown = (wp.facts && wp.facts.unknown) || [];
+  if (unknown.length) {
+    const sugg = wp.unknown_fact_suggestions || {};
+    out.append(el("div", {class: "banner danger"},
+      el("strong", {}, `Unrecognized facts (${unknown.length}): `),
+      ...unknown.flatMap((u, idx) => {
+        const hints = sugg[u] && sugg[u].length ? ` (did you mean: ${sugg[u].join(", ")}?)` : "";
+        return [idx > 0 ? ", " : "", el("code", {}, u), hints];
+      })
+    ));
+  }
+
+  // Conflicting facts
+  if (wp.conflicts && wp.conflicts.length) {
+    out.append(...list("Conflicting facts", wp.conflicts,
+      c => typeof c === "string" ? c : `${c.id || (c.facts || []).join(", ")}: ${c.message || c.detail || JSON.stringify(c)}`));
+  }
+
+  // Conclusions table
   const t = el("table", {}, el("tr", {}, el("th", {}, "Conclusion"), el("th", {}, "Result"), el("th", {}, "Class"), el("th", {}, "Why")));
-  for (const c of wp.conclusions)
+  for (const c of wp.conclusions || []) {
+    const cCount = c.conditions_count != null ? c.conditions_count : (c.conditions || []).length;
     t.append(el("tr", {}, el("td", {}, c.name), el("td", {class: "num"}, money(c.value)), el("td", {}, badge(c.classification)),
-      el("td", {class: "small"}, c.reasons.join("; ") || (c.conditions.length ? c.conditions.length + " condition(s)" : ""))));
+      el("td", {class: "small"}, (c.reasons || []).join("; ") || (cCount ? cCount + " condition(s)" : ""))));
+  }
   out.append(t);
-  out.append(...list("Escalations", wp.escalations, e => `[${e.level}] ${e.kind}: ${e.action}`));
-  out.append(...list("Not supported in this case", wp.unsupported, u => `${u.provision || u.name}: ${u.message || u.reason}`));
-  const conds = [...new Set(wp.conclusions.flatMap(c => c.conditions))];
-  out.append(...list("Conditions assumed", conds, c => c));
-  out.append(...list("Alternatives (client elections)", wp.alternatives, a => `${a.election} = ${a.value}: total tax ${money(a.values.total_tax)}${a.total_tax_change != null ? " (change " + money(a.total_tax_change) + ")" : ""}`));
+
+  // Severity-styled Escalations
+  if (wp.escalations && wp.escalations.length) {
+    out.append(el("h2", {}, `Escalations (${wp.escalations.length})`));
+    const ul = el("ul", {class: "esc-list"});
+    for (const e of wp.escalations) {
+      const lvl = (e.level || "review").toLowerCase();
+      ul.append(el("li", {class: `esc-item esc-${lvl}`},
+        el("strong", {}, `[${e.level}] ${e.kind}: `), e.action));
+    }
+    out.append(ul);
+  }
+
+  out.append(...list("Not supported in this case", wp.unsupported, u => `${u.provision || u.name || u.jurisdiction || ""}: ${u.message || u.reason || ""}`));
+
+  // Tax return positions (Circular 230 / §6694 / Form 8275)
+  if (wp.positions && wp.positions.length) {
+    out.append(el("h2", {}, "Tax return positions"));
+    const pt = el("table", {}, el("tr", {}, el("th", {}, "Position"), el("th", {}, "Authority"), el("th", {}, "Disclosed"), el("th", {}, "Findings")));
+    for (const p of wp.positions) {
+      pt.append(el("tr", {},
+        el("td", {}, p.description),
+        el("td", {class: "small"}, (p.authority || "").replace(/_/g, " ")),
+        el("td", {class: "small"}, p.form || "no"),
+        el("td", {class: "small"}, (p.findings && p.findings.length) ? p.findings.join("; ") : "meets standards")));
+    }
+    out.append(pt);
+  }
+
+  out.append(...list("Questions for the reviewer", wp.reviewer_questions, q => q));
+  out.append(...list("Client decisions", wp.client_decisions,
+    d => `${d.decision || ""} — disclosed: ${(d.disclosed || []).join(", ") || "none"}`));
+
+  renderSchedules(out, wp);
+
+  // Split conditions assumed into active vs collapsible default-zero <details>
+  const allConds = [...new Set((wp.conclusions || []).flatMap(c => c.conditions || []))];
+  const defaultZeroNotes = new Set(
+    ((wp.facts && wp.facts.assumed) || (wp.calculation && wp.calculation.assumptions) || [])
+      .filter(a => a.origin === "default" && (a.value === 0 || a.value === false || a.value === "" || a.value == null))
+      .map(a => a.note)
+      .filter(Boolean)
+  );
+  const activeConds = allConds.filter(c => !defaultZeroNotes.has(c) && !/^No /i.test(c));
+  const zeroConds = allConds.filter(c => defaultZeroNotes.has(c) || /^No /i.test(c));
+  if (activeConds.length) {
+    out.append(...list("Conditions assumed", activeConds, c => c));
+  }
+  if (zeroConds.length) {
+    out.append(el("details", {},
+      el("summary", {}, `Default-zero conditions assumed (${zeroConds.length})`),
+      el("ul", {class: "small"}, ...zeroConds.map(c => el("li", {}, c)))));
+  }
+
+  out.append(...list("Alternatives (client elections)", wp.alternatives, a => `${a.election} = ${a.value}: total tax ${money(a.values && a.values.total_tax)}${a.total_tax_change != null ? " (change " + money(a.total_tax_change) + ")" : ""}`));
   out.append(...list("Independent challenge", wp.challenges, c => `${c.ok ? "PASS" : "FAIL"} ${c.id}: ${c.detail}`));
-  const tr = el("table", {}, el("tr", {}, el("th", {}, "Line"), el("th", {}, "Expression"), el("th", {}, "Result")));
-  for (const s of wp.calculation.trace) tr.append(el("tr", {}, el("td", {class: "small"}, s.line || s.step), el("td", {}, el("code", {}, s.expr)), el("td", {class: "num"}, money(s.result))));
-  out.append(el("details", {}, el("summary", {}, `Calculation trace (${wp.calculation.trace.length} steps)`), tr));
-  out.append(el("details", {}, el("summary", {}, `Authorities (${wp.authorities.length})`),
-    el("ul", {}, ...wp.authorities.map(a => el("li", {}, `${a.citation} — ${a.title} `, el("span", {class: "muted small"}, `(${a.type}, ${a.binding ? "binding" : "interpretive"}, ${a.verification})`))))));
+
+  const trace = (wp.calculation && wp.calculation.trace) || [];
+  if (trace.length) {
+    const tr = el("table", {}, el("tr", {}, el("th", {}, "Line"), el("th", {}, "Expression"), el("th", {}, "Result")));
+    for (const s of trace) tr.append(el("tr", {}, el("td", {class: "small"}, s.line || s.step), el("td", {}, el("code", {}, s.expr)), el("td", {class: "num"}, money(s.result))));
+    out.append(el("details", {}, el("summary", {}, `Calculation trace (${trace.length} steps)`), tr));
+  }
+  const auths = wp.authorities || [];
+  out.append(el("details", {}, el("summary", {}, `Authorities (${auths.length})`),
+    el("ul", {}, ...auths.map(a => el("li", {}, `${a.citation} — ${a.title} `, el("span", {class: "muted small"}, `(${a.type}, ${a.binding ? "binding" : "interpretive"}, ${a.verification})`))))));
 }
 
 // Facts IronTax needs and never assumes: one input per fact, typed from the fact schema, then resolve again.
 function askMissing(out, missing) {
   if (!missing || !missing.length) return;
+  const specByName = {};
+  if (LAST_RESULT && Array.isArray(LAST_RESULT.missing_fact_specs)) {
+    for (const s of LAST_RESULT.missing_fact_specs) specByName[s.name] = s;
+  }
   const box = el("div", {}, el("h2", {}, `Questions to answer (${missing.length})`),
     el("p", {class: "small muted"}, "IronTax does not guess these. Answer them and resolve again."));
   for (const m of missing) {
-    const spec = SCHEMA[m.name] || {};
+    const spec = specByName[m.name] || SCHEMA[m.name] || {};
     let input;
     if (spec.type === "bool") input = el("select", {"data-fact": m.name}, el("option", {value: ""}, "—"),
       el("option", {value: "true"}, "Yes"), el("option", {value: "false"}, "No"));
@@ -163,7 +433,7 @@ function askMissing(out, missing) {
     box.append(el("label", {}, el("code", {}, m.name), " — ", m.description || spec.description || ""), input,
       el("div", {class: "small muted"}, "Needed for: " + (m.needed_for || []).join(", ")));
   }
-  const again = el("button", {}, "Add answers and resolve again");
+  const again = el("button", {type: "button"}, "Add answers and resolve again");
   again.onclick = () => {
     let more = {};
     try {
@@ -174,7 +444,7 @@ function askMissing(out, missing) {
     }
     for (const i of box.querySelectorAll("[data-fact]")) {
       const v = i.value.trim(); if (v === "") continue;
-      const t = (SCHEMA[i.dataset.fact] || {}).type;
+      const t = (specByName[i.dataset.fact] || SCHEMA[i.dataset.fact] || {}).type;
       more[i.dataset.fact] = v === "true" ? true : v === "false" ? false : (t === "money" || t === "number" || t === "count" || t === "rate") ? Number(v) : v;
     }
     $("more").value = JSON.stringify(more, null, 1);
@@ -183,10 +453,14 @@ function askMissing(out, missing) {
   box.append(again);
   out.append(box);
 }
+
 function showPlan(p) {
+  LAST_RESULT = p;
   const out = $("out"); out.replaceChildren();
-  out.append(el("h2", {}, "Planning alternatives · objective: " + p.objective),
-    el("p", {class: "small muted"}, p.notice));
+  out.append(
+    buildActionBar("Planning alternatives · objective: " + p.objective, null, "irontax-plan"),
+    el("p", {class: "small muted"}, p.notice)
+  );
   const t = el("table", {}, el("tr", {}, el("th", {}, "#"), el("th", {}, "Proposed steps"), el("th", {}, "Total tax"), el("th", {}, "Change"), el("th", {}, "Risk / complexity")));
   p.ranked.forEach((c, i) => t.append(el("tr", {}, el("td", {}, i + 1), el("td", {}, c.actions.map(a => a.title).join(" + ") || "Baseline (no change)"),
     el("td", {class: "num"}, money(c.result.total_tax)), el("td", {class: "num"}, money(c.change)), el("td", {class: "small"}, `${c.risk} / ${c.complexity}`))));
@@ -196,22 +470,50 @@ function showPlan(p) {
   out.append(...list("Strategies IronTax does not model yet", p.not_yet_modeled, s => `${s.title} (TODO ${s.todo})`));
 }
 
+function setBusy(busy) {
+  $("resolve").disabled = busy;
+  $("plan").disabled = busy;
+}
+
 async function run(kind) {
   $("status").textContent = "Working…";
+  setBusy(true);
   try {
+    const rt = $("return_type").value || "1040";
     const body = {...gatherLists(), tax_year: Number($("year").value), facts: gatherFacts(), question: $("question").value};
+    if (kind !== "plan" && rt !== "1040") body.return = rt;
     if (kind === "plan") showPlan(await post("/api/plan", body)); else showWork(await post("/api/resolve", body));
     $("status").textContent = "";
   } catch (e) { $("status").textContent = "Error: " + e.message; }
+  finally { setBusy(false); }
 }
+
 $("resolve").onclick = () => run("resolve");
 $("plan").onclick = () => run("plan");
+$("reset").onclick = () => {
+  for (const id of NUMERIC_INPUTS) $(id).value = "";
+  $("question").value = "";
+  $("year").value = "2026";
+  $("return_type").value = "1040";
+  $("filing_status").value = "single";
+  $("more").value = "";
+  $("lists").value = "";
+  $("casefile").value = "";
+  $("status").textContent = "";
+  LAST_RESULT = null;
+  syncReturnUI();
+  $("out").replaceChildren(el("p", {class: "muted"},
+    "Enter facts and press Resolve. Every number comes with its trace, its authority, and a classification; anything IronTax does not implement is named, never guessed."));
+};
+
 $("casefile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const c = JSON.parse(await file.text());
     for (const id of NUMERIC_INPUTS) $(id).value = "";
     $("question").value = c.question || "";
+    $("return_type").value = c.return || "1040";
+    syncReturnUI();
     $("filing_status").value = "single";
     if (c.tax_year) $("year").value = c.tax_year;
     const facts = {...(c.facts || {})};
@@ -221,11 +523,12 @@ $("casefile").onchange = async e => {
       delete facts.filing_status;
     }
     $("more").value = Object.keys(facts).length ? JSON.stringify(facts, null, 1) : "";
-    const rest = {...c}; for (const k of ["tax_year", "facts", "question", "expect", "id"]) delete rest[k];
+    const rest = {...c}; for (const k of ["tax_year", "facts", "question", "expect", "id", "return"]) delete rest[k];
     $("lists").value = Object.keys(rest).length ? JSON.stringify(rest, null, 1) : "";
     $("status").textContent = `Loaded ${file.name}.`;
   } catch (err) { $("status").textContent = "Error: " + err.message; }
 };
+
 $("docs").onchange = async e => {
   const files = [...e.target.files]; if (!files.length) return;
   $("status").textContent = "Reading documents…";
@@ -235,7 +538,7 @@ $("docs").onchange = async e => {
     for (const f of files) documents.push({name: f.name, data: b64(await f.arrayBuffer()), owner: $("docowner").value, ira: $("docira").checked});
     const out = await post("/api/extract", {documents});
     const more = $("more").value.trim() ? JSON.parse($("more").value) : {};
-    const typed = ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends"].filter(id => $(id).value.trim() !== "");
+    const typed = NUMERIC_INPUTS.filter(id => $(id).value.trim() !== "");
     const clash = Object.keys(out.facts).filter(k => k in more || typed.includes(k));
     if (clash.length) throw new Error(`already given: ${clash.join(", ")} (clear them to take the documents' amounts)`);
     $("more").value = JSON.stringify({...more, ...out.facts}, null, 1);
@@ -249,20 +552,71 @@ $("docs").onchange = async e => {
   } catch (err) { $("status").textContent = "Error: " + err.message; }
   e.target.value = "";
 };
-fetch("/api/facts")
-  .then(async r => {
-    if (!r.ok) throw new Error(r.statusText || ("HTTP " + r.status));
-    return r.json();
-  })
-  .then(schema => {
-    SCHEMA = schema;
-    const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
-    for (const [k, v] of Object.entries(schema)) t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
-    $("facts").replaceChildren(t);
-  })
-  .catch(err => {
-    $("status").textContent = "Could not load fact schema: " + err.message;
+
+// Lazy, searchable fact schema table (never injects 2,300 DOM rows at page startup)
+function renderFactsTable() {
+  const entries = Object.entries(SCHEMA);
+  if (!entries.length) {
+    $("facts").textContent = "No facts loaded yet.";
+    return;
+  }
+  const q = ($("fact_search").value || "").trim().toLowerCase();
+  const mode = $("fact_filter").value || "all";
+  const matched = entries.filter(([k, v]) => {
+    if (mode === "required" && !v.required_when_relevant) return false;
+    if (mode === "elections" && !v.election) return false;
+    if (!q) return true;
+    return k.toLowerCase().includes(q) || (v.description || "").toLowerCase().includes(q);
   });
+  const shown = matched.slice(0, FACT_LIMIT);
+  const wrap = el("div", {});
+  wrap.append(el("div", {class: "muted small"}, `Showing ${shown.length} of ${matched.length} matching fact(s)`));
+  const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
+  for (const [k, v] of shown) {
+    t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
+  }
+  wrap.append(t);
+  if (matched.length > shown.length) {
+    const moreBtn = el("button", {type: "button", class: "secondary"}, `Show more (${matched.length - shown.length} remaining)`);
+    moreBtn.onclick = () => { FACT_LIMIT += 100; renderFactsTable(); };
+    wrap.append(moreBtn);
+  }
+  $("facts").replaceChildren(wrap);
+}
+
+$("facts_panel").ontoggle = () => { if ($("facts_panel").open) renderFactsTable(); };
+$("fact_search").oninput = () => { FACT_LIMIT = 80; renderFactsTable(); };
+$("fact_filter").onchange = () => { FACT_LIMIT = 80; renderFactsTable(); };
+
+function loadSchema() {
+  return fetch("/api/facts", {headers: authHeaders()})
+    .then(async r => {
+      if (!r.ok) throw new Error(r.statusText || ("HTTP " + r.status));
+      return r.json();
+    })
+    .then(schema => {
+      SCHEMA = schema;
+      $("facts_summary").textContent = `Available facts (${Object.keys(schema).length.toLocaleString()})`;
+      if ($("facts_panel").open) renderFactsTable();
+    })
+    .catch(err => {
+      $("status").textContent = "Could not load fact schema: " + err.message;
+    });
+}
+
+$("connect").onclick = () => {
+  try {
+    const key = ($("apikey").value || "").trim();
+    if (key) sessionStorage.setItem("irontax_api_key", key);
+    else sessionStorage.removeItem("irontax_api_key");
+  } catch {}
+  $("status").textContent = "Connecting…";
+  loadSchema().then(() => {
+    if (Object.keys(SCHEMA).length) $("status").textContent = `Connected (${Object.keys(SCHEMA).length.toLocaleString()} facts available).`;
+  });
+};
+
+loadSchema();
 </script>
 </body>
 </html>

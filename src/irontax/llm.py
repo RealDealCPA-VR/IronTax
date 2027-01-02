@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import re
 import tempfile
@@ -46,6 +47,7 @@ LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 MAX_QUESTIONS = 10
 MAX_QUESTION_CHARS = 500
 DEFAULT_MAX_TOKENS = 4096
+DEFAULT_TIMEOUT = 120.0
 MAX_RESPONSE_BYTES = 5_000_000
 DEFAULT_MAX_EXTRACT_INPUTS = 250
 _RETRYABLE_HTTP_STATUS = frozenset({429, 500, 502, 503, 504})
@@ -75,7 +77,18 @@ _RETURN_PREFIXES: dict[str, tuple[str, ...]] = {
     "8849": ("fed.f8849.",),
 }
 
-# Core Form 1040 rules kept in every individual extraction prompt so common facts stay compact.
+_RETURN_ALIASES: dict[str, str] = {
+    "1120-S": "1120S",
+    "990-T": "990T",
+    "941-X": "941X",
+    "944-X": "944X",
+    "943-X": "943X",
+    "CT-1": "CT1",
+    "CT-1X": "CT1X",
+}
+
+# Trimmed core Form 1040 rules (~98 non-election inputs) so ~150 slots remain for
+# topic/keyword/form-matched rules (Form 540, 6251, 8889, 8962, 5329, 8863, Schedule F, etc.).
 _CORE_1040_RULES = frozenset({
     "fed.ind.income",
     "fed.ind.total_income",
@@ -89,17 +102,68 @@ _CORE_1040_RULES = frozenset({
     "fed.ind.total_tax",
     "fed.ind.child_tax_credit",
     "fed.ind.earned_income",
-    "fed.ind.earned_income_credit",
-    "fed.ind.se_tax",
     "fed.ind.qbi_deduction",
     "fed.ind.schedule_d",
-    "fed.ind.form_8960",
-    "fed.ind.form_8959",
-    "fed.ind.ira_deduction",
-    "fed.ind.form_8889",
 })
 
+_GUARANTEED_1040_INPUTS = (
+    "filing_status",
+    "wages",
+    "taxable_interest",
+    "federal_withholding",
+)
+
+_PROVIDER_URL_ENV: dict[str, str] = {
+    "vllm": "IRONTAX_VLLM_URL",
+    "ollama": "IRONTAX_OLLAMA_URL",
+    "openai": "IRONTAX_OPENAI_URL",
+    "local": "IRONTAX_LOCAL_URL",
+}
+
 _WORD_RE = re.compile(r"[a-z0-9]{2,}")
+_FORM_REF_RE = re.compile(r"\b(?:form|ftb)\s+(\d{3,4}[a-z0-9-]*)\b", re.I)
+_SCHEDULE_REF_RE = re.compile(r"\bschedule\s+([a-z][a-z0-9-]*)\b", re.I)
+_STANDALONE_FORM_NUM_RE = re.compile(
+    r"\b(540nr|540|6251|2555|8863|5329|8962|8889|8959|8960|1116|2441|7206|8814|8880|8582|4684|8949|2210|3800|1062)\b",
+    re.I,
+)
+
+# Generic English and boilerplate tax terms excluded from TF-IDF matching so they cannot misrank unrelated rules.
+_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "from", "this", "that", "have", "has", "had", "was", "were",
+    "are", "not", "our", "your", "their", "all", "any", "per", "into", "onto", "over", "under",
+    "who", "what", "when", "where", "which", "how", "can", "may", "will", "would", "should",
+    "form", "forms", "tax", "taxes", "taxable", "income", "net", "schedule", "line", "lines",
+    "part", "parts", "return", "returns", "total", "amount", "amounts", "federal", "individual",
+    "year", "years", "rate", "rates", "credit", "credits", "deduction", "deductions", "rule",
+    "rules", "fed", "ind", "box", "section", "irc", "1040", "filer", "filing", "paid", "only",
+    "other", "than", "each", "before", "after", "more", "less", "limit", "limits", "based",
+})
+
+# High-precision natural-language hints -> rule ID substrings/form identifiers
+_TOPIC_HINTS: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
+    (("california", "ftb", "540", "ca resident", "ca withholding"), ("ca.ind.form_540",)),
+    (("540nr", "nonresident", "part-year"), ("ca.ind.form_540nr",)),
+    (("amt", "alternative minimum", "6251"), ("form_6251",)),
+    (("feie", "foreign earned", "2555"), ("2555",)),
+    (("education", "aotc", "american opportunity", "lifetime learning", "tuition", "8863"), ("form_8863",)),
+    (("early withdrawal", "early distribution", "excess contribution", "5329", "rmd"), ("form_5329",)),
+    (("premium tax", "ptc", "marketplace", "1095-a", "1095a", "8962", "aptc"), ("form_8962",)),
+    (("hsa", "health savings", "8889"), ("form_8889",)),
+    (("niit", "net investment", "8960"), ("form_8960",)),
+    (("additional medicare", "8959"), ("form_8959",)),
+    (("eic", "eitc", "earned income credit"), ("earned_income_credit",)),
+    (("ira", "traditional ira", "roth ira"), ("ira_deduction", "form_5329")),
+    (("self-employment", "self employed", "schedule se", "se tax"), ("se_tax",)),
+    (("schedule f", "farm", "farming", "farmland"), ("schedule_f", "schedule_j")),
+    (("foreign tax", "1116"), ("form_1116",)),
+    (("dependent care", "child care", "2441"), ("form_2441",)),
+    (("self-employed health", "7206"), ("form_7206",)),
+    (("social security", "ssa-1099"), ("social_security",)),
+)
+
+_THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.I | re.S)
+_FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.I | re.S)
 
 
 # ---------------------------------------------------------------------------- redaction
@@ -121,6 +185,59 @@ def redact(text: str) -> str:
     for label, pattern in _PATTERNS:
         text = pattern.sub(f"[{label}]", text)
     return text
+
+
+def _parse_model_json(text: str | None) -> dict | None:
+    """Extract a JSON object from model output, tolerating reasoning tags and markdown fences.
+
+    Handles Qwen3 / DeepSeek-R1 / QwQ ``<think>...</think>`` blocks (including unmatched closing
+    ``</think>`` when the prompt opened ``<think>``), `````json ... ````` code fences, and
+    surrounding prose via balanced-brace decoding.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return None
+    cleaned = _THINK_BLOCK_RE.sub("", text)
+    if "</think>" in cleaned.lower():
+        cleaned = re.split(r"</think>", cleaned, flags=re.I)[-1]
+    cleaned = cleaned.strip()
+    if not cleaned:
+        return None
+
+    # 1. Direct JSON parse
+    try:
+        parsed = json.loads(cleaned)
+        if isinstance(parsed, dict):
+            return parsed
+    except ValueError:
+        pass
+
+    # 2. Markdown code fence(s)
+    for m in _FENCE_RE.finditer(cleaned):
+        candidate = m.group(1).strip()
+        if not candidate:
+            continue
+        try:
+            parsed = json.loads(candidate)
+            if isinstance(parsed, dict):
+                return parsed
+        except ValueError:
+            continue
+
+    # 3. Balanced JSON object fallback via JSONDecoder.raw_decode
+    decoder = json.JSONDecoder()
+    pos = 0
+    while True:
+        idx = cleaned.find("{", pos)
+        if idx == -1:
+            break
+        try:
+            parsed, _ = decoder.raw_decode(cleaned, idx)
+            if isinstance(parsed, dict):
+                return parsed
+        except ValueError:
+            pass
+        pos = idx + 1
+    return None
 
 
 # ---------------------------------------------------------------------------- models
@@ -226,22 +343,24 @@ class AnthropicModel:
             self.last_error = f"stop_reason {resp.stop_reason}"
             return None
         text = next((b.text for b in reversed(resp.content) if b.type == "text"), "")
-        try:
-            return json.loads(text)
-        except ValueError:
+        parsed = _parse_model_json(text)
+        if parsed is None:
             self.last_error = "response was not JSON"
             return None
+        return parsed
 
 
 class LocalModel:
     """OpenAI-compatible chat completions client (vLLM, Ollama, LM Studio, OpenAI).
 
     Enforces http/https scheme validation, blocks cross-host redirects, supports optional Bearer
-    authentication, retries transient failures with backoff, caps response size, and sets max_tokens.
+    authentication, retries transient failures with backoff, handles reasoning tags/fences,
+    falls back once from ``json_schema`` to ``json_object`` on 400/422 grammar errors, caps
+    response size, and sets ``max_tokens``.
     """
 
     def __init__(self, model: str, base_url: str, allow_remote: bool | None = None,
-                 timeout: float = 120, api_key: str | None = None,
+                 timeout: float = DEFAULT_TIMEOUT, api_key: str | None = None,
                  max_tokens: int = DEFAULT_MAX_TOKENS, max_retries: int = 2,
                  max_response_bytes: int = MAX_RESPONSE_BYTES, provider: str = "local"):
         scheme, host, port = _validate_http_url(base_url)
@@ -250,9 +369,10 @@ class LocalModel:
             raise IronTaxError(f"{base_url} is not on this machine; enable remote inference explicitly "
                                "with IRONTAX_ALLOW_REMOTE=1")
         self.model = model
+        self.provider = provider
         self.base_url = base_url.rstrip("/")
         self.name = f"{provider}:{model}@{self.base_url}"
-        self.timeout = timeout
+        self.timeout = float(timeout)
         self.api_key = (api_key or "").strip() or None
         self.max_tokens = int(max_tokens)
         self.max_retries = max(0, int(max_retries))
@@ -260,17 +380,23 @@ class LocalModel:
         self._opener = urllib.request.build_opener(_SafeRedirectHandler(scheme, host, port))
         self.last_error = ""
 
-    def _build_request(self, system: str, prompt: str, schema: dict) -> urllib.request.Request:
+    def _build_request(self, system: str, prompt: str, schema: dict, *,
+                       use_json_object: bool = False) -> urllib.request.Request:
+        response_format: dict[str, Any]
+        if use_json_object:
+            response_format = {"type": "json_object"}
+        else:
+            response_format = {
+                "type": "json_schema",
+                "json_schema": {"name": "irontax", "schema": schema, "strict": True},
+            }
         body = {
             "model": self.model,
             "temperature": 0,
             "max_tokens": self.max_tokens,
             "stream": False,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {"name": "irontax", "schema": schema, "strict": True},
-            },
+            "response_format": response_format,
         }
         headers = {"Content-Type": "application/json"}
         if self.api_key:
@@ -282,10 +408,22 @@ class LocalModel:
             method="POST",
         )
 
+    def _read_http_error_body(self, exc: urllib.error.HTTPError) -> str:
+        try:
+            raw = exc.read(512)
+            if raw:
+                return raw.decode("utf-8", "replace").strip()
+        except Exception:
+            pass
+        return ""
+
     def complete_json(self, system, prompt, schema):
-        req = self._build_request(system, prompt, schema)
+        use_json_object = False
+        fallback_used = False
         last_exc: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        attempt = 0
+        while attempt <= self.max_retries:
+            req = self._build_request(system, prompt, schema, use_json_object=use_json_object)
             try:
                 with self._opener.open(req, timeout=self.timeout) as r:
                     raw = r.read(self.max_response_bytes + 1)
@@ -293,20 +431,53 @@ class LocalModel:
                     self.last_error = f"response exceeded {self.max_response_bytes} byte limit"
                     return None
                 data = json.loads(raw.decode("utf-8"))
-                return json.loads(data["choices"][0]["message"]["content"])
+                choice = data["choices"][0]
+                finish_reason = choice.get("finish_reason")
+                if finish_reason == "length":
+                    self.last_error = (
+                        f"response truncated (finish_reason=length; increase IRONTAX_LLM_MAX_TOKENS above "
+                        f"{self.max_tokens})"
+                    )
+                    return None
+                content = choice["message"]["content"]
+                parsed = _parse_model_json(content)
+                if parsed is None:
+                    self.last_error = "response was not a valid JSON object"
+                    return None
+                return parsed
             except urllib.error.HTTPError as exc:
                 last_exc = exc
+                err_body = self._read_http_error_body(exc)
+                err_low = err_body.lower()
+                if (exc.code in (400, 422) and not fallback_used and not use_json_object
+                        and any(k in err_low for k in ("response_format", "json_schema", "structured", "grammar"))):
+                    fallback_used = True
+                    use_json_object = True
+                    continue
                 if exc.code in _RETRYABLE_HTTP_STATUS and attempt < self.max_retries:
                     time.sleep(0.5 * (2 ** attempt))
+                    attempt += 1
                     continue
-                self.last_error = f"HTTPError: HTTP {exc.code}"
+                self.last_error = f"HTTPError: HTTP {exc.code}" + (f": {err_body}" if err_body else "")
                 return None
-            except (urllib.error.URLError, TimeoutError) as exc:
+            except urllib.error.URLError as exc:
                 last_exc = exc
                 if attempt < self.max_retries:
                     time.sleep(0.5 * (2 ** attempt))
+                    attempt += 1
                     continue
-                self.last_error = f"{type(exc).__name__}: {exc}"
+                env_hint = _PROVIDER_URL_ENV.get(self.provider, "IRONTAX_LLM_BASE_URL")
+                self.last_error = (
+                    f"URLError: {exc} (cannot reach {self.base_url}; check server or set {env_hint})"
+                )
+                return None
+            except TimeoutError as exc:
+                last_exc = exc
+                if attempt < self.max_retries:
+                    time.sleep(0.5 * (2 ** attempt))
+                    attempt += 1
+                    continue
+                self.last_error = f"TimeoutError: {exc} (timeout={self.timeout}s; adjust IRONTAX_LLM_TIMEOUT)"
                 return None
             except (OSError, ValueError, KeyError, IndexError, TypeError) as exc:
                 self.last_error = f"{type(exc).__name__}: {exc}"
@@ -319,6 +490,32 @@ class LocalModel:
 OpenAICompatibleModel = LocalModel
 
 
+def _env_float(name: str, default: float) -> float:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        val = float(raw)
+    except ValueError:
+        raise IronTaxError(f"{name} must be a positive number, got {raw!r}") from None
+    if val <= 0:
+        raise IronTaxError(f"{name} must be positive, got {raw!r}")
+    return val
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name, "").strip()
+    if not raw:
+        return default
+    try:
+        val = int(raw)
+    except ValueError:
+        raise IronTaxError(f"{name} must be a positive integer, got {raw!r}") from None
+    if val <= 0:
+        raise IronTaxError(f"{name} must be positive, got {raw!r}")
+    return val
+
+
 def make_model(spec: str, allow_remote: bool | None = None) -> Model:
     """``none`` | ``anthropic[:model]`` | ``openai:<model>`` | ``vllm:<model>`` | ``ollama:<model>`` | ``local:<model>``."""
     provider, _, model = spec.partition(":")
@@ -327,6 +524,8 @@ def make_model(spec: str, allow_remote: bool | None = None) -> Model:
     if provider == "anthropic":
         chosen = model or os.environ.get("IRONTAX_ANTHROPIC_MODEL", "").strip() or ZERO_RETENTION_ANTHROPIC_MODEL
         return AnthropicModel(chosen, allow_remote)
+    timeout = _env_float("IRONTAX_LLM_TIMEOUT", DEFAULT_TIMEOUT)
+    max_tokens = _env_int("IRONTAX_LLM_MAX_TOKENS", DEFAULT_MAX_TOKENS)
     if provider == "openai":
         if not model:
             raise IronTaxError("name the model, e.g. openai:gpt-4o-mini")
@@ -334,7 +533,8 @@ def make_model(spec: str, allow_remote: bool | None = None) -> Model:
                     or os.environ.get("IRONTAX_LLM_BASE_URL")
                     or "https://api.openai.com/v1")
         api_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("IRONTAX_LLM_API_KEY")
-        return LocalModel(model, base_url, allow_remote, api_key=api_key, provider="openai")
+        return LocalModel(model, base_url, allow_remote, timeout=timeout, api_key=api_key,
+                          max_tokens=max_tokens, provider="openai")
     if provider == "vllm":
         if not model:
             raise IronTaxError("name the model, e.g. vllm:Qwen/Qwen2.5-32B-Instruct")
@@ -342,7 +542,8 @@ def make_model(spec: str, allow_remote: bool | None = None) -> Model:
                     or os.environ.get("IRONTAX_LLM_BASE_URL")
                     or "http://127.0.0.1:8000/v1")
         api_key = os.environ.get("IRONTAX_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-        return LocalModel(model, base_url, allow_remote, api_key=api_key, provider="vllm")
+        return LocalModel(model, base_url, allow_remote, timeout=timeout, api_key=api_key,
+                          max_tokens=max_tokens, provider="vllm")
     if provider == "ollama":
         if not model:
             raise IronTaxError("name the model, e.g. ollama:llama3.1")
@@ -350,7 +551,8 @@ def make_model(spec: str, allow_remote: bool | None = None) -> Model:
                     or os.environ.get("IRONTAX_LLM_BASE_URL")
                     or "http://127.0.0.1:11434/v1")
         api_key = os.environ.get("IRONTAX_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-        return LocalModel(model, base_url, allow_remote, api_key=api_key, provider="ollama")
+        return LocalModel(model, base_url, allow_remote, timeout=timeout, api_key=api_key,
+                          max_tokens=max_tokens, provider="ollama")
     if provider == "local":
         if not model:
             raise IronTaxError("name the model, e.g. local:qwen3")
@@ -358,40 +560,67 @@ def make_model(spec: str, allow_remote: bool | None = None) -> Model:
                     or os.environ.get("IRONTAX_LLM_BASE_URL")
                     or "http://127.0.0.1:1234/v1")
         api_key = os.environ.get("IRONTAX_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-        return LocalModel(model, base_url, allow_remote, api_key=api_key, provider="local")
+        return LocalModel(model, base_url, allow_remote, timeout=timeout, api_key=api_key,
+                          max_tokens=max_tokens, provider="local")
     raise IronTaxError(f"unknown model provider {provider!r}; use none, anthropic, openai, vllm, ollama or local")
 
 
 # ---------------------------------------------------------------------------- fact scoping
+def _normalize_return_type(return_type: str | None) -> str:
+    raw = (return_type or "1040").strip()
+    if not raw:
+        return "1040"
+    if raw.lower() == "all":
+        return "all"
+    up = raw.upper()
+    return _RETURN_ALIASES.get(up, up)
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {t for t in _WORD_RE.findall(text.lower()) if t not in _STOPWORDS}
+
+
 def _scope_inputs(inputs: dict, text: str, return_type: str = "1040",
                   topics: list[str] | tuple[str, ...] | set[str] | None = None,
-                  max_inputs: int = DEFAULT_MAX_EXTRACT_INPUTS) -> dict:
-    """Scope registry inputs to the requested return type and optional topics.
+                  max_inputs: int = DEFAULT_MAX_EXTRACT_INPUTS,
+                  *, jurisdiction: str | None = None, question: str | None = None) -> dict:
+    """Scope registry inputs to the requested return type, jurisdiction, and case text/topics.
 
-    Avoids dumping all 2,289 cross-return inputs (~406 KB) into a single prompt so local
+    Avoids dumping all ~2,300 cross-return inputs (~406 KB) into a single prompt so local
     RTX 6000 Ada vLLM/Ollama models stay fast and within context/grammar limits.
     """
     allowed = {n: s for n, s in inputs.items() if not s.election}
     if not allowed:
         return {}
-    # Small caller-curated input sets (e.g. documents.facts_by_model) stay intact unless topics/return_type narrows them.
-    if len(allowed) <= max_inputs and topics is None and return_type == "1040":
-        return allowed
-    if return_type == "all" and topics is None:
+
+    rt = _normalize_return_type(return_type)
+    if rt == "all" and topics is None:
         return allowed
 
     from .knowledge import load_knowledge
     reg = load_knowledge().registry
-    prefixes = _RETURN_PREFIXES.get(return_type)
-    if prefixes is None:
-        prefixes = () if return_type == "all" else (f"{return_type}.",)
 
-    text_low = text.lower()
+    # Consistent handling of small caller-curated input dicts (e.g. documents.facts_by_model or custom
+    # synthetic input sets) across ALL return types; full registry dicts always get return-type scoping.
+    is_full_registry = len(inputs) >= len(reg.inputs) and set(allowed) <= set(reg.inputs)
+    if not is_full_registry and len(allowed) <= max_inputs and topics is None:
+        return allowed
+
+    prefixes = _RETURN_PREFIXES.get(rt)
+    if prefixes is None:
+        prefixes = () if rt == "all" else (f"{rt.lower()}.",)
+
+    combined = f"{text}\n{question}" if question else text
+    text_low = combined.lower()
+    jur_up = (jurisdiction or "").strip().upper()
     topic_terms = [str(t).strip().lower() for t in (topics or ()) if str(t).strip()]
-    if return_type == "1040" and (
-        "california" in text_low or "ftb" in text_low or "form 540" in text_low
-        or any(t in ("ca", "california", "540", "ca.ind") for t in topic_terms)
-    ):
+    wants_ca = (
+        jur_up in ("US-CA", "CA")
+        or any(k in text_low for k in ("california", "ftb", "form 540", "540nr", "ca_resident", "ca_withholding"))
+        or bool(re.search(r"\b540\b", text_low))
+        or any(t in ("ca", "california", "540", "540nr", "ca.ind") for t in topic_terms)
+    )
+    if rt == "1040" and wants_ca:
         prefixes = (*prefixes, "ca.ind.")
 
     matching_rules = [
@@ -403,12 +632,11 @@ def _scope_inputs(inputs: dict, text: str, return_type: str = "1040",
 
     if topic_terms:
         selected: dict[str, Any] = {}
-        # Always include minimal identification facts for the return type when present
-        for name in ("filing_status", "wages", "federal_withholding"):
-            if return_type == "1040" and name in allowed:
+        for name in _GUARANTEED_1040_INPUTS:
+            if rt == "1040" and name in allowed:
                 selected[name] = allowed[name]
         for r in matching_rules:
-            hay = " ".join([r.id, r.title, r.provision, " ".join(r.forms)]).lower()
+            hay = " ".join([r.id, r.title, r.provision or "", " ".join(r.forms)]).lower()
             rule_hit = any(t in hay for t in topic_terms)
             for name in r.inputs:
                 if name not in allowed:
@@ -422,48 +650,118 @@ def _scope_inputs(inputs: dict, text: str, return_type: str = "1040",
     if len(scoped) <= max_inputs:
         return scoped
 
-    # For large return types (e.g. Form 1040 has ~1,166 inputs across 123 rules), keep core rules
-    # plus the highest-relevance rules/inputs matching keywords from the case text.
+    # For large return types (Form 1040 / 1040+CA), seed trimmed core rules + guaranteed 1040 inputs,
+    # then fill remaining budget via form-number/topic/IDF-ranked rules with relevance-ordered inputs.
     chosen: dict[str, Any] = {}
-    if return_type == "1040":
-        for r in matching_rules:
+    if rt == "1040":
+        for name in _GUARANTEED_1040_INPUTS:
+            if name in scoped and len(chosen) < max_inputs:
+                chosen[name] = scoped[name]
+        for r in sorted(matching_rules, key=lambda x: x.id):
             if r.id in _CORE_1040_RULES:
                 for n in r.inputs:
-                    if n in scoped:
+                    if n in scoped and n not in chosen:
                         chosen[n] = scoped[n]
+                        if len(chosen) >= max_inputs:
+                            break
 
-    tokens = set(_WORD_RE.findall(text_low))
-    if tokens and len(chosen) < max_inputs:
-        scored_rules: list[tuple[int, str, Any]] = []
-        for r in matching_rules:
-            if return_type == "1040" and r.id in _CORE_1040_RULES:
-                continue
-            r_tokens = set(_WORD_RE.findall(" ".join([r.id.replace(".", " ").replace("_", " "),
-                                                      r.title, " ".join(r.forms)]).lower()))
-            overlap = len(tokens & r_tokens)
-            if overlap:
-                scored_rules.append((overlap, r.id, r))
+    tokens = _content_tokens(text_low)
+    form_refs = {m.lower().replace("-", "") for m in _FORM_REF_RE.findall(text_low)}
+    form_refs |= {m.lower() for m in _STANDALONE_FORM_NUM_RE.findall(text_low)}
+    sched_refs = {m.lower() for m in _SCHEDULE_REF_RE.findall(text_low)}
+    hint_targets: set[str] = set()
+    for triggers, targets in _TOPIC_HINTS:
+        if any(tr in text_low for tr in triggers):
+            hint_targets.update(targets)
+    if jur_up in ("US-CA", "CA"):
+        hint_targets.add("ca.ind.form_540")
+
+    if len(chosen) < max_inputs and (tokens or form_refs or sched_refs or hint_targets):
+        # Compute IDF across candidate rules so rare, specific terms dominate over boilerplate
+        candidate_rules = [r for r in matching_rules if not (rt == "1040" and r.id in _CORE_1040_RULES)]
+        rule_toks: dict[str, set[str]] = {}
+        df: dict[str, int] = {}
+        for r in candidate_rules:
+            r_text = " ".join([
+                r.id.replace(".", " ").replace("_", " "),
+                r.title,
+                r.provision or "",
+                " ".join(r.forms),
+            ])
+            rtoks = _content_tokens(r_text)
+            rule_toks[r.id] = rtoks
+            for t in rtoks:
+                df[t] = df.get(t, 0) + 1
+        n_rules = max(1, len(candidate_rules))
+
+        scored_rules: list[tuple[float, str, Any]] = []
+        for r in candidate_rules:
+            score = 0.0
+            rid_low = r.id.lower()
+            hay_low = " ".join([rid_low, r.title.lower(), " ".join(r.forms).lower()])
+            # Exact form-number boost (e.g. 540, 6251, 2555, 8863, 5329, 8962, 8889)
+            for fnum in form_refs:
+                if f"form_{fnum}" in rid_low or f"form {fnum}" in hay_low or f"ftb {fnum}" in hay_low or fnum in rid_low:
+                    score += 12.0
+            # Exact schedule phrase boost (e.g. "schedule f" -> fed.ind.schedule_f, never cfc_*)
+            for sc in sched_refs:
+                if f"schedule_{sc}" in rid_low or f"schedule {sc}" in hay_low:
+                    score += 12.0
+            # Topic synonym hints
+            for ht in hint_targets:
+                if ht in rid_low or ht in hay_low:
+                    score += 10.0
+            # IDF-weighted token overlap
+            for t in tokens & rule_toks[r.id]:
+                score += math.log((n_rules + 1) / (df.get(t, 1) + 1)) + 0.5
+            if score > 0.0:
+                scored_rules.append((score, r.id, r))
+
         scored_rules.sort(key=lambda item: (-item[0], item[1]))
         for _, _, r in scored_rules:
-            for n in sorted(r.inputs):
-                if n in scoped and n not in chosen:
-                    chosen[n] = scoped[n]
-                    if len(chosen) >= max_inputs:
-                        break
+            # Rank inputs within each matched rule by relevance & priority (NOT alphabetical cutoff!):
+            # 1) inputs matching text/form tokens, 2) top-of-rule headline inputs (first 25 in declaration
+            # order, e.g. ca_resident & ca_withholding), 3) required inputs, 4) remaining declaration order.
+            ranked_inputs: list[tuple[float, int, int, str]] = []
+            for idx, (n, spec) in enumerate(r.inputs.items()):
+                if n not in scoped or n in chosen:
+                    continue
+                name_toks = _content_tokens(n.replace("_", " "))
+                desc_toks = _content_tokens(spec.description)
+                in_score = 3.0 * len(tokens & name_toks) + 1.0 * len(tokens & desc_toks)
+                if any(f in n.lower() or f in spec.description.lower() for f in form_refs):
+                    in_score += 2.0
+                if in_score > 0:
+                    tier = 0
+                elif idx < 25:
+                    tier = 1
+                elif not spec.has_default:
+                    tier = 2
+                else:
+                    tier = 3
+                ranked_inputs.append((-in_score, tier, idx, n))
+            ranked_inputs.sort()
+            for _, _, _, n in ranked_inputs:
+                chosen[n] = scoped[n]
+                if len(chosen) >= max_inputs:
+                    break
             if len(chosen) >= max_inputs:
                 break
 
-    if len(chosen) < max_inputs and tokens:
-        scored_inputs = []
+    if len(chosen) < max_inputs and (tokens or form_refs):
+        scored_inputs: list[tuple[float, int, str]] = []
         for n, spec in scoped.items():
             if n in chosen:
                 continue
-            i_tokens = set(_WORD_RE.findall((n.replace("_", " ") + " " + spec.description).lower()))
-            overlap = len(tokens & i_tokens)
-            if overlap:
-                scored_inputs.append((overlap, n))
-        scored_inputs.sort(key=lambda item: (-item[0], item[1]))
-        for _, n in scored_inputs:
+            name_toks = _content_tokens(n.replace("_", " "))
+            desc_toks = _content_tokens(spec.description)
+            score = 3.0 * len(tokens & name_toks) + 1.0 * len(tokens & desc_toks)
+            if any(f in n.lower() or f in spec.description.lower() for f in form_refs):
+                score += 4.0
+            if score > 0:
+                scored_inputs.append((-score, 0 if not spec.has_default else 1, n))
+        scored_inputs.sort()
+        for _, _, n in scored_inputs:
             chosen[n] = scoped[n]
             if len(chosen) >= max_inputs:
                 break
@@ -574,15 +872,20 @@ class Assistant:
     # -- tasks
     def extract_facts(self, text: str, inputs: dict, *, return_type: str = "1040",
                       topics: list[str] | tuple[str, ...] | set[str] | None = None,
-                      max_inputs: int = DEFAULT_MAX_EXTRACT_INPUTS) -> dict[str, Any]:
+                      max_inputs: int = DEFAULT_MAX_EXTRACT_INPUTS,
+                      jurisdiction: str | None = None, question: str | None = None) -> dict[str, Any]:
         """Facts stated in ``text``. Elections are the taxpayer's choice and are never extracted.
 
-        Scopes large input registries to rules relevant to ``return_type`` (default ``"1040"``)
-        and optional ``topics`` so prompts remain compact for local vLLM/Ollama models.
+        Scopes large input registries to rules relevant to ``return_type`` (default ``"1040"``),
+        optional ``jurisdiction``/``question``, and optional ``topics`` so prompts remain compact
+        for local vLLM/Ollama models.
         """
         if not text.strip():
             return {}
-        allowed = _scope_inputs(inputs, text, return_type=return_type, topics=topics, max_inputs=max_inputs)
+        allowed = _scope_inputs(
+            inputs, text, return_type=return_type, topics=topics, max_inputs=max_inputs,
+            jurisdiction=jurisdiction, question=question,
+        )
         if not allowed:
             return {}
         catalog = "\n".join(f"- {n} ({s.type}{': ' + '/'.join(s.values) if s.values else ''}): {s.description}"

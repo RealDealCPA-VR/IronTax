@@ -4,19 +4,21 @@ Zero-config local mode binds to ``127.0.0.1`` with no API key required and restr
 loopback addresses. Production / Docker mode runs ``gunicorn irontax.rest:wsgi_app`` with:
 
 * Bearer authentication (``IRONTAX_API_KEY`` / ``IRONTAX_REQUIRE_AUTH=1`` / non-loopback bind)
-  using constant-time comparison (``hmac.compare_digest``) on all ``/api/*`` (except
+  using constant-time comparison (``hmac.compare_digest``) on all ``/api`` / ``/api/*`` (except
   ``/api/health``) and ``/mcp`` endpoints;
 * Configurable Host allow-list (``IRONTAX_ALLOWED_HOSTS``), case-normalized & IPv6-safe;
 * Strict CORS / Origin validation (``IRONTAX_CORS_ORIGINS``) and ``application/json`` CSRF guard;
 * Strict Content-Length, body size, JSON nesting depth, and ``max_actions`` limits;
-* Security headers, structured JSON access logs to ``stderr``, ``SIGTERM`` graceful drain,
-  liveness (``/api/health``), readiness with KB provenance (``/api/ready``), and authenticated
-  KB hot-reload (``POST /api/admin/reload``).
+* Self-discovery (``GET /api``, ``GET /api/openapi.json``), full REST parity with MCP tools,
+  GZip compression, UI ETag/304 caching, ``HEAD`` support, security headers, structured JSON
+  access logs to ``stderr``, ``SIGTERM`` graceful drain, liveness (``/api/health``), readiness
+  with KB provenance (``/api/ready``), and authenticated KB hot-reload (``POST /api/admin/reload``).
 """
 from __future__ import annotations
 
 import base64
 from functools import lru_cache
+import gzip
 import hashlib
 import hmac
 from http import HTTPStatus
@@ -32,7 +34,7 @@ import tempfile
 import threading
 import time
 from typing import Any
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 from . import __version__
 from .errors import IronTaxError
@@ -42,6 +44,7 @@ MAX_BODY = 1_000_000
 MAX_DOCUMENTS_BODY = 25_000_000   # /api/extract and /mcp: base64 PDFs (a filled IRS W-2 is ~2.3 MB)
 MAX_PLAN_ACTIONS = 20
 MAX_JSON_DEPTH = 64
+GZIP_MIN_BYTES = 1024
 DEFAULT_SOCKET_TIMEOUT = 30.0
 UI_FILE = Path(__file__).parent / "ui" / "index.html"
 LOCAL_HOSTS = frozenset({"127.0.0.1", "localhost", "[::1]"})
@@ -132,6 +135,50 @@ def _kb():
 @lru_cache(maxsize=1)
 def _ui_html() -> bytes:
     return UI_FILE.read_text(encoding="utf-8").encode("utf-8")
+
+
+@lru_cache(maxsize=1)
+def _ui_etag() -> str:
+    return f'"{hashlib.sha256(_ui_html()).hexdigest()[:16]}"'
+
+
+def _etag_matches(if_none_match: str | None, etag: str) -> bool:
+    if not if_none_match:
+        return False
+    target = etag.strip()
+    for part in if_none_match.split(","):
+        token = part.strip()
+        if token == "*":
+            return True
+        if token.startswith("W/") or token.startswith("w/"):
+            token = token[2:].strip()
+        if token == target:
+            return True
+    return False
+
+
+def _accepts_gzip(accept_encoding: str | None) -> bool:
+    if not accept_encoding:
+        return False
+    for part in accept_encoding.split(","):
+        item = part.strip().lower()
+        if not item:
+            continue
+        enc, _, params = item.partition(";")
+        enc = enc.strip()
+        if enc != "gzip":
+            continue
+        q = 1.0
+        for p in params.split(";"):
+            k, _, v = p.strip().partition("=")
+            if k.strip() == "q":
+                try:
+                    q = float(v.strip())
+                except ValueError:
+                    q = 0.0
+        if q > 0.0:
+            return True
+    return False
 
 
 def _kb_sha256(kb) -> str:
@@ -323,13 +370,415 @@ def _check_json_depth(raw: bytes, max_depth: int = MAX_JSON_DEPTH) -> None:
             depth = max(0, depth - 1)
 
 
+# ---------------------------------------------------------------------------- query & discovery helpers
+def _qget(query: dict[str, Any] | None, key: str) -> str | None:
+    if not query or key not in query:
+        return None
+    val = query[key]
+    if isinstance(val, (list, tuple)):
+        return str(val[0]).strip() if val else None
+    return str(val).strip()
+
+
+def _qbool(query: dict[str, Any] | None, key: str) -> bool | None:
+    raw = _qget(query, key)
+    if raw is None or raw == "":
+        return None
+    low = raw.lower()
+    if low in ("1", "true", "yes", "on"):
+        return True
+    if low in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(f"query parameter {key!r} must be a boolean (true/false)")
+
+
+def _qint(query: dict[str, Any] | None, key: str) -> int | None:
+    raw = _qget(query, key)
+    if raw is None or raw == "":
+        return None
+    try:
+        return int(raw)
+    except ValueError:
+        raise ValueError(f"query parameter {key!r} must be an integer") from None
+
+
+def _qlist(query: dict[str, Any] | None, key: str) -> list[str] | None:
+    if not query or key not in query:
+        return None
+    raw = query[key]
+    items = list(raw) if isinstance(raw, (list, tuple)) else [str(raw)]
+    out: list[str] = []
+    for item in items:
+        for part in str(item).split(","):
+            s = part.strip()
+            if s:
+                out.append(s)
+    return out or None
+
+
+_API_ENDPOINTS = [
+    {"method": "GET", "path": "/api", "summary": "API discovery index"},
+    {"method": "GET", "path": "/api/openapi.json", "summary": "OpenAPI 3.1 specification"},
+    {"method": "GET", "path": "/api/health", "summary": "Liveness probe (unauthenticated)"},
+    {"method": "GET", "path": "/api/ready", "summary": "Readiness probe with knowledge-base SHA-256 fingerprint"},
+    {"method": "GET", "path": "/api/capabilities", "summary": "Capability matrix (pass ?summary=1 for compact overview)"},
+    {"method": "GET", "path": "/api/facts", "summary": "Filterable, searchable, paginated input fact schema"},
+    {"method": "GET", "path": "/api/rules", "summary": "Filterable, searchable, paginated rule catalog"},
+    {"method": "GET", "path": "/api/rules/{rule_id}", "summary": "Inspect one rule's inputs, steps, parameters, and authorities"},
+    {"method": "GET", "path": "/api/explain/{rule_id}", "summary": "Decision tree and branch/abstention constraints for a rule"},
+    {"method": "GET", "path": "/api/authorities", "summary": "Search/list stored tax authorities"},
+    {"method": "GET", "path": "/api/authorities/{authority_id}", "summary": "Inspect one authority record with verified excerpts"},
+    {"method": "POST", "path": "/api/calculate", "summary": "Deterministic calculation for a tax year with optional trace"},
+    {"method": "POST", "path": "/api/resolve", "summary": "Full ten-stage case resolution into a work product (supports compact=true)"},
+    {"method": "POST", "path": "/api/plan", "summary": "Search lawful planning alternatives against an objective"},
+    {"method": "POST", "path": "/api/extract", "summary": "Extract facts and 1099-B transactions from fillable IRS PDFs (base64)"},
+    {"method": "POST", "path": "/api/simulate", "summary": "Simulate flow-through entity (1065/1120S/1041) with owner/beneficiary K-1s and 1040s"},
+    {"method": "POST", "path": "/api/payroll", "summary": "Compute Forms 941/944, 940, W-2/W-3 or household Schedule H"},
+    {"method": "POST", "path": "/api/multiyear", "summary": "Simulate consecutive tax years with automatic carryforwards"},
+    {"method": "POST", "path": "/api/rollforward", "summary": "Resolve a return and produce next year's case skeleton with carryovers"},
+    {"method": "POST", "path": "/api/research", "summary": "BM25 passage search over stored official tax documents"},
+    {"method": "POST", "path": "/api/admin/reload", "summary": "Hot-reload knowledge base and clear caches"},
+    {"method": "POST", "path": "/mcp", "summary": "Streamable HTTP MCP endpoint (JSON-RPC 2.0)"},
+]
+
+
+def _api_index() -> dict:
+    return {
+        "name": "IronTax",
+        "version": __version__,
+        "openapi": "/api/openapi.json",
+        "mcp": "/mcp",
+        "endpoints": _API_ENDPOINTS,
+    }
+
+
+def _openapi_spec() -> dict:
+    def _qparam(name: str, typ: str, desc: str) -> dict:
+        return {"name": name, "in": "query", "required": False, "description": desc, "schema": {"type": typ}}
+
+    def _pparam(name: str, desc: str) -> dict:
+        return {"name": name, "in": "path", "required": True, "description": desc, "schema": {"type": "string"}}
+
+    def _json_body(schema: dict, required: bool = True) -> dict:
+        return {"required": required, "content": {"application/json": {"schema": schema}}}
+
+    ok_json = {"200": {"description": "OK", "content": {"application/json": {"schema": {"type": "object"}}}}}
+    std_err = {
+        "400": {"description": "Bad request", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+        "401": {"description": "Unauthorized", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+    }
+
+    return {
+        "openapi": "3.1.0",
+        "info": {
+            "title": "IronTax API",
+            "version": __version__,
+            "description": "Deterministic local-first U.S. tax engine REST API and Streamable HTTP MCP server.",
+        },
+        "components": {
+            "securitySchemes": {
+                "bearerAuth": {"type": "http", "scheme": "bearer"},
+            },
+            "schemas": {
+                "Error": {
+                    "type": "object",
+                    "required": ["error"],
+                    "properties": {
+                        "error": {"type": "string"},
+                        "did_you_mean": {"type": "array", "items": {"type": "string"}},
+                    },
+                },
+                "FactsMap": {
+                    "type": "object",
+                    "additionalProperties": True,
+                    "description": "Facts keyed by input name; plain values or {value, source, ref}.",
+                },
+            },
+        },
+        "security": [{"bearerAuth": []}],
+        "paths": {
+            "/api": {"get": {"summary": "API endpoint index", "responses": ok_json}},
+            "/api/openapi.json": {"get": {"summary": "OpenAPI 3.1 schema", "responses": ok_json}},
+            "/api/health": {"get": {"summary": "Liveness probe", "security": [], "responses": ok_json}},
+            "/api/ready": {"get": {"summary": "Readiness probe with knowledge_sha256", "responses": {**ok_json, "503": {"description": "Not ready"}}}},
+            "/api/capabilities": {
+                "get": {
+                    "summary": "Capability matrix",
+                    "parameters": [_qparam("summary", "boolean", "Return compact summary instead of full matrix")],
+                    "responses": ok_json,
+                }
+            },
+            "/api/facts": {
+                "get": {
+                    "summary": "Query fact schema",
+                    "parameters": [
+                        _qparam("return_type", "string", "Filter by return type (e.g. 1040, 1120, CA)"),
+                        _qparam("prefix", "string", "Filter by rule ID prefix or fact name prefix"),
+                        _qparam("search", "string", "Case-insensitive keyword search"),
+                        _qparam("names", "string", "Comma-separated exact fact names"),
+                        _qparam("elections_only", "boolean", "Only return election facts"),
+                        _qparam("required_only", "boolean", "Only return required facts without defaults"),
+                        _qparam("jurisdiction", "string", "Jurisdiction hint (e.g. US-CA)"),
+                        _qparam("limit", "integer", "Pagination page size"),
+                        _qparam("offset", "integer", "Pagination offset"),
+                    ],
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/rules": {
+                "get": {
+                    "summary": "List or search rules",
+                    "parameters": [
+                        _qparam("return_type", "string", "Filter by return type"),
+                        _qparam("prefix", "string", "Filter by rule ID prefix"),
+                        _qparam("kind", "string", "Filter by kind (calculation or guard)"),
+                        _qparam("search", "string", "Keyword search"),
+                        _qparam("limit", "integer", "Page size"),
+                        _qparam("offset", "integer", "Offset"),
+                    ],
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/rules/{rule_id}": {
+                "get": {
+                    "summary": "Inspect a single rule",
+                    "parameters": [_pparam("rule_id", "Exact rule ID")],
+                    "responses": {**ok_json, "404": {"description": "Unknown rule"}},
+                }
+            },
+            "/api/explain/{rule_id}": {
+                "get": {
+                    "summary": "Explain rule decision tree and constraints",
+                    "parameters": [
+                        _pparam("rule_id", "Exact rule ID"),
+                        _qparam("format", "string", "json (default) or text"),
+                        _qparam("include_constraints", "boolean", "Include constraints (default true)"),
+                    ],
+                    "responses": {**ok_json, "404": {"description": "Unknown rule"}},
+                }
+            },
+            "/api/authorities": {
+                "get": {
+                    "summary": "List or search stored authorities",
+                    "parameters": [
+                        _qparam("search", "string", "Keyword search over id, citation, title, notes"),
+                        _qparam("type", "string", "Authority type (e.g. statute, form_draft)"),
+                        _qparam("jurisdiction", "string", "Jurisdiction (e.g. US, US-CA)"),
+                        _qparam("tax_year", "integer", "Effective tax year"),
+                        _qparam("limit", "integer", "Page size"),
+                        _qparam("offset", "integer", "Offset"),
+                    ],
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/authorities/{authority_id}": {
+                "get": {
+                    "summary": "Inspect an authority record",
+                    "parameters": [_pparam("authority_id", "Exact authority ID")],
+                    "responses": {**ok_json, "404": {"description": "Unknown authority"}},
+                }
+            },
+            "/api/calculate": {
+                "post": {
+                    "summary": "Deterministic tax calculation",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year", "facts"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "facts": {"$ref": "#/components/schemas/FactsMap"},
+                            "targets": {"type": "array", "items": {"type": "string"}},
+                            "include_trace": {"type": "boolean"},
+                        },
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/resolve": {
+                "post": {
+                    "summary": "Full ten-stage case resolution",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year", "facts"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "return": {"type": "string"},
+                            "facts": {"$ref": "#/components/schemas/FactsMap"},
+                            "question": {"type": "string"},
+                            "jurisdiction": {"type": "string"},
+                            "format": {"type": "string", "enum": ["json", "markdown"]},
+                            "compact": {"type": "boolean"},
+                            "include_trace": {"type": "boolean"},
+                            "include_excerpts": {"type": "boolean"},
+                        },
+                        "additionalProperties": True,
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/plan": {
+                "post": {
+                    "summary": "Search lawful planning alternatives",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year", "facts"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "facts": {"$ref": "#/components/schemas/FactsMap"},
+                            "objective": {"type": "string"},
+                            "max_actions": {"type": "integer", "minimum": 0, "maximum": MAX_PLAN_ACTIONS},
+                            "as_of": {"type": "string"},
+                            "calendar": {"type": "object"},
+                        },
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/extract": {
+                "post": {
+                    "summary": "Extract facts from fillable IRS PDFs",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["documents"],
+                        "properties": {
+                            "documents": {
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "name": {"type": "string"},
+                                        "data": {"type": "string"},
+                                        "content_base64": {"type": "string"},
+                                        "owner": {"type": "string"},
+                                        "ira": {"type": "boolean"},
+                                    },
+                                },
+                            }
+                        },
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/simulate": {
+                "post": {
+                    "summary": "Flow-through entity + owner/beneficiary simulation",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "return": {"type": "string", "enum": ["1065", "1120S", "1041"]},
+                            "facts": {"$ref": "#/components/schemas/FactsMap"},
+                            "owners": {"type": "array", "items": {"type": "object"}},
+                            "beneficiaries": {"type": "array", "items": {"type": "object"}},
+                            "format": {"type": "string", "enum": ["json", "markdown"]},
+                        },
+                        "additionalProperties": True,
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/payroll": {
+                "post": {
+                    "summary": "Employment tax returns (941/944, 940, W-2/W-3, Schedule H)",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year", "employees"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "employer_return": {"type": "string", "enum": ["941", "944"]},
+                            "household": {"type": "boolean"},
+                            "state": {"type": "string"},
+                            "employees": {"type": "array", "items": {"type": "object"}},
+                            "format": {"type": "string", "enum": ["json", "markdown"]},
+                        },
+                        "additionalProperties": True,
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/multiyear": {
+                "post": {
+                    "summary": "Multi-year simulation with automatic carryforwards",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["years"],
+                        "properties": {
+                            "years": {"type": "array", "items": {"type": "object"}, "minItems": 2},
+                            "format": {"type": "string", "enum": ["json", "markdown"]},
+                        },
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/rollforward": {
+                "post": {
+                    "summary": "Produce next year's case skeleton with carryovers",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["tax_year", "facts"],
+                        "properties": {
+                            "tax_year": {"type": "integer"},
+                            "return": {"type": "string"},
+                            "facts": {"$ref": "#/components/schemas/FactsMap"},
+                            "format": {"type": "string", "enum": ["json", "markdown"]},
+                        },
+                        "additionalProperties": True,
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/research": {
+                "post": {
+                    "summary": "BM25 passage search over stored official tax documents",
+                    "requestBody": _json_body({
+                        "type": "object",
+                        "required": ["question"],
+                        "properties": {
+                            "question": {"type": "string"},
+                            "top": {"type": "integer", "minimum": 1, "maximum": 25},
+                            "tax_year": {"type": "integer"},
+                            "jurisdiction": {"type": "string"},
+                        },
+                    }),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/api/admin/reload": {
+                "post": {
+                    "summary": "Hot-reload knowledge base and clear caches",
+                    "requestBody": _json_body({"type": "object"}, required=False),
+                    "responses": {**ok_json, **std_err},
+                }
+            },
+            "/mcp": {
+                "post": {
+                    "summary": "Streamable HTTP MCP endpoint (JSON-RPC 2.0)",
+                    "requestBody": _json_body({"type": "object"}),
+                    "responses": {**ok_json, "202": {"description": "Notification accepted"}, **std_err},
+                }
+            },
+        },
+    }
+
+
 # ---------------------------------------------------------------------------- route & extract
-def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
+def route(method: str, path: str, body: dict | None,
+          query: dict[str, list[str]] | None = None) -> tuple[int, dict | str]:
     global _LAST_RELOAD_STAMP
-    from .capabilities import capabilities, fact_schema
+    from .capabilities import capabilities
     from .knowledge import reload_knowledge
+    from . import mcp_server
+
+    if query is None and "?" in path:
+        path, qs = path.split("?", 1)
+        query = parse_qs(qs, keep_blank_values=False)
 
     if method == "GET":
+        if path == "/api":
+            return 200, _api_index()
+        if path == "/api/openapi.json":
+            return 200, _openapi_spec()
         if path == "/api/health":
             return 200, {"ok": True, "version": __version__}
         if path == "/api/ready":
@@ -370,22 +819,71 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
     kb = _kb()
     if method == "GET":
         if path == "/api/capabilities":
+            if _qbool(query, "summary"):
+                return 200, mcp_server._capabilities_summary(kb)
             return 200, capabilities(kb)
         if path == "/api/facts":
-            return 200, fact_schema(kb)
+            return 200, mcp_server._query_fact_schema(
+                kb,
+                return_type=_qget(query, "return_type"),
+                prefix=_qget(query, "prefix"),
+                search=_qget(query, "search"),
+                names=_qlist(query, "names"),
+                elections_only=bool(_qbool(query, "elections_only")),
+                required_only=bool(_qbool(query, "required_only")),
+                jurisdiction=_qget(query, "jurisdiction"),
+                limit=_qint(query, "limit"),
+                offset=_qint(query, "offset") or 0,
+            )
         if path == "/api/rules":
-            return 200, {"rules": [r.summary() for r in kb.registry.rules.values()]}
+            return 200, mcp_server._query_rules(
+                kb,
+                return_type=_qget(query, "return_type"),
+                prefix=_qget(query, "prefix"),
+                kind=_qget(query, "kind"),
+                search=_qget(query, "search"),
+                limit=_qint(query, "limit"),
+                offset=_qint(query, "offset") or 0,
+            )
         if path.startswith("/api/rules/"):
             rid = unquote(path.split("/", 3)[3])
             r = kb.registry.rules.get(rid)
             if r is None:
-                return 404, {"error": "unknown rule"}
+                sugg = mcp_server._did_you_mean(rid, kb.registry.rules)
+                return 404, {"error": "unknown rule", **({"did_you_mean": sugg} if sugg else {})}
             return 200, {**r.summary(), "notes": r.notes,
                          "steps": [{"name": s.name, "line": s.line, "expr": s.expr.source} for s in r.steps.values()]}
+        if path.startswith("/api/explain/"):
+            from .explain import constraints, decision_tree, decision_tree_text
+            rid = unquote(path.split("/", 3)[3])
+            r = kb.registry.rules.get(rid)
+            if r is None:
+                sugg = mcp_server._did_you_mean(rid, kb.registry.rules)
+                return 404, {"error": "unknown rule", **({"did_you_mean": sugg} if sugg else {})}
+            fmt = (_qget(query, "format") or "json").lower()
+            if fmt not in ("json", "text"):
+                return 400, {"error": f"format must be 'json' or 'text', got {fmt!r}"}
+            inc = _qbool(query, "include_constraints")
+            inc = True if inc is None else inc
+            out = {"rule": r.id, "text": decision_tree_text(r)} if fmt == "text" else decision_tree(r)
+            if inc:
+                out["constraints"] = constraints(r)
+            return 200, out
+        if path == "/api/authorities":
+            return 200, mcp_server._query_authorities(
+                kb,
+                search=_qget(query, "search"),
+                auth_type=_qget(query, "type"),
+                jurisdiction=_qget(query, "jurisdiction"),
+                tax_year=_qint(query, "tax_year"),
+                limit=_qint(query, "limit"),
+                offset=_qint(query, "offset") or 0,
+            )
         if path.startswith("/api/authorities/"):
             aid = unquote(path.split("/", 3)[3])
             if aid not in kb.store.authorities:
-                return 404, {"error": "unknown authority"}
+                sugg = mcp_server._did_you_mean(aid, kb.store.authorities)
+                return 404, {"error": "unknown authority", **({"did_you_mean": sugg} if sugg else {})}
             return 200, kb.store.get(aid).to_dict()
         return 404, {"error": "not found"}
 
@@ -396,6 +894,40 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
             return 400, {"error": "JSON body must be an object"}
         if path == "/api/extract":
             return 200, extract(body)
+        if path == "/api/simulate":
+            if "tax_year" not in body:
+                return 400, {"error": "tax_year is required"}
+            from . import flowthrough
+            case = {k: v for k, v in body.items() if k != "format"}
+            res = flowthrough.simulate(case, kb)
+            return 200, ({"markdown": flowthrough.render_markdown(res)} if body.get("format") == "markdown"
+                         else flowthrough.to_dict(res))
+        if path == "/api/payroll":
+            if "tax_year" not in body or "employees" not in body:
+                return 400, {"error": "tax_year and employees are required"}
+            from . import payroll
+            case = {k: v for k, v in body.items() if k != "format"}
+            res = payroll.figure(case, kb)
+            return 200, ({"markdown": payroll.render_markdown(res)} if body.get("format") == "markdown"
+                         else payroll.to_dict(res))
+        if path == "/api/multiyear":
+            years = body.get("years")
+            if not isinstance(years, list) or len(years) < 2:
+                return 400, {"error": "years must be a list of at least 2 yearly cases"}
+            from . import multiyear
+            case = {k: v for k, v in body.items() if k != "format"}
+            res = multiyear.simulate_years(case, kb)
+            return 200, ({"markdown": multiyear.render_markdown(res)} if body.get("format") == "markdown"
+                         else multiyear.to_dict(res))
+        if path == "/api/research":
+            question = body.get("question")
+            if not isinstance(question, str) or not question.strip():
+                return 400, {"error": "question is required"}
+            from . import research
+            top = max(1, min(int(body.get("top", 8)), 25))
+            tax_year = int(body["tax_year"]) if body.get("tax_year") is not None else None
+            jurisdiction = str(body["jurisdiction"]) if body.get("jurisdiction") is not None else None
+            return 200, research.research(kb, question, top=top, tax_year=tax_year, jurisdiction=jurisdiction)
         if "tax_year" not in body or "facts" not in body:
             return 400, {"error": "tax_year and facts are required"}
         if path == "/api/calculate":
@@ -406,10 +938,27 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
             return 200, d
         if path == "/api/resolve":
             from .pipeline import resolve
-            case = {k: v for k, v in body.items() if k != "format"}
+            ctrl_keys = {"format", "compact", "include_trace", "include_excerpts"}
+            case = {k: v for k, v in body.items() if k not in ctrl_keys}
+            if "fiduciary_k1s" in case and "estate_trust_k1s" not in case:
+                case["estate_trust_k1s"] = case.pop("fiduciary_k1s")
             case.setdefault("question", "")
             wp = resolve(case, kb)
-            return 200, ({"markdown": wp.to_markdown()} if body.get("format") == "markdown" else wp.to_dict())
+            compact = bool(body.get("compact", False))
+            if body.get("format") == "markdown":
+                return 200, {"markdown": mcp_server._wp_to_markdown(wp, compact=compact)}
+            return 200, mcp_server._wp_to_dict(
+                wp, kb,
+                compact=compact,
+                include_trace=body.get("include_trace"),
+                include_excerpts=body.get("include_excerpts"),
+            )
+        if path == "/api/rollforward":
+            from . import carryforward
+            case = {k: v for k, v in body.items() if k != "format"}
+            res = carryforward.roll_forward(case, kb)
+            return 200, ({"markdown": carryforward.render_markdown(res)} if body.get("format") == "markdown"
+                         else carryforward.to_dict(res))
         if path == "/api/plan":
             from .planner import plan
             raw_max = body.get("max_actions", 2)
@@ -517,7 +1066,25 @@ def _json_bytes(payload: Any) -> bytes:
     return json.dumps(to_jsonable(payload), default=str).encode("utf-8")
 
 
+def _merge_vary(headers_list: list[tuple[str, str]], token: str) -> list[tuple[str, str]]:
+    merged: list[tuple[str, str]] = []
+    found = False
+    for k, v in headers_list:
+        if k.lower() == "vary":
+            parts = [p.strip() for p in v.split(",") if p.strip()]
+            if not any(p.lower() == token.lower() for p in parts):
+                parts.append(token)
+            merged.append(("Vary", ", ".join(parts)))
+            found = True
+        else:
+            merged.append((k, v))
+    if not found:
+        merged.append(("Vary", token))
+    return merged
+
+
 def _build_headers(content_type: str, length: int, request_id: str, *, is_html: bool = False,
+                   cache_control: str = "no-store",
                    extra: list[tuple[str, str]] | None = None) -> list[tuple[str, str]]:
     hdrs: list[tuple[str, str]] = []
     if content_type:
@@ -528,7 +1095,7 @@ def _build_headers(content_type: str, length: int, request_id: str, *, is_html: 
         ("X-Frame-Options", "DENY"),
         ("Referrer-Policy", "no-referrer"),
         ("Content-Security-Policy", _CSP_HTML if is_html else _CSP_API),
-        ("Cache-Control", "no-store"),
+        ("Cache-Control", cache_control),
         ("X-Request-Id", request_id),
     ])
     if extra:
@@ -550,13 +1117,16 @@ def _handle_request(
     bind_host: str | None = None,
 ) -> tuple[int, list[tuple[str, str]], bytes]:
     start = time.monotonic()
-    path = raw_path.split("?", 1)[0]
+    path, _, qs = raw_path.partition("?")
+    query = parse_qs(qs, keep_blank_values=False) if qs else None
     incoming_rid = (headers.get("x-request-id") or "").strip()
     request_id = incoming_rid if _REQ_ID_RE.match(incoming_rid) else secrets.token_hex(8)
     error_note: str | None = None
+    want_gzip = _accepts_gzip(headers.get("accept-encoding"))
 
     def finish(status: int, payload: Any, content_type: str = "application/json",
-               *, is_html: bool = False, extra: list[tuple[str, str]] | None = None):
+               *, is_html: bool = False, cache_control: str = "no-store",
+               extra: list[tuple[str, str]] | None = None):
         if payload is None:
             data = b""
             ct = ""
@@ -569,10 +1139,18 @@ def _handle_request(
         else:
             data = _json_bytes(payload)
             ct = content_type
-        hdrs = _build_headers(ct, len(data), request_id, is_html=is_html, extra=extra)
+
+        extra_out = list(extra) if extra else []
+        if want_gzip and status not in (204, 304) and len(data) >= GZIP_MIN_BYTES:
+            data = gzip.compress(data, compresslevel=6)
+            extra_out.append(("Content-Encoding", "gzip"))
+            extra_out = _merge_vary(extra_out, "Accept-Encoding")
+
+        hdrs = _build_headers(ct, len(data), request_id, is_html=is_html,
+                              cache_control=cache_control, extra=extra_out)
         _log_access(request_id, method, path, status, (time.monotonic() - start) * 1000.0,
                     client_addr, error=error_note)
-        return status, hdrs, data
+        return status, hdrs, (b"" if method == "HEAD" else data)
 
     # 1. Host validation
     eff_hosts = _resolve_allowed_hosts(allowed_hosts)
@@ -604,17 +1182,17 @@ def _handle_request(
             return finish(403, {"error": "Origin header refused"})
         preflight = [
             ("Access-Control-Allow-Origin", "*" if "*" in eff_cors else norm_origin),
-            ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
+            ("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS"),
             ("Access-Control-Allow-Headers", "Authorization, Content-Type, Accept, Mcp-Session-Id, X-Request-Id"),
             ("Access-Control-Max-Age", "600"),
             ("Vary", "Origin"),
         ]
         return finish(204, None, "", extra=preflight)
 
-    # 3. Authentication on /api/* (except /api/health) and /mcp
+    # 3. Authentication on /api, /api/* (except /api/health) and /mcp
     eff_key = (api_key if api_key is not None else os.environ.get("IRONTAX_API_KEY", "")).strip()
     auth_needed = _auth_required(eff_key, require_auth, bind_host)
-    protected = (path.startswith("/api/") and path != "/api/health") or path == "/mcp"
+    protected = (path == "/api" or (path.startswith("/api/") and path != "/api/health")) or path == "/mcp"
     if auth_needed and protected:
         if not _verify_bearer(headers.get("authorization"), eff_key):
             return finish(
@@ -623,15 +1201,20 @@ def _handle_request(
                 extra=[*cors_headers, ("WWW-Authenticate", 'Bearer realm="IronTax"')],
             )
 
-    # 4. GET endpoints
-    if method == "GET":
+    # 4. GET and HEAD endpoints
+    if method in ("GET", "HEAD"):
         if path in ("/", "/index.html"):
-            return finish(200, _ui_html(), "text/html", is_html=True, extra=cors_headers)
+            etag = _ui_etag()
+            ui_extra = [*cors_headers, ("ETag", etag)]
+            if _etag_matches(headers.get("if-none-match"), etag):
+                return finish(304, None, "", is_html=True, cache_control="no-cache", extra=ui_extra)
+            return finish(200, _ui_html(), "text/html", is_html=True, cache_control="no-cache", extra=ui_extra)
         if path == "/mcp":
             return finish(405, {"error": "method not allowed; use POST /mcp"},
                           extra=[*cors_headers, ("Allow", "POST, OPTIONS")])
         try:
-            status, payload = route("GET", path, None)
+            # Preserve 3-arg call compatibility when query is absent (e.g. monkeypatched 3-arg route)
+            status, payload = route("GET", path, None, query) if query else route("GET", path, None)
         except (ValueError, KeyError, TypeError, IronTaxError) as exc:
             return finish(400, {"error": f"{type(exc).__name__}: {exc}"}, extra=cors_headers)
         except Exception as exc:
@@ -711,7 +1294,7 @@ def _handle_request(
             return finish(400, {"error": "JSON body must be an object"}, extra=cors_headers)
 
         try:
-            status, payload = route("POST", path, body)
+            status, payload = route("POST", path, body, query) if query else route("POST", path, body)
         except (ValueError, KeyError, TypeError, IronTaxError) as exc:
             return finish(400, {"error": f"{type(exc).__name__}: {exc}"}, extra=cors_headers)
         except Exception as exc:
@@ -719,7 +1302,7 @@ def _handle_request(
             return finish(500, {"error": "internal server error", "request_id": request_id}, extra=cors_headers)
         return finish(status, payload, extra=cors_headers)
 
-    return finish(405, {"error": "method not allowed"}, extra=[*cors_headers, ("Allow", "GET, POST, OPTIONS")])
+    return finish(405, {"error": "method not allowed"}, extra=[*cors_headers, ("Allow", "GET, HEAD, POST, OPTIONS")])
 
 
 class _PayloadTooLarge(Exception):
@@ -851,6 +1434,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self._handle("GET")
+
+    def do_HEAD(self):
+        self._handle("HEAD")
 
     def do_POST(self):
         self._handle("POST")
