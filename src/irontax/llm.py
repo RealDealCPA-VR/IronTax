@@ -77,25 +77,26 @@ _RETURN_PREFIXES: dict[str, tuple[str, ...]] = {
 
 # Core Form 1040 rules kept in every individual extraction prompt so common facts stay compact.
 _CORE_1040_RULES = frozenset({
-    "fed.ind.gross_income",
+    "fed.ind.income",
+    "fed.ind.total_income",
     "fed.ind.agi",
     "fed.ind.standard_deduction",
-    "fed.ind.itemized_deductions",
+    "fed.ind.schedule_a",
     "fed.ind.deduction",
     "fed.ind.regular_tax",
     "fed.ind.taxable_income",
     "fed.ind.payments",
-    "fed.ind.refund_or_owed",
+    "fed.ind.total_tax",
     "fed.ind.child_tax_credit",
     "fed.ind.earned_income",
     "fed.ind.earned_income_credit",
     "fed.ind.se_tax",
     "fed.ind.qbi_deduction",
     "fed.ind.schedule_d",
-    "fed.ind.niit",
-    "fed.ind.additional_medicare",
+    "fed.ind.form_8960",
+    "fed.ind.form_8959",
     "fed.ind.ira_deduction",
-    "fed.ind.hsa",
+    "fed.ind.form_8889",
 })
 
 _WORD_RE = re.compile(r"[a-z0-9]{2,}")

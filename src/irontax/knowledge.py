@@ -31,7 +31,7 @@ class KnowledgeBase:
         return cls(store, registry, IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
 
     def fingerprint(self) -> str:
-        """Deterministic SHA-256 over loaded knowledge files, source manifest, and rule versions."""
+        """Deterministic SHA-256 over loaded knowledge JSONs, sources/index.json, and rule versions."""
         if not self._fingerprint:
             h = hashlib.sha256()
             for sub in ("authorities", "coverage", "issues", "planning", "policies", "rules"):
@@ -42,10 +42,10 @@ class KnowledgeBase:
                         h.update(b"\0")
                         h.update(p.read_bytes())
                         h.update(b"\0")
-            manifest = self.root / "sources" / "manifest.json"
-            if manifest.is_file():
-                h.update(b"sources/manifest.json\0")
-                h.update(manifest.read_bytes())
+            sources_index = self.root / "sources" / "index.json"
+            if sources_index.is_file():
+                h.update(b"sources/index.json\0")
+                h.update(sources_index.read_bytes())
                 h.update(b"\0")
             for rid in sorted(self.registry.rules):
                 r = self.registry.rules[rid]

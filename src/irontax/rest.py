@@ -64,6 +64,69 @@ _CSP_API = "default-src 'none'; frame-ancestors 'none'"
 
 _KB_FINGERPRINT_LOCK = threading.Lock()
 _KB_FINGERPRINT_CACHE: dict[str, str] = {}
+_RELOAD_STAMP_SENTINEL = object()
+_LAST_RELOAD_STAMP: Any = _RELOAD_STAMP_SENTINEL
+
+
+def _reload_stamp_path() -> Path | None:
+    home = os.environ.get("IRONTAX_HOME", "").strip()
+    if not home:
+        return None
+    return Path(home) / ".kb_reload_stamp"
+
+
+def _read_reload_stamp() -> tuple[str, int, str] | None:
+    stamp = _reload_stamp_path()
+    if stamp is None:
+        return None
+    try:
+        st = stamp.stat()
+        token = stamp.read_text(encoding="utf-8").strip()
+        return (str(stamp), st.st_mtime_ns, token)
+    except OSError:
+        return None
+
+
+def _touch_reload_stamp() -> tuple[str, int, str] | None:
+    stamp = _reload_stamp_path()
+    if stamp is None:
+        return None
+    token = f"{time.time_ns()}:{secrets.token_hex(8)}"
+    try:
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp_name = tempfile.mkstemp(prefix=".kb_reload_", suffix=".tmp", dir=str(stamp.parent))
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                fh.write(token + "\n")
+                fh.flush()
+            os.replace(tmp_path, stamp)
+        except Exception:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
+        st = stamp.stat()
+        return (str(stamp), st.st_mtime_ns, token)
+    except OSError:
+        return None
+
+
+def _kb():
+    """Return the KnowledgeBase, auto-reloading if another Gunicorn worker touched the reload stamp."""
+    global _LAST_RELOAD_STAMP
+    from .knowledge import load_knowledge, reload_knowledge
+    current = _read_reload_stamp()
+    should_reload = False
+    with _KB_FINGERPRINT_LOCK:
+        if _LAST_RELOAD_STAMP is _RELOAD_STAMP_SENTINEL:
+            _LAST_RELOAD_STAMP = current
+        elif current != _LAST_RELOAD_STAMP:
+            _LAST_RELOAD_STAMP = current
+            _KB_FINGERPRINT_CACHE.clear()
+            should_reload = True
+    return reload_knowledge() if should_reload else load_knowledge()
 
 
 @lru_cache(maxsize=1)
@@ -262,15 +325,16 @@ def _check_json_depth(raw: bytes, max_depth: int = MAX_JSON_DEPTH) -> None:
 
 # ---------------------------------------------------------------------------- route & extract
 def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
+    global _LAST_RELOAD_STAMP
     from .capabilities import capabilities, fact_schema
-    from .knowledge import load_knowledge
+    from .knowledge import reload_knowledge
 
     if method == "GET":
         if path == "/api/health":
             return 200, {"ok": True, "version": __version__}
         if path == "/api/ready":
             try:
-                kb = load_knowledge()
+                kb = _kb()
                 return 200, {
                     "ok": True,
                     "ready": True,
@@ -283,7 +347,27 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
             except Exception:
                 return 503, {"ok": False, "ready": False, "error": "knowledge base unavailable"}
 
-    kb = load_knowledge()
+    if method == "POST" and path == "/api/admin/reload":
+        if body is None:
+            body = {}
+        if not isinstance(body, dict):
+            return 400, {"error": "JSON body must be an object"}
+        stamp = _touch_reload_stamp()
+        with _KB_FINGERPRINT_LOCK:
+            _KB_FINGERPRINT_CACHE.clear()
+            _LAST_RELOAD_STAMP = stamp
+        fresh = reload_knowledge()
+        return 200, {
+            "ok": True,
+            "reloaded": True,
+            "version": __version__,
+            "rules": len(fresh.registry.rules),
+            "authorities": len(fresh.store.authorities),
+            "sources": len(fresh.store.sources),
+            "knowledge_sha256": _kb_sha256(fresh),
+        }
+
+    kb = _kb()
     if method == "GET":
         if path == "/api/capabilities":
             return 200, capabilities(kb)
@@ -310,20 +394,6 @@ def route(method: str, path: str, body: dict | None) -> tuple[int, dict | str]:
             body = {}
         if not isinstance(body, dict):
             return 400, {"error": "JSON body must be an object"}
-        if path == "/api/admin/reload":
-            from .knowledge import reload_knowledge
-            with _KB_FINGERPRINT_LOCK:
-                _KB_FINGERPRINT_CACHE.clear()
-            fresh = reload_knowledge()
-            return 200, {
-                "ok": True,
-                "reloaded": True,
-                "version": __version__,
-                "rules": len(fresh.registry.rules),
-                "authorities": len(fresh.store.authorities),
-                "sources": len(fresh.store.sources),
-                "knowledge_sha256": _kb_sha256(fresh),
-            }
         if path == "/api/extract":
             return 200, extract(body)
         if "tax_year" not in body or "facts" not in body:
@@ -610,6 +680,7 @@ def _handle_request(
         # Streamable HTTP MCP endpoint
         if path == "/mcp":
             from . import mcp_server
+            _kb()  # sync multi-worker reload stamp before MCP tool calls
             token = mcp_server._IN_HTTP_TRANSPORT.set(True)
             try:
                 mcp_res = mcp_server.handle_http_payload(raw_body)

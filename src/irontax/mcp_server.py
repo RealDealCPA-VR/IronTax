@@ -97,7 +97,8 @@ TOOLS = {
             "format": {"type": "string", "enum": ["json", "markdown"]},
             "depreciation": {"type": "object", "description": "Form 4562 depreciation options (e.g. elect_40_percent)."},
             "split_gifts": {"type": "boolean", "description": "Form 709 gift-splitting election."},
-            "form_8849_schedule": {"type": "string", "description": "Schedule number for Form 8849 claims."},
+            "form_8849_schedule": {"type": "integer", "enum": [1, 2, 3, 5, 6, 8],
+                                   "description": "Schedule number for Form 8849 claims (1, 2, 3, 5, 6, or 8)."},
             "filed_electronically": {"type": "boolean", "description": "Whether Form 8849 claim is filed electronically."},
             **{name: {"type": "array", "items": {"type": "object"},
                       "description": (

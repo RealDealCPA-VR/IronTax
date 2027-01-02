@@ -104,7 +104,7 @@ curl -fsS -X POST http://127.0.0.1:8765/api/calculate \
 
 ### Live Knowledge Base Reload
 
-After updating rule/authority snapshots on a mounted KB or upgrading rules in place, clear the cached knowledge base without dropping connections:
+After updating rule/authority snapshots on a mounted KB or upgrading rules in place, clear the cached knowledge base across all Gunicorn workers without dropping connections:
 
 ```bash
 curl -fsS -X POST http://127.0.0.1:8765/api/admin/reload \
@@ -113,11 +113,19 @@ curl -fsS -X POST http://127.0.0.1:8765/api/admin/reload \
   -d '{}'
 ```
 
+`POST /api/admin/reload` reloads the handling worker immediately and atomically updates `${IRONTAX_HOME}/.kb_reload_stamp` so every other Gunicorn worker invalidates its KB and research caches automatically on its next REST or `/mcp` request. For a full Gunicorn worker respawn (e.g. after upgrading Python code), send `SIGHUP`:
+
+```bash
+docker compose kill -s HUP irontax
+```
+
 ---
 
 ## 4. Connect AI Agents via Streamable HTTP MCP (`POST /mcp`)
 
 IronTax exposes all **17 MCP tools** over authenticated Streamable HTTP at `POST /mcp` (including `irontax_resolve`, `irontax_calculate`, `irontax_plan`, `irontax_extract`, `irontax_simulate`, `irontax_payroll`, `irontax_multiyear`, `irontax_rollforward`, `irontax_watch`, `irontax_newlaw`, `irontax_sources`, `irontax_research`, and `irontax_authorities_verify`).
+
+> **Watch timeout note:** When calling `irontax_watch` over `POST /mcp`, pass `only: ["<source-id>", ...]` to check targeted sources well within Gunicorn's `--timeout 120` worker timeout. Use the dedicated `irontax-watch` background service (`docker compose --profile watch up -d`) for full 711-source sweeps.
 
 ### Test `POST /mcp` with `curl`
 

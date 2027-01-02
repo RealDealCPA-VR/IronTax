@@ -144,3 +144,118 @@ def test_form8949_accepts_1099b_source_provenance_key():
             "description": "Typo", "date_acquired": "2024-03-15", "date_sold": "2025-06-20",
             "proceeds": 1000, "cost": 500, "bogus_typo_key": 1,
         }], 2025)
+
+
+def test_docker_compose_watch_healthcheck_disabled_and_clean_json_logs():
+    from pathlib import Path
+    import yaml
+
+    compose_path = Path(__file__).resolve().parents[1] / "docker-compose.yml"
+    compose = yaml.safe_load(compose_path.read_text(encoding="utf-8"))
+    watch_svc = compose["services"]["irontax-watch"]
+    assert watch_svc.get("healthcheck") == {"disable": True}
+    cmd = "\n".join(watch_svc["command"])
+    assert ">/data/watch/latest-watch.json 2>/data/watch/latest-watch.log" in cmd
+    assert ">/data/watch/latest-newlaw.json 2>/data/watch/latest-newlaw.log" in cmd
+    assert "latest-watch.json 2>&1" not in cmd
+    assert "latest-newlaw.json 2>&1" not in cmd
+
+
+def test_llm_core_1040_rules_exist_and_scope_includes_core_facts(kb):
+    missing_ids = sorted(rid for rid in llm._CORE_1040_RULES if rid not in kb.registry.rules)
+    assert missing_ids == [], f"nonexistent rule IDs in _CORE_1040_RULES: {missing_ids}"
+
+    scoped = llm._scope_inputs(
+        kb.registry.inputs,
+        "Single filer, salary $85,000, tax withheld $12,000.",
+        return_type="1040",
+    )
+    assert len(scoped) <= llm.DEFAULT_MAX_EXTRACT_INPUTS
+    for required in ("filing_status", "wages", "taxable_interest", "federal_withholding"):
+        assert required in scoped, f"{required} missing from scoped 1040 inputs"
+
+
+def test_knowledge_fingerprint_incorporates_sources_index(kb, tmp_path):
+    from irontax.knowledge import KnowledgeBase
+
+    root_a = tmp_path / "kb_a"
+    root_b = tmp_path / "kb_b"
+    for root, idx_content in (
+        (root_a, '[{"id": "s1", "text_sha256": "aaa"}]\n'),
+        (root_b, '[{"id": "s1", "text_sha256": "bbb"}]\n'),
+    ):
+        (root / "sources").mkdir(parents=True)
+        (root / "sources" / "index.json").write_text(idx_content, encoding="utf-8")
+
+    kb_a = KnowledgeBase(kb.store, kb.registry, kb.issues, kb.policies, root_a)
+    kb_b = KnowledgeBase(kb.store, kb.registry, kb.issues, kb.policies, root_b)
+    assert kb_a.fingerprint() != kb_b.fingerprint()
+    assert len(kb_a.fingerprint()) == 64
+
+
+def test_rest_admin_reload_propagates_across_workers_via_stamp(tmp_path, monkeypatch):
+    monkeypatch.setenv("IRONTAX_HOME", str(tmp_path))
+    monkeypatch.setattr(rest, "_LAST_RELOAD_STAMP", rest._RELOAD_STAMP_SENTINEL)
+
+    # Worker A initializes and triggers POST /api/admin/reload
+    st1, ready1 = rest.route("GET", "/api/ready", None)
+    assert st1 == 200
+    st_rel, reloaded = rest.route("POST", "/api/admin/reload", {})
+    assert st_rel == 200 and reloaded["reloaded"] is True
+    stamp_file = tmp_path / ".kb_reload_stamp"
+    assert stamp_file.is_file() and stamp_file.read_text(encoding="utf-8").strip()
+
+    # Simulate Worker B holding an older stamp + populated research cache
+    research.search(load_knowledge(), "standard deduction 2025", top=1)
+    assert len(research._INDEX_CACHE) >= 1
+    monkeypatch.setattr(rest, "_LAST_RELOAD_STAMP", (str(stamp_file), 0, "old-token"))
+
+    calls = []
+    orig_reload = reload_knowledge
+
+    def spy_reload(root=None):
+        calls.append(root)
+        return orig_reload(root)
+
+    import irontax.knowledge as knowledge_mod
+    monkeypatch.setattr(knowledge_mod, "reload_knowledge", spy_reload)
+
+    st2, ready2 = rest.route("GET", "/api/ready", None)
+    assert st2 == 200
+    assert len(calls) == 1
+    assert len(research._INDEX_CACHE) == 0
+    assert ready2["knowledge_sha256"] == ready1["knowledge_sha256"]
+
+
+def test_mcp_form_8849_schedule_schema_is_integer_enum_and_resolves():
+    prop = mcp_server.TOOLS["irontax_resolve"]["inputSchema"]["properties"]["form_8849_schedule"]
+    assert prop["type"] == "integer"
+    assert prop["enum"] == [1, 2, 3, 5, 6, 8]
+
+    out = mcp_server.call_tool("irontax_resolve", {
+        "tax_year": 2025,
+        "return": "8849",
+        "form_8849_schedule": 1,
+        "facts": {},
+        "fuel_claims": [{"line": "1a", "type_of_use": 2, "gallons": 5000}],
+    })
+    assert out["meta"]["return"] == "8849"
+    assert out["calculation"]["values"]["f8849_line1a"] > 0
+
+
+def test_workspace_blocks_case_insensitive_client_id_collision(tmp_path):
+    import pytest
+    from irontax.errors import IronTaxError
+    from irontax.workspace import Workspace, generate_key
+
+    pytest.importorskip("cryptography")
+    key = generate_key()
+    case = {"tax_year": 2025, "facts": {"filing_status": "single", "wages": 50000}}
+    alice = Workspace("alice", root=tmp_path, key=key)
+    alice.save_case("c1", case)
+
+    with pytest.raises(IronTaxError, match="collides case-insensitively"):
+        Workspace("Alice", root=tmp_path, key=key)
+
+    # Original tenant ciphertext remains completely intact and readable
+    assert alice.load_case("c1") == case

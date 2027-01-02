@@ -162,6 +162,16 @@ class Workspace:
                  require_encryption: bool | None = None):
         self.client_id = _check(client_id, "client id")
         self.root = Path(root if root is not None else os.environ.get("IRONTAX_CLIENTS", DEFAULT_ROOT))
+        if self.root.is_dir():
+            low = self.client_id.lower()
+            try:
+                for entry in os.scandir(self.root):
+                    if entry.name != self.client_id and entry.name.lower() == low:
+                        raise IronTaxError(
+                            f"client id {self.client_id!r} collides case-insensitively with existing workspace {entry.name!r}"
+                        )
+            except OSError:
+                pass
         self.dir = self.root / self.client_id
         _ensure_within(self.root, self.dir)
         effective_key = key if key is not None else os.environ.get("IRONTAX_KEY")

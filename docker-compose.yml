@@ -73,6 +73,8 @@ services:
       - /tmp:rw,noexec,nosuid,size=64m
     volumes:
       - irontax-data:/data
+    healthcheck:
+      disable: true
     environment:
       IRONTAX_HOME: /data/home
       IRONTAX_CLIENTS: /data/clients
@@ -89,7 +91,7 @@ services:
         mkdir -p /data/watch
         while true; do
           echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax watch"
-          irontax watch --report /data/watch --json >/data/watch/latest-watch.json 2>&1
+          irontax watch --report /data/watch --json >/data/watch/latest-watch.json 2>/data/watch/latest-watch.log
           RC=$$?
           if [ "$$RC" -eq 0 ]; then
             echo "[irontax-watch] watch clean (no source changes)"
@@ -100,7 +102,7 @@ services:
           fi
 
           echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax newlaw"
-          irontax newlaw --bulletins "$$BULLETINS" --report /data/watch --json >/data/watch/latest-newlaw.json 2>&1
+          irontax newlaw --bulletins "$$BULLETINS" --report /data/watch --json >/data/watch/latest-newlaw.json 2>/data/watch/latest-newlaw.log
           NRC=$$?
           if [ "$$NRC" -eq 0 ]; then
             echo "[irontax-watch] newlaw clean"
