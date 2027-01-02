@@ -17,6 +17,7 @@ dependencies = []
 pdf = ["pypdf>=4"]
 llm = ["anthropic>=0.109"]  # only for the optional Anthropic provider
 crypto = ["cryptography>=42"]  # only for encrypted client workspaces
+server = ["gunicorn>=22"]  # production WSGI server for Docker / Linux deployments
 dev = ["pytest>=8"]
 
 [project.scripts]

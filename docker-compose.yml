@@ -1,0 +1,116 @@
+services:
+  irontax:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: irontax:latest
+    restart: unless-stopped
+    ports:
+      - "${IRONTAX_BIND_IP:-127.0.0.1}:${IRONTAX_PORT:-8765}:8765"
+    # Reach host-side vLLM / Ollama running on the Ubuntu server's NVIDIA RTX 6000 Ada GPU
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    volumes:
+      - irontax-data:/data
+    environment:
+      IRONTAX_HOME: /data/home
+      IRONTAX_CLIENTS: /data/clients
+      IRONTAX_SERVER_MODE: "1"
+      IRONTAX_REQUIRE_AUTH: "${IRONTAX_REQUIRE_AUTH:-1}"
+      IRONTAX_API_KEY: "${IRONTAX_API_KEY:?Set IRONTAX_API_KEY in .env before starting}"
+      IRONTAX_ALLOWED_HOSTS: "${IRONTAX_ALLOWED_HOSTS:-localhost,127.0.0.1,irontax}"
+      IRONTAX_CORS_ORIGINS: "${IRONTAX_CORS_ORIGINS:-}"
+      IRONTAX_KEY: "${IRONTAX_KEY:-}"
+      IRONTAX_REQUIRE_ENCRYPTION: "${IRONTAX_REQUIRE_ENCRYPTION:-1}"
+      IRONTAX_EXTRACT_ROOT: "${IRONTAX_EXTRACT_ROOT:-}"
+      # Optional local GPU LLM endpoints (e.g. vLLM on :8000 or Ollama on :11434 via host.docker.internal)
+      IRONTAX_ALLOW_REMOTE: "${IRONTAX_ALLOW_REMOTE:-0}"
+      IRONTAX_VLLM_URL: "${IRONTAX_VLLM_URL:-http://host.docker.internal:8000/v1}"
+      IRONTAX_OLLAMA_URL: "${IRONTAX_OLLAMA_URL:-http://host.docker.internal:11434/v1}"
+      IRONTAX_LOCAL_URL: "${IRONTAX_LOCAL_URL:-http://host.docker.internal:8000/v1}"
+      IRONTAX_LLM_BASE_URL: "${IRONTAX_LLM_BASE_URL:-}"
+      IRONTAX_LLM_API_KEY: "${IRONTAX_LLM_API_KEY:-}"
+      IRONTAX_ZERO_DATA_RETENTION: "${IRONTAX_ZERO_DATA_RETENTION:-1}"
+      IRONTAX_ANTHROPIC_MODEL: "${IRONTAX_ANTHROPIC_MODEL:-claude-opus-5-5}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; hosts=[h.strip() for h in os.environ.get('IRONTAX_ALLOWED_HOSTS','127.0.0.1').split(',') if h.strip() and h.strip()!='*']; host=hosts[0] if hosts else '127.0.0.1'; req=urllib.request.Request('http://127.0.0.1:8765/api/health', headers={'Host': host}); r=urllib.request.urlopen(req, timeout=4); assert r.status==200",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  # Optional scheduled US tax-law watchdog (start with: docker compose --profile watch up -d)
+  # Runs `irontax watch` + `irontax newlaw` daily (or per IRONTAX_WATCH_INTERVAL_SECONDS) and writes
+  # JSON/Markdown reports into /data/watch without ever mutating the packaged knowledge base.
+  irontax-watch:
+    profiles: ["watch"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: irontax:latest
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    volumes:
+      - irontax-data:/data
+    environment:
+      IRONTAX_HOME: /data/home
+      IRONTAX_CLIENTS: /data/clients
+      IRONTAX_WATCH_INTERVAL_SECONDS: "${IRONTAX_WATCH_INTERVAL_SECONDS:-86400}"
+      IRONTAX_NEWLAW_BULLETINS: "${IRONTAX_NEWLAW_BULLETINS:-4}"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -u
+        INTERVAL="$${IRONTAX_WATCH_INTERVAL_SECONDS:-86400}"
+        BULLETINS="$${IRONTAX_NEWLAW_BULLETINS:-4}"
+        mkdir -p /data/watch
+        while true; do
+          echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax watch"
+          irontax watch --report /data/watch --json >/data/watch/latest-watch.json 2>&1
+          RC=$$?
+          if [ "$$RC" -eq 0 ]; then
+            echo "[irontax-watch] watch clean (no source changes)"
+          elif [ "$$RC" -eq 2 ]; then
+            echo "[irontax-watch] ALERT: watch detected IRS/state source updates; review /data/watch"
+          else
+            echo "[irontax-watch] ERROR: watch exited $$RC"
+          fi
+
+          echo "[irontax-watch] $$(date -u +%Y-%m-%dT%H:%M:%SZ) running irontax newlaw"
+          irontax newlaw --bulletins "$$BULLETINS" --report /data/watch --json >/data/watch/latest-newlaw.json 2>&1
+          NRC=$$?
+          if [ "$$NRC" -eq 0 ]; then
+            echo "[irontax-watch] newlaw clean"
+          elif [ "$$NRC" -eq 2 ]; then
+            echo "[irontax-watch] ALERT: newlaw found IRB items or Title 26 laws (or feed errors); review /data/watch"
+          else
+            echo "[irontax-watch] ERROR: newlaw exited $$NRC"
+          fi
+
+          echo "[irontax-watch] sleeping $${INTERVAL}s"
+          sleep "$$INTERVAL"
+        done
+
+volumes:
+  irontax-data:

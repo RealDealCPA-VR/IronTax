@@ -32,8 +32,8 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      - name: Install
-        run: python -m pip install -e ".[dev]"
+      - name: Install (with pdf, llm, crypto, dev extras)
+        run: python -m pip install -e ".[dev,pdf,llm,crypto]"
 
       - name: Tests
         run: python -m pytest -q -p no:asyncio
@@ -49,6 +49,51 @@ jobs:
 
       - name: Benchmark (exit code 2 on any failed case or table value)
         run: python -m irontax bench
+
+      - name: Wheel build and out-of-tree smoke test
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys, tempfile, venv
+
+          repo = pathlib.Path.cwd()
+          with tempfile.TemporaryDirectory(prefix="irontax-wheel-smoke-") as tmp:
+              tmp_path = pathlib.Path(tmp)
+              wheel_dir = tmp_path / "wheels"
+              wheel_dir.mkdir()
+              subprocess.run(
+                  [sys.executable, "-m", "pip", "wheel", "--no-deps", "--no-build-isolation",
+                   "--wheel-dir", str(wheel_dir), str(repo)],
+                  check=True,
+              )
+              wheels = list(wheel_dir.glob("irontax-*.whl"))
+              assert len(wheels) == 1, f"expected 1 wheel, got {wheels}"
+
+              venv_dir = tmp_path / "venv"
+              venv.create(venv_dir, with_pip=True)
+              py = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+              subprocess.run([str(py), "-m", "pip", "install", "--no-deps", str(wheels[0])], check=True)
+
+              # Run completely outside the source tree to prove package data is self-contained
+              for cmd in (
+                  [str(py), "-m", "irontax", "rules", "validate"],
+                  [str(py), "-m", "irontax", "authorities", "verify"],
+                  [str(py), "-m", "irontax", "sources", "check"],
+              ):
+                  subprocess.run(cmd, cwd=tmp_path, check=True)
+
+              calc = subprocess.run(
+                  [str(py), "-m", "irontax", "calc", "--year", "2024",
+                   "--facts", '{"filing_status":"single","wages":50000}',
+                   "--target", "regular_tax", "--json"],
+                  cwd=tmp_path, capture_output=True, text=True, check=True,
+              )
+              assert json.loads(calc.stdout)["values"]["regular_tax"] == 4019
+              subprocess.run(
+                  [str(py), "-c", "from irontax import rest; assert rest.UI_FILE.is_file() and callable(rest.wsgi_app)"],
+                  cwd=tmp_path, check=True,
+              )
+              print("Wheel out-of-tree smoke test passed:", wheels[0].name)
+          PY
 
       - name: docs/CAPABILITIES.md is up to date
         run: |

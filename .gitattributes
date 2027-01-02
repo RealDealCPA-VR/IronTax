@@ -1,2 +1,3 @@
 # Source snapshots are verified by hash: keep their bytes exactly as stored.
 src/irontax/knowledge/sources/*.txt -text
+src/irontax/knowledge/sources/**/*.txt -text

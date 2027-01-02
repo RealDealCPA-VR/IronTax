@@ -40,7 +40,7 @@
     <label for="question">Question (optional)</label>
     <input id="question" placeholder="e.g. What is our 2024 federal tax?">
     <div class="row">
-      <div><label for="year">Tax year</label><input id="year" type="number" value="2024"></div>
+      <div><label for="year">Tax year</label><input id="year" type="number" value="2025"></div>
       <div><label for="filing_status">Filing status</label>
         <select id="filing_status"><option value="single">Single</option><option value="mfj">Married filing jointly</option>
           <option value="mfs">Married filing separately</option><option value="hoh">Head of household</option>
@@ -87,10 +87,13 @@ const money = v => (typeof v === "number") ? v.toLocaleString("en-US", {style: "
 const LABELS = {established: "Established", conditional: "Conditional", uncertain: "Uncertain", unsupported: "Unsupported"};
 const badge = c => el("span", {class: "badge " + c}, LABELS[c] || c);
 
+const NUMERIC_INPUTS = ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends",
+                        "schedule_c_net_profit", "qualifying_children_under_17"];
+
 let SCHEMA = {};
 function gatherFacts() {
   const facts = {filing_status: $("filing_status").value};
-  for (const id of ["wages", "federal_withholding", "taxable_interest", "ordinary_dividends", "schedule_c_net_profit", "qualifying_children_under_17"]) {
+  for (const id of NUMERIC_INPUTS) {
     const v = $(id).value.trim(); if (v !== "") facts[id] = Number(v);
   }
   const more = $("more").value.trim();
@@ -107,7 +110,11 @@ function gatherLists() {
 }
 async function post(path, body) {
   const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
-  const data = await r.json();
+  const text = await r.text();
+  let data = {};
+  if (text) {
+    try { data = JSON.parse(text); } catch { if (!r.ok) throw new Error(text || r.statusText); throw new Error("Server returned invalid JSON"); }
+  }
   if (!r.ok) throw new Error(data.error || r.statusText);
   return data;
 }
@@ -158,7 +165,13 @@ function askMissing(out, missing) {
   }
   const again = el("button", {}, "Add answers and resolve again");
   again.onclick = () => {
-    const more = $("more").value.trim() ? JSON.parse($("more").value) : {};
+    let more = {};
+    try {
+      more = $("more").value.trim() ? JSON.parse($("more").value) : {};
+    } catch (err) {
+      $("status").textContent = "Error: invalid JSON in More facts: " + err.message;
+      return;
+    }
     for (const i of box.querySelectorAll("[data-fact]")) {
       const v = i.value.trim(); if (v === "") continue;
       const t = (SCHEMA[i.dataset.fact] || {}).type;
@@ -197,10 +210,16 @@ $("casefile").onchange = async e => {
   const file = e.target.files[0]; if (!file) return;
   try {
     const c = JSON.parse(await file.text());
+    for (const id of NUMERIC_INPUTS) $(id).value = "";
+    $("question").value = c.question || "";
+    $("filing_status").value = "single";
     if (c.tax_year) $("year").value = c.tax_year;
-    if (c.question) $("question").value = c.question;
     const facts = {...(c.facts || {})};
-    if (facts.filing_status) { $("filing_status").value = facts.filing_status; delete facts.filing_status; }
+    if (facts.filing_status) {
+      const fs = typeof facts.filing_status === "object" && facts.filing_status !== null ? facts.filing_status.value : facts.filing_status;
+      if (fs) $("filing_status").value = fs;
+      delete facts.filing_status;
+    }
     $("more").value = Object.keys(facts).length ? JSON.stringify(facts, null, 1) : "";
     const rest = {...c}; for (const k of ["tax_year", "facts", "question", "expect", "id"]) delete rest[k];
     $("lists").value = Object.keys(rest).length ? JSON.stringify(rest, null, 1) : "";
@@ -230,12 +249,20 @@ $("docs").onchange = async e => {
   } catch (err) { $("status").textContent = "Error: " + err.message; }
   e.target.value = "";
 };
-fetch("/api/facts").then(r => r.json()).then(schema => {
-  SCHEMA = schema;
-  const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
-  for (const [k, v] of Object.entries(schema)) t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
-  $("facts").replaceChildren(t);
-});
+fetch("/api/facts")
+  .then(async r => {
+    if (!r.ok) throw new Error(r.statusText || ("HTTP " + r.status));
+    return r.json();
+  })
+  .then(schema => {
+    SCHEMA = schema;
+    const t = el("table", {}, el("tr", {}, el("th", {}, "Fact"), el("th", {}, "Type"), el("th", {}, "Meaning")));
+    for (const [k, v] of Object.entries(schema)) t.append(el("tr", {}, el("td", {}, el("code", {}, k)), el("td", {}, v.type), el("td", {}, v.description)));
+    $("facts").replaceChildren(t);
+  })
+  .catch(err => {
+    $("status").textContent = "Could not load fact schema: " + err.message;
+  });
 </script>
 </body>
 </html>

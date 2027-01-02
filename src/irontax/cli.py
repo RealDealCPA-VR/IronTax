@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -22,11 +23,11 @@ def _out(data: Any, as_json: bool, text: str | None = None) -> None:
 
 
 def _load_json_arg(value: str) -> Any:
-    """A JSON literal, or a path to a JSON file."""
+    """A JSON literal, or a path to a JSON file (accepts UTF-8 with or without BOM)."""
     p = Path(value)
     if p.exists():
-        return json.loads(p.read_text(encoding="utf-8"))
-    return json.loads(value)
+        return json.loads(p.read_text(encoding="utf-8-sig"))
+    return json.loads(value.lstrip("\ufeff"))
 
 
 def _assistant(args):
@@ -455,6 +456,13 @@ def cmd_sources(args) -> int:
     return 0
 
 
+def _default_watch_dir(kb) -> Path:
+    home = os.environ.get("IRONTAX_HOME", "").strip()
+    if home:
+        return Path(home) / "watch"
+    return kb.root / "watch"
+
+
 def cmd_watch(args) -> int:
     from .knowledge import KnowledgeBase
     from . import watch
@@ -464,7 +472,9 @@ def cmd_watch(args) -> int:
     _out(rep, args.json, watch.render(rep))
     if args.report is not None:
         from .bench import load_cases
-        paths = watch.write_report(rep, kb, args.report or kb.root / "watch", load_cases(Path(args.cases)))
+        cases_path = Path(args.cases)
+        cases = load_cases(cases_path) if cases_path.exists() else []
+        paths = watch.write_report(rep, kb, args.report or _default_watch_dir(kb), cases)
         print("wrote " + ", ".join(str(p) for p in paths), file=sys.stderr)
     attention = (rep["changed"], rep["placeholder"], rep["unreachable"], rep["finals_released"], rep["newer_years"])
     return 2 if any(attention) else 0
@@ -478,7 +488,7 @@ def cmd_newlaw(args) -> int:
     rep = newlaw.scan(kb, watch.fetch_url, todo, count=args.bulletins, year=args.year)
     _out(rep, args.json, newlaw.render(rep))
     if args.report is not None:
-        paths = newlaw.write_report(rep, args.report or kb.root / "watch")
+        paths = newlaw.write_report(rep, args.report or _default_watch_dir(kb))
         print("wrote " + ", ".join(str(p) for p in paths), file=sys.stderr)
     return 2 if rep["entries"] or rep["errors"] else 0
 
@@ -502,7 +512,7 @@ def _load_wp(args) -> tuple[dict, Any]:
         ws = Workspace(args.client)
         return ws.load_work_product(args.target), (lambda d: ws.update_work_product(args.target, d))
     path = Path(args.target)
-    wp = json.loads(path.read_text(encoding="utf-8"))
+    wp = json.loads(path.read_text(encoding="utf-8-sig"))
     return wp, (lambda d: [path.write_text(json.dumps(d, indent=2, default=str), encoding="utf-8") and path])
 
 
@@ -556,7 +566,8 @@ def cmd_client(args) -> int:
 
 def cmd_serve(args) -> int:
     from .rest import serve
-    serve(args.host, args.port)
+    serve(args.host, args.port, api_key=args.api_key, allowed_hosts=args.allowed_hosts,
+          cors_origins=args.cors_origins)
     return 0
 
 
@@ -591,7 +602,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--ask", action="store_true",
                     help="ask for each missing fact in the terminal and resolve again (blank skips)")
     sp.add_argument("--save-case", help="with --ask: write the case, with the answers, to this file")
-    sp.add_argument("--model", help="optional LLM: anthropic[:model] (default claude-opus-5-6; needs IRONTAX_ALLOW_REMOTE=1), ollama:<model>, local:<model>")
+    sp.add_argument("--model", help="optional LLM: vllm:<model>, ollama:<model>, local:<model>, "
+                                    "openai:<model>, anthropic[:model] (default claude-opus-5-5; needs IRONTAX_ALLOW_REMOTE=1)")
 
     sp = add("multiyear", cmd_multiyear, "consecutive years, each carrying the state the year before leaves")
     sp.add_argument("case", help='case JSON file: {"years": [case, case, ...]}')
@@ -717,9 +729,15 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("action", choices=["list", "init", "show", "keygen"], nargs="?", default="list")
     sp.add_argument("id", nargs="?")
 
-    sp = add("serve", cmd_serve, "REST API + local GUI (127.0.0.1)")
+    sp = add("serve", cmd_serve, "REST API + Streamable HTTP MCP (/mcp) + local GUI (127.0.0.1)")
     sp.add_argument("--host", default="127.0.0.1")
     sp.add_argument("--port", type=int, default=8765)
+    sp.add_argument("--allowed-hosts", default=None,
+                    help="comma-separated allowed Host headers (default: IRONTAX_ALLOWED_HOSTS or localhost only)")
+    sp.add_argument("--api-key", default=None,
+                    help="Bearer API key (prefer IRONTAX_API_KEY env var over CLI flag)")
+    sp.add_argument("--cors-origins", default=None,
+                    help="comma-separated allowed CORS origins (default: IRONTAX_CORS_ORIGINS)")
 
     add("mcp", cmd_mcp, "MCP server over stdio")
     return p
