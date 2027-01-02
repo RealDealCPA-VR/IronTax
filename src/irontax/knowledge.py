@@ -1,7 +1,8 @@
 """The packaged knowledge base: authorities, rules, issue catalog and firm policies."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+import hashlib
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
@@ -20,6 +21,7 @@ class KnowledgeBase:
     issues: IssueCatalog
     policies: list[Policy]
     root: Path
+    _fingerprint: str = field(default="", init=False, repr=False, compare=False)
 
     @classmethod
     def load(cls, root: Path | None = None) -> "KnowledgeBase":
@@ -27,6 +29,29 @@ class KnowledgeBase:
         store, registry = AuthorityStore.load(root), Registry.load(root / "rules")
         registry.bind_authorities(store.authorities)
         return cls(store, registry, IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
+
+    def fingerprint(self) -> str:
+        """Deterministic SHA-256 over loaded knowledge files, source manifest, and rule versions."""
+        if not self._fingerprint:
+            h = hashlib.sha256()
+            for sub in ("authorities", "coverage", "issues", "planning", "policies", "rules"):
+                d = self.root / sub
+                if d.is_dir():
+                    for p in sorted(d.rglob("*.json")):
+                        h.update(p.relative_to(self.root).as_posix().encode("utf-8"))
+                        h.update(b"\0")
+                        h.update(p.read_bytes())
+                        h.update(b"\0")
+            manifest = self.root / "sources" / "manifest.json"
+            if manifest.is_file():
+                h.update(b"sources/manifest.json\0")
+                h.update(manifest.read_bytes())
+                h.update(b"\0")
+            for rid in sorted(self.registry.rules):
+                r = self.registry.rules[rid]
+                h.update(f"rule:{rid}:{r.version}:{r.status}\0".encode("utf-8"))
+            self._fingerprint = h.hexdigest()
+        return self._fingerprint
 
     def validate(self) -> list[str]:
         """Authority verification + rule validation + issue catalog + planning action + coverage map checks."""
@@ -40,3 +65,9 @@ class KnowledgeBase:
 @lru_cache(maxsize=4)
 def load_knowledge(root: str | None = None) -> KnowledgeBase:
     return KnowledgeBase.load(Path(root) if root else None)
+
+
+def reload_knowledge(root: str | None = None) -> KnowledgeBase:
+    """Clear the cached KnowledgeBase entries and reload freshly from disk."""
+    load_knowledge.cache_clear()
+    return load_knowledge(root)

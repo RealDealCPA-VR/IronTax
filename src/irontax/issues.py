@@ -65,12 +65,12 @@ class IssueCatalog:
 
     def validate(self, registry: Registry) -> list[str]:
         problems = []
-        known = set(registry.inputs) | set(registry.producers)
+        input_names = set(registry.inputs)
         for i in self.issues:
             for t in i.targets:
                 if t not in registry.producers:
                     problems.append(f"issue {i.id}: target {t!r} is not a rule output")
-            for n in sorted(set().union(*(t.names for t in i.triggers)) - set(registry.inputs)):
+            for n in sorted(set().union(*(t.names for t in i.triggers)) - input_names):
                 problems.append(f"issue {i.id}: trigger uses {n!r}, which is not an input fact")
             if i.years:
                 for t in i.targets:
@@ -81,9 +81,16 @@ class IssueCatalog:
                 spec = registry.inputs.get(a["input"])
                 if spec is None or not spec.election:
                     problems.append(f"issue {i.id}: alternative input {a['input']!r} is not an election")
+                elif spec.type == "enum":
+                    for v in a.get("values", []):
+                        if v not in spec.values:
+                            problems.append(f"issue {i.id}: alternative value {v!r} is not in {spec.values}")
+                if a.get("when") is not None:
+                    for n in sorted(a["when"].names - input_names):
+                        problems.append(f"issue {i.id}: alternative when uses {n!r}, which is not an input fact")
         for c in self.conflicts:
-            for n in c.when.names - known:
-                problems.append(f"conflict {c.id}: unknown name {n!r}")
+            for n in sorted(c.when.names - input_names):
+                problems.append(f"conflict {c.id}: unknown input {n!r}")
         return problems
 
 
@@ -101,7 +108,7 @@ def _fact_resolver(registry: Registry, facts: dict[str, Fact], use_defaults: boo
 def _true(expr: Compiled, resolve) -> bool:
     try:
         return bool(expr.evaluate(resolve))
-    except (Missing, ExprError):
+    except Missing:
         return False
 
 

@@ -25,18 +25,22 @@ from decimal import Decimal, DivisionByZero, InvalidOperation
 from typing import Any, Callable
 
 from .errors import Abstain, ExprError, Missing
-from .money import ZERO, ceil_to_multiple, floor_to_multiple, round_half_up
+from .money import ZERO, D, ceil_to_multiple, floor_to_multiple, round_half_up
 from .underpayment import ca_dated_penalty, dated_penalty, on_due, paid_in_column
 
 Resolver = Callable[[str], Any]
 SUPPLIED = "supplied:"
 Closure = Callable[[Resolver], Any]
+MAX_AST_DEPTH = 64
+MAX_AST_NODES = 2000
 
 
 # ----------------------------------------------------------------- whitelisted functions
 def _num(x: Any, fn: str) -> Decimal:
     if isinstance(x, bool) or not isinstance(x, Decimal):
         raise ExprError(f"{fn}() expects a number, got {x!r}")
+    if not x.is_finite():
+        raise ExprError(f"{fn}() expects a finite number, got {x!r}")
     return x
 
 
@@ -173,10 +177,14 @@ def unsupported(message: str):
 
 
 def _min(*xs):
+    if not xs:
+        raise ExprError("min() expects at least one argument")
     return min(_num(x, "min") for x in xs)
 
 
 def _max(*xs):
+    if not xs:
+        raise ExprError("max() expects at least one argument")
     return max(_num(x, "max") for x in xs)
 
 
@@ -230,13 +238,17 @@ class Compiled:
 def compile_expr(source: str) -> Compiled:
     if not isinstance(source, str) or not source.strip():
         raise ExprError("expression must be a non-empty string")
+    src = source.strip()
     try:
-        tree = ast.parse(source.strip(), mode="eval")
+        tree = ast.parse(src, mode="eval")
     except SyntaxError as exc:
         raise ExprError(f"syntax error in {source!r}: {exc.msg}") from None
+    except RecursionError:
+        raise ExprError(f"expression exceeds maximum nesting depth ({MAX_AST_DEPTH})") from None
     names: set[str] = set()
-    fn = _compile(tree.body, source.strip(), names)
-    return Compiled(source.strip(), fn, frozenset(names))
+    counter = [0]
+    fn = _compile(tree.body, src, names, 1, counter)
+    return Compiled(src, fn, frozenset(names))
 
 
 def _all(closures: list[Closure], resolve: Resolver) -> list[Any]:
@@ -252,14 +264,23 @@ def _all(closures: list[Closure], resolve: Resolver) -> list[Any]:
     return values
 
 
-def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
+def _compile(node: ast.AST, src: str, names: set[str], depth: int, counter: list[int]) -> Closure:
+    if depth > MAX_AST_DEPTH:
+        raise ExprError(f"expression exceeds maximum nesting depth ({MAX_AST_DEPTH})")
+    counter[0] += 1
+    if counter[0] > MAX_AST_NODES:
+        raise ExprError(f"expression exceeds maximum node count ({MAX_AST_NODES})")
+
     if isinstance(node, ast.Constant):
         v = node.value
         if isinstance(v, bool) or v is None or isinstance(v, str):
             return lambda r, v=v: v
         if isinstance(v, (int, float)):
             text = ast.get_source_segment(src, node) or repr(v)
-            d = Decimal(text.replace("_", ""))
+            try:
+                d = D(Decimal(text.replace("_", "")))
+            except (InvalidOperation, ValueError):
+                raise ExprError(f"unsupported numeric literal {text!r} in {src!r}") from None
             return lambda r, d=d: d
         raise ExprError(f"unsupported literal {v!r}")
 
@@ -271,11 +292,11 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
         return lambda r, n=node.id: r(n)
 
     if isinstance(node, (ast.List, ast.Tuple)):
-        items = [_compile(e, src, names) for e in node.elts]
+        items = [_compile(e, src, names, depth + 1, counter) for e in node.elts]
         return lambda r: tuple(_all(items, r))
 
     if isinstance(node, ast.UnaryOp):
-        operand = _compile(node.operand, src, names)
+        operand = _compile(node.operand, src, names, depth + 1, counter)
         if isinstance(node.op, ast.USub):
             return lambda r: -_num(operand(r), "-")
         if isinstance(node.op, ast.UAdd):
@@ -288,20 +309,26 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
         op = _BINOPS.get(type(node.op))
         if op is None:
             raise ExprError(f"unsupported operator {type(node.op).__name__} in {src!r}")
-        left, right = _compile(node.left, src, names), _compile(node.right, src, names)
+        left = _compile(node.left, src, names, depth + 1, counter)
+        right = _compile(node.right, src, names, depth + 1, counter)
 
         def binop(r, op=op, left=left, right=right):
             a, b = _all([left, right], r)
             if op is operator.add and isinstance(a, str) and isinstance(b, str):
                 return a + b            # joining text, for a refusal message that names a value
             try:
-                return op(_num(a, "arithmetic"), _num(b, "arithmetic"))
-            except (DivisionByZero, InvalidOperation, ZeroDivisionError):
+                res = op(_num(a, "arithmetic"), _num(b, "arithmetic"))
+            except (DivisionByZero, ZeroDivisionError):
                 raise ExprError(f"division by zero in {src!r}") from None
+            except (InvalidOperation, OverflowError, ValueError) as exc:
+                raise ExprError(f"arithmetic error in {src!r}: {exc}") from None
+            if isinstance(res, Decimal) and not res.is_finite():
+                raise ExprError(f"non-finite arithmetic result in {src!r}")
+            return res
         return binop
 
     if isinstance(node, ast.BoolOp):
-        parts = [_compile(v, src, names) for v in node.values]
+        parts = [_compile(v, src, names, depth + 1, counter) for v in node.values]
         if isinstance(node.op, ast.And):
             def and_(r, parts=parts):
                 for p in parts:
@@ -318,8 +345,8 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
         return or_
 
     if isinstance(node, ast.Compare):
-        first = _compile(node.left, src, names)
-        rest = [_compile(c, src, names) for c in node.comparators]
+        first = _compile(node.left, src, names, depth + 1, counter)
+        rest = [_compile(c, src, names, depth + 1, counter) for c in node.comparators]
         ops = []
         for o in node.ops:
             if type(o) not in _CMPOPS:
@@ -328,21 +355,28 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
 
         def compare(r, first=first, rest=rest, ops=ops):
             vals = _all([first, *rest], r)
-            return all(op(vals[i], vals[i + 1]) for i, op in enumerate(ops))
+            try:
+                return all(op(vals[i], vals[i + 1]) for i, op in enumerate(ops))
+            except (TypeError, InvalidOperation, ValueError) as exc:
+                raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
         return compare
 
     if isinstance(node, ast.IfExp):
-        test, body, orelse = (_compile(x, src, names) for x in (node.test, node.body, node.orelse))
+        test, body, orelse = (_compile(x, src, names, depth + 1, counter) for x in (node.test, node.body, node.orelse))
         return lambda r: body(r) if _truth(test(r)) else orelse(r)
 
     if isinstance(node, ast.Subscript):
-        value = _compile(node.value, src, names)
-        key = _compile(node.slice, src, names)
+        value = _compile(node.value, src, names, depth + 1, counter)
+        key = _compile(node.slice, src, names, depth + 1, counter)
 
         def subscript(r, value=value, key=key):
             container, k = _all([value, key], r)
             if isinstance(container, dict):
-                if k not in container:
+                try:
+                    present = k in container
+                except TypeError as exc:
+                    raise ExprError(f"invalid key {k!r} in {src!r}: {exc}") from None
+                if not present:
                     raise ExprError(f"no entry {k!r} in table used by {src!r}")
                 return container[k]
             raise ExprError(f"cannot index {type(container).__name__} in {src!r}")
@@ -361,9 +395,17 @@ def _compile(node: ast.AST, src: str, names: set[str]) -> Closure:
             raise ExprError(f"function {fname!r} is not allowed in {src!r}")
         if node.keywords:
             raise ExprError(f"keyword arguments are not allowed in {src!r}")
-        f = FUNCTIONS[node.func.id]
-        args = [_compile(a, src, names) for a in node.args]
-        return lambda r, f=f, args=args: f(*_all(args, r))
+        fname = node.func.id
+        f = FUNCTIONS[fname]
+        args = [_compile(a, src, names, depth + 1, counter) for a in node.args]
+
+        def call(r, f=f, args=args, fname=fname):
+            vals = _all(args, r)
+            try:
+                return f(*vals)
+            except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+        return call
 
     raise ExprError(f"unsupported syntax {type(node).__name__} in {src!r}")
 

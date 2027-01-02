@@ -14,17 +14,21 @@ those facts are proposals (source "assumption") to confirm against the document.
 """
 from __future__ import annotations
 
+import html
 import re
 import shutil
 import subprocess
+import zlib
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 from .engine import Fact
+from .money import D
 
 TODO = "TODO 7.6"
+MAX_XFA_BYTES = 20 * 1024 * 1024  # 20 MB cap on decompressed XFA template data
 
 # Each form: a caption that identifies it, and box -> fact. A box placed in a fact is added across documents.
 FORMS = {
@@ -62,6 +66,8 @@ WHY = {("1099-R", "2a"): "the taxable amount (Form 1040 line 4b or 5b) is box 2a
        ("W-2", "12"): "box 12 codes other than Q and T are not placed",
        ("1099-G", "2"): "a state or local refund is income only as far as the tax deducted earlier gave a benefit: "
                         "state the Schedule 1 line 1 amount",
+       ("1099-NEC", "1"): "nonemployee compensation is Schedule C income (with its expenses and self-employment tax) "
+                          "or other income: state schedule_c_net_profit or other_income",
        ("1099-NEC", "1a"): "nonemployee compensation is Schedule C income (with its expenses and self-employment tax) "
                            "or other income: state schedule_c_net_profit or other_income",
        ("1098", "4"): "a refund of mortgage interest deducted in an earlier year is income for that part: state it",
@@ -104,28 +110,49 @@ def _amount(raw: str, where: str) -> Decimal:
     text = raw.replace("$", "").replace(",", "").strip()
     negative = text.startswith("(") and text.endswith(")")
     try:
-        value = Decimal(text.strip("()"))
-    except InvalidOperation as e:
+        value = D(text.strip("()"))
+    except ValueError as e:
         raise DocumentError(f"{where}: {raw!r} is not an amount") from e
     return -value if negative else value
 
 
+def _read_xfa_stream(obj, budget: list[int]) -> str:
+    try:
+        raw = obj.get_data()
+    except (MemoryError, OverflowError, zlib.error, ValueError, TypeError) as e:
+        raise DocumentError(f"cannot read XFA stream ({e})") from e
+    if len(raw) > budget[0]:
+        raise DocumentError(f"PDF XFA template exceeds {MAX_XFA_BYTES} byte safety limit")
+    budget[0] -= len(raw)
+    return raw.decode("utf-8", "replace")
+
+
 def captions(reader) -> dict[str, str]:
     """Field name -> caption, from the XFA template the IRS form carries."""
-    form = reader.trailer["/Root"].get("/AcroForm")
+    root = reader.trailer.get("/Root")
+    form = root.get("/AcroForm") if root is not None else None
     xfa = form.get_object().get("/XFA") if form is not None else None
     if xfa is None:
         return {}
     xfa = xfa.get_object()
-    parts = {str(xfa[i]): xfa[i + 1].get_object().get_data().decode("utf-8", "replace")
-             for i in range(0, len(xfa) - 1, 2)}
-    template = parts.get("template", "")
+    budget = [MAX_XFA_BYTES]
+    if hasattr(xfa, "get_data"):
+        template = _read_xfa_stream(xfa, budget)
+    elif isinstance(xfa, list):
+        parts: dict[str, str] = {}
+        for i in range(0, len(xfa) - 1, 2):
+            key = str(xfa[i])
+            if key == "template":
+                parts[key] = _read_xfa_stream(xfa[i + 1].get_object(), budget)
+        template = parts.get("template", "")
+    else:
+        return {}
     out = {}
     for m in re.finditer(r'<field\b[^>]*\bname="([^"]+)"', template):
         end = template.find("</field>", m.end())
         speak = re.search(r"<speak[^>]*>([^<]*)<", template[m.end(): end if end > 0 else m.end() + 2000])
         if speak and m.group(1) not in out:
-            out[m.group(1)] = " ".join(speak.group(1).split())
+            out[m.group(1)] = " ".join(html.unescape(speak.group(1)).split())
     return out
 
 
@@ -143,7 +170,9 @@ def read_fields(path: str | Path) -> dict[str, Any]:
         reader = pypdf.PdfReader(str(path))
         caps = captions(reader)
         fields = reader.get_fields() or {}
-    except pypdf.errors.PyPdfError as e:
+    except DocumentError:
+        raise
+    except (pypdf.errors.PyPdfError, KeyError, TypeError, ValueError, OSError) as e:
         raise DocumentError(f"{Path(path).name}: not a readable PDF ({e})") from e
     if not caps or not fields:
         raise DocumentError(f"{path}: not a fillable IRS form (no form fields or captions); give a model to read its "
@@ -186,6 +215,7 @@ def _copy(form: str, fields: dict, where: str) -> dict:
     boxes: dict[str, Decimal] = {}
     box12: dict[str, list] = {}
     checks: list[str] = []
+    malformed: list[tuple[str, str]] = []
     text: dict[str, str] = {}      # Form 1099-B: boxes 1a-1c
     states: dict[str, str] = {}    # Form 1099-B: which choice of a checkbox group (box 2: /1 short, /2 long, /3 ordinary)
     for short, (caption, value) in sorted(fields.items()):
@@ -206,7 +236,10 @@ def _copy(form: str, fields: dict, where: str) -> dict:
             if rest.endswith("Code.") or "Code." in rest:
                 slot[0] = value.strip().upper()
             else:
-                slot[1] = _amount(value, f"{where} box {box}")
+                try:
+                    slot[1] = _amount(value, f"{where} box {box}")
+                except DocumentError:
+                    malformed.append((box, value))
             continue
         if not re.search(r"\$\.?$|Amount|wages|withheld|compensation|benefits|tips|plans|income|interest|"
                          r"dividends|distribution|gain|penalty|expenses|paid|premium|discount|Allocated",
@@ -216,8 +249,12 @@ def _copy(form: str, fields: dict, where: str) -> dict:
         try:
             boxes[key] = boxes.get(key, Decimal(0)) + _amount(value, f"{where} box {box}")
         except DocumentError:
-            continue
-    out = {"boxes": boxes, "box12": sorted((c, a) for c, a in box12.values() if c or a), "checks": sorted(checks)}
+            malformed.append((key, value))
+    out = {"boxes": boxes,
+           "box12": sorted(((c, a) for c, a in box12.values() if c or a),
+                           key=lambda x: (x[0] or "", "" if x[1] is None else str(x[1]))),
+           "checks": sorted(checks),
+           "malformed": malformed}
     return {**out, "text": text, "states": states} if form == "1099-B" else out
 
 
@@ -320,6 +357,10 @@ def facts_from(documents: list[dict]) -> dict[str, Any]:
                                    "amount": str(amount), "why": WHY[("W-2", "12")]})
                 continue
             put(fact, amount, f"W-2 box 12 code {code}, {name}")
+        for box, raw_val in r.get("malformed", []):
+            not_placed.append({"document": name, "form": form, "box": box, "amount": str(raw_val),
+                               "why": f"malformed amount {raw_val!r} could not be parsed; verify against the document "
+                                      "and state manually"})
         if form == "W-2" and any(c.startswith("13. Retirement plan") for c in r["checks"]):
             flags["ira_covered_spouse" if owner == "spouse" else "ira_covered_you"] = True
             refs.setdefault("ira_covered_spouse" if owner == "spouse" else "ira_covered_you", []).append(
@@ -335,11 +376,18 @@ def document_text(path: str | Path) -> str:
     if path.suffix.lower() != ".pdf":
         raise DocumentError(f"{path}: only PDFs are read (an image needs OCR, which IronTax does not do)")
     if shutil.which("pdftotext"):
-        out = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, timeout=120)
+        try:
+            out = subprocess.run(["pdftotext", "-layout", "--", str(path), "-"], capture_output=True, timeout=120)
+        except subprocess.TimeoutExpired as e:
+            raise DocumentError(f"{path.name}: timed out extracting PDF text") from e
         if out.returncode == 0 and out.stdout.strip():
             return out.stdout.decode("utf-8", "replace")
-    reader = _pypdf().PdfReader(str(path))
-    return "\n".join(page.extract_text() or "" for page in reader.pages)
+    pypdf = _pypdf()
+    try:
+        reader = pypdf.PdfReader(str(path))
+        return "\n".join(page.extract_text() or "" for page in reader.pages)
+    except (pypdf.errors.PyPdfError, OSError) as e:
+        raise DocumentError(f"{path.name}: not a readable PDF ({e})") from e
 
 
 def facts_by_model(path: str | Path, assistant, kb) -> dict[str, Fact]:

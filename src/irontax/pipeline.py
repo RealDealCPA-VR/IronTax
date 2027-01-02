@@ -19,17 +19,29 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
+import re
 from typing import Any
 
 from . import __version__, form4562, form5452, form4797, form6252, form8824, form8863, form8949, schedule_k1, schedule_k1s
 from .compliance import (LABELS, Conclusion, apply_policies, classify, record_client_decisions, worst)
-from .positions import assess as assess_positions
-from .engine import Evaluation, Fact, Result
+from .positions import AUTHORITIES as POSITION_AUTHORITIES, assess as assess_positions
+from .engine import Evaluation, Fact, Result, coerce
 from .issues import alternatives_for, find_conflicts, spot_issues
 from .knowledge import KnowledgeBase, load_knowledge
-from .money import to_jsonable
+from .money import D, to_jsonable
 
 CHALLENGE_TABLE_TOLERANCE = Decimal(6)  # half of a $50 Tax Table row at 22%, plus rounding
+
+_US_STATE_CODES = frozenset({
+    "al", "ak", "az", "ar", "ca", "co", "ct", "de", "dc", "fl", "ga", "hi", "id", "il", "in",
+    "ia", "ks", "ky", "la", "me", "md", "ma", "mi", "mn", "ms", "mo", "mt", "ne", "nv", "nh",
+    "nj", "nm", "ny", "nc", "nd", "oh", "ok", "or", "pa", "ri", "sc", "sd", "tn", "tx", "ut",
+    "vt", "va", "wa", "wv", "wi", "wy", "pr", "vi", "gu", "as", "mp",
+})
+_STATE_FACT_KEYS = frozenset({
+    "state", "resident_state", "state_of_residence", "tax_state", "filing_state", "states", "jurisdiction",
+})
+_STATE_PREFIX_RE = re.compile(r"^([a-z]{2})_(resident|nonresident|part_year|state_tax|withholding|income|tax)$")
 
 
 @dataclass
@@ -69,10 +81,13 @@ class WorkProduct:
     form_2290: list = field(default_factory=list)
     form_720_claims: list = field(default_factory=list)
     form_4684: dict = field(default_factory=dict)
+    facts_raw: dict[str, Fact] = field(default_factory=dict, repr=False)
 
     @property
     def releasable(self) -> bool:
-        return not any(p["action"] == "block" for p in self.policy_actions)
+        return (bool(self.conclusions)
+                and self.classification not in ("uncertain", "unsupported")
+                and not any(p["action"] == "block" for p in self.policy_actions))
 
     def to_dict(self) -> dict:
         return {
@@ -114,11 +129,99 @@ RETURNS = {"1040": "fed.ind.", "1120": "fed.corp.", "1041": "fed.fid.", "1065": 
            "941": "fed.f941.", "944": "fed.f944.", "940": "fed.f940.", "945": "fed.f945.", "943": "fed.f943.", "941X": "fed.f941x.", "944X": "fed.f944x.", "943X": "fed.f943x.", "CT1X": "fed.ct1x.", "CT1": "fed.ct1.", "709": "fed.gift.", "706": "fed.estate.",
            "990T": "fed.eo.", "2290": "fed.hvut.", "720": "fed.excise.", "8849": "fed.f8849."}
 
+RETURN_SUMMARY_LINES = {
+    "1040": ("refund", "amount_owed", "total_tax"),
+    "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31"),
+    "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24"),
+    "1065": ("pship_line32", "pship_line31", "pship_line28"),
+    "1120S": ("scorp_line27", "scorp_line26", "scorp_line23c"),
+    "941": ("f941_line15", "f941_line14", "f941_line12"),
+    "944": ("f944_line12a", "f944_line11", "f944_line9"),
+    "940": ("f940_line15a", "f940_line14", "f940_line12"),
+    "945": ("f945_line6a", "f945_line5", "f945_line3"),
+    "943": ("f943_line16a", "f943_line15", "f943_line13"),
+    "941X": ("f941x_credit", "f941x_amount_owed", "f941x_line27"),
+    "943X": ("f943x_credit", "f943x_amount_owed", "f943x_line25"),
+    "CT1X": ("ct1x_credit", "ct1x_amount_owed", "ct1x_line26"),
+    "944X": ("f944x_credit", "f944x_amount_owed", "f944x_line27"),
+    "CT1": ("ct1_line18a", "ct1_line17", "ct1_line15"),
+    "709": ("gift_line20a", "gift_line19", "gift_line17"),
+    "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
+    "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),
+    "2290": (None, "hvut_line6", "hvut_line4"),
+    "720": ("ex_line11a", "ex_line10", "ex_line3"),
+    "8849": ("f8849_line1a", None, None),
+}
+
+
+def _skip_guards(return_type: str) -> tuple[str, ...]:
+    """Guard rule prefixes belonging to other return types (ca.ind.* applies only to Form 1040)."""
+    skip = [p for r, p in RETURNS.items() if r != return_type]
+    if return_type != "1040":
+        skip.append("ca.ind.")
+    return tuple(skip)
+
+
+def _check_jurisdiction(jurisdiction: str, return_type: str, year: int,
+                        facts: dict[str, Fact], unknown_facts: list[str], reg) -> list[str]:
+    """Fail-closed check for unsupported jurisdictions and state facts."""
+    issues: list[str] = []
+    if jurisdiction == "US":
+        pass
+    elif jurisdiction == "US-CA":
+        if return_type != "1040":
+            issues.append(f"Jurisdiction {jurisdiction!r} is only supported for individual returns (Form 1040 / "
+                          f"California Form 540, 2024-2025), not Form {return_type}.")
+        elif year not in (2024, 2025):
+            issues.append(f"Jurisdiction {jurisdiction!r} individual returns (California Form 540/540NR) are only "
+                          f"supported for tax years 2024-2025, not {year}.")
+    else:
+        issues.append(f"Jurisdiction {jurisdiction!r} is not supported by IronTax (supported: 'US' federal and "
+                      "'US-CA' individual 2024-2025); a preparer must evaluate state, local, or foreign obligations.")
+    if return_type != "1040":
+        for ca_key in ("ca_resident", "ca_part_year_or_nonresident"):
+            if ca_key in facts and coerce(reg.inputs.get(ca_key), facts[ca_key].value, ca_key):
+                issues.append(f"{ca_key} was supplied on Form {return_type}, but California state rules are only "
+                              "implemented for Form 1040 individual returns (2024-2025).")
+    for name in unknown_facts:
+        low = name.lower()
+        if low in _STATE_FACT_KEYS:
+            val = facts[name].value
+            issues.append(f"State/jurisdiction fact {name}={val!r} is not supported; IronTax only models federal "
+                          "returns ('US') and California individual returns (2024-2025 via ca_resident / "
+                          "ca_part_year_or_nonresident).")
+        else:
+            m = _STATE_PREFIX_RE.match(low)
+            if m and m.group(1) in _US_STATE_CODES:
+                issues.append(f"State fact {name!r} ({m.group(1).upper()}) is not supported by IronTax; a preparer "
+                              "must evaluate that state's return.")
+    return issues
+
 
 def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) -> WorkProduct:
+    if not isinstance(case, dict):
+        raise ValueError(f"case must be a mapping, got {type(case).__name__}")
+    if "tax_year" not in case:
+        raise ValueError("case must include 'tax_year'")
+    raw_year = case["tax_year"]
+    if isinstance(raw_year, bool) or not isinstance(raw_year, (int, str)):
+        raise ValueError(f"tax_year must be an integer, got {raw_year!r}")
+    try:
+        year = int(raw_year)
+    except (TypeError, ValueError):
+        raise ValueError(f"tax_year must be an integer, got {raw_year!r}") from None
+    raw_facts = case.get("facts")
+    if raw_facts is None:
+        raw_facts = {}
+    elif not isinstance(raw_facts, dict):
+        raise ValueError(f"facts must be a mapping, got {type(raw_facts).__name__}")
+    raw_juris = case.get("jurisdiction", "US")
+    if not isinstance(raw_juris, str):
+        raise ValueError(f"jurisdiction must be a string, got {type(raw_juris).__name__}")
+    jurisdiction = raw_juris.strip()
+
     kb = kb or load_knowledge()
     reg = kb.registry
-    year = int(case["tax_year"])
     stages: list[dict] = []
     return_type = str(case.get("return", "1040"))
     if return_type not in RETURNS:
@@ -132,19 +235,23 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if case.get("owners"):
         raise ValueError("a case with owners is a flow-through simulation: run it with `irontax simulate` "
                          "(irontax.flowthrough.simulate)")
+    if case.get("beneficiaries") is not None:
+        raise ValueError("a case with beneficiaries is a fiduciary simulation: run it with `irontax simulate` "
+                         "(irontax.flowthrough.simulate)")
     if return_type != "1120" and case.get("distributions"):
         raise ValueError('distributions are for a corporation return: give the case "return": "1120"')
     if return_type != "1120" and case.get("debt_financed_stock"):
         raise ValueError('debt_financed_stock is for a corporation return: give the case "return": "1120"')
     if return_type != "709" and (case.get("gifts") or case.get("spouse_gifts") or case.get("split_gifts")):
         raise ValueError('gifts are for a gift tax return: give the case "return": "709"')
-    if case.get("employees") is not None and not case.get("facts"):
+    if case.get("employees") is not None:
         # A payroll case (an employer's or a household employer's employees by quarter) is run by irontax.payroll,
         # which figures the employment tax returns and, for a household, Schedule H on the employer's Form 1040.
         raise ValueError("employees are for a payroll case: run `irontax payroll CASE` (irontax.payroll.figure)")
-    coordinated = (case.get("facts") or {}).get("eo_nol_coordinated")
-    if (coordinated.get("value") if isinstance(coordinated, dict) else coordinated) is True:
-        raise ValueError("eo_nol_coordinated is set when the case's unrelated_trades are figured; leave it out of the facts")
+    if "eo_nol_coordinated" in raw_facts:
+        coord_fact = Fact.of(raw_facts["eo_nol_coordinated"])
+        if coerce(reg.inputs.get("eo_nol_coordinated"), coord_fact.value, "eo_nol_coordinated"):
+            raise ValueError("eo_nol_coordinated is set when the case's unrelated_trades are figured; leave it out of the facts")
     if return_type != "990T" and case.get("unrelated_trades"):
         raise ValueError('unrelated_trades are for an exempt organization business income tax return: give the case "return": "990T"')
     if return_type != "2290" and (case.get("vehicles") or case.get("weight_increases") or case.get("credits")):
@@ -163,7 +270,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         raise ValueError('chemicals and ODCs are for the environmental taxes on a quarterly excise tax return: give the case "return": "720"')
 
     # 1 ── facts
-    facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
+    facts = {k: Fact.of(v) for k, v in raw_facts.items()}
     model_facts: dict[str, Any] = {}
     if case.get("text") and assistant is not None:
         for name, value in assistant.extract_facts(case["text"], reg.inputs).items():
@@ -176,8 +283,8 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         stated = [n for n in form8814.STATED if n in facts]
         if stated:
             raise ValueError(f"form_8814_children replaces {', '.join(stated)}: give the children or the facts, not both")
-        children = form8814.prepare(case["form_8814_children"], year, reg,
-                                    california=bool(facts["ca_resident"].value) if "ca_resident" in facts else False)
+        ca_flag = coerce(reg.inputs.get("ca_resident"), facts["ca_resident"].value, "ca_resident") if "ca_resident" in facts else False
+        children = form8814.prepare(case["form_8814_children"], year, reg, california=ca_flag)
         for name, value in children["facts"].items():
             facts[name] = Fact(value, "computed", f"Form 8814 for each of {children['children']} children")
     # Form 8949 from the case's sales, totaled into the Schedule D lines; a line also stated directly is a conflict.
@@ -214,7 +321,6 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if "qbi_multiple_businesses" not in facts and _own_businesses(facts) > 1:
         # Schedule C and Schedule F are two trades or businesses unless aggregated (state false for that).
         facts["qbi_multiple_businesses"] = Fact(True, "computed", "Schedule C and Schedule F: two trades or businesses")
-    _qbi_columns(case, facts, partners, beneficiary)
     casualties = {}
     k1_line34 = {k: (partners or {}).get("facts", {}).get(f"f4684_k1_{k}", Decimal(0))
                  for k in ("business_loss", "income_loss", "gain")}   # K-1 box 11 (S corporation box 10) code B
@@ -228,10 +334,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             facts[name] = Fact(value, "computed", ref)
         for name, value in casualties["schedule_d"].items():
             stated = facts[name].value if name in facts else 0
-            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{ref} (net casualty gain) plus the stated amount")
+            facts[name] = Fact(D(stated) + value, "computed", f"{ref} (net casualty gain) plus the stated amount")
         if casualties.get("other_itemized_deductions"):
             stated = facts["other_itemized_deductions"].value if "other_itemized_deductions" in facts else 0
-            facts["other_itemized_deductions"] = Fact(Decimal(str(stated)) + casualties["other_itemized_deductions"], "computed",
+            facts["other_itemized_deductions"] = Fact(D(stated) + casualties["other_itemized_deductions"], "computed",
                                                       "Form 4684 lines 32 and 38b (income-producing property) plus the stated amount")
     business_sales = _prepare_form_4797(case, year, kb, facts, sale_conflicts,
                                         disposed=(depreciation or {}).get("sales", []),
@@ -240,7 +346,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     interest_453a = ((business_sales or {}).get("installments") or {}).get("section_453a_interest")
     if interest_453a:
         stated = facts["other_taxes"].value if "other_taxes" in facts else 0
-        facts["other_taxes"] = Fact(Decimal(str(stated)) + interest_453a, "computed",
+        facts["other_taxes"] = Fact(D(stated) + interest_453a, "computed",
                                     "Interest on the deferred tax of installment obligations (section 453A, Schedule 2 line 15) "
                                     "plus the stated amount")
     farm = _passive_farm(year, kb, facts)
@@ -256,9 +362,12 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if rentals.get("rental_qbi_prior_allowed"):
         stated = facts["qbi_loss_carryforward"].value if "qbi_loss_carryforward" in facts else 0
         facts["qbi_loss_carryforward"] = Fact(
-            Decimal(str(stated)) + rentals["rental_qbi_prior_allowed"], "computed",
+            D(stated) + rentals["rental_qbi_prior_allowed"], "computed",
             "The QBI part of the rentals' prior unallowed losses allowed this year (QBI Loss Tracking Worksheet; a loss "
             "from a separate trade or business, Form 8995 line 3) plus the stated carryforward")
+    # Build Form 8995-A columns after Form 8582 and rental_module.finish() so rental_qbi and passive-limited K-1 QBI
+    # are already finalized.
+    _qbi_columns(case, facts, partners, beneficiary)
     distributions = _form_5452(case, year, kb, facts) if case.get("distributions") else {}
     line3 = _schedule_c_line3(case, facts) if case.get("debt_financed_stock") else []
     gift_schedule = {}
@@ -351,7 +460,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             if name == "owns_cfc_or_pfic" and name in facts:
                 continue
             if name in facts:   # S corporation K-1 box 10 codes E and F, added to the CFCs' amounts
-                facts[name] = Fact(value + Decimal(str(facts[name].value)), "computed",
+                facts[name] = Fact(value + D(facts[name].value), "computed",
                                    f"Forms 5471 and 8992 for {len(cfcs['rows'])} CFCs plus {facts[name].value} from "
                                    f"Schedule K-1 (Form 1120-S)")
                 continue
@@ -390,9 +499,10 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     stages.append({"stage": "issues", "detail": f"{len(issues)} issues, {len(targets)} conclusions to reach"})
 
     # 5 ── conflicts (needed by classification), 6 ── calculate
+    position_rows, position_counts = assess_positions(case.get("positions"))
     conflicts = find_conflicts(kb.issues, reg, facts, return_type) + sale_conflicts
     full = Evaluation(reg, year, facts)
-    result = full.run(targets, skip_guards=tuple(p for r, p in RETURNS.items() if r != return_type))
+    result = full.run(targets, skip_guards=_skip_guards(return_type))
     stages.append({"stage": "calculate", "detail": f"{len(result.trace)} traced steps, "
                    f"{len(result.missing)} missing facts, {len(result.abstained)} abstentions"})
 
@@ -403,17 +513,19 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     guards = result.guards_fired + result.guards_undetermined
     auth_ids = _unique(result.authorities + [a for g in guards for a in g["authorities"]]
                        + [a for e in result.exceptions_applied for a in e["authority"]]
+                       + (POSITION_AUTHORITIES if position_rows else [])
                        + prepared.get("authorities", []) + gift_schedule.get("authorities", [])
                        + trades.get("authorities", []) + pfics.get("authorities", []) + cfcs.get("authorities", [])
                        + vehicles.get("authorities", []) + autos.get("authorities", []) + chemicals.get("authorities", []) + casualties.get("authorities", []) + fuel_claims.get("authorities", [])
                        + ([f"i8865-{year}"] if any(r.get("form") == "8865" for r in (partners or {}).get("rows", [])) else [])
                        + ([f"i1041sk1-{year}"] if beneficiary else []))
     authorities = [kb.store.get(a).to_dict() for a in auth_ids if a in kb.store.authorities]
+    draft_authorities = [a["id"] for a in authorities if a.get("type") == "form_draft"]
     stages.append({"stage": "authority", "detail": f"{len(authorities)} authorities, "
                    f"{sum(1 for a in authorities if a['verification'] == 'verified')} verified"})
 
     # 7 ── alternatives (elections)
-    alternatives = _alternatives(kb, year, facts, issues, result)
+    alternatives = _alternatives(kb, year, facts, issues, result, return_type)
     stages.append({"stage": "alternatives", "detail": f"{len(alternatives)} election alternatives evaluated"})
 
     # 8 ── challenge
@@ -427,6 +539,9 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
 
     # 9 ── validation
     validation = _validate(kb, year, result, auth_ids)
+    jurisdiction_errors = _check_jurisdiction(jurisdiction, return_type, year, facts, result.unknown_facts, reg)
+    for err in jurisdiction_errors:
+        validation.append({"check": "supported jurisdiction", "ok": False, "detail": err})
     stages.append({"stage": "validate", "detail": f"{sum(1 for v in validation if not v['ok'])} problems"})
 
     # 10 ── conclusions and work product
@@ -436,19 +551,22 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         ev = Evaluation(reg, year, facts)
         r = ev.run([t], guards=False)
         touched = ev.touched() | {t}
-        # A step leans on unverified authority only if none of the authorities behind it is verified.
-        unverified = _unique(a for s in r.trace if s.authorities
-                             and not any(kb.store.get(x).verified for x in s.authorities)
-                             for a in s.authorities)
+        unverified = _unique(a for s in r.trace for a in s.authorities
+                             if a not in kb.store.authorities or not kb.store.get(a).verified)
         level, reasons, conditions = classify(
             abstained=r.abstained.get(t), missing=r.unresolved.get(t, []),
             failed_challenges=[c["detail"] for c in failed if set(c["affects"]) & touched],
             guards=[g for g in guards if set(g["affects"]) & touched],
             conflicts=[c for c in conflicts if set(c["facts"]) & touched],
             unvalidated_rules=[x for x in r.rules_applied if reg.rules[x].status != "validated"],
-            assumptions=r.assumptions, unverified_authorities=unverified)
+            assumptions=r.assumptions, unverified_authorities=unverified,
+            overridden_outputs=r.overridden_outputs)
         conclusions.append(Conclusion(t, r.values.get(t), level, reasons, conditions, r.authorities, r.rules_applied))
     overall = worst(c.classification for c in conclusions) if conclusions else "uncertain"
+    if guards or result.unknown_facts or result.overridden_outputs:
+        overall = worst([overall, "uncertain"])
+    if jurisdiction_errors:
+        overall = "unsupported"
 
     missing = [{"name": n, "description": reg.inputs[n].description if n in reg.inputs else "",
                 "needed_for": sorted(t for t, names in result.unresolved.items() if n in names)}
@@ -462,37 +580,29 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             row["needed_for"] = sorted(set(row["needed_for"]) | {f"ruling out {g['provision']}"})
     unsupported = ([{"kind": "provision may apply", **g} for g in result.guards_fired]
                    + [{"kind": "provision cannot be ruled out", **g} for g in result.guards_undetermined]
-                   + [{"kind": "abstained", "name": k, "reason": v} for k, v in result.abstained.items()])
+                   + [{"kind": "abstained", "name": k, "reason": v} for k, v in result.abstained.items()]
+                   + [{"kind": "unsupported jurisdiction", "jurisdiction": jurisdiction, "reason": e}
+                      for e in jurisdiction_errors])
     counts = {c: sum(1 for x in conclusions if x.classification == c) for c in LABELS}
     summary = {f"{c}_count": n for c, n in counts.items()}
+    if overall == "unsupported" and summary["unsupported_count"] == 0:
+        summary["unsupported_count"] = 1
+    elif overall == "uncertain" and summary["uncertain_count"] == 0:
+        summary["uncertain_count"] = 1
     summary.update({"model_facts": len(model_facts)})
-    position_rows, position_counts = assess_positions(case.get("positions"))
     summary.update(position_counts)
     # The firm policies name the Form 1040 amounts; another return gives its own lines under those names.
-    names = {"1040": ("refund", "amount_owed", "total_tax"),
-             "1120": ("corp_overpayment", "corp_amount_owed", "corp_line31"),
-             "1041": ("fid_overpayment", "fid_amount_owed", "fid_line24"),
-             "941": ("f941_line15", "f941_line14", "f941_line12"),
-             "944": ("f944_line12a", "f944_line11", "f944_line9"),
-             "940": ("f940_line15a", "f940_line14", "f940_line12"),
-             "945": ("f945_line6a", "f945_line5", "f945_line3"),
-             "943": ("f943_line16a", "f943_line15", "f943_line13"),
-             "941X": ("f941x_credit", "f941x_amount_owed", "f941x_line27"),
-             "943X": ("f943x_credit", "f943x_amount_owed", "f943x_line25"),
-             "CT1X": ("ct1x_credit", "ct1x_amount_owed", "ct1x_line26"),
-             "944X": ("f944x_credit", "f944x_amount_owed", "f944x_line27"),
-             "CT1": ("ct1_line18a", "ct1_line17", "ct1_line15"),
-             "709": ("gift_line20a", "gift_line19", "gift_line17"),
-             "706": ("estate_overpayment", "estate_balance_due", "estate_total_transfer_taxes"),
-             "990T": ("eo_p3_line10", "eo_p3_line9", "eo_p3_line4"),
-             "2290": ("", "hvut_line6", "hvut_line4"),
-             "720": ("ex_line11a", "ex_line10", "ex_line3"),
-             "8849": ("f8849_line1a", "", "")}.get(return_type, ())
+    names = RETURN_SUMMARY_LINES.get(return_type, ())
     for k, name in zip(("refund", "amount_owed", "total_tax"), names):
-        if name in result.values:
+        if name is None:
+            summary[k] = Decimal(0)
+        elif name in result.values:
             summary[k] = result.values[name]
+        elif return_type in ("1065", "1120S") and name not in result.unresolved and name not in result.abstained:
+            summary[k] = Decimal(0)
     policy_actions = apply_policies(kb.policies, summary)
-    escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions)
+    escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
+                               jurisdiction_errors=jurisdiction_errors)
     escalations += (partners or {}).get("flags", [])
     niit = next((t.result for t in reversed(result.trace) if t.step == "niit"), None)
     for r in (partners or {}).get("s_corporations", []):
@@ -513,9 +623,11 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                           "restate itemizes_deductions (and the excess interest and taxes)."})
 
     return WorkProduct(
-        meta={"irontax_version": __version__, "tax_year": year, "jurisdiction": case.get("jurisdiction", "US"),
-              "question": case.get("question", ""), "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-              "case_id": case.get("id", ""), "return": return_type},
+        meta={"irontax_version": __version__, "knowledge_sha256": kb.fingerprint(), "tax_year": year,
+              "jurisdiction": jurisdiction, "question": case.get("question", ""),
+              "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "case_id": case.get("id", ""), "return": return_type,
+              "draft_authorities": draft_authorities},
         facts={"provided": {k: v.to_dict() for k, v in facts.items() if k not in model_facts},
                "model_proposed": to_jsonable(model_facts), "unknown": result.unknown_facts,
                "assumed": to_jsonable(result.assumptions)},
@@ -543,20 +655,28 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_2290=vehicles.get("rows", []),
         form_720_claims=fuel_claims.get("rows", []),
         form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"],
-                   **({"section_b": casualties["section_b"]} if casualties.get("section_b") else {})} if casualties else {})
+                   **({"section_b": casualties["section_b"]} if casualties.get("section_b") else {})} if casualties else {},
+        facts_raw={k: v for k, v in facts.items() if k not in model_facts})
 
 
 # ---------------------------------------------------------------------------- stages
-def _alternatives(kb, year, facts, issues, base: Result) -> list[dict]:
+def _alternatives(kb, year, facts, issues, base: Result, return_type: str = "1040") -> list[dict]:
     out = []
-    keys = ["total_tax", "refund", "amount_owed"]
+    if return_type == "1040":
+        keys = ["total_tax", "refund", "amount_owed"]
+    else:
+        keys = [k for k in RETURN_SUMMARY_LINES.get(return_type, ()) if k]
     for issue in issues:
         for alt in alternatives_for(issue, kb.registry, facts):
             for value in alt["values"]:
                 if alt["input"] in facts and facts[alt["input"]].value == value:
                     continue
-                r = Evaluation(kb.registry, year, {**facts, alt["input"]: Fact(value, "user", "alternative election")}).run(
-                    _unique(issue.targets + keys), guards=False)
+                alt_facts = {**facts, alt["input"]: Fact(value, "user", "alternative election")}
+                if ("nol_taxable_income_without_nol" in alt_facts
+                        and alt_facts["nol_taxable_income_without_nol"].source == "computed"):
+                    alt_facts.pop("nol_taxable_income_without_nol")
+                    _nol_first_pass(year, kb, alt_facts)
+                r = Evaluation(kb.registry, year, alt_facts).run(_unique(issue.targets + keys), guards=False)
                 row = {"issue": issue.id, "election": alt["input"], "value": value,
                        "values": {k: r.values.get(k) for k in _unique(issue.targets + keys)},
                        "note": "an election available to the client; shown for an informed decision, not as a recommendation"}
@@ -573,12 +693,14 @@ def _challenges(kb, year, facts, result: Result) -> list[dict]:
     v = dict(result.values)
     out = []
     if "regular_tax" in v and "taxable_income" in v:
-        chk = Evaluation(kb.registry, year, facts).run(
+        # Strip caller-overridden producer outputs so overrides cannot bypass independent checks.
+        clean_facts = {k: f for k, f in facts.items() if k not in kb.registry.producers}
+        chk = Evaluation(kb.registry, year, clean_facts).run(
             ["regular_tax_check", "check_method", "tax_on_taxable_income", "uses_tax_table", "tax_method",
              "tax_before_credits"], guards=False)
         for k in ("tax_on_taxable_income", "uses_tax_table", "tax_method", "tax_before_credits"):
             if k in chk.values:
-                v.setdefault(k, chk.values[k])
+                v[k] = chk.values[k]
         # Form 8615 and the Foreign Earned Income Tax Worksheet figure line 16 at another rate on purpose: the
         # independent IRC 1(h) check of the tax on taxable income does not apply to them
         if "regular_tax_check" in chk.values and v.get("tax_method") not in OTHER_RATE_METHODS:
@@ -632,8 +754,14 @@ def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
     return out
 
 
-def _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions) -> list[dict]:
+def _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
+                 *, jurisdiction_errors: list[str] | None = None) -> list[dict]:
     out = []
+    for err in jurisdiction_errors or ():
+        out.append({"level": "required", "kind": "unsupported jurisdiction", "action": err})
+    if not conclusions:
+        out.append({"level": "required", "kind": "no conclusions",
+                    "action": "No tax conclusions were triggered for this return; verify the supplied facts and return type."})
     for m in missing:
         out.append({"level": "required", "kind": "missing fact", "action": f"Obtain {m['name']}: {m['description']}"})
     for g in result.guards_fired:
@@ -650,10 +778,24 @@ def _escalations(missing, result, failed, conflicts, conclusions, authorities, p
         out.append({"level": "required", "kind": "failed challenge", "action": f"Do not rely on the result: {c['detail']}"})
     for c in conflicts:
         out.append({"level": "required", "kind": "conflicting facts", "action": c["message"]})
+    for o in result.overridden_outputs:
+        out.append({"level": "required", "kind": "overridden rule output",
+                    "action": f"Rule output {o['name']} was overridden by a caller fact ({o['rule']} was not computed); "
+                              "verify independently before release."})
+    if result.unknown_facts:
+        out.append({"level": "required", "kind": "unrecognized fact",
+                    "action": "Unrecognized facts were ignored and must be mapped to supported inputs or evaluated by "
+                              "a preparer: " + ", ".join(result.unknown_facts)})
     conds = _unique(x for c in conclusions for x in c.conditions)
     if conds:
         out.append({"level": "recommended", "kind": "confirm conditions",
                     "action": f"Confirm {len(conds)} stated conditions with the client (listed under each conclusion)."})
+    drafts = [a["citation"] for a in authorities if a.get("type") == "form_draft"]
+    if drafts:
+        preview = ", ".join(drafts[:5]) + (f" (+{len(drafts) - 5} more)" if len(drafts) > 5 else "")
+        out.append({"level": "recommended", "kind": "draft authority",
+                    "action": f"Relies on {len(drafts)} IRS early-release draft authority record(s) (not for filing; "
+                              f"confirm against the final IRS release): {preview}"})
     unv = [a["citation"] for a in authorities if a["verification"] != "verified"]
     if unv:
         out.append({"level": "recommended", "kind": "verify authority",
@@ -681,7 +823,7 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
                                 elect_40_percent=bool(opts.get("elect_40_percent")))
     found = dict(prepared["facts"])
     if opts.get("profit_before_depreciation") is not None:
-        profit = Decimal(str(opts["profit_before_depreciation"]))
+        profit = D(opts["profit_before_depreciation"])
         found["f4562_business_income"] = profit - prepared["facts"]["f4562_other_depreciation"] - prepared["amortization"]
     for name, value in found.items():
         if name in facts:
@@ -694,10 +836,10 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
         gain = sum((p["gain"] for p in prepared.get("personal", []) if p["term"] == term and p["gain"] > 0), Decimal(0))
         if gain:   # the personal part of a partly personal asset sold at a gain (Form 8949 box C or F)
             stated = facts[name].value if name in facts else 0
-            facts[name] = Fact(Decimal(str(stated)) + gain, "computed",
+            facts[name] = Fact(D(stated) + gain, "computed",
                                "the personal-use part of assets sold (Pub. 544) plus any stated or figured amount")
     if opts.get("profit_before_depreciation") is not None:
-        r = Evaluation(kb.registry, year, facts).run(["form_4562_line22"])
+        r = Evaluation(kb.registry, year, facts).run(["form_4562_line22"], guards=False)
         if "form_4562_line22" in r.values:
             net = profit - r.values["form_4562_line22"] - prepared["amortization"]
             if "schedule_c_net_profit" in facts:
@@ -739,10 +881,10 @@ def _qbi_columns(case: dict, facts: dict, partners: dict | None, beneficiary: di
     count = len(entries) + own
     facts["qbi_business_count"] = Fact(count, "computed", ref + (" and the return's own business" if own else ""))
     for i, q in enumerate(entries[:8], 1):
-        facts[f"qbi_b{i}_income"] = Fact(Decimal(str(q.get("amount", 0))), "computed", ref)
+        facts[f"qbi_b{i}_income"] = Fact(D(q.get("amount", 0)), "computed", ref)
         for key in ("w2_wages", "ubia"):
             if key in q:
-                facts[f"qbi_b{i}_{key}"] = Fact(Decimal(str(q[key])), "computed", ref)
+                facts[f"qbi_b{i}_{key}"] = Fact(D(q[key]), "computed", ref)
         if "sstb" in q:
             facts[f"qbi_b{i}_sstb"] = Fact(q["sstb"], "computed", ref)
     if own and count <= 8:
@@ -815,14 +957,14 @@ def _prepare_estate_trust_k1s(case: dict, year: int, facts: dict, partners: dict
         else:
             for key, name in (("w2_wages", "qbi_w2_wages"), ("ubia", "qbi_ubia"), ("sstb", "qbi_is_sstb")):
                 if key in qbi[0]:
-                    value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
+                    value = qbi[0][key] if key == "sstb" else D(qbi[0][key])
                     _computed(facts, conflicts if conflicts is not None else [], name, value,
                               f"{ref}: box 14 code I, section 199A information", "estate-trust-k1s-and-return-lines")
     for name, value in prepared["facts"].items():
         if value:
             if name in facts:
                 stated = facts[name].value
-                facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
+                facts[name] = Fact(D(stated) + value, "computed", f"stated {stated} plus {value} from the {ref}")
             else:
                 facts[name] = Fact(value, "computed", ref)
     return prepared
@@ -849,7 +991,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
         if found[name]:
             if name in facts:
                 stated = facts[name].value
-                facts[name] = Fact(Decimal(str(stated)) + found[name], "computed",
+                facts[name] = Fact(D(stated) + found[name], "computed",
                                    f"stated {stated} plus {found[name]} from the {ref}")
             else:
                 facts[name] = Fact(found[name], "computed", ref)
@@ -897,7 +1039,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
                              "property or carryover is not supported: Form 4562 line 12 would be divided among them "
                              "(TODO 13.16)")
         facts["f4562_line8"] = Fact(prepared["section_179"], "computed", f"{ref}: the section 179 deduction, Form 4562 line 6")
-        r = Evaluation(kb.registry, year, facts).run(["form_4562_line12"]) if kb else None
+        r = Evaluation(kb.registry, year, facts).run(["form_4562_line12"], guards=False) if kb else None
         if r is not None and "form_4562_line12" in r.values and r.values["form_4562_line12"] < prepared["section_179"]:
             raise ValueError(f"Form 4562 line 12 allows {r.values['form_4562_line12']} of the {prepared['section_179']} "
                              f"section 179 deduction from the K-1s (partnership box 12, S corporation box 11): the "
@@ -912,7 +1054,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
         else:
             for key, name in (("w2_wages", "qbi_w2_wages"), ("ubia", "qbi_ubia"), ("sstb", "qbi_is_sstb")):
                 if key in qbi[0]:
-                    value = qbi[0][key] if key == "sstb" else Decimal(str(qbi[0][key]))
+                    value = qbi[0][key] if key == "sstb" else D(qbi[0][key])
                     _computed(facts, conflicts, name, value, f"{ref}: section 199A information", "partnership-k1s-and-return-lines")
     return prepared
 
@@ -966,7 +1108,7 @@ def _prepare_rentals(case: dict, year: int, facts: dict, conflicts: list) -> dic
             continue
         if name in facts and (name.startswith("f8582_") or name.startswith("eic_ws1_")):
             stated = facts[name].value
-            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"{stated} plus {value} from the {ref}")
+            facts[name] = Fact(D(stated) + value, "computed", f"{stated} plus {value} from the {ref}")
         else:
             _computed(facts, conflicts, name, value, ref, "rentals-and-return-lines")
     if (prepared["passive"] or prepared["facts"]["eic_ws1_royalty_rental_income"]) and "eic_worksheet1_items" not in facts:
@@ -982,27 +1124,28 @@ def _passive_farm(year: int, kb: KnowledgeBase, facts: dict) -> list:
     loss on Form 8582, not a current-year loss (Instructions for Form 8582, Former Passive Activities). Returns its
     activity, or [] with no passive farm or a missing fact (the main evaluation then asks for it)."""
     mp = facts.get("schedule_f_material_participation")
-    net = Decimal(str(facts["schedule_f_net_profit"].value)) if "schedule_f_net_profit" in facts else Decimal(0)
-    prior = Decimal(str(facts["schedule_f_prior_unallowed"].value)) if "schedule_f_prior_unallowed" in facts else Decimal(0)
+    net = D(facts["schedule_f_net_profit"].value) if "schedule_f_net_profit" in facts else Decimal(0)
+    prior = D(facts["schedule_f_prior_unallowed"].value) if "schedule_f_prior_unallowed" in facts else Decimal(0)
     if prior < 0:
         raise ValueError("schedule_f_prior_unallowed is a loss carried forward: give it as a positive amount")
-    if mp is None or (mp.value is not False and not prior) or (not net and not prior):
+    mp_val = coerce(kb.registry.inputs.get("schedule_f_material_participation"), mp.value, "schedule_f_material_participation") if mp is not None else None
+    if mp_val is None or (mp_val is not False and not prior) or (not net and not prior):
         return []
-    former = mp.value is not False
+    former = mp_val is not False
     for name in ("schedule_f_passive_line34", "schedule_f_passive_unallowed"):
         if name in facts:
             raise ValueError(f"{name} is figured from Form 8582: give schedule_f_net_profit and schedule_f_prior_unallowed")
     v = Evaluation(kb.registry, year, facts).run(["farm_at_risk_line34"], guards=False).values
     if "farm_at_risk_line34" not in v:
         return []
-    amount = Decimal(str(v["farm_at_risk_line34"]))
+    amount = D(v["farm_at_risk_line34"])
     income = min(max(Decimal(0), amount), prior) if former else max(Decimal(0), amount)
     act = {"partnership": None, "property": None, "farm": True, "class": "trade_or_business", "part": "V",
            "income": income, "loss": Decimal(0) if former else max(Decimal(0), -amount), "prior": prior,
            "former_passive": former}
     for line, value in (("2a", act["income"]), ("2b", act["loss"]), ("2c", act["prior"])):
         name = f"f8582_line{line}"
-        stated = Decimal(str(facts[name].value)) if name in facts else Decimal(0)
+        stated = D(facts[name].value) if name in facts else Decimal(0)
         facts[name] = Fact(stated + value, "computed", f"Form 8582 line {line} with the Schedule F farm without "
                                                        "material participation")
     return [act]
@@ -1050,7 +1193,7 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
                         ("eic_ws1_passive_losses", v["f8582_line11"] - farm_allowed)):
         if name in facts:
             stated = facts[name].value
-            facts[name] = Fact(Decimal(str(stated)) + value, "computed", f"stated {stated} plus {value} from the {ref}")
+            facts[name] = Fact(D(stated) + value, "computed", f"stated {stated} plus {value} from the {ref}")
         else:
             facts[name] = Fact(value, "computed", f"{ref}: line {'10' if name.endswith('income') else '11'}")
 
@@ -1086,7 +1229,7 @@ def _k1_qbi_after_8582(partners: dict, activities: list, year: int, facts: dict)
             facts[f"qbi_b{n}_income"] = Fact(included, "computed", col.ref)
     ref = "the QBI of K-1s whose passive losses Form 8582 limits (Regulations section 1.199A-3(b)(1)(iv))"
     if delta and "k1_qbi" in facts and facts["k1_qbi"].source == "computed":
-        facts["k1_qbi"] = Fact(Decimal(str(facts["k1_qbi"].value)) + delta, "computed",
+        facts["k1_qbi"] = Fact(D(facts["k1_qbi"].value) + delta, "computed",
                                f"{facts['k1_qbi'].ref}, with {ref}")
     if prior_qbi:
         _add_qbi_loss_carryforward(facts, prior_qbi, "The QBI part of the K-1s' prior passive losses allowed this year "
@@ -1097,7 +1240,7 @@ def _add_qbi_loss_carryforward(facts: dict, amount: Decimal, ref: str) -> None:
     """Adds a prior loss's QBI part to Form 8995 line 3 (qbi_loss_carryforward, a positive loss)."""
     if "qbi_loss_carryforward" in facts:
         old = facts["qbi_loss_carryforward"]
-        facts["qbi_loss_carryforward"] = Fact(Decimal(str(old.value)) + amount, "computed", f"{old.ref}; {ref}"
+        facts["qbi_loss_carryforward"] = Fact(D(old.value) + amount, "computed", f"{old.ref}; {ref}"
                                               if old.source == "computed" else f"stated {old.value} plus {ref}")
     else:
         facts["qbi_loss_carryforward"] = Fact(amount, "computed", ref)
@@ -1109,13 +1252,14 @@ def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
     pre-2018 NOL. Runs after every other fact-building pass."""
     if "nol_taxable_income_without_nol" in facts:
         return
-    if all(Decimal(str(facts[n].value)) <= 0 for n in ("nol_carryover", "nol_carryover_pre2018") if n in facts):
+    if all(D(facts[n].value) <= 0 for n in ("nol_carryover", "nol_carryover_pre2018") if n in facts):
         return
     trial = {**facts, "nol_deduction": Fact(Decimal(0), "computed", "first pass without the NOL deduction")}
-    v = Evaluation(kb.registry, year, trial).run(["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values
+    v = Evaluation(kb.registry, year, trial, allow_overrides=True).run(
+        ["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values
     if "taxable_income_before_floor" not in v or "qbi_deduction_line" not in v:
         return   # the work product names what is missing
-    value = Decimal(str(v["taxable_income_before_floor"])) + Decimal(str(v["qbi_deduction_line"]))
+    value = D(v["taxable_income_before_floor"]) + D(v["qbi_deduction_line"])
     facts["nol_taxable_income_without_nol"] = Fact(value, "computed", "IRC §172(a)(2)(B)(ii)(I): taxable income "
                                                    "figured without the NOL and QBI deductions (first pass)")
 
@@ -1209,7 +1353,7 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
             _computed(facts, conflicts, name, value, ref, "property-sales-and-form-4797-lines")
     outs = {"forms_schedule_d_line11": "schedule_d_line11", "forms_schedule_d_line4": "schedule_d_line4",
             "form_4797_ordinary_gain": "form_4797_other_gains", "form_4797_unrecaptured_1250": "unrecaptured_1250_form_4797"}
-    r = Evaluation(kb.registry, year, facts).run(list(outs) + ["form_4797_capital_gain"])
+    r = Evaluation(kb.registry, year, facts).run(list(outs) + ["form_4797_capital_gain"], guards=False)
     v = r.values
     for out, fact in outs.items():
         if out in v and (v[out] or fact in facts):

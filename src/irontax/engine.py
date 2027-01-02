@@ -17,6 +17,13 @@ from .rules import InputSpec, Registry, Rule, RuleException
 
 FACT_SOURCES = ("document", "client_statement", "assumption", "computed", "user")
 
+# Core inputs that are legally non-negative dollar amounts (never negative on a valid return).
+NON_NEGATIVE_INPUTS = frozenset({
+    "wages", "federal_withholding", "ss_wages", "spouse_ss_wages",
+    "ss_tax_withheld", "medicare_wages", "medicare_tax_withheld",
+    "estimated_payments", "ca_withholding", "ca_estimated_payments",
+})
+
 
 @dataclass
 class Fact:
@@ -42,11 +49,13 @@ class Fact:
 
 
 def coerce(spec: InputSpec | None, raw: Any, name: str) -> Any:
-    if spec is None:
-        # A stated value of a rule output (facts take precedence over producers): numbers become Decimal.
-        return D(raw) if isinstance(raw, (int, float)) and not isinstance(raw, bool) else raw
-    t = spec.type
     try:
+        if spec is None:
+            # A stated value of a rule output (facts take precedence over producers): numbers become Decimal.
+            if isinstance(raw, Decimal) or (isinstance(raw, (int, float)) and not isinstance(raw, bool)):
+                return D(raw)
+            return raw
+        t = spec.type
         if t == "bool":
             if isinstance(raw, bool):
                 return raw
@@ -54,7 +63,10 @@ def coerce(spec: InputSpec | None, raw: Any, name: str) -> Any:
                 return raw.lower() in ("true", "yes")
             raise ValueError("expected true/false")
         if t in ("money", "number"):
-            return D(raw)
+            v = D(raw)
+            if name in NON_NEGATIVE_INPUTS and v < 0:
+                raise ValueError("expected a non-negative amount (>= 0)")
+            return v
         if t == "count":
             v = D(raw)
             if v < 0 or v != v.to_integral_value():
@@ -118,6 +130,7 @@ class Result:
     timing: list[str] = field(default_factory=list)
     authorities: list[str] = field(default_factory=list)
     exceptions_applied: list[dict] = field(default_factory=list)
+    overridden_outputs: list[dict] = field(default_factory=list)
 
     @property
     def complete(self) -> bool:
@@ -132,32 +145,46 @@ class Result:
             "assumptions": to_jsonable(self.assumptions), "unknown_facts": self.unknown_facts,
             "rules_applied": self.rules_applied, "rules_not_applicable": self.rules_not_applicable,
             "exceptions_applied": self.exceptions_applied,
+            "overridden_outputs": self.overridden_outputs,
             "guards_fired": self.guards_fired, "guards_undetermined": self.guards_undetermined,
             "forms": self.forms, "documentation": self.documentation, "timing": self.timing,
             "authorities": self.authorities, "trace": [t.to_dict() for t in self.trace],
         }
 
 
+def _rule_prefix(rule_id: str) -> str | None:
+    """Return the return-scope prefix (e.g. 'fed.ind.', 'fed.corp.', 'ca.ind.') or None for unprefixed rules."""
+    if rule_id.startswith(("fed.", "ca.")) and rule_id.count(".") >= 2:
+        parts = rule_id.split(".")
+        return f"{parts[0]}.{parts[1]}."
+    return None
+
+
 class Evaluation:
     """One evaluation of the registry for a tax year over a set of facts."""
 
-    def __init__(self, registry: Registry, tax_year: int, facts: dict[str, Any]):
+    def __init__(self, registry: Registry, tax_year: int, facts: dict[str, Any], *, allow_overrides: bool = False):
         self.registry = registry
         self.tax_year = int(tax_year)
         self.facts = {k: Fact.of(v) for k, v in facts.items()}
+        self.allow_overrides = allow_overrides
         self._values: dict[str, Any] = {}
         self._failed: dict[str, Exception] = {}
         self._steps: dict[tuple[str, str], Any] = {}
         self._step_failed: dict[tuple[str, str], Exception] = {}
         self._applies: dict[str, bool] = {}
+        self._applies_auth: dict[str, list[str]] = {}
         self._resolving: list[str] = []
+        self._resolving_steps: list[tuple[str, str]] = []
         self._outputs_seen: set[str] = set()  # rule outputs reached from inside their own rule
         self.result = Result(tax_year=self.tax_year)
 
     # ------------------------------------------------------------------ public
-    def run(self, targets: list[str], guards: bool = True, skip_guards: tuple[str, ...] = ()) -> Result:
+    def run(self, targets: list[str], guards: bool = True, skip_guards: tuple[str, ...] | None = None) -> Result:
         """Evaluate ``targets``, running the guard rules unless ``guards`` is False; a guard whose id starts with one
-        of ``skip_guards`` (the rule id prefix of another kind of return, such as "fed.corp.") does not run."""
+        of ``skip_guards`` (the rule id prefix of another kind of return, such as "fed.corp.") does not run.
+        When ``skip_guards`` is None and ``targets`` is non-empty, guards are scoped to the return prefixes
+        active in ``targets`` and the rules applied."""
         res = self.result
         for t in targets:
             if t not in self.registry.producers and t not in self.registry.inputs:
@@ -169,7 +196,7 @@ class Evaluation:
             except Abstain as a:
                 res.abstained[t] = a.reason
         if guards:
-            self._run_guards(skip_guards)
+            self._run_guards(skip_guards, targets)
         res.missing = sorted({n for names in res.unresolved.values() for n in names})
         res.unknown_facts = sorted(n for n in self.facts if n not in self.registry.inputs
                                    and n not in self.registry.producers)
@@ -177,8 +204,11 @@ class Evaluation:
         res.forms = _unique(f for r in applied for f in r.forms)
         res.documentation = _unique(d for r in applied for d in r.documentation)
         res.timing = _unique(t for r in applied for t in r.timing)
-        res.authorities = _unique(self._auth([a for r in applied for a in r.authorities])
-                                  + [a for s in res.trace for a in s.authorities])
+        res.authorities = _unique(
+            self._auth([a for r in applied for a in r.authorities])
+            + [a for r in res.rules_applied for a in self._applies_auth.get(r, ())]
+            + [a for s in res.trace for a in s.authorities]
+        )
         return res
 
     def get(self, name: str) -> Any:
@@ -208,10 +238,24 @@ class Evaluation:
         spec = self.registry.inputs.get(name)
         if name in self.facts:
             fact = self.facts[name]
+            prod = self.registry.producers.get(name)
+            if prod is not None and not self.allow_overrides:
+                self._covers(prod, name)
             value = coerce(spec, fact.value, name)
             self.result.facts_used[name] = fact
             if fact.source == "assumption":
                 self.result.assumptions.append({"name": name, "value": value, "note": fact.ref or "stated as an assumption", "origin": "caller"})
+            if prod is not None and not self.allow_overrides:
+                if not any(o["name"] == name for o in self.result.overridden_outputs):
+                    self.result.overridden_outputs.append(
+                        {"name": name, "rule": prod.id, "value": to_jsonable(value),
+                         "source": fact.source, "ref": fact.ref}
+                    )
+                self.result.trace.append(
+                    TraceStep(prod.id, prod.version, name, "", "caller override",
+                              {name: value}, value, [],
+                              note="rule output overridden by caller fact; rule was not computed")
+                )
             return value
         if name in self.registry.producers:
             return self._output(self.registry.producers[name], name)
@@ -238,8 +282,9 @@ class Evaluation:
         self._covers(rule, name)
         if not self._rule_applies(rule):
             value = rule.otherwise.get(name, D(0))
+            auth = _unique(self._auth(rule.authorities) + self._applies_auth.get(rule.id, []))
             self.result.trace.append(TraceStep(rule.id, rule.version, name, "", "not applicable",
-                                               {}, value, self._auth(rule.authorities), note="rule does not apply"))
+                                               {}, value, auth, note="rule does not apply"))
             return value
         return self._step(rule, name)
 
@@ -247,33 +292,39 @@ class Evaluation:
         if rule.id in self._applies:
             return self._applies[rule.id]
         applies = True
+        param_auths: list[str] = []
         if rule.applies_if is not None:
-            applies = bool(rule.applies_if.evaluate(self._resolver(rule, {})))
+            applies = bool(rule.applies_if.evaluate(self._resolver(rule, {}, param_auths)))
         self._applies[rule.id] = applies
+        self._applies_auth[rule.id] = _unique(param_auths)
         if not applies and rule.id not in self.result.rules_not_applicable:
             self.result.rules_not_applicable.append(rule.id)
         return applies
 
-    def _resolver(self, rule: Rule, used: dict):
+    def _resolver(self, rule: Rule, used: dict, param_auths: list[str] | None = None):
         def resolve(n: str) -> Any:
             if n.startswith(SUPPLIED):
                 v = any(x in self.facts for x in n[len(SUPPLIED):].split(","))
                 used[f"supplied({n[len(SUPPLIED):]})"] = v
                 return v
-            if n in rule.steps:
+            if n in rule.outputs and n in self.facts:
+                v = self.get(n)
+            elif n in rule.steps:
                 v = self._step(rule, n)
             elif n in rule.params:
-                v = self._param(rule, n)
+                v = self._param(rule, n, param_auths)
             else:
                 v = self.get(n)
             used[n] = v
             return v
         return resolve
 
-    def _param(self, rule: Rule, name: str) -> Any:
+    def _param(self, rule: Rule, name: str, param_auths: list[str] | None = None) -> Any:
         p = rule.params[name]
         if self.tax_year not in p.by_year:
             raise Abstain(f"{rule.id}.{name}", f"no value of parameter {name} for tax year {self.tax_year}")
+        if param_auths is not None and p.authority:
+            param_auths.extend(self._auth(p.authority))
         return p.by_year[self.tax_year]
 
     def _step(self, rule: Rule, step_name: str) -> Any:
@@ -282,11 +333,16 @@ class Evaluation:
             return self._steps[key]
         if key in self._step_failed:
             raise self._step_failed[key]
+        if key in self._resolving_steps:
+            chain = [f"{r}.{s}" for r, s in self._resolving_steps[self._resolving_steps.index(key):] + [key]]
+            raise RuleError("circular step dependency: " + " -> ".join(chain))
         step = rule.steps[step_name]
         if step_name in rule.outputs:
             self._outputs_seen.add(step_name)
         used: dict = {}
-        resolve = self._resolver(rule, used)
+        param_auths: list[str] = []
+        resolve = self._resolver(rule, used, param_auths)
+        self._resolving_steps.append(key)
         try:
             applied = self._exception_for(rule, step_name, resolve)
             if applied is not None:
@@ -294,13 +350,19 @@ class Evaluation:
                 self.result.exceptions_applied.append({"rule": rule.id, "exception": applied.id,
                                                        "description": applied.description,
                                                        "authority": self._auth(applied.authority)})
-                expr, auth, exc_id = applied.value.source, self._auth(applied.authority), applied.id
+                expr = applied.value.source
+                auth = _unique(self._auth(applied.authority) + param_auths)
+                exc_id = applied.id
             else:
                 value = step.expr.evaluate(resolve)
-                expr, auth, exc_id = step.expr.source, self._auth(step.authority or rule.authorities), None
+                expr = step.expr.source
+                auth = _unique(self._auth(step.authority or rule.authorities) + param_auths)
+                exc_id = None
         except (Missing, Abstain) as exc:
             self._step_failed[key] = exc
             raise
+        finally:
+            self._resolving_steps.pop()
         self._steps[key] = value
         if rule.id not in self.result.rules_applied:
             self.result.rules_applied.append(rule.id)
@@ -320,21 +382,69 @@ class Evaluation:
         return not any(self._exception_applies(u, resolve) for u in exc.unless)
 
     # ------------------------------------------------------------------ guards
-    def _run_guards(self, skip: tuple[str, ...] = ()) -> None:
+    def _guard_prefixes(self, targets: list[str] | None) -> tuple[str, ...] | None:
+        if not targets:
+            return None
+        prefixes: set[str] = set()
+        for t in targets:
+            prod = self.registry.producers.get(t)
+            if prod is not None:
+                p = _rule_prefix(prod.id)
+                if p:
+                    prefixes.add(p)
+        for rid in self.result.rules_applied + self.result.rules_not_applicable:
+            p = _rule_prefix(rid)
+            if p:
+                prefixes.add(p)
+        if not prefixes:
+            return None
+        if "fed.ind." in prefixes:
+            prefixes.add("ca.ind.")
+        if "ca.ind." in prefixes:
+            prefixes.add("fed.ind.")
+        return tuple(sorted(prefixes))
+
+    def _run_guards(self, skip: tuple[str, ...] | None = None, targets: list[str] | None = None) -> None:
+        active_prefixes = self._guard_prefixes(targets) if skip is None else None
+        touched = self.touched()
+        # Evaluate guards in an isolated child Evaluation that reuses already-computed caches
+        # without polluting self.result (trace, assumptions, rules_applied, forms, authorities).
+        guard_ev = Evaluation(self.registry, self.tax_year, self.facts, allow_overrides=self.allow_overrides)
+        guard_ev._values = dict(self._values)
+        guard_ev._failed = dict(self._failed)
+        guard_ev._steps = dict(self._steps)
+        guard_ev._step_failed = dict(self._step_failed)
+        guard_ev._applies = dict(self._applies)
+        guard_ev._applies_auth = {k: list(v) for k, v in self._applies_auth.items()}
         for rule in self.registry.guards():
-            if not rule.covers(self.tax_year) or rule.id.startswith(skip):
+            if not rule.covers(self.tax_year):
                 continue
-            entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
-                     "todo": rule.todo, "authorities": self._auth(rule.authorities), "affects": rule.affects}
+            if skip is not None:
+                if rule.id.startswith(skip):
+                    continue
+            elif active_prefixes is not None:
+                if not (set(rule.affects) & touched) and _rule_prefix(rule.id) is not None \
+                        and not rule.id.startswith(active_prefixes):
+                    continue
+            param_auths: list[str] = []
             try:
-                fired = bool(rule.condition.evaluate(self._resolver(rule, {})))
+                fired = bool(rule.condition.evaluate(guard_ev._resolver(rule, {}, param_auths)))
             except Missing as m:
+                entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
+                         "todo": rule.todo, "authorities": _unique(self._auth(rule.authorities) + param_auths),
+                         "affects": rule.affects}
                 self.result.guards_undetermined.append({**entry, "missing": sorted(m.names)})
                 continue
             except Abstain as a:
+                entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
+                         "todo": rule.todo, "authorities": _unique(self._auth(rule.authorities) + param_auths),
+                         "affects": rule.affects}
                 self.result.guards_undetermined.append({**entry, "missing": [], "reason": a.reason})
                 continue
             if fired:
+                entry = {"rule": rule.id, "provision": rule.provision, "message": rule.message,
+                         "todo": rule.todo, "authorities": _unique(self._auth(rule.authorities) + param_auths),
+                         "affects": rule.affects}
                 self.result.guards_fired.append(entry)
 
 
@@ -347,8 +457,9 @@ def _unique(items) -> list:
     return out
 
 
-def evaluate(registry: Registry, tax_year: int, facts: dict[str, Any], targets: list[str]) -> Result:
-    return Evaluation(registry, tax_year, facts).run(targets)
+def evaluate(registry: Registry, tax_year: int, facts: dict[str, Any], targets: list[str],
+             *, guards: bool = True, skip_guards: tuple[str, ...] | None = None) -> Result:
+    return Evaluation(registry, tax_year, facts).run(targets, guards=guards, skip_guards=skip_guards)
 
 
 def as_decimal(v: Any) -> Decimal:

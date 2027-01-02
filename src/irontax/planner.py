@@ -14,6 +14,7 @@ import datetime as _dt
 import itertools
 import json
 from dataclasses import dataclass, field
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +22,7 @@ from .engine import Evaluation, Fact, coerce
 from .errors import ExprError, Missing
 from .expr import Compiled, compile_expr
 from .knowledge import KnowledgeBase, load_knowledge
-from .money import to_jsonable
+from .money import D, to_jsonable
 
 RISK_ORDER = {"low": 0, "medium": 1, "high": 2}
 # Deadline anchors. Only the end of a calendar tax year is computed; filing due dates are not
@@ -179,11 +180,31 @@ def validate_actions(actions: list[Action], kb: KnowledgeBase) -> list[str]:
             problems.append(f"action {a.id}: risk must be low/medium/high")
         anchor = a.deadline_anchor
         if anchor and anchor not in ANCHORS:
-            try:
-                assert anchor.startswith("date:")
-                _dt.date.fromisoformat(anchor[5:])
-            except (AssertionError, ValueError):
+            if not anchor.startswith("date:"):
                 problems.append(f"action {a.id}: unknown deadline_anchor {anchor!r}")
+            else:
+                try:
+                    _dt.date.fromisoformat(anchor[5:])
+                except ValueError:
+                    problems.append(f"action {a.id}: unknown deadline_anchor {anchor!r}")
+    # Check prerequisite cycles
+    by_id = {a.id: a for a in actions}
+    state: dict[str, int] = {}
+
+    def visit(aid: str, stack: list[str]) -> None:
+        state[aid] = 1
+        for dep in by_id[aid].after:
+            if dep not in by_id:
+                continue
+            if state.get(dep) == 1:
+                problems.append("action prerequisite cycle: " + " -> ".join(stack[stack.index(dep):] + [dep]))
+            elif dep not in state:
+                visit(dep, stack + [dep])
+        state[aid] = 2
+
+    for aid in sorted(by_id):
+        if aid not in state:
+            visit(aid, [aid])
     return problems
 
 
@@ -214,6 +235,15 @@ class PlanResult:
                                for a in c["actions"]) or "Baseline (no change)"
             lines.append(f"| {i} | {steps} | {to_jsonable(c['result'].get('total_tax'))} | "
                          f"{to_jsonable(c['change'])} | {c['risk']} | {c['complexity']} |")
+        guarded_rows = [c for c in self.ranked if c.get("guards") or c.get("guards_undetermined")]
+        if guarded_rows:
+            lines += ["", "## Open guards (unsupported provisions on ranked plans)", ""]
+            for c in guarded_rows:
+                label = " + ".join(a["id"] for a in c["actions"]) or "baseline"
+                for g in c.get("guards", []):
+                    lines.append(f"- {label}: {g} (may apply)")
+                for g in c.get("guards_undetermined", []):
+                    lines.append(f"- {label}: {g['provision']} (cannot be ruled out)")
         if self.rejected:
             lines += ["", "## Not permitted or not evaluable", ""]
             lines += [f"- {' + '.join(r['actions'])}: {r['reason']}" for r in self.rejected]
@@ -252,24 +282,76 @@ def _resolver(kb, facts, year: int | None = None):
     return resolve
 
 
+def _truthy_flag(fact: Fact | None) -> bool:
+    if fact is None:
+        return False
+    v = fact.value
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str) and v.lower() in ("true", "yes", "false", "no"):
+        return v.lower() in ("true", "yes")
+    return False
+
+
+def _same_value(cur: Fact, proposed: Any, spec) -> bool:
+    try:
+        a = coerce(spec, cur.value, spec.name if spec else "")
+    except (ExprError, ValueError):
+        a = cur.value
+    if isinstance(a, Decimal) and isinstance(proposed, (int, float, Decimal)) and not isinstance(proposed, bool):
+        try:
+            return a == D(proposed)
+        except ValueError:
+            return False
+    return a == proposed
+
+
+def _guard_undetermined_row(g: dict) -> dict:
+    row = {"rule": g["rule"], "provision": g["provision"], "missing": g.get("missing", [])}
+    if g.get("reason"):
+        row["reason"] = g["reason"]
+    return row
+
+
 def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize_total_tax",
          max_actions: int = 2, actions_dir: Path | None = None) -> PlanResult:
+    from .pipeline import _skip_guards
+
+    if not isinstance(case, dict):
+        raise ValueError(f"case must be a mapping, got {type(case).__name__}")
+    if "tax_year" not in case or isinstance(case["tax_year"], bool) or not isinstance(case["tax_year"], (int, str)):
+        raise ValueError(f"tax_year must be an integer, got {case.get('tax_year')!r}")
+    try:
+        year = int(case["tax_year"])
+    except (TypeError, ValueError):
+        raise ValueError(f"tax_year must be an integer, got {case.get('tax_year')!r}") from None
+    raw_facts = case.get("facts")
+    if raw_facts is None:
+        raw_facts = {}
+    elif not isinstance(raw_facts, dict):
+        raise ValueError(f"facts must be a mapping, got {type(raw_facts).__name__}")
+    if isinstance(max_actions, bool) or not isinstance(max_actions, int):
+        raise ValueError(f"max_actions must be an integer, got {max_actions!r}")
+
     kb = kb or load_knowledge()
     if objective not in OBJECTIVES:
         raise ValueError(f"unknown objective {objective!r}; choose from {sorted(OBJECTIVES)}")
-    year = int(case["tax_year"])
-    facts = {k: Fact.of(v) for k, v in (case.get("facts") or {}).items()}
+    facts = {k: Fact.of(v) for k, v in raw_facts.items()}
     actions, pending = load_actions(actions_dir or kb.root / "planning")
     score = OBJECTIVES[objective]
     calendar = dict(case.get("calendar") or {})
     as_of = case.get("as_of")
     as_of = _dt.date.fromisoformat(str(as_of)).isoformat() if as_of else None
     dues: dict[str, tuple[str | None, str]] = {}
+    skip = _skip_guards("1040")
+    obj_targets = ["total_tax"] if objective == "minimize_total_tax" else list(TARGETS)
 
-    base = Evaluation(kb.registry, year, facts).run(TARGETS)
+    base_ev = Evaluation(kb.registry, year, facts)
+    base = base_ev.run(TARGETS, skip_guards=skip)
     if not base.complete:
         return PlanResult(objective, year, _summ(base), [], [{"actions": ["baseline"], "reason":
                           "baseline cannot be computed: " + _why(base)}], pending)
+    base_guard_rules = {g["rule"] for g in base.guards_fired}
 
     resolve = _resolver(kb, facts, year)
     applicable, rejected = [], []
@@ -288,11 +370,19 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
             rejected.append({"actions": [a.id], "reason": "not evaluable without facts: " + ", ".join(missing_req)
                              + (f" ({a.notes})" if a.notes else "")})
             continue
-        if a.requires_business_purpose and not facts.get("business_purpose_documented"):
+        if a.requires_business_purpose and not _truthy_flag(facts.get("business_purpose_documented")):
             rejected.append({"actions": [a.id], "reason": "not permitted: requires a documented business purpose "
                                                           "and economic substance"})
             continue
-        if all(f in facts and str(facts[f].value) == str(e.evaluate(resolve)) for f, e in a.effects.items()):
+        try:
+            already = all(
+                f in facts and _same_value(facts[f], e.evaluate(resolve), kb.registry.inputs.get(f))
+                for f, e in a.effects.items()
+            )
+        except (Missing, ExprError) as exc:
+            rejected.append({"actions": [a.id], "reason": f"effects cannot be evaluated: {exc}"})
+            continue
+        if already:
             continue  # already the taxpayer's position
         dues[a.id] = a.due(year, calendar)
         due = dues[a.id][0]
@@ -301,12 +391,17 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
             continue
         applicable.append(a)
 
-    baseline_row = {"actions": [], "result": _summ(base), "change": 0, "complexity": 0, "risk": "low", "cost": 0,
-                    "guards": [g["provision"] for g in base.guards_fired]}
+    baseline_row = {
+        "actions": [], "result": _summ(base), "change": 0, "complexity": 0, "risk": "low", "cost": 0,
+        "guards": [g["provision"] for g in base.guards_fired],
+        "guards_undetermined": [_guard_undetermined_row(g) for g in base.guards_undetermined],
+        "guarded": bool(base.guards_fired or base.guards_undetermined),
+    }
     candidates = [baseline_row]
     no_effect: list[list[str]] = []
     seen: dict[frozenset, dict] = {frozenset(): _summ(base)}
-    for n in range(1, max(0, max_actions) + 1):
+    limit = min(max(0, max_actions), len(applicable))
+    for n in range(1, limit + 1):
         for combo in itertools.combinations(applicable, n):
             ids = {a.id for a in combo}
             if any(x in ids for a in combo for x in a.excludes):
@@ -316,25 +411,62 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
                 rejected.append({"actions": sorted(ids), "reason": "missing prerequisite steps: " + ", ".join(missing_prereq)})
                 continue
             g = Graph()
+            by_id = {a.id: a for a in combo}
+            # Add all nodes before linking so forward `after` references never fail.
+            for a in combo:
+                g.add(Node(a.id, "transaction", {"title": a.title, "due": dues[a.id][0]}, status="proposed"))
+            for a in combo:
+                for x in a.after:
+                    if x in ids:
+                        g.link(a.id, "depends_on", x)
+            try:
+                order = g.order()
+            except ValueError as exc:
+                rejected.append({"actions": sorted(ids), "reason": str(exc)})
+                continue
             new_facts = dict(facts)
             sets: dict[str, dict] = {}
-            for a in combo:
+            eval_err = None
+            for aid in order:
+                a = by_id[aid]
                 for f, e in a.effects.items():
-                    new_facts[f] = Fact(e.evaluate(_resolver(kb, new_facts, year)), "assumption", f"proposed: {a.title}")
+                    try:
+                        val = e.evaluate(_resolver(kb, new_facts, year))
+                    except (Missing, ExprError) as exc:
+                        eval_err = f"effect {f} cannot be evaluated: {exc}"
+                        break
+                    new_facts[f] = Fact(val, "assumption", f"proposed: {a.title}")
                     sets.setdefault(a.id, {})[f] = new_facts[f].value
-            for a in combo:
-                g.propose(a.id, {"title": a.title, "due": dues[a.id][0]}, [x for x in a.after if x in ids])
-            r = Evaluation(kb.registry, year, new_facts).run(TARGETS)
+                if eval_err:
+                    break
+            if eval_err:
+                rejected.append({"actions": sorted(ids), "reason": eval_err})
+                continue
+            ev = Evaluation(kb.registry, year, new_facts)
+            r = ev.run(TARGETS, skip_guards=skip)
             if not r.complete:
                 rejected.append({"actions": sorted(ids), "reason": "not evaluable: " + _why(r)})
+                continue
+            # Reject plans where an unsupported provision is undetermined, newly triggered, or affects the objective.
+            obj_ev = Evaluation(kb.registry, year, new_facts)
+            obj_ev.run(obj_targets, guards=False)
+            obj_touched = obj_ev.touched() | set(obj_targets)
+            blocking_guards = [
+                x["provision"] for x in r.guards_fired
+                if (set(x["affects"]) & obj_touched) or x["rule"] not in base_guard_rules
+            ] + [
+                f"{x['provision']} (cannot be ruled out)" for x in r.guards_undetermined
+            ]
+            if blocking_guards:
+                rejected.append({"actions": sorted(ids),
+                                 "reason": "guarded: unsupported provision may apply or cannot be ruled out: "
+                                           + ", ".join(blocking_guards)})
                 continue
             seen[frozenset(ids)] = _summ(r)
             # a step that changes nothing relative to the same plan without it adds only work
             if any(seen.get(frozenset(ids - {a.id})) == _summ(r) for a in combo):
                 no_effect.append(sorted(ids))
                 continue
-            order = g.order()
-            by_id = {a.id: a for a in combo}
             candidates.append({
                 "actions": [{**by_id[i].summary(), "sets": to_jsonable(sets.get(i, {})), "due": dues[i][0],
                              "due_note": dues[i][1]} for i in order],
@@ -344,6 +476,8 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
                 "risk": max((a.risk for a in combo), key=RISK_ORDER.get),
                 "cost": sum(a.cost for a in combo),
                 "guards": [x["provision"] for x in r.guards_fired],
+                "guards_undetermined": [_guard_undetermined_row(x) for x in r.guards_undetermined],
+                "guarded": bool(r.guards_fired or r.guards_undetermined),
                 "graph": g.to_dict(),
             })
     candidates.sort(key=lambda c: (score(c["result"]), RISK_ORDER[c["risk"]], c["complexity"], c["cost"]))

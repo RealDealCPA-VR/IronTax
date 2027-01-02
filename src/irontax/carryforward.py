@@ -16,7 +16,7 @@ from typing import Any
 from . import form4562, form6252, form8824
 from .engine import Evaluation, Fact
 from .knowledge import KnowledgeBase, load_knowledge
-from .money import to_jsonable
+from .money import D, round_half_up, to_jsonable
 
 CENT = Decimal("0.01")
 
@@ -231,16 +231,19 @@ def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]
     """Next year's rentals (Schedule E Part I) with their carry keys, and what could not be figured: each property
     keeps its descriptive keys; its unallowed loss (Form 8582) becomes prior_unallowed, its Worksheet 5-1 lines 7a
     and 7b the operating and depreciation carryovers, and the loss Form 6198 did not allow prior_at_risk. Next year's rents, expenses and days are left to fill in."""
+    descs = [str(p.get("description", f"Property {chr(64 + n)}")) for n, p in enumerate(properties, 1)]
+    if len(set(descs)) != len(descs):
+        raise ValueError("two rental properties share a description, so their carryforwards cannot be matched: "
+                         "give each property its own description")
     rows = {r["description"]: r for r in schedule_e.get("rows", [])}
     out, not_figured = [], []
-    for n, p in enumerate(properties, 1):
-        name = str(p.get("description", f"Property {chr(64 + n)}"))
+    for name, p in zip(descs, properties):
         nxt = {k: p[k] for k in RENTAL_KEEP if k in p}
         nxt.setdefault("description", name)
         row = rows.get(name)
         if row is not None and row["type"] != 6 and not row.get("nonpassive") and "unallowed" not in row:
             not_figured.append({"carryover": f"rental {name}: unallowed passive loss", "into": "prior_unallowed",
-                                "needs": ["Form 8582"]})
+                                "rental": name, "needs": ["Form 8582"]})
         elif row is not None and row.get("unallowed"):
             nxt["prior_unallowed"] = row["unallowed"]
             if row.get("qbi_loss_tracking_next"):   # the QBI Loss Tracking Worksheet rows still suspended
@@ -256,29 +259,60 @@ def _rentals(properties: list, schedule_e: dict) -> tuple[list[dict], list[dict]
     return out, not_figured
 
 
+def _carry_rule_active(prod, into: str, facts: dict[str, Fact], case: dict) -> bool:
+    """True when a carryforward rule that does not cover this tax year has relevant inputs in the case."""
+    if into in facts:
+        return True
+    if prod is not None and (set(prod.inputs) & set(facts)):
+        return True
+    if prod is not None and prod.id == "fed.ind.form_4562" and case.get("assets"):
+        return True
+    if prod is not None and prod.id == "fed.ind.pub526_worksheet2":
+        if any(k.startswith(("gifts_", "charity_")) for k in facts):
+            return True
+    return False
+
+
 def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     """Resolve ``case`` and return {"work_product", "next_year": {tax_year, return, facts, partnership_k1s,
     s_corporation_k1s}, "carried": [...], "not_figured": [...], "review": [...]}."""
-    from .pipeline import RETURNS, resolve
+    from .pipeline import _skip_guards, resolve
 
     kb = kb or load_knowledge()
     wp = resolve(case, kb)
     return_type = str(case.get("return", "1040"))
     year = int(case["tax_year"])
-    facts = {k: Fact.of(v) for k, v in wp.facts["provided"].items()}
+    facts = dict(wp.facts_raw) if getattr(wp, "facts_raw", None) else {
+        k: Fact.of(v) for k, v in wp.facts["provided"].items()
+    }
     names = _carry_names(return_type)
+    eval_names = [n for n in names if (n in kb.registry.inputs
+                                       or (n in kb.registry.producers and kb.registry.producers[n].covers(year)))]
     result = Evaluation(kb.registry, year, facts).run(
-        names, guards=False, skip_guards=tuple(p for r, p in RETURNS.items() if r != return_type)) if names else None
-    values = {n: Decimal(str(v)).quantize(CENT) for n, v in (result.values if result else {}).items() if n in names}
+        eval_names, guards=False, skip_guards=_skip_guards(return_type)) if eval_names else None
+    values = {n: round_half_up(D(v), 2) for n, v in (result.values if result else {}).items() if n in eval_names}
     if return_type == "1120":
         values = _corporate(values)
     next_facts, carried, not_figured = {}, [], []
+    corp_sources = {
+        "corp_nol_pre2018_left": ("corp_nol_carryover_pre2018", "corp_nol_pre2018_used"),
+        "corp_nol_post2017_left": ("corp_nol_carryover_post2017", "corp_nol_post2017_used", "corp_nol_generated"),
+    }
     for out, into in CARRY.get(return_type, []):
         if out not in values:
-            src = out if return_type != "1120" else {"corp_nol_pre2018_left": "corp_nol_pre2018_used",
-                                                     "corp_nol_post2017_left": "corp_nol_post2017_used"}.get(out, out)
-            needs = sorted(set(result.unresolved.get(src, []))) if result else []
-            reason = result.abstained.get(src) if result else None
+            srcs = corp_sources.get(out, (out,)) if return_type == "1120" else (out,)
+            uncovered = [kb.registry.producers[s] for s in srcs
+                         if s in kb.registry.producers and not kb.registry.producers[s].covers(year)]
+            if uncovered:
+                if not any(_carry_rule_active(p, into, facts, case) for p in uncovered):
+                    continue
+                p = uncovered[0]
+                reason = f"rule {p.id} is written for tax years {p.years[0]}-{p.years[1]}, not {year}; IronTax does not extrapolate"
+                not_figured.append({"carryover": out, "into": into, "needs": [], "reason": reason})
+                continue
+            needs = sorted({m for s in srcs for m in (result.unresolved.get(s, []) if result else [])})
+            reasons = [result.abstained[s] for s in srcs if result and s in result.abstained]
+            reason = "; ".join(reasons) if reasons else None
             not_figured.append({"carryover": out, "into": into, "needs": needs,
                                 **({"reason": str(reason)} if reason else {})})
             continue

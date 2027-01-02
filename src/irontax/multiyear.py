@@ -19,6 +19,8 @@ from .knowledge import KnowledgeBase, load_knowledge
 from .money import to_jsonable
 
 K1_KEYS = {"partnership_k1s": "partnership", "s_corporation_k1s": "corporation"}
+RENTAL_CARRY_KEYS = ("prior_unallowed", "prior_unallowed_qbi", "prior_operating_carryover",
+                     "prior_depreciation_carryover", "prior_at_risk")
 
 
 def _merge(carry: dict, nxt: dict, not_figured: list[dict], prev_year: int) -> tuple[dict, list[str]]:
@@ -31,9 +33,19 @@ def _merge(carry: dict, nxt: dict, not_figured: list[dict], prev_year: int) -> t
             raise ValueError(f"{year}: {name} carries from {prev_year} ({value}); leave it out of the {year} facts")
         facts[name] = value
         notes.append(f"{name} {value}")
+    given_rentals = [dict(r) for r in (nxt.get("rentals") or [])]
+    rentals_by_desc: dict[Any, list[dict]] = {}
+    for r in given_rentals:
+        rentals_by_desc.setdefault(r.get("description"), []).append(r)
     for n in not_figured:
-        if n["into"] not in facts:
-            needs = f" (it needs {', '.join(n['needs'])})" if n["needs"] else (f" ({n['reason']})" if n.get("reason") else "")
+        needs = f" (it needs {', '.join(n['needs'])})" if n["needs"] else (f" ({n['reason']})" if n.get("reason") else "")
+        if "rental" in n:
+            rname = n["rental"]
+            rmatch = rentals_by_desc.get(rname, [])
+            if len(rmatch) != 1 or n["into"] not in rmatch[0]:
+                raise ValueError(f"{year}: {prev_year} could not figure {n['carryover']}{needs}; state {n['into']} "
+                                 f"on rental {rname!r} in {year}")
+        elif n["into"] not in facts:
             raise ValueError(f"{year}: {prev_year} could not figure {n['carryover']}{needs}; state {n['into']} in the "
                              f"{year} facts")
     out = dict(nxt, facts=facts)
@@ -60,6 +72,26 @@ def _merge(carry: dict, nxt: dict, not_figured: list[dict], prev_year: int) -> t
             notes.append(f"K-1 {name}: " + ", ".join(k for k in c if k != name_key))
         if given:
             out[key] = given
+    for c in carry.get("rentals", []):
+        carry_fields = {k: v for k, v in c.items() if k in RENTAL_CARRY_KEYS}
+        if not carry_fields:
+            continue
+        desc = c["description"]
+        match = rentals_by_desc.get(desc, [])
+        if len(match) != 1:
+            raise ValueError(f"{year}: the {prev_year} rental {desc!r} carries {', '.join(carry_fields)}; "
+                             f"give exactly one {year} rental with description {desc!r}")
+        rental = match[0]
+        for k, v in carry_fields.items():
+            if k in rental:
+                raise ValueError(f"{year}: rental {desc!r}: {k} carries from {prev_year}; leave it out")
+            rental[k] = v
+        for k, v in c.items():
+            if k not in RENTAL_CARRY_KEYS:
+                rental.setdefault(k, v)
+        notes.append(f"rental {desc}: " + ", ".join(f"{k} {v}" for k, v in carry_fields.items()))
+    if given_rentals:
+        out["rentals"] = given_rentals
     assets = [dict(a) for a in carry.get("assets", [])]
     keyed = {(a.get("description"), str(a.get("placed_in_service"))): a for a in assets}
     for a in nxt.get("assets") or []:

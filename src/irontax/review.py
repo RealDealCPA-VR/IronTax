@@ -43,6 +43,13 @@ def sign_off(wp: dict, reviewer: str, decision: str, role: str = "", notes: str 
         if blocks:
             raise IronTaxError("cannot approve: blocked by firm policy (" + "; ".join(
                 p.get("policy", p.get("id", "?")) for p in blocks) + "). Resolve the escalations and re-run first.")
+        if not wp.get("conclusions"):
+            raise IronTaxError("cannot approve: work product has no conclusions. Resolve the escalations and re-run first.")
+        if wp.get("classification") in ("uncertain", "unsupported"):
+            raise IronTaxError(f"cannot approve: work product classification is {wp['classification']!r}. "
+                               "Resolve the escalations and re-run first.")
+        if wp.get("releasable") is False:
+            raise IronTaxError("cannot approve: work product is not releasable. Resolve the escalations and re-run first.")
     rec = {"reviewer": reviewer, "role": role, "decision": decision, "scope": scope, "notes": notes,
            "at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
            "content_sha256": content_hash(wp)}

@@ -45,7 +45,10 @@ def to_irontrace(wp, ts: float | None = None) -> str:
         emit("decision", {"thought": f"classify {c['name']}: " + ("; ".join(c["reasons"]) or "no open reasons"),
                           "options": ["established", "conditional", "uncertain", "unsupported"],
                           "chosen": c["classification"]})
-    emit("run_end", {"status": "success", "summary": f"{d['classification_label']}; releasable={d['releasable']}",
+    status = ("success" if d["releasable"]
+              else "unsupported" if d["classification"] == "unsupported"
+              else "blocked")
+    emit("run_end", {"status": status, "summary": f"{d['classification_label']}; releasable={d['releasable']}",
                      "outcome": {"classification": d["classification"], "releasable": d["releasable"],
                                  "values": calc["values"], "inference": d["inference"]}})
     return "".join(json.dumps(e, default=str) + "\n" for e in events)
@@ -53,6 +56,16 @@ def to_irontrace(wp, ts: float | None = None) -> str:
 
 WORKPAPER_COLUMNS = ["seq", "rule", "rule_version", "step", "form_line", "expression", "inputs", "result",
                      "authorities", "note"]
+_CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def _csv_safe(value):
+    """Neutralize spreadsheet formula prefixes on string cells (Excel/IronXL CSV injection defense)."""
+    if isinstance(value, str) and value:
+        stripped = value.lstrip(" ")
+        if value[0] in _CSV_FORMULA_PREFIXES or (stripped and stripped[0] in ("=", "+", "-", "@")):
+            return "'" + value
+    return value
 
 
 def to_workpaper_csv(wp) -> str:
@@ -61,7 +74,8 @@ def to_workpaper_csv(wp) -> str:
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(WORKPAPER_COLUMNS)
     for i, s in enumerate(calc["trace"], 1):
-        w.writerow([i, s["rule"], s["version"], s["step"], s["line"], s["expr"],
-                    json.dumps(s["used"], sort_keys=True, default=str), s["result"], ";".join(s["authorities"]),
-                    "; ".join(x for x in (s.get("note", ""), s.get("exception") or "") if x)])
+        row = [i, s["rule"], s["version"], s["step"], s["line"], s["expr"],
+               json.dumps(s["used"], sort_keys=True, default=str), s["result"], ";".join(s["authorities"]),
+               "; ".join(x for x in (s.get("note", ""), s.get("exception") or "") if x)]
+        w.writerow([_csv_safe(cell) for cell in row])
     return buf.getvalue()

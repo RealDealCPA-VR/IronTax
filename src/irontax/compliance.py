@@ -54,7 +54,8 @@ def worst(classes) -> str:
 
 def classify(*, abstained: str | None, missing: list[str], failed_challenges: list[str],
              guards: list[dict], conflicts: list[dict], unvalidated_rules: list[str],
-             assumptions: list[dict], unverified_authorities: list[str]) -> tuple[str, list[str], list[str]]:
+             assumptions: list[dict], unverified_authorities: list[str],
+             overridden_outputs: list[dict] | None = None) -> tuple[str, list[str], list[str]]:
     reasons: list[str] = []
     conditions: list[str] = []
     level = "established"
@@ -64,22 +65,29 @@ def classify(*, abstained: str | None, missing: list[str], failed_challenges: li
     for c in failed_challenges:
         reasons.append(f"independent challenge failed: {c}")
         level = "unsupported"
-    if level != "unsupported":
-        if missing:
-            reasons.append("missing facts: " + ", ".join(missing))
+    if missing:
+        reasons.append("missing facts: " + ", ".join(missing))
+        if level != "unsupported":
             level = "uncertain"
-        for g in guards:
-            if "missing" in g:  # an undetermined guard: the facts or values needed to rule it out are absent
-                why = ("missing " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
-                reasons.append(f"not implemented and cannot be ruled out ({why}): {g['provision']}")
-            else:
-                reasons.append(f"not implemented but may apply: {g['provision']}")
+    for g in guards:
+        if "missing" in g:  # an undetermined guard: the facts or values needed to rule it out are absent
+            why = ("missing " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
+            reasons.append(f"not implemented and cannot be ruled out ({why}): {g['provision']}")
+        else:
+            reasons.append(f"not implemented but may apply: {g['provision']}")
+        if level != "unsupported":
             level = "uncertain"
-        for c in conflicts:
-            reasons.append(f"conflicting facts: {c['message']}")
+    for c in conflicts:
+        reasons.append(f"conflicting facts: {c['message']}")
+        if level != "unsupported":
             level = "uncertain"
-        for r in unvalidated_rules:
-            reasons.append(f"rule {r} is not validated")
+    for r in unvalidated_rules:
+        reasons.append(f"rule {r} is not validated")
+        if level != "unsupported":
+            level = "uncertain"
+    for o in overridden_outputs or ():
+        reasons.append(f"rule output {o['name']} was overridden by a caller fact ({o['rule']} was not computed)")
+        if level != "unsupported":
             level = "uncertain"
     factual = [a for a in assumptions if a["origin"] != "election_default"]
     for a in factual:

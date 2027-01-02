@@ -276,7 +276,7 @@ def _run_flowthrough(case: dict, kb: KnowledgeBase) -> dict:
                            "ok": got is not None and abs(D(got) - D(want)) <= tol, "certified": False,
                            "false_certification": False})
     wps = [result["entity"]] + [o["work_product"] for o in result["owners"] if o["work_product"]]
-    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+    return {"id": case["id"], "category": case.get("category", ""), "ok": bool(checks) and all(c["ok"] for c in checks),
             "checks": checks, "unexpected_abstentions": [k for wp in wps for k in wp.calculation["abstained"]
                                                          if k in exp.get("values", {})],
             "authorities": sorted({a["id"] for wp in wps for a in wp.authorities}), "validation": result["entity"].validation,
@@ -324,7 +324,7 @@ def _run_payroll(case: dict, kb: KnowledgeBase) -> dict:
     for name, want in exp.get("schedule_h_facts", {}).items():
         amount(f"schedule_h:{name}", result.get("schedule_h_facts", {}).get(name, 0), want)
     every = list(wps.values())
-    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+    return {"id": case["id"], "category": case.get("category", ""), "ok": bool(checks) and all(c["ok"] for c in checks),
             "checks": checks, "unexpected_abstentions": [k for wp in every for k in wp.calculation["abstained"]
                                                          if any(k in w.get("values", {}) for w in exp.get("returns", {}).values())],
             "authorities": sorted({a["id"] for wp in every for a in wp.authorities}),
@@ -353,7 +353,16 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
         return _run_multiyear(case, kb)
     exp = case.get("expect", {})
     wp = resolve({"tax_year": case["tax_year"], "facts": case.get("facts", {}), "question": case.get("question", ""),
-                  "id": case["id"], **{k: case[k] for k in ("transactions", "students", "assets", "depreciation", "property_sales", "installment_sales", "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "return", "distributions", "debt_financed_stock", "gifts", "spouse_gifts", "split_gifts", "gst_exemption_used", "unrelated_trades", "pfics", "cfcs", "vehicles", "weight_increases", "credits", "automobiles", "chemicals", "imported_substances", "odcs", "odc_products", "odc_floor_stocks", "fuel_claims", "form_8849_schedule", "filed_electronically", "casualties", "rentals", "form_8814_children") if k in case}}, kb)
+                  "id": case["id"], **{k: case[k] for k in (
+                      "transactions", "students", "assets", "depreciation", "property_sales", "installment_sales",
+                      "like_kind_exchanges", "partnership_k1s", "s_corporation_k1s", "estate_trust_k1s", "return",
+                      "distributions", "debt_financed_stock", "gifts", "spouse_gifts", "split_gifts",
+                      "gst_exemption_used", "prior_periods", "lifetime_gifts", "schedule_r1", "positions",
+                      "client_decisions", "jurisdiction", "unrelated_trades", "pfics", "cfcs", "vehicles",
+                      "weight_increases", "credits", "automobiles", "chemicals", "imported_substances", "odcs",
+                      "odc_products", "odc_floor_stocks", "fuel_claims", "form_8849_schedule",
+                      "filed_electronically", "casualties", "rentals", "form_8814_children"
+                  ) if k in case}}, kb)
     concl = {c.name: c for c in wp.conclusions}
     calc = wp.calculation
     values = {**calc["values"]}
@@ -388,16 +397,21 @@ def run_case(case: dict, kb: KnowledgeBase) -> dict:
                        "got": wp.classification,
                        "ok": order.index(wp.classification) >= order.index(exp["classification_at_most"])})
     unexpected_abstain = [k for k in calc["abstained"] if k in exp.get("values", {})]
-    return {"id": case["id"], "category": case.get("category", ""), "ok": all(c["ok"] for c in checks),
+    return {"id": case["id"], "category": case.get("category", ""), "ok": bool(checks) and all(c["ok"] for c in checks),
             "checks": checks, "unexpected_abstentions": unexpected_abstain,
             "authorities": [a["id"] for a in wp.authorities], "validation": wp.validation,
             "inference_calls": wp.inference.get("calls", 0), "conclusions": len(wp.conclusions)}
 
 
-def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: bool = True) -> dict:
+def run(cases_dir: Path, kb: KnowledgeBase | None = None, include_tax_table: bool = True,
+        *, allow_empty: bool = False) -> dict:
     kb = kb or load_knowledge()
     t0 = time.perf_counter()
+    if not allow_empty and not cases_dir.exists():
+        raise ValueError(f"benchmark cases directory does not exist: {cases_dir}")
     cases = load_cases(cases_dir)
+    if not allow_empty and not cases:
+        raise ValueError(f"no benchmark cases found in {cases_dir}")
     evidence = {"source": 0, "worked": 0, "invalid": []}
     results = []
     for case in cases:

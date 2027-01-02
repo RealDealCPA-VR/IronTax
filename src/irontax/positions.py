@@ -29,8 +29,17 @@ LEVELS = ("none", "reasonable_basis", "substantial_authority", "more_likely_than
 AUTHORITIES = ["circ230-10-34", "irc-6694-a-2", "irc-6662-d-2-b", "i8275"]
 
 
+def _opt_bool(p: dict, key: str, idx: int) -> bool:
+    val = p.get(key, False)
+    if not isinstance(val, bool):
+        raise ValueError(f"position {idx}: {key} must be a boolean (true/false), got {val!r}")
+    return val
+
+
 def assess(positions: list[dict] | None) -> tuple[list[dict], dict]:
     """(one finding row per position, the counts the firm policies read)."""
+    if positions is not None and not isinstance(positions, list):
+        raise ValueError(f"positions must be a list, got {type(positions).__name__}")
     rows = []
     for i, p in enumerate(positions or [], 1):
         if not isinstance(p, dict) or not str(p.get("description", "")).strip():
@@ -43,9 +52,12 @@ def assess(positions: list[dict] | None) -> tuple[list[dict], dict]:
         if unknown:
             raise ValueError(f"position {i}: unknown keys {', '.join(sorted(unknown))}")
         rank = LEVELS.index(level)
-        shelter, disclosed = bool(p.get("tax_shelter")), bool(p.get("disclosed"))
+        shelter = _opt_bool(p, "tax_shelter", i)
+        disclosed = _opt_bool(p, "disclosed", i)
+        contrary = _opt_bool(p, "contrary_to_regulation", i)
+        client_informed = _opt_bool(p, "client_informed", i)
         row = {"description": p["description"], "authority": level, "disclosed": disclosed, "tax_shelter": shelter,
-               "contrary_to_regulation": bool(p.get("contrary_to_regulation")), "findings": [],
+               "contrary_to_regulation": contrary, "findings": [],
                "no_reasonable_basis": False, "unreasonable": False, "form": None, "penalty_advice_missing": False}
         if rank == 0:
             row["no_reasonable_basis"] = row["unreasonable"] = True
@@ -60,10 +72,15 @@ def assess(positions: list[dict] | None) -> tuple[list[dict], dict]:
                                    "6694(a)(2)(A); disclosure with a reasonable basis would meet section 6694(a)(2)(B)")
         elif rank < 2:
             row["findings"].append("reasonable basis and disclosed: not unreasonable under section 6694(a)(2)(B)")
+        if contrary and not disclosed:
+            row["unreasonable"] = True
+            row["findings"].append("contrary to a Treasury regulation and not disclosed: requires a good-faith "
+                                   "challenge to the validity of the regulation disclosed on Form 8275-R "
+                                   "(Treas. Reg. section 1.6662-3(b)(2) and section 1.6694-2(d)(3)(ii))")
         if disclosed:
-            row["form"] = "Form 8275-R" if row["contrary_to_regulation"] else "Form 8275"
+            row["form"] = "Form 8275-R" if contrary else "Form 8275"
             row["findings"].append(f"attach {row['form']} (Instructions for Form 8275)")
-        if (rank < 2 or shelter) and not p.get("client_informed"):
+        if (rank < 2 or shelter or (contrary and not disclosed)) and not client_informed:
             row["penalty_advice_missing"] = True
             row["findings"].append("a penalty may apply: inform the client of it and of any opportunity to avoid it "
                                    "by disclosure (Circular 230 section 10.34(c))")

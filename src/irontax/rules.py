@@ -312,6 +312,7 @@ class Registry:
                 if not r.authorities:
                     problems.append(f"{where}: no authority")
                 problems += self._year_coverage(r)
+            problems += self._step_cycles(r)
         problems += self._cycles()
         return problems
 
@@ -342,6 +343,42 @@ class Registry:
         local = set(rule.steps) | set(rule.params)
         return {self.producers[n].id for n in names - local if n in self.producers
                 and self.producers[n].id != rule.id}
+
+    def _step_cycles(self, rule: Rule) -> list[str]:
+        """Detect circular dependencies between steps inside a single rule."""
+        if not rule.steps:
+            return []
+        step_names = set(rule.steps)
+        graph: dict[str, set[str]] = {name: {n for n in s.expr.names if n in step_names}
+                                      for name, s in rule.steps.items()}
+
+        def exc_names(excs) -> set[str]:
+            out: set[str] = set()
+            for e in excs:
+                out |= (e.when.names | e.value.names) & step_names
+                out |= exc_names(e.unless)
+            return out
+
+        for e in rule.exceptions:
+            if e.target in graph:
+                graph[e.target] |= exc_names([e])
+
+        state: dict[str, int] = {}
+        problems: list[str] = []
+
+        def visit(n: str, stack: list[str]) -> None:
+            state[n] = 1
+            for m in sorted(graph.get(n, ())):
+                if state.get(m) == 1:
+                    problems.append(f"rule {rule.id}: step cycle: " + " -> ".join(stack[stack.index(m):] + [m]))
+                elif m not in state:
+                    visit(m, stack + [m])
+            state[n] = 2
+
+        for n in sorted(graph):
+            if n not in state:
+                visit(n, [n])
+        return problems
 
     def _cycles(self) -> list[str]:
         graph = {rid: self.dependencies(r) for rid, r in self.rules.items()}
