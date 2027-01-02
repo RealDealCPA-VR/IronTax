@@ -152,6 +152,8 @@ def _flag(k1: dict, key: str, what: str) -> bool:
 
 
 def _d(value, what: str) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
         d = Decimal(str(value))
     except (InvalidOperation, ValueError):
@@ -297,7 +299,7 @@ def prepare(k1s: list, year: int) -> dict:
             facts["k1_qbi"] += _d(q.get("amount", 0), f"{what} box14i amount")
             facts["qualified_reit_ptp_income"] += _d(q.get("section_199a_dividends", 0), f"{what} box14i section_199a_dividends")
             if "amount" in q or any(k in q for k in ("w2_wages", "ubia", "sstb")):
-                qbi.append(q)
+                qbi.append(dict(q))
         for box, fact in BOXES.items():
             facts[fact] += -a[box] if box in LOSSES else a[box]
         facts["beneficiary_lt_loss_carryover"] += a["box11d"]

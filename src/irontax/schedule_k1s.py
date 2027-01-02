@@ -216,14 +216,18 @@ def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     """Form 6198 Parts I, II and IV for an S corporation shareholder with amounts not at risk: box 1 (after the basis
     limit, plus the ordinary loss the at-risk rules disallowed before) against the simplified amount at risk, lines
     6 + 7 - 9 as the shareholder gives them (Instructions for Form 6198)."""
-    at = k1.get("at_risk")
-    if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
-        raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
-                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
     for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11j", "box11k_gains", "box2",
                 "box3", *(AS_1065[box] for box in DEDUCTIONS.values())):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
+    prior_susp = k1.get("prior_suspended") or {}
+    for cls, box in DEDUCTIONS.items():
+        if _d(prior_susp.get(cls, 0), f"{what} prior_suspended {cls}"):
+            raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({box}) is not supported ({TODO})")
+    at = k1.get("at_risk")
+    if not isinstance(at, dict) or set(at) - set(AT_RISK) or "adjusted_basis_begin" not in at:
+        raise ValueError(f"{what}: some amounts are not at risk, so give at_risk {{\"adjusted_basis_begin\" (Form 6198 "
+                         f"line 6), \"increases\" (line 7), \"decreases\" (line 9), and \"part_iii\" for Part III}}")
     v = {k: _d(at.get(k, 0)) for k in AT_RISK[:3]}
     if v["increases"] < 0 or v["decreases"] < 0:
         raise ValueError(f"{what}: at_risk increases and decreases are positive amounts")
@@ -372,6 +376,9 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         k1, code_s_nii = fold_code_s(k1, what, ("box10s_short_term", "box10s_long_term", "box7", "box8a"))
         k1 = fold_debt_financed_interest(k1, what, "box12ac", "box12h")
         a7 = {k: _d(k1.get(k, 0)) for k in MONEY}
+        if a7["box12l"] and year >= 2027:
+            raise ValueError(f"{what}: box 12 code L (deductions, portfolio income (other)) is supported for "
+                             f"2024-2026 (Schedule K-1 (Form 1120-S) instructions for {year} are not stored)")
         if a7["box5b"] > a7["box5a"]:
             raise ValueError(f"{what}: box5b (qualified dividends) can't exceed box5a")
         w = form_7203(k1, what)
@@ -396,9 +403,9 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         for box, same in AS_1065.items():
             a[same] = a7[box]
 
-        def at_risk_rule(net, loss_allowed, k1=k1, a=a, what=what):
+        def at_risk_rule(net, loss_allowed, other_ded=Decimal(0), k1=k1, a=a, what=what):
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
-            if loss_allowed or _d(k1.get("prior_at_risk", 0)):
+            if loss_allowed or _d(k1.get("prior_at_risk", 0)) or (other_ded and k1.get("all_at_risk") is False):
                 if not _flag(k1, "all_at_risk", what):
                     for box in ("box10e", "box10f", "box10g"):
                         if a7[box]:
@@ -407,6 +414,8 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
                     return form_6198(k1, a, net["ordinary"], what)
                 if "at_risk" in k1 or k1.get("prior_at_risk"):
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
+            elif "all_at_risk" in k1 and not isinstance(k1["all_at_risk"], bool):
+                raise ValueError(f"{what}: all_at_risk must be given as true or false")
             return None
         placed = place(t, k1, what, a, w["allowed"], w["wanted"], at_risk_rule)
         placed["credits"] = {"box13" + b[5:]: v for b, v in credits(t["facts"], k1, a, what, year).items()}

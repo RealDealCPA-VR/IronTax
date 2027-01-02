@@ -17,10 +17,15 @@ CENT = Decimal("0.01")
 
 
 def _d(value, what: str) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def prepare(items: list[dict]) -> dict:

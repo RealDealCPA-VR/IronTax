@@ -38,7 +38,7 @@ fed.eo.schedule_a_lines totals them.
 """
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import Any
 
 from .engine import Evaluation, Fact
@@ -70,9 +70,12 @@ def _d(value: Any, what: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def prepare(case: dict, year: int, registry) -> dict:
@@ -270,7 +273,8 @@ def _allocate(pre: Decimal, rows: list[dict]) -> list[Decimal]:
     """Pre-2018 NOLs per trade: first where they leave the post-2017 deduction whole (line 16 beyond the carryover
     divided by 0.80), then the rest in list order, never more than a trade's line 16 (Reg. 1.512(a)-6(h)(2))."""
     income = [max(Decimal(0), r["ut_line16"]) for r in rows]
-    left = min(pre, sum(income, Decimal(0)))
+    cap = min(pre, sum(income, Decimal(0)))
+    left = cap
     alloc = [Decimal(0)] * len(rows)
     for i, r in enumerate(rows):
         free = max(Decimal(0), income[i] - r["nol_carryover"] / Decimal("0.80"))
@@ -279,4 +283,25 @@ def _allocate(pre: Decimal, rows: list[dict]) -> list[Decimal]:
     for i in range(len(rows)):
         take = min(income[i] - alloc[i], left)
         alloc[i], left = alloc[i] + take, left - take
-    return [a.quantize(Decimal("0.01")) for a in alloc]
+    cent = Decimal("0.01")
+    target = cap.quantize(cent, ROUND_HALF_UP)
+    rounded = [a.quantize(cent, ROUND_HALF_UP) for a in alloc]
+    diff = target - sum(rounded, Decimal(0))
+    if diff < 0:
+        for i in range(len(rounded) - 1, -1, -1):
+            if diff >= 0:
+                break
+            take = min(-diff, rounded[i])
+            if take > 0:
+                rounded[i] -= take
+                diff += take
+    elif diff > 0:
+        for i in range(len(rounded) - 1, -1, -1):
+            if diff <= 0:
+                break
+            room = max(Decimal(0), income[i].quantize(cent, ROUND_HALF_UP) - rounded[i])
+            give = min(diff, room)
+            if give > 0:
+                rounded[i] += give
+                diff -= give
+    return rounded

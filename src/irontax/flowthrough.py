@@ -100,10 +100,15 @@ S_CORPORATION_BOXES = {"box1": "scorp_line22", "box2": "scorp_k_rental_real_esta
 
 
 def _d(value, what: str) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def split(amount: Decimal, shares: list[Decimal], total: Decimal = Decimal(100)) -> list[Decimal]:
@@ -227,9 +232,15 @@ def _owners(case: dict) -> list[dict]:
             raise ValueError(f"owner {o['name']}: general partners, guaranteed payments and per-owner distributions "
                              "are for partnerships; an S corporation's distributions are scorp_k_distributions, "
                              "shared pro rata")
+        if "general_partner" in o and not isinstance(o["general_partner"], bool):
+            raise ValueError(f"owner {o['name']}: general_partner must be true or false")
         if case["return"] == "1065" and "general_partner" not in o and o.get("owner_type", "individual") == "individual":
             raise ValueError(f"owner {o['name']}: say whether the partner is a general partner (general_partner), "
                              "which decides self-employment earnings (box 14, code A)")
+        for field in ("guaranteed_payments_services", "guaranteed_payments_capital",
+                      "distributions", "property_distributions"):
+            if field in o and _d(o[field], f"owner {o['name']} {field}") < 0:
+                raise ValueError(f"owner {o['name']}: {field} cannot be negative")
     if any("allocations" in o for o in owners):
         _allocations(case, owners)
     if any("holdings" in o for o in owners):
@@ -297,8 +308,9 @@ def simulate(case: dict, kb: KnowledgeBase | None = None) -> dict:
     entity = resolve(entity_case, kb)
 
     boxes = PARTNERSHIP_BOXES if rt == "1065" else S_CORPORATION_BOXES
+    targets = sorted(set(boxes.values()) | ({"scorp_enpi_tax"} if rt == "1120S" else set()))
     v = Evaluation(kb.registry, year, {k: Fact.of(x) for k, x in facts.items()}).run(
-        sorted(set(boxes.values())), guards=False).values
+        targets, guards=False).values
     missing = sorted(n for n in set(boxes.values()) if n not in v)
     out = {"entity": entity, "owners": [], "missing": missing}
     if missing:   # the entity's work product says what it needs; no K-1 is built from a partial Schedule K

@@ -7,6 +7,7 @@ rules cover. ``regress()`` re-runs every asset and reports drift.
 """
 from __future__ import annotations
 
+import copy
 import datetime as _dt
 import hashlib
 import json
@@ -14,7 +15,6 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .engine import evaluate
 from .errors import IronTaxError
 from .knowledge import KnowledgeBase, load_knowledge
 from .money import to_jsonable
@@ -47,11 +47,15 @@ def save_asset(case: dict, verified_by: str | None, issue: str | None, counterex
         # covers other years does not carry the asset's conclusion to them.
         window = [int(case["tax_year"])] * 2
     facts = to_jsonable(case.get("facts") or {})
-    digest = hashlib.sha256(json.dumps([issue, case["tax_year"], facts], sort_keys=True, default=str)
+    extra_case = to_jsonable({k: v for k, v in case.items() if k not in ("facts", "tax_year", "question")})
+    digest_input = [issue, case["tax_year"], facts] + ([extra_case] if extra_case else [])
+    digest = hashlib.sha256(json.dumps(digest_input, sort_keys=True, default=str)
                             .encode()).hexdigest()[:10]
     asset = {
         "id": f"{issue}-{case['tax_year']}-{digest}", "issue": issue, "tax_year": int(case["tax_year"]),
-        "question": case.get("question", ""), "facts": facts, "rules": rules, "authorities": calc["authorities"],
+        "question": case.get("question", ""), "facts": facts,
+        **({"case": extra_case} if extra_case else {}),
+        "rules": rules, "authorities": calc["authorities"],
         "conclusion": {c.name: {"value": to_jsonable(c.value), "classification": c.classification}
                        for c in wp.conclusions},
         "expected": calc["values"], "counterexamples": counterexamples or [], "applies_to": window,
@@ -72,20 +76,44 @@ def list_assets(directory: str | Path | None = None, kb: KnowledgeBase | None = 
 
 
 def _check(asset: dict, kb: KnowledgeBase) -> tuple[bool, str]:
+    from .pipeline import resolve
     year = asset["tax_year"]
     expected: dict[str, Any] = asset["expected"]
-    res = evaluate(kb.registry, year, asset["facts"], list(expected))
-    if not res.complete:
+    base_case = {**copy.deepcopy(asset.get("case") or {}), "tax_year": year,
+                 "facts": copy.deepcopy(asset.get("facts") or {})}
+    try:
+        wp = resolve(base_case, kb)
+    except Exception as exc:
+        return False, f"no longer resolves: {exc}"
+    calc = wp.calculation
+    if not calc["complete"]:
+        missing = calc.get("missing_facts") or []
+        abstained = calc.get("abstained") or {}
         return False, "no longer resolves: " + "; ".join(
-            [f"missing {', '.join(res.missing)}"] * bool(res.missing) + [f"{k}: {v}" for k, v in res.abstained.items()])
-    got = to_jsonable(res.values)
+            [f"missing {', '.join(missing)}"] * bool(missing) + [f"{k}: {v}" for k, v in abstained.items()])
+    got = to_jsonable(calc["values"])
     diffs = [f"{k}: expected {v}, got {got.get(k)}" for k, v in expected.items() if got.get(k) != v]
     if diffs:
         return False, "; ".join(diffs)
+    expected_got = {k: got.get(k) for k in expected}
     for i, cx in enumerate(asset.get("counterexamples", [])):
-        r2 = evaluate(kb.registry, year, {**asset["facts"], **cx.get("facts", {})}, list(expected))
-        if r2.complete and to_jsonable(r2.values) == got:
-            return False, f"counterexample {i + 1} ({cx.get('note', '')}) no longer leads to a different result"
+        cx_case = copy.deepcopy(base_case)
+        for k, v in cx.items():
+            if k == "note":
+                continue
+            if k == "facts":
+                cx_case["facts"].update(v)
+            else:
+                cx_case[k] = copy.deepcopy(v)
+        try:
+            wp2 = resolve(cx_case, kb)
+        except Exception:
+            continue
+        calc2 = wp2.calculation
+        if calc2["complete"]:
+            got2 = to_jsonable(calc2["values"])
+            if {k: got2.get(k) for k in expected} == expected_got:
+                return False, f"counterexample {i + 1} ({cx.get('note', '')}) no longer leads to a different result"
     return True, ""
 
 

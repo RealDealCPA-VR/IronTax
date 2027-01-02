@@ -25,19 +25,28 @@ from decimal import Decimal
 
 AOTC, LLC = "american_opportunity", "lifetime_learning"
 FIRST_SSN_YEAR = 2026          # identification requirement (i8863-2026, draft)
+SUPPORTED_YEARS = (2024, 2026)
+STUDENT_KEYS = {"name", "qualified_expenses", "credit", "aotc_claimed_4_prior_years", "half_time_degree_program",
+                "completed_first_4_years", "felony_drug_conviction", "valid_ssn"}
 AOTC_QUESTIONS = (("aotc_claimed_4_prior_years", True), ("half_time_degree_program", False),
                   ("completed_first_4_years", True), ("felony_drug_conviction", True))   # (field, answer that stops)
 
 
 def authorities(tax_year: int) -> list[str]:
+    if not SUPPORTED_YEARS[0] <= tax_year <= SUPPORTED_YEARS[1]:
+        raise ValueError(f"Form 8863 is supported for {SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[1]}, not {tax_year}")
     return [f"f8863-{tax_year}", f"i8863-{tax_year}"]
 
 
 def _money(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
         d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not a finite amount")
     if d < 0:
         raise ValueError(f"{what}: {v!r} is negative")
     return d
@@ -60,10 +69,16 @@ def aotc_amount(expenses: Decimal) -> Decimal:
 
 def prepare(students: list[dict], tax_year: int) -> dict:
     """One Part III row per student, and the facts aotc_line1 (sum of line 30) and llc_line10 (sum of line 31)."""
+    auths = authorities(tax_year)
     rows = []
     line1 = line10 = Decimal(0)
     for i, s in enumerate(students, 1):
+        if not isinstance(s, dict):
+            raise ValueError(f"student {i}: must be an object")
         where = f"student {i} ({s.get('name', '')})"
+        unknown = set(s) - STUDENT_KEYS
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
         expenses = _money(s.get("qualified_expenses"), f"{where}: qualified_expenses")
         if tax_year >= FIRST_SSN_YEAR and not _bool(s, "valid_ssn", where):
             rows.append({"name": s.get("name", ""), "credit": None, "expenses": expenses, "line30": Decimal(0),
@@ -88,4 +103,4 @@ def prepare(students: list[dict], tax_year: int) -> dict:
         line10 += l31
         rows.append({"name": s.get("name", ""), "credit": credit, "expenses": expenses, "line30": l30, "line31": l31,
                      "note": note})
-    return {"rows": rows, "facts": {"aotc_line1": line1, "llc_line10": line10}, "authorities": authorities(tax_year)}
+    return {"rows": rows, "facts": {"aotc_line1": line1, "llc_line10": line10}, "authorities": auths}

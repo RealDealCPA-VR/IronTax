@@ -38,10 +38,14 @@ LINES = {"form_8814_line9": "f8814_more_line9", "form_8814_line10": "f8814_more_
 
 
 def _d(value: Any, what: str, signed: bool = False) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be an amount, not {value!r}")
     try:
         d = Decimal(str(value))
     except (InvalidOperation, ValueError):
         raise ValueError(f"{what} must be an amount, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite amount, not {value!r}")
     if d < 0 and not signed:
         raise ValueError(f"{what} can't be negative")
     return d

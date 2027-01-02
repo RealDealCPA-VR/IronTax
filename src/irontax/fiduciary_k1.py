@@ -73,10 +73,15 @@ CENT = Decimal("0.01")
 
 
 def _d(value, what: str) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def _cents(x: Decimal) -> Decimal:
@@ -107,6 +112,8 @@ def beneficiaries(case: dict) -> list[dict]:
 
 def _classes(case: dict) -> dict[str, Decimal]:
     raw = case.get("dni_classes")
+    if raw is not None and case.get("separate_shares") is not None:
+        raise ValueError("give separate_shares (with each share's dni_classes) or dni_classes, not both")
     if raw is None and case.get("separate_shares") is not None:
         raw = {}
         for share in case["separate_shares"]:
@@ -186,9 +193,9 @@ def allocate(case: dict, values: dict) -> list[dict]:
         for b in members:
             r = rows[b["name"]]
             r["second"] = b["other_amounts"] if tier2 <= left or not tier2 else b["other_amounts"] * left / tier2
-            r["included"] = _cents(r["first"] + r["second"])
             r["first"], r["second"] = _cents(r["first"]), _cents(r["second"])
-            r["k1"] = _split(r["first"] + r["second"], cls, share_dni) if share_dni > 0 else {}
+            r["included"] = r["first"] + r["second"]
+            r["k1"] = _split(r["included"], cls, share_dni) if share_dni > 0 else {}
     rows = [rows[b["name"]] for b in bens]
     for kind in APPORTIONED:
         if case.get(kind) is None:

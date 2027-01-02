@@ -54,14 +54,22 @@ from .form8949 import holding_term
 TYPES = ("1245", "1250", "nondepreciable")
 REPLACEMENT_KEYS = {"replacement_cost", "replacement_other_fmv", "replacement_from_related_person",
                     "related_acquired_from_unrelated", "replacement_stock_fmv"}
+SALE_KEYS = {"description", "property_type", "date_acquired", "date_sold", "gross_sales_price", "cost", "depreciation",
+             "macrs_real_property", "additional_depreciation", "net_investment_income", "condemnation", "casualty",
+             "installment", "like_kind_exchange", "term"} | REPLACEMENT_KEYS
 RELATED_GAIN_LIMIT = Decimal(100000)   # section 1033(i)(2)(C)
 
 
 def _d(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        return Decimal(str(v))
+        d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not an amount")
+    return d
 
 
 def part3_split(kind: str, gain: Decimal, dep: Decimal, additional: Decimal = Decimal(0)) -> tuple:
@@ -188,7 +196,12 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
     rows = []
     part3 = 2026 <= year  # line numbers moved in the 2026 form
     for n, s in enumerate(sales, 1):
+        if not isinstance(s, dict):
+            raise ValueError(f"sale {n}: must be an object")
         what = f"sale {n} ({s.get('description', '')})"
+        unknown = set(s) - SALE_KEYS
+        if unknown:
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
         kind = str(s.get("property_type", ""))
         if kind not in TYPES:
             raise ValueError(f"{what}: property_type must be one of {', '.join(TYPES)}")
@@ -206,10 +219,12 @@ def prepare(sales: list[dict], year: int, other_involuntary_gain: Decimal = Deci
             raise ValueError(f"{what}: date_sold {s.get('date_sold')!r} is not a date (YYYY-MM-DD)") from None
         if sold.year != year:
             raise ValueError(f"{what}: sold in {sold.year}, not {year}")
-        term = holding_term(str(s.get("date_acquired")), sold)
+        term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
         price = _d(s.get("gross_sales_price"), f"{what} gross_sales_price")
         cost = _d(s.get("cost"), f"{what} cost")
         dep = _d(s.get("depreciation", 0), f"{what} depreciation")
+        if price < 0 or cost < 0 or dep < 0:
+            raise ValueError(f"{what}: gross_sales_price, cost and depreciation cannot be negative")
         if kind == "nondepreciable" and dep:
             raise ValueError(f"{what}: nondepreciable property has no depreciation")
         additional = Decimal(0)

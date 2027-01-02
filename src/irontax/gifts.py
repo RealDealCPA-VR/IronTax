@@ -68,9 +68,12 @@ def _d(value: Any, what: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def _gifts(rows: Any, whose: str) -> list[dict]:
@@ -181,7 +184,9 @@ def prepare(case: dict, year: int, registry) -> dict:
         raise ValueError("gift splitting needs a spouse who is a U.S. citizen or resident; a gift to a spouse who is "
                          f"not a U.S. citizen is not split ({TODO})")
     shares = []   # the donor's share of each gift
-    exclusion = registry.rules["fed.gift.donee"].params["annual_exclusion"].by_year[year]
+    exclusion = registry.rules["fed.gift.donee"].params["annual_exclusion"].by_year.get(year)
+    if exclusion is None:
+        raise ValueError(f"Form 709 is not supported for {year}")
     qtp = []
     for g, whose in [(g, "donor") for g in own] + [(g, "spouse") for g in spouse]:
         half = split and g["kind"] not in ("spouse", "noncitizen_spouse")
@@ -347,9 +352,11 @@ def schedule_b(case: dict, year: int, registry) -> dict:
     if clash:
         raise ValueError(f"{sorted(clash)} are figured from prior_periods; leave them out of the facts")
     rule = registry.rules["fed.gift.form_709"]
-    rows = _credit_worksheet(case["prior_periods"], "prior_periods", PRIOR_KEYS, year - 1,
-                             rule.params["gift_rate_schedule"].by_year[year],
-                             rule.params["prior_exclusion_table"].by_year[year])
+    rates = rule.params["gift_rate_schedule"].by_year.get(year)
+    table = rule.params["prior_exclusion_table"].by_year.get(year)
+    if rates is None or table is None:
+        raise ValueError(f"Form 709 Schedule B is not supported for {year}")
+    rows = _credit_worksheet(case["prior_periods"], "prior_periods", PRIOR_KEYS, year - 1, rates, table)
     total = sum((r["B"] for r in rows), Decimal(0))
     if total <= 500000:
         raise ValueError("prior gifts totaling $500,000 or less: the instructions want the applicable credit actually "
@@ -389,9 +396,11 @@ def estate_worksheets(case: dict, year: int, registry) -> dict:
     if clash:
         raise ValueError(f"{sorted(clash)} are figured from lifetime_gifts; leave them out of the facts")
     rule = registry.rules["fed.estate.form_706"]
-    rates = rule.params["estate_rate_schedule"].by_year[year]
-    rows = _credit_worksheet(case["lifetime_gifts"], "lifetime_gifts", ESTATE_KEYS, year, rates,
-                             rule.params["prior_exclusion_table"].by_year[year])
+    rates = rule.params["estate_rate_schedule"].by_year.get(year)
+    table = rule.params["prior_exclusion_table"].by_year.get(year)
+    if rates is None or table is None:
+        raise ValueError(f"Form 706 worksheets are not supported for {year}")
+    rows = _credit_worksheet(case["lifetime_gifts"], "lifetime_gifts", ESTATE_KEYS, year, rates, table)
     after = [r for r in rows if r["key"] != (0, 0)]
     for r in after:
         if r["in_gross_estate"] + r["special_treatment"] > r["B"]:
@@ -478,7 +487,9 @@ def _schedule_d(case: dict, year: int, registry, shares: list[dict], rows: list[
     if "gst_exemption_used" not in case:
         raise ValueError("a return with direct skips, indirect skips or GST allocations needs gst_exemption_used: the "
                          "GST exemption allocated on earlier returns (Schedule D Part 2 line 2; 0 if none)")
-    line1 = registry.rules["fed.gift.gst_direct_skip"].params["gst_exemption"].by_year[year]
+    line1 = registry.rules["fed.gift.gst_direct_skip"].params["gst_exemption"].by_year.get(year)
+    if line1 is None:
+        raise ValueError(f"Form 709 Schedule D (GST) is not supported for {year}")
     line2 = _d(case["gst_exemption_used"], "gst_exemption_used")
     if line2 < 0 or line2 > line1:
         raise ValueError(f"gst_exemption_used is between 0 and the {year} GST exemption ({line1})")

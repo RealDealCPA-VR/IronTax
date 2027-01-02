@@ -200,7 +200,7 @@ def test_division_is_to_the_cent():
     assert r["rows"][0]["expenses"] == {14: Decimal("666.67")}
 
 
-@pytest.mark.parametrize("rented, personal, home", [(365, 14, False), (365, 36, False), (365, 37, True),
+@pytest.mark.parametrize("rented, personal, home", [(300, 14, False), (300, 30, False), (300, 31, True),
                                                     (100, 15, True), (63, 7, False)])
 def test_used_as_a_home_is_more_than_the_greater_of_14_days_and_10_percent(rented, personal, home):
     r = rentals.prepare([cabin(fair_rental_days=rented, personal_use_days=personal, rents=20000)], 2025)

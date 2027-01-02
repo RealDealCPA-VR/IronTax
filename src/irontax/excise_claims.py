@@ -39,7 +39,7 @@ from decimal import Decimal
 from .engine import Evaluation, Fact
 
 KEYS = {"line", "gallons", "amount", "type_of_use", "description"}
-STATED = re.compile(r"^(2[abc]|4f|5[bd]|9[ce]|11[ab]|14[a-z])$")
+STATED = re.compile(r"^(2[abc]|4f|5[bd]|9[ce]|11[ab]|14[a-k])$")
 STATED_2024 = re.compile(r"^(12[abc]|13[a-h])$")   # 2024 only: the mixture and alternative fuel credits
 USES = {"1a": {2, 4, 5, 7, 12}, "2d": {9}, "3a": {2, 6, 7, 8, 12}, "4a": {2, 6, 7, 8, 12}, "4e": {2},
         "5c": {1, 9, 10, 11, 13, 15, 16}, "5e": {9}, **{f"6{c}": {1, 2, 4, 5, 6, 7, 11, 13, 14, 15} for c in "abcdefgh"}}
@@ -72,6 +72,8 @@ def _number(value, what: str) -> Decimal:
         n = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not n.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if n < 0:
         raise ValueError(f"{what} cannot be negative")
     return n
@@ -88,7 +90,9 @@ def prepare(case: dict, year: int, registry) -> dict:
         raise ValueError("fuel_claims is a non-empty list of Schedule C claims (Form 720)")
     if "ex_claims" in (case.get("facts") or {}):
         raise ValueError("ex_claims is figured from the case's fuel_claims; leave it out of the facts")
-    figured = registry.rules["fed.excise.schedule_c_claim"].params["sc_rates"].by_year[year]
+    figured = registry.rules["fed.excise.schedule_c_claim"].params["sc_rates"].by_year.get(year)
+    if figured is None:
+        raise ValueError(f"Form 720 Schedule C is not supported for {year}")
     rows, seen = [], set()
     for i, e in enumerate(entries):
         if not isinstance(e, dict):
@@ -161,7 +165,9 @@ def prepare_8849(case: dict, year: int, registry) -> dict:
         return _schedule_5(entries, year, registry)
     if n == 6:
         return _schedule_6(entries, year, registry)
-    rates = registry.rules[rule].params[f"{p}_rates"].by_year[year]
+    rates = registry.rules[rule].params[f"{p}_rates"].by_year.get(year)
+    if rates is None:
+        raise ValueError(f"Form 8849 Schedule {n} is not supported for {year}")
     rows, seen = [], set()
     for i, e in enumerate(entries):
         if not isinstance(e, dict):
@@ -267,7 +273,10 @@ def _schedule_5(entries: list, year: int, registry) -> dict:
 def _schedule_6(entries: list, year: int, registry) -> dict:
     """Schedule 6: a stated refund for each CRN, or CRN 310 figured from gallons."""
     params = registry.rules["fed.f8849.schedule_6_claim"].params
-    taxes, emulsion_rate = params["s6_taxes"].by_year[year], params["s6_emulsion_rate"].by_year[year]
+    taxes = params["s6_taxes"].by_year.get(year)
+    emulsion_rate = params["s6_emulsion_rate"].by_year.get(year)
+    if taxes is None or emulsion_rate is None:
+        raise ValueError(f"Form 8849 Schedule 6 is not supported for {year}")
     rows = []
     for i, e in enumerate(entries):
         if not isinstance(e, dict):

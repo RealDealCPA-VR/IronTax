@@ -61,13 +61,24 @@ PERSONAL = ("3", "5", "7", "10", "15", "20")
 REAL = {"27.5": "RR", "39": "NR"}
 QUALIFIED_AFTER = date(2017, 9, 27)
 OBBBA_AFTER = date(2025, 1, 19)
+ASSET_KEYS = {"description", "property_class", "cost", "business_use", "placed_in_service", "acquired", "section_179",
+              "special_allowance", "listed", "passenger_auto", "suv", "ads_period", "first_year_business_use",
+              "unrecovered_basis", "convention", "special_allowance_percent", "disposed", "transaction",
+              "basis_increases", "adjusted_basis_on_disposition", "term"}
+DISPOSED_KEYS = {"date", "gross_sales_price", "expense_of_sale", "net_investment_income", "prior_depreciation",
+                 "section_1245", "amortization", "prior_amortization", "retained_same_transaction", "sale"}
 
 
 def _d(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not a number")
     try:
-        return Decimal(str(v))
+        d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not a number") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not a finite number")
+    return d
 
 
 def _date(v, what: str) -> date:
@@ -102,22 +113,40 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
         raise ValueError(f"the election to take a 40% special allowance does not apply for {year}")
     items = []
     for n, a in enumerate(assets, 1):
+        if not isinstance(a, dict):
+            raise ValueError(f"asset {n}: must be an object")
         what = f"asset {n} ({a.get('description', '')})"
+        unknown = set(a) - ASSET_KEYS
+        if unknown:
+            raise ValueError(f"{what}: unknown keys {sorted(unknown)}")
         cls = str(a.get("property_class", ""))
         if cls not in PERSONAL and cls not in REAL and cls != "197":
             raise ValueError(f"{what}: property_class {cls!r} is not one of {', '.join(PERSONAL + tuple(REAL))} or 197")
         placed = _date(a.get("placed_in_service"), f"{what} placed_in_service")
         if placed.year > year:
             raise ValueError(f"{what}: placed in service after {year}")
+        if "acquired" in a:
+            acquired_date = _date(a["acquired"], f"{what} acquired")
+            if acquired_date > placed:
+                raise ValueError(f"{what}: acquired ({acquired_date}) cannot be after placed_in_service ({placed})")
         bu = _d(a.get("business_use", 1), f"{what} business_use")
         if not 0 < bu <= 1:
             raise ValueError(f"{what}: business_use must be more than 0 and at most 1")
-        basis = _cents(_d(a.get("cost"), f"{what} cost") * bu)
+        cost = _d(a.get("cost"), f"{what} cost")
+        if cost < 0:
+            raise ValueError(f"{what}: cost cannot be negative")
+        basis = _cents(cost * bu)
+        s179 = _d(a.get("section_179", 0), f"{what} section_179")
+        if s179 < 0:
+            raise ValueError(f"{what}: section_179 cannot be negative")
         auto = bool(a.get("passenger_auto"))
         disposed = a.get("disposed")
         if disposed:
             if not isinstance(disposed, dict):
                 raise ValueError(f"{what}: disposed must give date, gross_sales_price and net_investment_income")
+            unknown_d = set(disposed) - DISPOSED_KEYS
+            if unknown_d:
+                raise ValueError(f"{what}: unknown disposed keys {sorted(unknown_d)}")
             disposed = dict(disposed, when=_date(disposed.get("date"), f"{what} disposed date"))
             if disposed["when"].year != year:
                 raise ValueError(f"{what}: disposed of in {disposed['when'].year}, not {year}")
@@ -141,7 +170,7 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                                  "property such as land improvements)")
         items.append({"a": a, "what": what, "cls": cls, "placed": placed, "bu": bu, "basis": basis, "auto": auto,
                       "listed": bool(a.get("listed")) or auto, "current": placed.year == year,
-                      "s179": _d(a.get("section_179", 0), f"{what} section_179"), "disposed": disposed})
+                      "s179": s179, "disposed": disposed})
     current = [i for i in items if i["current"]]
     # elections out of the special allowance are by class
     for cls in PERSONAL:
@@ -261,6 +290,14 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
                         share = Decimal("0.5") if conv == "HY" else \
                             Decimal(str(p["disposition_quarter_percent"][quarter])) / 100
                         dep = _cents(dep * share)
+                    elif r == len(table) and conv != "HY":
+                        # Reg. 1.168(d)-1(b)(3)(ii): an MQ asset disposed before the quarter its recovery period ends
+                        # takes only the disposition quarter's share of the final year's remaining recovery period.
+                        quarter = str((sold["when"].month - 1) // 3 + 1)
+                        disp_pct = Decimal(str(p["disposition_quarter_percent"][quarter]))
+                        final_pct = Decimal(str(p["disposition_quarter_percent"][conv[2]]))
+                        if disp_pct < final_pct:
+                            dep = _cents(dep * disp_pct / final_pct)
                     row["allowable_before"] = i["s179"] + allowance + sum(
                         (_cents(remaining * _rate(table, k)) for k in range(1, r)), Decimal(0))
             if i["auto"]:
@@ -316,24 +353,29 @@ def prepare(assets: list[dict], year: int, registry, *, filing_status: str | Non
         if sold:
             before = _d(sold["prior_depreciation"], f"{i['what']} prior_depreciation") \
                 if "prior_depreciation" in sold else row["allowable_before"]
+            if before < 0:
+                raise ValueError(f"{i['what']}: prior_depreciation cannot be negative")
             row["depreciation_to_date"] = before + row["depreciation"]
             real = cls in REAL or sold.get("section_1245") is False
             price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
             expense = _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+            if price < 0 or expense < 0:
+                raise ValueError(f"{i['what']}: gross_sales_price and expense_of_sale cannot be negative")
             acquired = str(a.get("acquired", a["placed_in_service"]))
             bu_price, bu_expense = (price, expense) if i["bu"] == 1 else (_cents(price * i["bu"]), _cents(expense * i["bu"]))
             if i["bu"] != 1:   # Pub. 544: the personal part is figured separately; its loss is not deductible
                 p_basis = _d(a.get("cost"), f"{i['what']} cost") - basis + (expense - bu_expense)
                 gain = price - bu_price - p_basis
                 personal.append({"description": a.get("description", ""), "proceeds": price - bu_price,
-                                 "basis": p_basis, "gain": gain, "term": holding_term(acquired, sold["when"]),
+                                 "basis": p_basis, "gain": gain, "term": holding_term(acquired, sold["when"], a.get("term")),
                                  "deductible": gain > 0})
             sale = {"description": a.get("description", ""), "property_type": "1250" if real else "1245",
                           "macrs_real_property": cls in REAL, "date_acquired": acquired,
                           "date_sold": str(sold["when"]), "gross_sales_price": bu_price,
                           "cost": basis + bu_expense,
                           "depreciation": row["depreciation_to_date"],
-                          "net_investment_income": sold["net_investment_income"]}
+                          "net_investment_income": sold["net_investment_income"],
+                          **({"term": a["term"]} if "term" in a else {})}
             if real and cls not in REAL:   # Form 4797 line 26a: actual depreciation over straight line
                 sl = tables["ADS"].get(cls)
                 r = year - i["placed"].year + 1
@@ -367,8 +409,11 @@ def _straight_line(basis: Decimal, period: int, convention: str, r: int, when, p
     total, left = Decimal(0), Decimal(period)
     for k in range(1, r + 1):
         share = first if k == 1 else min(Decimal(1), left)
-        if k == r and k > 1 and left > 1:
-            share = last
+        if k == r and k > 1:
+            if left > 1:
+                share = last
+            elif convention != "HY" and last < share:
+                share = last
         total += _cents(full * share)
         left -= share
     return min(total, basis)
@@ -506,14 +551,19 @@ def _sale_197(i: dict, a: dict, sold: dict, basis: Decimal, this_year: Decimal, 
     prior = _d(sold["prior_amortization"], f"{i['what']} prior_amortization") if "prior_amortization" in sold else \
         _cents(basis * min(180, max(0, months_before)) / 180) + increases_prior
     price = _d(sold.get("gross_sales_price"), f"{i['what']} gross_sales_price")
-    cost = basis + increased + _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+    expense = _d(sold.get("expense_of_sale", 0), f"{i['what']} expense_of_sale")
+    if price < 0 or expense < 0 or prior < 0:
+        raise ValueError(f"{i['what']}: gross_sales_price, expense_of_sale and prior_amortization cannot be negative")
+    bu_price, bu_expense = (price, expense) if i["bu"] == 1 else (_cents(price * i["bu"]), _cents(expense * i["bu"]))
+    cost = basis + increased + bu_expense
     total = prior + this_year
-    if sold["retained_same_transaction"] and price < cost - total:   # section 197(f)(1)(A)
-        return {"loss_not_recognized": cost - total - price}
+    if sold["retained_same_transaction"] and bu_price < cost - total:   # section 197(f)(1)(A)
+        return {"loss_not_recognized": cost - total - bu_price}
     return {"description": a.get("description", ""), "property_type": "1245",
             "date_acquired": str(a.get("acquired", a["placed_in_service"])), "date_sold": str(sold["when"]),
-            "gross_sales_price": price, "cost": cost, "depreciation": total,
-            "net_investment_income": sold["net_investment_income"]}
+            "gross_sales_price": bu_price, "cost": cost, "depreciation": total,
+            "net_investment_income": sold["net_investment_income"],
+            **({"term": a["term"]} if "term" in a else {})}
 
 
 def next_year(assets: list[dict], prepared: dict, year: int, registry) -> tuple[list[dict], list[dict]]:

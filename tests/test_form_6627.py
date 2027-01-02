@@ -124,7 +124,7 @@ def test_imported_substances_three_methods():
     ({"substance": "X", "tons": 1, "entry_value": 9}, "not the tons"),
     ({"substance": "X", "irs_rate": 5}, "needs tons"),
     ({"substance": "X", "tons": 1, "chemicals": [{"line": 43, "conversion_factor": 0.5}]}, "1 to 42"),
-    ({"substance": "X", "tons": 1, "chemicals": [{"line": 8, "conversion_factor": 1.5}]}, "at most 1"),
+    ({"substance": "X", "tons": 1, "chemicals": [{"line": 8, "conversion_factor": 0}]}, "greater than zero"),
     ({"substance": "X", "tons": 1, "chemicals": [{"line": 8}]}, "needs conversion_factor"),
     ({"substance": "X", "tons": 1, "chemicals": []}, "non-empty"),
 ])
@@ -133,3 +133,11 @@ def test_bad_imported_substances_are_refused(bad, msg):
         excise(lists={"imported_substances": [bad]})
     with pytest.raises(ValueError, match="return"):
         resolve({"tax_year": 2025, "imported_substances": [{"entry_value": 1}]}, KB)
+
+
+def test_imported_substance_conversion_factor_over_one_allowed():
+    # Official IRS Form 6627 conversion factors can exceed 1.0 (e.g., chlorine in CCl4 ~1.97).
+    wp = excise(year=2026, lists={"imported_substances": [
+        {"substance": "Carbon tetrachloride", "tons": 2, "chemicals": [{"line": 14, "conversion_factor": 1.97}]}
+    ]})
+    assert value(wp, "ex_line1") > 0

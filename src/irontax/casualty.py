@@ -72,6 +72,8 @@ def _d(value: Any, what: str) -> Decimal:
         d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if d < 0:
         raise ValueError(f"{what} is not negative")
     return d

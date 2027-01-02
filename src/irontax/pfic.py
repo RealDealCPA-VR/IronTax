@@ -34,9 +34,12 @@ def _d(value: Any, what: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def prepare(case: dict, year: int, registry) -> dict:
@@ -67,6 +70,14 @@ def prepare(case: dict, year: int, registry) -> dict:
         if missing:
             raise ValueError(f"{where} needs {missing}")
         amounts = {k: _d(f[k], f"{where} {k}") for k in KEYS[kind] if k in f}
+        if kind == "qef":
+            for k in ("ordinary_earnings", "net_capital_gain", "excluded_ordinary", "excluded_capital_gain"):
+                if amounts.get(k, Decimal(0)) < 0:
+                    raise ValueError(f"{where}: {k} cannot be negative (IRC 1293(a)(1))")
+            if amounts.get("excluded_ordinary", Decimal(0)) > amounts["ordinary_earnings"]:
+                raise ValueError(f"{where}: excluded_ordinary cannot exceed ordinary_earnings")
+            if amounts.get("excluded_capital_gain", Decimal(0)) > amounts["net_capital_gain"]:
+                raise ValueError(f"{where}: excluded_capital_gain cannot exceed net_capital_gain")
         if kind == "mtm" and amounts.get("unreversed_inclusions", Decimal(0)) < 0:
             raise ValueError(f"{where}: unreversed_inclusions is not negative")
         disposed = f.get("disposed", False)

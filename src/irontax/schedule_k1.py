@@ -244,7 +244,7 @@ self-employment loss of a K-1 whose losses are limited.
 from __future__ import annotations
 
 import re
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 MONEY = ("box1", "box2", "box3", "box4a", "box4b", "box5", "box6a", "box6b", "box7", "box8", "box9a", "box9b",
          "box9c", "box10", "box11b_business_loss", "box11b_income_producing_loss", "box11b_gain", "box11c", "box11e", "box11j", "box11j_taxable", "box11k_gains", "box11k_losses", "box11s_short_term", "box11s_long_term", "box11r", "box11l",
@@ -329,8 +329,16 @@ MONEY = MONEY + ("box13ac_personal",)   # box 13 code AC for personal purposes (
 TODO = "TODO 13.16"
 
 
-def _d(v) -> Decimal:
-    return Decimal(str(v))
+def _d(v, what: str = "amount") -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not a number")
+    try:
+        d = Decimal(str(v))
+    except (InvalidOperation, ValueError):
+        raise ValueError(f"{what}: {v!r} is not a number") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not a finite number")
+    return d
 
 
 def _cents(v: Decimal) -> Decimal:
@@ -437,12 +445,29 @@ def excess_distribution_sale(k1: dict, w: dict, year: int, what: str) -> dict | 
             "proceeds": str(gain), "cost": "0", "reported_on": "none", "digital_asset": False}
 
 
+def _fold_k1(k1: dict, what: str) -> tuple[dict, Decimal]:
+    """Fold code S, code Q, box 13 code AC and box 13 code AD into their destination boxes before basis()."""
+    k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
+    k1 = fold_debt_financed_interest(k1, what, "box13ac", "box13h")
+    k1 = fold_code_q(k1, what)
+    if _d(k1.get("box13ad", 0), f"{what} box13ad"):   # box 13 code AD: oil and gas working interest interest
+        if _d(k1["box13ad"], f"{what} box13ad") < 0:
+            raise ValueError(f"{what}: box13ad (interest on a working interest in oil or gas) can't be negative")
+        if _flag(k1, "material_participation", what):
+            raise ValueError(f"{what}: box 13 code AD with material participation is trade or business interest "
+                             f"on Schedule E line 28, which is not supported ({TODO})")
+        k1 = {**{k: v for k, v in k1.items() if k != "box13ad"},
+              "box13h": _d(k1.get("box13h", 0), f"{what} box13h") + _d(k1["box13ad"], f"{what} box13ad")}
+    return k1, code_s_nii
+
+
 def excess_distribution_sales(k1s: list, year: int) -> list:
     """Form 8949 rows for every partnership K-1 whose distributions exceed basis (line 11b)."""
     rows = []
     for i, k1 in enumerate(k1s, 1):
         what = f"K-1 {i} ({k1.get('partnership', 'partnership')})"
-        sale = excess_distribution_sale(k1, basis(k1, what), year, what)
+        folded, _ = _fold_k1(k1, what)
+        sale = excess_distribution_sale(folded, basis(folded, what), year, what)
         if sale:
             rows.append(sale)
     return rows
@@ -473,29 +498,56 @@ def part_iii(at: dict, line10b: Decimal, what: str) -> dict:
 def form_6198(k1: dict, a: dict, ordinary: Decimal, what: str) -> dict:
     """Form 6198 Parts I, II and IV for a K-1 that has amounts not at risk: box 1 (after the basis limit, plus the
     ordinary loss the at-risk rules disallowed before) against the simplified amount at risk (lines 6-10b)."""
-    at = k1.get("at_risk")
-    if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
-        raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
-                         "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
     for key in ("box5", "box6a", "box7", "box8", "box9a", "box10", "box11b_gain", "box11c", "box11e", "box11j",
                 "box11k_gains", "box11r", "box11l", "box2",
                 "box3", *DEDUCTIONS.values()):
         if a[key]:
             raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({key}) is not supported ({TODO})")
+    prior_susp = k1.get("prior_suspended") or {}
+    for cls, box in DEDUCTIONS.items():
+        if _d(prior_susp.get(cls, 0), f"{what} prior_suspended {cls}"):
+            raise ValueError(f"{what}: Form 6198 with amounts other than box 1 ({box}) is not supported ({TODO})")
+    at = k1.get("at_risk")
+    if not isinstance(at, dict) or set(at) - {"nonrecourse_begin", "nonrecourse_end", "part_iii"}:
+        raise ValueError(f"{what}: at_risk must give nonrecourse_begin and nonrecourse_end, the partner's share of "
+                         "nonrecourse liabilities other than qualified nonrecourse financing (item K1)")
     nr_begin, nr_end = _d(at.get("nonrecourse_begin", 0)), _d(at.get("nonrecourse_end", 0))
     if not (0 <= nr_begin <= a["liabilities_begin"] and 0 <= nr_end <= a["liabilities_end"]):
         raise ValueError(f"{what}: the nonrecourse share must be between zero and the share of liabilities")
-    prior = _d(k1.get("prior_at_risk", 0))
+    prior = _d(k1.get("prior_at_risk", 0), f"{what} prior_at_risk")
+    if prior < 0:
+        raise ValueError(f"{what}: prior_at_risk can't be negative")
     line1 = ordinary - prior
     change = (a["liabilities_end"] - nr_end) - (a["liabilities_begin"] - nr_begin)   # recourse and QNF
     line6 = a["beginning_basis"]
-    line7 = a["contributions"] + max(Decimal(0), change)
-    line9 = nr_begin + a["box19a"] + max(Decimal(0), -change)
+    line7 = a["contributions"] + a["box18a"] + a["box18b"] + max(Decimal(0), change)
+    line9 = nr_begin + a["box18c"] + a["box19a"] + a["box19c"] + max(Decimal(0), -change)
     line10b = max(Decimal(0), line6 + line7 - line9)
     p3 = part_iii(at, line10b, what)
     line21 = max(line1, -p3["line20"]) if line1 < 0 else line1
     return {"line1": line1, "line5": line1, "line6": line6, "line7": line7, "line9": line9, "line10b": line10b,
             **p3, "line21": line21, "carryforward": line21 - line1}
+
+
+def _adjust_cents(items: list[dict], key: str, diff: Decimal, cap_fn) -> None:
+    """Distribute rounding remainder ``diff`` across eligible items without driving ``item[key]`` below 0 or above
+    ``cap_fn(item)``."""
+    if diff < 0:
+        for r in sorted(items, key=lambda x: (x[key], cap_fn(x)), reverse=True):
+            if diff >= 0:
+                break
+            take = min(-diff, r[key])
+            if take > 0:
+                r[key] -= take
+                diff += take
+    elif diff > 0:
+        for r in sorted(items, key=lambda x: (cap_fn(x) - x[key], cap_fn(x)), reverse=True):
+            if diff <= 0:
+                break
+            give = min(diff, max(Decimal(0), cap_fn(r) - r[key]))
+            if give > 0:
+                r[key] += give
+                diff -= give
 
 
 def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
@@ -511,7 +563,9 @@ def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
     for r in rows:
         r["special"] = _cents(-r["overall"] * line9 / total4) if r in part4 and total4 else Decimal(0)
     if part4 and line9:
-        part4[-1]["special"] += line9 - sum(r["special"] for r in part4)
+        diff = line9 - sum((r["special"] for r in part4), Decimal(0))
+        if diff:
+            _adjust_cents(part4, "special", diff, lambda r: -r["overall"])
     left = {id(r): -r["overall"] - r["special"] for r in losers}
     total_left = sum(left.values(), Decimal(0))
     unallowed_total = -line3 - line9
@@ -519,7 +573,9 @@ def allocate_8582(activities: list, line3: Decimal, line9: Decimal) -> list:
         share = left.get(id(r), Decimal(0))
         r["unallowed"] = _cents(share * unallowed_total / total_left) if total_left else Decimal(0)
     if losers and total_left:
-        losers[-1]["unallowed"] += unallowed_total - sum(r["unallowed"] for r in losers)
+        diff = unallowed_total - sum((r["unallowed"] for r in losers), Decimal(0))
+        if diff:
+            _adjust_cents(losers, "unallowed", diff, lambda r: left[id(r)])
     return [dict(r, allowed=r["loss"] + r["prior"] - r["unallowed"]) for r in rows]
 
 
@@ -649,7 +705,8 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
     mp = _flag(k1, "material_participation", what) if (a["box1"] or a["box10"] or allowed["ordinary"] or s179
                                                         or allowed["section_1231"]
                                                         or prior_passive.get("ordinary")) else None
-    at_risk = at_risk_rule(net, sum((allowed[c] for c in CLASSES), Decimal(0)))
+    other_ded = sum((allowed.get(c, Decimal(0)) for c in DEDUCTIONS if c != "section_179"), Decimal(0))
+    at_risk = at_risk_rule(net, sum((allowed[c] for c in CLASSES), Decimal(0)), other_ded)
     if at_risk:
         net["ordinary"] = at_risk["line21"]
     # Passive activities (section 469, Form 8582): box 1 without material participation, and the rental boxes.
@@ -703,7 +760,7 @@ def place(t: dict, k1: dict, what: str, a: dict, allowed: dict, col_c: dict, at_
                              f"through Form 8582, which is not supported ({TODO})")
         f["k1_educational_assistance"] += education
     f["k1_royalties"] += a["box7"] - royalty_deductions
-    f["k1_business_losses"] += allowed["ordinary"] + allowed["rental_real_estate"] + allowed["other_rental"] \
+    f["k1_business_losses"] += max(Decimal(0), -net["ordinary"]) + allowed["rental_real_estate"] + allowed["other_rental"] \
         + allowed["section_1231"]
     f["k1_se_earnings"] += a["box14a"]
     if a["box14b"] or a["box14c"]:   # box 14 codes B and C: Schedule E line 42 and the Schedule SE optional methods
@@ -1130,17 +1187,7 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         if "beginning_basis" not in k1:
             raise ValueError(f"{what}: beginning_basis (worksheet line 1, the basis at the end of the prior year) "
                              "is required")
-        k1, code_s_nii = fold_code_s(k1, what, ("box11s_short_term", "box11s_long_term", "box8", "box9a"))
-        k1 = fold_debt_financed_interest(k1, what, "box13ac", "box13h")
-        k1 = fold_code_q(k1, what)
-        if _d(k1.get("box13ad", 0)):   # box 13 code AD: oil and gas working interest interest
-            if _d(k1["box13ad"]) < 0:
-                raise ValueError(f"{what}: box13ad (interest on a working interest in oil or gas) can't be negative")
-            if _flag(k1, "material_participation", what):
-                raise ValueError(f"{what}: box 13 code AD with material participation is trade or business interest "
-                                 f"on Schedule E line 28, which is not supported ({TODO})")
-            k1 = {**{k: v for k, v in k1.items() if k != "box13ad"},
-                  "box13h": _d(k1.get("box13h", 0)) + _d(k1["box13ad"])}
+        k1, code_s_nii = _fold_k1(k1, what)
         a = {k: _d(k1.get(k, 0)) for k in MONEY}
         if a["box13n"] < 0:
             raise ValueError(f"{what}: box13n (educational assistance benefits) can't be negative")
@@ -1158,13 +1205,15 @@ def prepare(k1s: list, year: int, totals: dict | None = None) -> dict:
         if sale:
             sales.append(sale)
 
-        def at_risk_rule(net, loss_allowed, k1=k1, a=a, what=what):
+        def at_risk_rule(net, loss_allowed, other_ded=Decimal(0), k1=k1, a=a, what=what):
             # At risk (section 465, Form 6198): applies to the losses the basis limit allows.
-            if loss_allowed or _d(k1.get("prior_at_risk", 0)):
+            if loss_allowed or _d(k1.get("prior_at_risk", 0)) or (other_ded and k1.get("all_at_risk") is False):
                 if not _flag(k1, "all_at_risk", what):
                     return form_6198(k1, a, net["ordinary"], what)
                 if "at_risk" in k1 or k1.get("prior_at_risk"):
                     raise ValueError(f"{what}: all_at_risk is true, so at_risk and prior_at_risk can't be given")
+            elif "all_at_risk" in k1 and not isinstance(k1["all_at_risk"], bool):
+                raise ValueError(f"{what}: all_at_risk must be given as true or false")
             return None
         placed = place(t, k1, what, a, w["line15d"], w["line15c"], at_risk_rule)
         placed["credits"] = credits(t["facts"], k1, a, what, year)

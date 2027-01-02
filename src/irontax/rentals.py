@@ -128,10 +128,15 @@ TODO = "TODO 13.16"
 
 
 def _d(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        return Decimal(str(v))
+        d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not an amount")
+    return d
 
 
 AT_RISK = ("adjusted_basis_begin", "increases", "decreases")   # and part_iii (irontax.schedule_k1.part_iii)
@@ -273,7 +278,7 @@ def _qbi_tracking(rows, prior: Decimal, year: int | None, what: str, key: str = 
     out = []
     for n, r in enumerate(rows, 1):
         w = f"{what} {key} {n}"
-        if not isinstance(r, dict) or set(r) != {"year", "amount", "qbi"} or not isinstance(r["year"], int):
+        if not isinstance(r, dict) or set(r) != {"year", "amount", "qbi"} or isinstance(r["year"], bool) or not isinstance(r["year"], int):
             raise ValueError(f"{w}: give year (the year suspended), amount and qbi")
         amount, qbi = _d(r["amount"], f"{w} amount"), _d(r["qbi"], f"{w} qbi")
         if not (amount > 0 and 0 <= qbi <= amount) or (year is not None and r["year"] >= year):
@@ -316,7 +321,7 @@ def prepare(rentals: list, year: int) -> dict:
     """Lines 1-21 per property, the passive activities for Form 8582 and the facts for the Schedule E rule."""
     if not isinstance(rentals, list) or not rentals:
         raise ValueError("rentals is a list of rental real estate and royalty properties (Schedule E Part I)")
-    rows, passive, not_reported, checks = [], [], [], []
+    rows, passive, not_reported, checks, seen_descriptions = [], [], [], [], set()
     facts = {k: Decimal(0) for k in ("rental_royalty_income", "rental_nonpassive_income", "rental_nonpassive_nii",
                                      "rental_business_losses",
                                      "eic_ws1_royalty_rental_income",
@@ -326,6 +331,10 @@ def prepare(rentals: list, year: int) -> dict:
         what = f"rental {n} ({p.get('description', '') if isinstance(p, dict) else ''})"
         if not isinstance(p, dict) or set(p) - KEYS:
             raise ValueError(f"{what}: keys are {sorted(KEYS)}")
+        desc = str(p.get("description", f"Property {chr(64 + n)}"))
+        if desc in seen_descriptions:
+            raise ValueError(f"{what}: duplicate rental description {desc!r}; give each property a distinct description")
+        seen_descriptions.add(desc)
         kind = p.get("type")
         if kind not in REAL_ESTATE + (6,):
             raise ValueError(f"{what}: type is 1, 2, 4, 5, 6, 7 or 8 (Schedule E line 1b)")
@@ -340,11 +349,17 @@ def prepare(rentals: list, year: int) -> dict:
         if not isinstance(expenses, dict) or set(expenses) - set(EXPENSES):
             raise ValueError(f"{what}: expenses are {', '.join(EXPENSES)}")
         lines = {LINES[k]: _d(v, f"{what} {k}") for k, v in expenses.items()}
+        if any(v < 0 for v in lines.values()):
+            raise ValueError(f"{what}: expenses cannot be negative")
         direct = p.get("direct_expenses") or {}
         if not isinstance(direct, dict) or set(direct) - set(EXPENSES):
             raise ValueError(f"{what}: direct_expenses are {', '.join(EXPENSES)}")
         direct = {LINES[k]: _d(v, f"{what} direct {k}") for k, v in direct.items()}
+        if any(v < 0 for v in direct.values()):
+            raise ValueError(f"{what}: direct_expenses cannot be negative")
         income = _d(p.get("rents", 0), f"{what} rents")
+        if income < 0:
+            raise ValueError(f"{what}: rents cannot be negative")
         home, share = False, Decimal(1)
         if kind != 6:
             for key in ("fair_rental_days", "personal_use_days"):
@@ -352,6 +367,8 @@ def prepare(rentals: list, year: int) -> dict:
                 if not isinstance(days, int) or isinstance(days, bool) or not 0 <= days <= 366:
                     raise ValueError(f"{what}: give {key} (Schedule E line 2) as a number of days")
             rented, personal = p["fair_rental_days"], p["personal_use_days"]
+            if rented + personal > 366:
+                raise ValueError(f"{what}: fair_rental_days + personal_use_days ({rented + personal}) cannot exceed 366")
             if personal and kind not in DWELLING:
                 raise ValueError(f"{what}: personal-use days are for a dwelling unit (type 1, 2 or 8)")
             if personal:
@@ -431,8 +448,9 @@ def prepare(rentals: list, year: int) -> dict:
                 facts["rental_nonpassive_nii"] += line21 - on_8582
                 active = _flag(p, "active_participation", what)
                 part = "IV" if active else "V"
-                passive.append({"partnership": None, "property": row["description"], "class": "rental_real_estate",
-                                "part": part, "income": on_8582, "loss": Decimal(0), "prior": prior})
+                passive.append({"partnership": None, "property": row["description"], "rental_index": len(rows),
+                                "class": "rental_real_estate", "part": part, "income": on_8582, "loss": Decimal(0),
+                                "prior": prior})
                 line = "1" if active else "2"
                 facts[f"f8582_line{line}a"] += on_8582
                 facts[f"f8582_line{line}c"] += prior
@@ -465,8 +483,9 @@ def prepare(rentals: list, year: int) -> dict:
             row.update(fair_rental_days=rented, personal_use_days=personal, material_participation=True,
                        prior_unallowed=prior)
             if prior:
-                passive.append({"partnership": None, "property": row["description"], "class": "trade_or_business",
-                                "part": "V", "income": on_8582, "loss": Decimal(0), "prior": prior})
+                passive.append({"partnership": None, "property": row["description"], "rental_index": len(rows),
+                                "class": "trade_or_business", "part": "V", "income": on_8582, "loss": Decimal(0),
+                                "prior": prior})
                 facts["f8582_line2a"] += on_8582
                 facts["f8582_line2c"] += prior
                 row.update(former_passive=True, active_participation=False, form_8582_part="V")
@@ -493,8 +512,8 @@ def prepare(rentals: list, year: int) -> dict:
                 continue
             active = _flag(p, "active_participation", what)
             part = "IV" if active else "V"
-            act = {"partnership": None, "property": row["description"], "class": "rental_real_estate", "part": part,
-                   "income": on_8582, "loss": Decimal(0), "prior": prior}
+            act = {"partnership": None, "property": row["description"], "rental_index": len(rows),
+                   "class": "rental_real_estate", "part": part, "income": on_8582, "loss": Decimal(0), "prior": prior}
             line = "1" if active else "2"
             facts[f"f8582_line{line}a"] += on_8582
             facts[f"f8582_line{line}c"] += prior
@@ -515,7 +534,7 @@ def prepare(rentals: list, year: int) -> dict:
             rows.append(row)
             continue
         part = "IV" if active else "V"
-        act = {"partnership": None, "property": row["description"],
+        act = {"partnership": None, "property": row["description"], "rental_index": len(rows),
                "class": "trade_or_business" if short else "rental_real_estate", "part": part,
                "income": max(Decimal(0), line21), "loss": max(Decimal(0), -line21), "prior": prior}
         line = "1" if active else "2"
@@ -536,12 +555,13 @@ def finish(prepared: dict, activities: list | None) -> dict:
     rows = prepared["rows"]
     if activities is None:
         return prepared
+    by_index = {a["rental_index"]: a for a in activities if a.get("rental_index") is not None}
     allocated = {a["property"]: a for a in activities if a.get("property") is not None}
     reported = Decimal(0)
-    for row in rows:
+    for idx, row in enumerate(rows):
         if row["type"] == 6 or row.get("nonpassive"):
             continue
-        a = allocated[row["description"]]
+        a = by_index[idx] if idx in by_index else allocated[row["description"]]
         if row.get("former_passive"):
             # Line 22: the year's (nonpassive) loss and the prior loss Form 8582 allows; only the income entered on
             # Form 8582 is passive.

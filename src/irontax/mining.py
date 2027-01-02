@@ -54,7 +54,11 @@ def _read(directory) -> list[dict]:
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if isinstance(rec, dict) and rec.get("question") and rec.get("citations"):
+        if (isinstance(rec, dict) and isinstance(rec.get("question"), str) and rec["question"]
+                and isinstance(rec.get("answer"), str) and isinstance(rec.get("time"), str)
+                and isinstance(rec.get("citations"), list) and rec["citations"]
+                and all(isinstance(c, dict) and isinstance(c.get("source"), str) and isinstance(c.get("quote"), str)
+                        for c in rec["citations"])):
             out.append(rec)
     return out
 
@@ -70,6 +74,8 @@ def _similar(a: dict, b: dict) -> bool:
 def _groups(records: list[dict]) -> list[list[dict]]:
     """Connected groups under ``_similar`` (union-find)."""
     parent = list(range(len(records)))
+    word_sets = [set(terms(r["question"])) for r in records]
+    quote_sets = [{(c["source"], c["quote"]) for c in r["citations"]} for r in records]
 
     def find(i):
         while parent[i] != i:
@@ -77,8 +83,10 @@ def _groups(records: list[dict]) -> list[list[dict]]:
             i = parent[i]
         return i
     for i in range(len(records)):
+        wi, qi = word_sets[i], quote_sets[i]
         for j in range(i + 1, len(records)):
-            if _similar(records[i], records[j]):
+            wj = word_sets[j]
+            if (wi and wj and len(wi & wj) / len(wi | wj) >= SIMILAR) or bool(qi & quote_sets[j]):
                 parent[find(i)] = find(j)
     by: dict[int, list[dict]] = {}
     for i, r in enumerate(records):

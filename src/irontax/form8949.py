@@ -20,16 +20,22 @@ it was held. Column (h) is (d) - (e) + (g). The totals go to Schedule D lines 1b
 sale on Form 8949 (lines 1a and 8a are an optional shortcut and are left blank).
 """
 from __future__ import annotations
+import calendar
 from datetime import date
 from decimal import Decimal
 
 SHORT_LINES = {"A": "1b", "G": "1b", "B": "2", "H": "2", "C": "3", "I": "3"}
 LONG_LINES = {"D": "8b", "J": "8b", "E": "9", "K": "9", "F": "10", "L": "10"}
 FIRST_1099_DA_YEAR = 2025      # Form 8949 boxes G-L and Form 1099-DA begin with tax year 2025 (f8949-2025-boxes)
+SUPPORTED_YEARS = (2024, 2026)
+SALE_KEYS = {"description", "date_acquired", "date_sold", "proceeds", "cost", "adjustment", "code", "reported_on",
+             "basis_reported", "digital_asset", "term", "collectible"}
 
 
 def authorities(tax_year: int) -> list[str]:
     """Authority records behind the holding period and the check boxes for ``tax_year``."""
+    if not SUPPORTED_YEARS[0] <= tax_year <= SUPPORTED_YEARS[1]:
+        raise ValueError(f"Form 8949 is supported for {SUPPORTED_YEARS[0]}-{SUPPORTED_YEARS[1]}, not {tax_year}")
     ids = [f"f8949-{tax_year}-boxes", "irc-1222"]
     if tax_year <= 2025:
         ids.append(f"p550-{tax_year}-holding")   # Pub. 550 for 2026 is not yet published
@@ -37,10 +43,15 @@ def authorities(tax_year: int) -> list[str]:
 
 
 def _money(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        return Decimal(str(v))
+        d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not an amount")
+    return d
 
 
 def _date(v, what: str) -> date:
@@ -62,7 +73,14 @@ def holding_term(acquired: str, sold: date, stated: str | None = None) -> str:
     if got > sold:
         raise ValueError(f"date acquired {acquired} is after the date sold {sold}")
     # Held more than 1 year: sold after the anniversary of the acquisition date.
-    return "long" if sold > got.replace(year=got.year + 1) else "short"
+    # Rev. Rul. 66-7: property acquired on the last day of a month has a 1-year period ending on the last day of the
+    # same month in the following year (so Feb 28 of a non-leap year -> Feb 29 of a leap year is short-term).
+    anniv_year = got.year + 1
+    if got.month == 2 and got.day == calendar.monthrange(got.year, 2)[1]:
+        anniv_day = calendar.monthrange(anniv_year, 2)[1]
+    else:
+        anniv_day = got.day
+    return "long" if sold > date(anniv_year, got.month, anniv_day) else "short"
 
 
 def box(term: str, reported_on: str, basis_reported: bool, digital_asset: bool, tax_year: int) -> str:
@@ -82,11 +100,17 @@ def box(term: str, reported_on: str, basis_reported: bool, digital_asset: bool, 
 
 def prepare(sales: list[dict], tax_year: int) -> dict:
     """Form 8949 rows and totals by check box, and the Schedule D facts they produce."""
+    auths = authorities(tax_year)
     rows, boxes = [], {}
     st_total = lt_total = Decimal(0)
     collectible_gain, any_collectible = Decimal(0), False
     for i, s in enumerate(sales, 1):
+        if not isinstance(s, dict):
+            raise ValueError(f"sale {i}: must be an object")
         where = f"sale {i} ({s.get('description', '')})"
+        unknown = set(s) - SALE_KEYS
+        if unknown:
+            raise ValueError(f"{where}: unknown keys {sorted(unknown)}")
         sold = _date(s.get("date_sold"), f"{where}: date_sold")
         if sold.year != tax_year:
             raise ValueError(f"{where}: sold {sold}, not in tax year {tax_year}")
@@ -99,8 +123,16 @@ def prepare(sales: list[dict], tax_year: int) -> dict:
         adjustment = _money(s.get("adjustment", 0), f"{where}: adjustment")
         gain = proceeds - cost + adjustment
         reported_on = s.get("reported_on", "1099-B")
-        b = box(term, reported_on, bool(s.get("basis_reported", reported_on != "none")),
-                bool(s.get("digital_asset", False)), tax_year)
+        basis_reported = s.get("basis_reported", reported_on != "none")
+        if not isinstance(basis_reported, bool):
+            raise ValueError(f"{where}: basis_reported must be true or false")
+        digital_asset = s.get("digital_asset", False)
+        if not isinstance(digital_asset, bool):
+            raise ValueError(f"{where}: digital_asset must be true or false")
+        collectible = s.get("collectible", False)
+        if not isinstance(collectible, bool):
+            raise ValueError(f"{where}: collectible must be true or false")
+        b = box(term, reported_on, basis_reported, digital_asset, tax_year)
         rows.append({"description": s.get("description", ""), "date_acquired": s.get("date_acquired"),
                      "date_sold": sold.isoformat(), "proceeds": proceeds, "cost": cost, "code": s.get("code", ""),
                      "adjustment": adjustment, "gain_or_loss": gain, "term": term, "box": b})
@@ -115,11 +147,11 @@ def prepare(sales: list[dict], tax_year: int) -> dict:
             st_total += gain
         else:
             lt_total += gain
-            if s.get("collectible"):
+            if collectible:
                 collectible_gain += gain
                 any_collectible = True
     facts = {"schedule_d_short_term_transactions": st_total, "schedule_d_long_term_transactions": lt_total}
     if any_collectible:
         facts["collectibles_gain_8949"] = collectible_gain
     return {"rows": rows, "boxes": [boxes[k] for k in sorted(boxes)], "facts": facts,
-            "authorities": authorities(tax_year)}
+            "authorities": auths}

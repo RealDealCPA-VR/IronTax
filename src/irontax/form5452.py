@@ -23,10 +23,15 @@ CENT = Decimal("0.01")
 
 
 def _money(value, what: str) -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: Decimal, year: int) -> dict:
@@ -52,9 +57,9 @@ def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: 
             raise ValueError(f"{what} amount must be more than zero")
         rows.append({"date": when.isoformat(), "description": d.get("description", ""), "amount": amount,
                      "to_date": d.get("current_ep_to_date"), **({"class": cls} if "class" in d else {})})
-    rows.sort(key=lambda r: r["date"])
-    total = sum(r["amount"] for r in rows)
-    current_ep, accumulated = Decimal(current_ep), Decimal(accumulated_begin)
+    rows.sort(key=lambda r: (r["date"], 0 if r.get("class") == "preferred" else 1))
+    total = sum((r["amount"] for r in rows), Decimal(0))
+    current_ep, accumulated = _money(current_ep, "current_ep"), _money(accumulated_begin, "accumulated_begin")
 
     if current_ep >= 0:
         # Preferred stock first (the Form 5452 example): its distributions take current earnings and profits in full.
@@ -67,16 +72,39 @@ def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: 
                              f"is not computed ({TODO})")
         for r in preferred:
             r["from_current"] = r["amount"]
-        # Pub. 542 steps 1-2: current earnings and profits pro rata; the last distribution takes the rounding.
-        left, common_total, shared = current_ep - preferred_total, sum((r["amount"] for r in common), Decimal(0)), Decimal(0)
-        for n, r in enumerate(common):
-            if left >= common_total:
+        # Pub. 542 steps 1-2: current earnings and profits pro rata; rounding remainder adjusted without negative rows.
+        left, common_total = current_ep - preferred_total, sum((r["amount"] for r in common), Decimal(0))
+        if left >= common_total:
+            for r in common:
                 r["from_current"] = r["amount"]
-            elif n == len(common) - 1:
-                r["from_current"] = left - shared
-            else:
+        elif common:
+            for r in common:
                 r["from_current"] = (r["amount"] * left / common_total).quantize(CENT, ROUND_HALF_UP)
-            shared += r["from_current"]
+            diff = left - sum((r["from_current"] for r in common), Decimal(0))
+            while diff < 0:
+                changed = False
+                for r in reversed(common):
+                    if diff >= 0:
+                        break
+                    take = min(-diff, r["from_current"])
+                    if take > 0:
+                        r["from_current"] -= take
+                        diff += take
+                        changed = True
+                if not changed:
+                    break
+            while diff > 0:
+                changed = False
+                for r in reversed(common):
+                    if diff <= 0:
+                        break
+                    give = min(diff, r["amount"] - r["from_current"])
+                    if give > 0:
+                        r["from_current"] += give
+                        diff -= give
+                        changed = True
+                if not changed:
+                    break
         # Step 3: accumulated earnings and profits from the first distribution on.
         available = max(Decimal(0), accumulated)
         for r in rows:
@@ -103,6 +131,6 @@ def allocate(distributions: list[dict], current_ep: Decimal, accumulated_begin: 
         r.pop("to_date")
         r["dividend"] = r["from_current"] + r["from_accumulated"]
         r["nondividend"] = r["amount"] - r["dividend"]
-    return {"rows": rows, "total": total, "from_current": sum(r["from_current"] for r in rows),
-            "from_accumulated": sum(r["from_accumulated"] for r in rows),
-            "nondividend": sum(r["nondividend"] for r in rows)}
+    return {"rows": rows, "total": total, "from_current": sum((r["from_current"] for r in rows), Decimal(0)),
+            "from_accumulated": sum((r["from_accumulated"] for r in rows), Decimal(0)),
+            "nondividend": sum((r["nondividend"] for r in rows), Decimal(0))}

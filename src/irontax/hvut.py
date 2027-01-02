@@ -43,9 +43,12 @@ def _number(value: Any, what: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def category(weight: Decimal) -> str:
@@ -123,7 +126,11 @@ def prepare(case: dict, year: int, registry) -> dict:
         logging = w.get("logging", False)
         if not isinstance(logging, bool):
             raise ValueError(f"{where}: logging is true or false")
-        old, new = (category(_number(w[k], f"{where} {k}")) for k in ("from_weight", "to_weight"))
+        from_w = _number(w["from_weight"], f"{where} from_weight")
+        to_w = _number(w["to_weight"], f"{where} to_weight")
+        if from_w < 55000 or to_w < 55000:
+            raise ValueError(f"{where}: a vehicle under 55,000 pounds taxable gross weight is not reported on Form 2290")
+        old, new = category(from_w), category(to_w)
         r = Evaluation(registry, year, {"hvw_month": Fact.of(w["month"]), "hvw_old_category": Fact.of(old),
                                         "hvw_new_category": Fact.of(new), "hvw_logging": Fact.of(logging)}
                        ).run(["hvw_additional_tax"], guards=False)
@@ -158,8 +165,11 @@ def _credit(i: int, c, year: int, registry) -> dict:
     for k, x in flags.items():
         if not isinstance(x, bool):
             raise ValueError(f"{where}: {k} is true or false")
+    weight = _number(c["weight"], f"{where} weight")
+    if weight < 55000:
+        raise ValueError(f"{where}: a vehicle under 55,000 pounds taxable gross weight is not reported on Form 2290")
     facts = {"hvc_reason": Fact.of(reason), "hvc_tax_paid": Fact.of(_number(c["tax_paid"], f"{where} tax_paid")),
-             "hvc_category": Fact.of(category(_number(c["weight"], f"{where} weight"))),
+             "hvc_category": Fact.of(category(weight)),
              "hvc_logging": Fact.of(flags["logging"]), "hvc_agricultural": Fact.of(flags["agricultural"])}
     if reason == "low_mileage":
         facts["hvc_miles"] = Fact.of(_number(c["miles"], f"{where} miles"))

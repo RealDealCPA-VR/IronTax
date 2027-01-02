@@ -100,9 +100,12 @@ def _d(value: Any, what: str) -> Decimal:
     if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
         raise ValueError(f"{what} must be a number, not {value!r}")
     try:
-        return Decimal(str(value))
+        d = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def _calc(kb: KnowledgeBase, year: int, facts: dict, targets: list[str], what: str) -> dict:
@@ -202,8 +205,10 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
     if clash:
         raise ValueError(f"{sorted(clash)} are figured from the employees' pay; leave them out of futa_facts")
     limits = kb.registry.rules["fed.f941.employee_quarter"].params
-    ss_base = limits["ss_wage_base"].by_year[year]
-    addl_threshold = limits["additional_medicare_threshold"].by_year[year]
+    ss_base = limits["ss_wage_base"].by_year.get(year)
+    addl_threshold = limits["additional_medicare_threshold"].by_year.get(year)
+    if ss_base is None or addl_threshold is None:
+        raise ValueError(f"payroll returns are not supported for {year}")
     employer_state = case.get("state")
     reductions = kb.registry.rules["fed.f940.schedule_a"].params["credit_reduction_rates"].by_year.get(year)
     if reductions is None:
@@ -253,6 +258,12 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
                                      "emp_futa_exempt": ZERO if ss_exempt else exempt},
                           ["emp_ss_wages", "emp_ss_tips", "emp_medicare_wages", "emp_addl_medicare_wages",
                            "emp_futa_wages", "emp_ss_tax", "emp_medicare_tax"], f"employee {e['name']} quarter {q}")
+                if fica and not ss_exempt:
+                    # Pub. 15 section 15: FICA-exempt wages stay in wages + tips for FUTA unless also in futa_exempt.
+                    v.update(_calc(kb, year, {"emp_wages": wages, "emp_tips": tips, "emp_ss_ytd": ytd["ss"],
+                                              "emp_medicare_ytd": ytd["medicare"], "emp_futa_ytd": ytd["futa"],
+                                              "emp_futa_exempt": exempt},
+                                   ["emp_futa_wages"], f"employee {e['name']} quarter {q}"))
                 ytd["ss"] += v["emp_ss_wages"] + v["emp_ss_tips"]
                 ytd["medicare"] += v["emp_medicare_wages"]
                 ytd["futa"] += v["emp_futa_wages"]
@@ -304,12 +315,13 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
             facts.update(f941_line2=t["line2"], f941_line3=t["line3"], f941_line5a=t["line5a"],
                          f941_line5b=t["line5b"], f941_line5c=t["line5c"], f941_line5d=t["line5d"])
             share = _calc(kb, year, facts, ["f941_employee_share"], f"Form 941 quarter {q}")["f941_employee_share"]
+            line8 = _d(facts.get("f941_line8", 0), "f941_line8")
             line9 = _d(facts.get("f941_line9", 0), "f941_line9")
-            facts["f941_line7"] = round_half_up(t["withheld"] - share - line9, 2)
+            facts["f941_line7"] = round_half_up(t["withheld"] - share - line8 - line9, 2)
             returns.append({"form": f"Form 941, quarter {q}", "case": {"tax_year": year, "return": "941",
                                                                         "id": f"{case.get('id', 'payroll')}:941-Q{q}",
                                                                         "facts": facts},
-                            "employee_share": share, "adjustments": facts["f941_line7"] + line9,
+                            "employee_share": share, "adjustments": facts["f941_line7"] + line8 + line9,
                             "no_wages_subject": t["line2"] > 0 and t["subject"] == 0})
     else:
         facts = dict(case.get("annual_facts") or {})
@@ -333,9 +345,9 @@ def figure(case: dict, kb: KnowledgeBase | None = None) -> dict:
         schedule_a.append({"state": state, "futa_wages": futa_by_state[state], "rate": reductions[state],
                            "credit_reduction": cr})
     futa_facts = dict(case.get("futa_facts") or {})
-    paid_in = {r.get("state") for e in employees for q in range(1, 5) for r in _payments(e, q)}
+    paid_in = {r.get("state") for e in employees for q in range(1, 5) for r in _payments(e, q) if r}
     places = {r.get("state") or e.get("state") or employer_state
-              for e in employees for q in range(1, 5) for r in _payments(e, q)}
+              for e in employees for q in range(1, 5) for r in _payments(e, q) if r}
     # IRC 3306(c) and (j): service in AS, GU or MP is FUTA employment only when a U.S. citizen performs it for an
     # American employer. When no payment is FUTA employment there is no Form 940.
     no_940 = bool(places) and places <= NO_FORM_940 and (

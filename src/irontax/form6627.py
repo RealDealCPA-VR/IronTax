@@ -40,6 +40,8 @@ def _number(value, what: str) -> Decimal:
         n = Decimal(str(value))
     except Exception:
         raise ValueError(f"{what} must be a number, not {value!r}") from None
+    if not n.is_finite():
+        raise ValueError(f"{what} must be a finite number, not {value!r}")
     if n < 0:
         raise ValueError(f"{what} cannot be negative")
     return n
@@ -86,7 +88,9 @@ def _substance(e: dict, where: str, year: int, registry) -> dict:
     used = e["chemicals"]
     if not isinstance(used, list) or not used:
         raise ValueError(f"{where}: chemicals is a non-empty list of the taxable chemicals used to make the substance")
-    table = registry.rules["fed.excise.chemical"].params["chem_table"].by_year[year]
+    table = registry.rules["fed.excise.chemical"].params["chem_table"].by_year.get(year)
+    if table is None:
+        raise ValueError(f"Form 6627 chemical table is not supported for {year}")
     tax, lines = Decimal(0), []
     for j, c in enumerate(used):
         at = f"{where} chemicals {j}"
@@ -98,8 +102,8 @@ def _substance(e: dict, where: str, year: int, registry) -> dict:
         if "conversion_factor" not in c:
             raise ValueError(f"{at} needs conversion_factor")
         factor = _number(c["conversion_factor"], f"{at} conversion_factor")
-        if factor > 1:
-            raise ValueError(f"{at}: the conversion factor is a ratio of weights, at most 1")
+        if factor <= 0:
+            raise ValueError(f"{at}: conversion_factor must be greater than zero")
         facts = {"imps_method": "conversion_factor", "imps_tons": tons, "imps_factor": factor,
                  "imps_rate": Decimal(str(table[str(line)]["rate"]))}
         tax += _run(registry, year, facts, "imps_tax", at)

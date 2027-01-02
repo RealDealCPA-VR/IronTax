@@ -9,10 +9,22 @@ one counts as made on the due date.
 from __future__ import annotations
 
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from .errors import Abstain, ExprError
 from .money import round_half_up
+
+
+def _dec(value, what: str = "amount") -> Decimal:
+    if isinstance(value, bool) or value is None:
+        raise ExprError(f"{what} must be a number, not {value!r}")
+    try:
+        d = Decimal(str(value))
+    except (InvalidOperation, ValueError):
+        raise ExprError(f"{what} must be a number, not {value!r}") from None
+    if not d.is_finite():
+        raise ExprError(f"{what} must be a finite number, not {value!r}")
+    return d
 
 
 def iso(text) -> date:
@@ -50,6 +62,8 @@ def installment_penalty(required, credits, due_dates, period_ends, rates, year_d
     2210, one row per payment); otherwise each column's amount in each rate period is rounded once (FTB 5805 lines 11
     and 13)."""
     due = [iso(d) for d in due_dates]
+    if not period_ends:
+        raise Abstain("unsupported", "the rate periods for this year are not published")
     ends = [iso(d) for d in period_ends]
     starts = [due[0]] + ends[:-1]
     stop = ends[-1]
@@ -69,7 +83,7 @@ def installment_penalty(required, credits, due_dates, period_ends, rates, year_d
                     column_period[key] = column_period.get(key, Decimal(0)) + raw
         return total
 
-    events = sorted(((_deemed_due(iso(d), due), Decimal(a)) for d, a in credits if Decimal(a) > 0),
+    events = sorted(((_deemed_due(iso(d), due), _dec(a, "payment")) for d, a in credits if _dec(a, "payment") > 0),
                     key=lambda e: e[0])
     open_: list[list] = []          # [due date, unpaid amount], earliest first
     pool = Decimal(0)               # paid ahead of the next installment
@@ -107,7 +121,12 @@ def installment_penalty(required, credits, due_dates, period_ends, rates, year_d
 def _pairs(pairs) -> list[tuple]:
     if len(pairs) % 2:
         raise ExprError("dated payments come in pairs: a date, then an amount")
-    return [(pairs[i], pairs[i + 1]) for i in range(0, len(pairs), 2) if Decimal(pairs[i + 1]) > 0]
+    out = []
+    for i in range(0, len(pairs), 2):
+        amt = _dec(pairs[i + 1], "dated payment amount")
+        if amt > 0:
+            out.append((pairs[i], amt))
+    return out
 
 
 def paid_in_column(column, dates, *pairs) -> Decimal:
@@ -137,6 +156,8 @@ def ca_dated_penalty(dates, rates, req_a, req_b, req_c, req_d, wh_a, wh_b, wh_c,
     """Form FTB 5805 Worksheet II line 14 with estimated payments on their actual dates: the required installments
     (line 1), the withholding taken as paid on each due date (line 2), and the dated payments (date, amount, ...).
     ``dates``: the due dates and the two rate periods' ends; ``rates``: the rule parameter with r1, y1, r2, y2."""
+    if not dates.get("ends"):
+        raise Abstain("unsupported", "the California FTB 5805 rate periods for this year are not published")
     credits = list(zip(dates["due"], [wh_a, wh_b, wh_c, wh_d])) + _pairs(pairs)
     return installment_penalty([req_a, req_b, req_c, req_d], credits, dates["due"], dates["ends"],
                                [rates["r1"], rates["r2"]], [rates["y1"], rates["y2"]], round_each=False)

@@ -124,10 +124,15 @@ OUTSTANDING_453A = Decimal(5000000)       # "more than $5 million" (same)
 
 
 def _d(v, what: str) -> Decimal:
+    if isinstance(v, bool) or v is None:
+        raise ValueError(f"{what}: {v!r} is not an amount")
     try:
-        return Decimal(str(v))
+        d = Decimal(str(v))
     except Exception:
         raise ValueError(f"{what}: {v!r} is not an amount") from None
+    if not d.is_finite():
+        raise ValueError(f"{what}: {v!r} is not an amount")
+    return d
 
 
 def prepare(sales: list[dict], year: int) -> dict:
@@ -197,7 +202,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: date_sold {s.get('date_sold')!r} is not a date (YYYY-MM-DD)") from None
         if sold.year > year:
             raise ValueError(f"{what}: sold in {sold.year}, after {year}")
-        term = holding_term(str(s.get("date_acquired")), sold)
+        term = holding_term(str(s.get("date_acquired")), sold, s.get("term"))
         amt = {k: _d(s.get(k, 0), f"{what} {k}") for k in ("debt_assumed", "depreciation", "expenses",
                                                            "excluded_home_gain", "payments", "prior_payments",
                                                            "like_kind_fmv", "like_kind_deferred_gain")}
@@ -207,7 +212,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             if kind != "capital" and not isinstance(nii, bool):
                 raise ValueError(f"{what}: give net_investment_income true (passive or investment property) or false "
                                  "(held in a nonpassive trade or business; Form 8960 line 5b)")
-            _place(totals, row, kind, term, row["lines"][26], ZERO, ZERO, ZERO, nii, ZERO)
+            _place(totals, row, kind, term, row["lines"][26], ZERO, ZERO, ZERO, nii, ZERO, year=year)
             rows.append(row)
             continue
         price, cost = _d(s.get("selling_price"), f"{what} selling_price"), _d(s.get("cost"), f"{what} cost")
@@ -252,7 +257,7 @@ def prepare(sales: list[dict], year: int) -> dict:
             if year not in (2024, 2025):
                 raise ValueError(f"{what}: a reduced selling price is figured for 2024 and 2025; Publication 537 for "
                                  f"{year} is not stored (TODO 13.30)")
-            if not isinstance(reduced["year"], int) or not sold.year < reduced["year"] <= year:
+            if isinstance(reduced["year"], bool) or not isinstance(reduced["year"], int) or not sold.year < reduced["year"] <= year:
                 raise ValueError(f"{what}: the reduced selling price year must be after the year of sale and not after "
                                  f"{year} (a price reduced in the year of sale is the selling_price)")
             if related or kind == "1250" or s.get("excluded_home_gain") or s.get("pledged") \
@@ -300,6 +305,9 @@ def prepare(sales: list[dict], year: int) -> dict:
             raise ValueError(f"{what}: the gross profit is zero or less after the gain the exchange postpones")
         line[17] = max(ZERO, line[6] - line[13])
         line[18] = line[7] + line[17] - amt["like_kind_fmv"]   # "The contract price is reduced by the FMV"
+        if line[18] <= 0 or line[16] > line[18]:
+            raise ValueError(f"{what}: contract price (line 18: {line[18]}) must be positive and at least gross profit "
+                             f"(line 16: {line[16]})")
         line[19] = (line[16] / line[18]).quantize(Decimal("0.0001"), ROUND_HALF_UP)
         contract = line[18]
         worksheet_b = None
@@ -367,10 +375,10 @@ def prepare(sales: list[dict], year: int) -> dict:
             if isinstance(second, dict):
                 if set(second) - {"amount_realized", "exception"}:
                     raise ValueError(f"{what}: second_disposition keys are amount_realized and exception")
-                exception = second.get("exception")
-                if exception not in (None, "a", "b", "c", "d", "e"):
+                second_exception = second.get("exception")
+                if second_exception not in (None, "a", "b", "c", "d", "e"):
                     raise ValueError(f"{what}: second_disposition exception is a line 29 box, a through e")
-                if exception is None:
+                if second_exception is None:
                     line[30] = _d(second.get("amount_realized"), f"{what} second_disposition amount_realized")
                     line[31] = line[18]
                     line[32] = min(line[30], line[31])
@@ -407,10 +415,10 @@ def prepare(sales: list[dict], year: int) -> dict:
         gain = line[26] + line[37]   # line 37 goes where line 26 goes
         reported = max(ZERO, line[23] * line[19]) if kind == "1250" or home_office else ZERO
         _place(totals, row, kind, term, gain, dep, total_gain, recapture, nii,
-               line[25] + (recapture if sold.year == year else ZERO), reported)
+               line[25] + (recapture if sold.year == year else ZERO), reported, year=year)
         rows.append(row)
         if sold.year == year and price > PLEDGE_AND_453A_PRICE and not exception:
-            arising += line[18] - line[22]
+            arising += max(ZERO, line[18] - line[22] - line.get(34, ZERO))
     owes = arising > OUTSTANDING_453A
     pct = ((arising - OUTSTANDING_453A) / arising).quantize(Decimal("0.000001"), ROUND_HALF_UP) if owes else ZERO
     for s, row in zip(sales, rows):
@@ -426,9 +434,10 @@ def prepare(sales: list[dict], year: int) -> dict:
 
 
 def _place(totals: dict, row: dict, kind: str, term: str, gain: Decimal, dep: Decimal, total_gain: Decimal,
-           recapture: Decimal, nii, other_nii: Decimal, reported: Decimal = ZERO) -> None:
-    """Where the gain goes: Schedule D line 4 or 11 for a capital asset, else Form 4797 line 10 (held 1 year or less) or
-    line 4, with the unrecaptured section 1250 gain reported first, and Form 8960 line 5b for a nonpassive business."""
+           recapture: Decimal, nii, other_nii: Decimal, reported: Decimal = ZERO, year: int = 2025) -> None:
+    """Where the gain goes: Schedule D line 4 or 11 for a capital asset, else Form 4797 line 10 (2026: line 11; held
+    1 year or less) or line 4, with the unrecaptured section 1250 gain reported first, and Form 8960 line 5b for a
+    nonpassive business."""
     if kind == "capital":
         row["to"] = "Schedule D line 4" if term == "short" else "Schedule D line 11"
         totals["f6252_schedule_d_short" if term == "short" else "f6252_schedule_d_long"] += gain
@@ -436,7 +445,7 @@ def _place(totals: dict, row: dict, kind: str, term: str, gain: Decimal, dep: De
             row["unrecaptured_1250"] = max(ZERO, min(gain, min(dep, total_gain) - reported))
             totals["unrecaptured_1250_other"] += row["unrecaptured_1250"]
     elif term == "short":
-        row["to"] = "Form 4797 line 10"
+        row["to"] = "Form 4797 line 11" if year >= 2026 else "Form 4797 line 10"
         totals["f4797_ordinary"] += gain
     else:
         row["to"] = "Form 4797 line 4"
