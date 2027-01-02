@@ -10,7 +10,10 @@ from __future__ import annotations
 
 import ast
 
+from .expr import FUNCTIONS
 from .rules import Rule, RuleException
+
+_BUILTINS = frozenset(FUNCTIONS) | {"supplied", "true", "false", "True", "False", "None"}
 
 
 def _split(node: ast.AST) -> dict:
@@ -80,7 +83,19 @@ def decision_tree_text(rule: Rule) -> str:
 
 
 def _names(source: str) -> list[str]:
-    return sorted({n.id for n in ast.walk(ast.parse(source, mode="eval")) if isinstance(n, ast.Name)})
+    tree = ast.parse(source, mode="eval")
+    call_funcs = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
+    return sorted({
+        n.id for n in ast.walk(tree)
+        if isinstance(n, ast.Name) and id(n) not in call_funcs and n.id not in _BUILTINS
+    })
+
+
+def _has_unsupported(node: ast.AST) -> bool:
+    return any(
+        isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id == "unsupported"
+        for c in ast.walk(node)
+    )
 
 
 def constraints(rule: Rule) -> list[dict]:
@@ -90,26 +105,42 @@ def constraints(rule: Rule) -> list[dict]:
         out.append({"rule": rule.id, "kind": kind, "where": where, "predicate": predicate,
                     "reads": _names(predicate) if predicate else [], **extra})
 
+    def walk(node: ast.AST, path: list[str], where: str) -> None:
+        if isinstance(node, ast.IfExp):
+            test = ast.unparse(node.test)
+            walk(node.test, path, where)
+            add("branch", where, test)
+            walk(node.body, path + [test], where)
+            walk(node.orelse, path + [f"not ({test})"], where)
+            return
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "unsupported":
+            pred = " and ".join(f"({p})" for p in path) or "true"
+            add("abstains_when", where, pred, value=ast.unparse(node))
+            return
+        if isinstance(node, ast.BoolOp):
+            cur_path = list(path)
+            is_or = isinstance(node.op, ast.Or)
+            for v in node.values:
+                walk(v, cur_path, where)
+                if not _has_unsupported(v):
+                    v_src = ast.unparse(v)
+                    cur_path = cur_path + ([f"not ({v_src})"] if is_or else [v_src])
+            return
+        for child in ast.iter_child_nodes(node):
+            walk(child, path, where)
+
     if rule.condition is not None:
         add("guard_condition", "condition", rule.condition.source, provision=rule.provision)
     if rule.applies_if is not None:
         add("applies_if", "applies_if", rule.applies_if.source)
     for s in rule.steps.values():
-        def walk(node, path):
-            if isinstance(node, ast.IfExp):
-                test = ast.unparse(node.test)
-                add("branch", f"step {s.name}", test)
-                walk(node.body, path + [test])
-                walk(node.orelse, path + [f"not ({test})"])
-                return
-            if any(isinstance(c, ast.Call) and getattr(c.func, "id", "") == "unsupported" for c in ast.walk(node)):
-                pred = " and ".join(f"({p})" for p in path) or "true"
-                add("abstains_when", f"step {s.name}", pred, value=ast.unparse(node))
-        walk(ast.parse(s.expr.source, mode="eval").body, [])
+        walk(ast.parse(s.expr.source, mode="eval").body, [], f"step {s.name}")
 
-    def walk_exc(excs, where):
+    def walk_exc(excs, where, path):
         for e in excs:
-            add("exception", f"{where} exception {e.id}", e.when.source, target=e.target)
-            walk_exc(e.unless, f"{where} exception {e.id} unless")
-    walk_exc(rule.exceptions, "rule")
+            exc_where = f"{where} exception {e.id}"
+            add("exception", exc_where, e.when.source, target=e.target)
+            walk(ast.parse(e.value.source, mode="eval").body, path + [e.when.source], exc_where)
+            walk_exc(e.unless, f"{exc_where} unless", path + [e.when.source])
+    walk_exc(rule.exceptions, "rule", [])
     return out

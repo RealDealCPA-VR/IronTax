@@ -19,6 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal
+import difflib
 import re
 from typing import Any
 
@@ -42,6 +43,111 @@ _STATE_FACT_KEYS = frozenset({
     "state", "resident_state", "state_of_residence", "tax_state", "filing_state", "states", "jurisdiction",
 })
 _STATE_PREFIX_RE = re.compile(r"^([a-z]{2})_(resident|nonresident|part_year|state_tax|withholding|income|tax)$")
+
+_FULL_STATE_NAMES = (
+    "Northern Mariana Islands", "District of Columbia", "American Samoa", "North Carolina",
+    "South Carolina", "North Dakota", "South Dakota", "West Virginia", "New Hampshire",
+    "Massachusetts", "Virgin Islands", "Rhode Island", "Pennsylvania", "Connecticut",
+    "Mississippi", "Puerto Rico", "California", "New Jersey", "New Mexico", "Washington",
+    "Louisiana", "Minnesota", "Tennessee", "Wisconsin", "Arkansas", "Colorado", "Delaware",
+    "Illinois", "Kentucky", "Maryland", "Michigan", "Missouri", "Nebraska", "New York",
+    "Oklahoma", "Virginia", "Alabama", "Arizona", "Florida", "Georgia", "Indiana",
+    "Montana", "Vermont", "Wyoming", "Alaska", "Hawaii", "Kansas", "Nevada", "Oregon",
+    "Idaho", "Maine", "Texas", "Iowa", "Ohio", "Utah", "Guam",
+)
+_FULL_STATE_ALT = "|".join(re.escape(s).replace(r"\ ", r"\s+") for s in _FULL_STATE_NAMES)
+_POSTAL_ALT = "|".join(sorted(c.upper() for c in _US_STATE_CODES))
+
+_FEDERAL_STATE_CONTEXT_RE = re.compile(
+    r"\b(?:"
+    r"Schedule\s+A|SALT|Schedule\s+S|other\s+state\s+tax\s+credit|credit\s+reduction|FUTA|"
+    r"section\s+933|excluded\s+Puerto\s+Rico|state\s+and\s+local\s+tax(?:es)?\s+deduction|"
+    r"(?:paid|deduct(?:ed|ing|ion)?)\b[^.;\n]{0,50}\b(?:state\s+(?:and\s+local\s+)?)?(?:income|property|real\s+estate|sales|state)\s+tax(?:es)?"
+    r")\b",
+    re.IGNORECASE,
+)
+_FEDERAL_SCOPE_RE = re.compile(r"\b(?:federal|Form\s+1040|1040|IRS)\b", re.IGNORECASE)
+
+# Tier 1: explicit state/local tax or state form requests -> hard fail-closed unsupported.
+_TIER1_STATE_TAX_RE = re.compile(
+    r"\b(?P<state>" + _FULL_STATE_ALT + r")\s+"
+    r"(?:(?:state|local|personal|corporate|individual)\s+)?"
+    r"(?:(?:income|franchise|corporate|personal|capital\s+gains|estate|inheritance|state|resident|nonresident|part-year)\s+tax(?:es)?|"
+    r"(?:income\s+)?tax\s+return|(?:resident|nonresident|part-year|state|franchise)\s+return|"
+    r"withholding\s+return|form\s+[A-Z0-9][A-Z0-9-]*)\b",
+    re.IGNORECASE,
+)
+_TIER1_STATE_FORM_RE = re.compile(
+    r"\b(?:"
+    r"(?:Form\s+)?(?:IT-201|IT-203|IT-204|IT-205|NJ-1040|IL-1040|PA-40|OR-40|MI-1040|CT-1040|D-400|D-40|DR\s*0104|1-NR/PY)|"
+    r"MA\s+Form\s+1|"
+    r"(?:Form|FTB)\s+540(?:NR|-NR|\s+2EZ|\s+EZ)?|"
+    r"540(?:NR|-NR)"
+    r")\b",
+    re.IGNORECASE,
+)
+_TIER1_POSTAL_TAX_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])(?P<state>(?-i:" + _POSTAL_ALT + r"))\s+"
+    r"(?i:(?:(?:state|local)\s+)?(?:income|state|franchise|capital\s+gains|estate|inheritance)\s+tax(?:es)?|"
+    r"(?:income\s+)?tax\s+return|(?:resident|nonresident|part-year|state)\s+return)\b"
+)
+_TIER1_LOCAL_TAX_RE = re.compile(
+    r"\b(?P<city>New\s+York\s+City|NYC|Yonkers|Philadelphia|Detroit|San\s+Francisco|Seattle|Portland|Multnomah|"
+    r"Columbus|Cleveland|Cincinnati|Kansas\s+City|St\.?\s+Louis)\s+"
+    r"(?:(?:city|local|municipal)\s+)?(?:income|wage|earnings|city|local)\s+tax(?:es)?\b",
+    re.IGNORECASE,
+)
+# Tier 2: residency-only phrasing -> unsupported unless caller explicitly scoped to federal.
+_TIER2_RESIDENCY_RE = re.compile(
+    r"(?i:\b(?:resident\s+of|residing\s+in|living\s+in|lived\s+in|moved\s+to|moved\s+from|domiciled\s+in|state\s+of|filing\s+in))\s+"
+    r"(?:(?P<postal>(?-i:" + _POSTAL_ALT + r"))(?![A-Za-z0-9])|(?P<name>(?i:" + _FULL_STATE_ALT + r"))\b)"
+)
+
+
+def _is_default_zero_assumption(a: dict) -> bool:
+    if a.get("origin") != "default":
+        return False
+    v = a.get("value")
+    if v is False or v is None or v == "":
+        return True
+    if v is True:
+        return False
+    return v == 0
+
+
+def _summarize_assumptions(assumptions: list[dict]) -> dict:
+    default_zero_count = 0
+    active_defaults: list[dict] = []
+    election_defaults: list[dict] = []
+    caller_assumptions: list[dict] = []
+    for a in assumptions:
+        origin = a.get("origin")
+        if origin == "caller":
+            caller_assumptions.append(a)
+        elif origin == "election_default":
+            election_defaults.append(a)
+        elif _is_default_zero_assumption(a):
+            default_zero_count += 1
+        else:
+            active_defaults.append(a)
+    return {
+        "total": len(assumptions),
+        "default_zero_count": default_zero_count,
+        "active_defaults": to_jsonable(active_defaults),
+        "election_defaults": to_jsonable(election_defaults),
+        "caller_assumptions": to_jsonable(caller_assumptions),
+    }
+
+
+def _format_unknown_facts(unknown_facts: list[str], suggestions: dict[str, list[str]]) -> str:
+    parts = []
+    for u in unknown_facts:
+        sugg = suggestions.get(u)
+        if sugg:
+            parts.append(f"{u} (did you mean: {', '.join(sugg)}?)")
+        else:
+            parts.append(u)
+    return ", ".join(parts)
 
 
 @dataclass
@@ -81,7 +187,11 @@ class WorkProduct:
     form_2290: list = field(default_factory=list)
     form_720_claims: list = field(default_factory=list)
     form_4684: dict = field(default_factory=dict)
+    assumptions_summary: dict = field(default_factory=dict)
+    missing_fact_specs: list[dict] = field(default_factory=list)
+    unknown_fact_suggestions: dict[str, list[str]] = field(default_factory=dict)
     facts_raw: dict[str, Fact] = field(default_factory=dict, repr=False)
+    _eval: Any = field(default=None, repr=False, compare=False)
 
     @property
     def releasable(self) -> bool:
@@ -89,18 +199,70 @@ class WorkProduct:
                 and self.classification not in ("uncertain", "unsupported")
                 and not any(p["action"] == "block" for p in self.policy_actions))
 
-    def to_dict(self) -> dict:
+    def to_dict(self, compact: bool = False, include_trace: bool | None = None,
+                include_excerpts: bool | None = None) -> dict:
+        want_trace = (not compact) if include_trace is None else bool(include_trace)
+        want_excerpts = (not compact) if include_excerpts is None else bool(include_excerpts)
+
+        if compact:
+            zero_notes = {
+                a["note"] for a in self.calculation.get("assumptions", [])
+                if _is_default_zero_assumption(a)
+            }
+            conclusions_out = []
+            for c in self.conclusions:
+                cd = c.to_dict()
+                cd["conditions_count"] = len(c.conditions)
+                cd["conditions"] = [x for x in c.conditions if x not in zero_notes]
+                cd["authorities_count"] = len(c.authorities)
+                cd.pop("authorities", None)
+                conclusions_out.append(cd)
+            validation_out: Any = {
+                "passed_count": sum(1 for v in self.validation if v.get("ok")),
+                "failed": [v for v in self.validation if not v.get("ok")],
+            }
+            facts_out = {k: v for k, v in self.facts.items() if k != "assumed"}
+            rules_out = [
+                {k: r[k] for k in ("id", "version", "title", "status", "kind", "years", "covers_year") if k in r}
+                for r in self.rules
+            ]
+            calc_out = {k: v for k, v in self.calculation.items() if k not in ("trace", "assumptions", "authorities")}
+            if want_trace and "trace" in self.calculation:
+                calc_out["trace"] = self.calculation["trace"]
+        else:
+            conclusions_out = [c.to_dict() for c in self.conclusions]
+            validation_out = self.validation
+            facts_out = self.facts
+            rules_out = self.rules
+            if want_trace:
+                calc_out = self.calculation
+            else:
+                calc_out = {k: v for k, v in self.calculation.items() if k != "trace"}
+
+        if want_excerpts:
+            auths_out = self.authorities
+        else:
+            auths_out = [
+                {k: a[k] for k in ("id", "citation", "title", "type", "binding", "verification") if k in a}
+                for a in self.authorities
+            ]
+
         return {
             "meta": self.meta, "classification": self.classification,
             "classification_label": LABELS[self.classification], "releasable": self.releasable,
-            "conclusions": [c.to_dict() for c in self.conclusions],
+            "conclusions": conclusions_out,
             "escalations": self.escalations, "policy_actions": self.policy_actions,
-            "missing_facts": self.missing_facts, "conflicts": self.conflicts,
+            "missing_facts": self.missing_facts,
+            "missing_fact_specs": self.missing_fact_specs,
+            "conflicts": self.conflicts,
             "unsupported": self.unsupported, "issues": self.issues,
             "alternatives": to_jsonable(self.alternatives), "challenges": to_jsonable(self.challenges),
-            "validation": self.validation, "authorities": self.authorities, "rules": self.rules,
-            "facts": self.facts, "client_decisions": self.client_decisions,
-            "reviewer_questions": self.reviewer_questions, "calculation": self.calculation,
+            "validation": validation_out, "authorities": auths_out, "rules": rules_out,
+            "facts": facts_out,
+            "assumptions_summary": self.assumptions_summary,
+            **({"unknown_fact_suggestions": self.unknown_fact_suggestions} if self.unknown_fact_suggestions else {}),
+            "client_decisions": self.client_decisions,
+            "reviewer_questions": self.reviewer_questions, "calculation": calc_out,
             "stages": self.stages, "inference": self.inference,
             **({"positions": self.positions} if self.positions else {}),
             **({"form_8949": to_jsonable(self.form_8949)} if self.form_8949 else {}),
@@ -119,8 +281,8 @@ class WorkProduct:
             **({"form_4684": to_jsonable(self.form_4684)} if self.form_4684 else {}),
         }
 
-    def to_markdown(self) -> str:
-        return render_markdown(self)
+    def to_markdown(self, compact: bool = False) -> str:
+        return render_markdown(self, compact=compact)
 
 
 # The returns IronTax prepares (a case's "return", default "1040") and the prefix of their rules' ids: an issue
@@ -162,9 +324,27 @@ def _skip_guards(return_type: str) -> tuple[str, ...]:
     return tuple(skip)
 
 
+def _ca_active(jurisdiction: str, return_type: str, year: int, facts: dict[str, Fact], reg) -> bool:
+    if return_type != "1040" or year not in (2024, 2025):
+        return False
+    if jurisdiction == "US-CA":
+        return True
+    for ca_key in ("ca_resident", "ca_part_year_or_nonresident"):
+        if ca_key in facts:
+            try:
+                if coerce(reg.inputs.get(ca_key), facts[ca_key].value, ca_key):
+                    return True
+            except Exception:
+                pass
+    return False
+
+
 def _check_jurisdiction(jurisdiction: str, return_type: str, year: int,
-                        facts: dict[str, Fact], unknown_facts: list[str], reg) -> list[str]:
-    """Fail-closed check for unsupported jurisdictions and state facts."""
+                        facts: dict[str, Fact], unknown_facts: list[str], reg,
+                        *, question: str = "", text: str = "",
+                        explicit_jurisdiction: bool = False,
+                        notes_out: list[str] | None = None) -> list[str]:
+    """Fail-closed check for unsupported jurisdictions, state facts, and free-text state/local requests."""
     issues: list[str] = []
     if jurisdiction == "US":
         pass
@@ -195,6 +375,85 @@ def _check_jurisdiction(jurisdiction: str, return_type: str, year: int,
             if m and m.group(1) in _US_STATE_CODES:
                 issues.append(f"State fact {name!r} ({m.group(1).upper()}) is not supported by IronTax; a preparer "
                               "must evaluate that state's return.")
+
+    # Free-text two-tier state/local tax detection (zero-false-positive on federal context / SALT / Schedule A).
+    free_text = "\n".join(x for x in (question, text) if isinstance(x, str) and x.strip())
+    if free_text:
+        ca_ok = _ca_active(jurisdiction, return_type, year, facts, reg)
+        federal_scoped = explicit_jurisdiction or bool(_FEDERAL_SCOPE_RE.search(free_text))
+        seen_t1: set[str] = set()
+        seen_t2: set[str] = set()
+        for clause in re.split(r"[.!?\n;]+", free_text):
+            clause = clause.strip()
+            if not clause or _FEDERAL_STATE_CONTEXT_RE.search(clause):
+                continue
+            # Tier 1a: full state/territory name + tax/return/form noun
+            for m in _TIER1_STATE_TAX_RE.finditer(clause):
+                st = m.group("state")
+                if ca_ok and st.lower() == "california":
+                    continue
+                key = st.lower()
+                if key not in seen_t1:
+                    seen_t1.add(key)
+                    issues.append(
+                        f"Request mentions {st} state/local tax ({m.group(0)!r}), which is not supported in this run; "
+                        "IronTax only models federal returns ('US') and California individual returns (2024-2025 via "
+                        "ca_resident / ca_part_year_or_nonresident)."
+                    )
+            # Tier 1b: unambiguous state form IDs
+            for m in _TIER1_STATE_FORM_RE.finditer(clause):
+                form_txt = m.group(0)
+                if ca_ok and "540" in form_txt:
+                    continue
+                key = form_txt.lower()
+                if key not in seen_t1:
+                    seen_t1.add(key)
+                    issues.append(
+                        f"Request mentions state tax form {form_txt!r}, which is not supported in this run; "
+                        "a preparer must evaluate the state return."
+                    )
+            # Tier 1c: case-sensitive uppercase 2-letter postal code + tax/return noun
+            for m in _TIER1_POSTAL_TAX_RE.finditer(clause):
+                st = m.group("state")
+                if ca_ok and st == "CA":
+                    continue
+                key = st.lower()
+                if key not in seen_t1:
+                    seen_t1.add(key)
+                    issues.append(
+                        f"Request mentions {st} state tax ({m.group(0)!r}), which is not supported in this run; "
+                        "IronTax only models federal returns ('US') and California individual returns (2024-2025)."
+                    )
+            # Tier 1d: major local income taxes
+            for m in _TIER1_LOCAL_TAX_RE.finditer(clause):
+                city = m.group("city")
+                key = city.lower()
+                if key not in seen_t1:
+                    seen_t1.add(key)
+                    issues.append(
+                        f"Request mentions local tax ({m.group(0)!r}), which IronTax does not model; "
+                        "a preparer must evaluate municipal/local tax obligations."
+                    )
+            # Tier 2: residency-only phrasing
+            for m in _TIER2_RESIDENCY_RE.finditer(clause):
+                st = m.group("postal") or m.group("name") or ""
+                if ca_ok and st.lower() in ("ca", "california"):
+                    continue
+                key = st.lower()
+                if key in seen_t1 or key in seen_t2:
+                    continue
+                seen_t2.add(key)
+                if not federal_scoped:
+                    issues.append(
+                        f"Request mentions residency/filing in {st} ({m.group(0)!r}) without scoping to federal tax; "
+                        "IronTax does not model that state's return (specify 'jurisdiction': 'US' or 'federal' for "
+                        "federal-only analysis)."
+                    )
+                elif notes_out is not None:
+                    notes_out.append(
+                        f"Case text mentions {st} ({m.group(0)!r}); this work product covers federal tax only "
+                        "and does not evaluate state or local tax obligations."
+                    )
     return issues
 
 
@@ -219,6 +478,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     if not isinstance(raw_juris, str):
         raise ValueError(f"jurisdiction must be a string, got {type(raw_juris).__name__}")
     jurisdiction = raw_juris.strip()
+    explicit_jurisdiction = "jurisdiction" in case and bool(jurisdiction)
 
     kb = kb or load_knowledge()
     reg = kb.registry
@@ -274,9 +534,15 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     model_facts: dict[str, Any] = {}
     if case.get("text") and assistant is not None:
         try:
-            extracted = assistant.extract_facts(case["text"], reg.inputs, return_type=return_type)
+            extracted = assistant.extract_facts(
+                case["text"], reg.inputs, return_type=return_type,
+                jurisdiction=jurisdiction, question=case.get("question", ""),
+            )
         except TypeError:
-            extracted = assistant.extract_facts(case["text"], reg.inputs)
+            try:
+                extracted = assistant.extract_facts(case["text"], reg.inputs, return_type=return_type)
+            except TypeError:
+                extracted = assistant.extract_facts(case["text"], reg.inputs)
         for name, value in extracted.items():
             if name not in facts:
                 facts[name] = Fact(value, "assumption", "proposed by a language model from the case text; confirm")
@@ -505,7 +771,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     # 5 ── conflicts (needed by classification), 6 ── calculate
     position_rows, position_counts = assess_positions(case.get("positions"))
     conflicts = find_conflicts(kb.issues, reg, facts, return_type) + sale_conflicts
-    full = Evaluation(reg, year, facts)
+    full = Evaluation(reg, year, facts, track_deps=True)
     result = full.run(targets, skip_guards=_skip_guards(return_type))
     stages.append({"stage": "calculate", "detail": f"{len(result.trace)} traced steps, "
                    f"{len(result.missing)} missing facts, {len(result.abstained)} abstentions"})
@@ -533,7 +799,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
     stages.append({"stage": "alternatives", "detail": f"{len(alternatives)} election alternatives evaluated"})
 
     # 8 ── challenge
-    challenges = _challenges(kb, year, facts, result)
+    challenges = _challenges(kb, year, facts, result, full=full)
     reviewer_questions: list[str] = []
     if assistant is not None:
         reviewer_questions = assistant.challenge(_summary_for_model(case, result, issues))
@@ -542,31 +808,46 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                    f"{len(result.guards_undetermined)} cannot be ruled out"})
 
     # 9 ── validation
-    validation = _validate(kb, year, result, auth_ids)
+    unknown_fact_suggestions: dict[str, list[str]] = {}
+    if result.unknown_facts:
+        known_inputs = sorted(reg.inputs)
+        for unk in result.unknown_facts:
+            close = difflib.get_close_matches(unk, known_inputs, n=3, cutoff=0.6)
+            if close:
+                unknown_fact_suggestions[unk] = close
+
+    validation = _validate(kb, year, result, auth_ids, unknown_fact_suggestions=unknown_fact_suggestions)
     invalidated_authorities = [v for v in validation if not v["ok"] and v["check"].endswith(" subsequent history")]
-    jurisdiction_errors = _check_jurisdiction(jurisdiction, return_type, year, facts, result.unknown_facts, reg)
+    jurisdiction_notes: list[str] = []
+    jurisdiction_errors = _check_jurisdiction(
+        jurisdiction, return_type, year, facts, result.unknown_facts, reg,
+        question=case.get("question", ""), text=case.get("text", ""),
+        explicit_jurisdiction=explicit_jurisdiction, notes_out=jurisdiction_notes,
+    )
     for err in jurisdiction_errors:
         validation.append({"check": "supported jurisdiction", "ok": False, "detail": err})
     stages.append({"stage": "validate", "detail": f"{sum(1 for v in validation if not v['ok'])} problems"})
 
-    # 10 ── conclusions and work product
+    # 10 ── conclusions and work product (dependency-DAG attribution from Stage 6, zero re-evaluation)
     conclusions = []
     failed = [c for c in challenges if not c["ok"]]
+    store_auths = kb.store.authorities
+    unverified_set = {a for a in auth_ids if (rec := store_auths.get(a)) is None or not rec.verified}
+    rules_map = reg.rules
     for t in targets:
-        ev = Evaluation(reg, year, facts)
-        r = ev.run([t], guards=False)
-        touched = ev.touched() | {t}
-        unverified = _unique(a for s in r.trace for a in s.authorities
-                             if a not in kb.store.authorities or not kb.store.get(a).verified)
+        attr = full.attribution(t)
+        touched = attr["touched"]
+        unverified = [a for a in attr["trace_authorities"]
+                      if a in unverified_set or (rec := store_auths.get(a)) is None or not rec.verified]
         level, reasons, conditions = classify(
-            abstained=r.abstained.get(t), missing=r.unresolved.get(t, []),
+            abstained=attr["abstained"], missing=attr["unresolved"],
             failed_challenges=[c["detail"] for c in failed if set(c["affects"]) & touched],
             guards=[g for g in guards if set(g["affects"]) & touched],
             conflicts=[c for c in conflicts if set(c["facts"]) & touched],
-            unvalidated_rules=[x for x in r.rules_applied if reg.rules[x].status != "validated"],
-            assumptions=r.assumptions, unverified_authorities=unverified,
-            overridden_outputs=r.overridden_outputs)
-        conclusions.append(Conclusion(t, r.values.get(t), level, reasons, conditions, r.authorities, r.rules_applied))
+            unvalidated_rules=[x for x in attr["rules_applied"] if rules_map[x].status != "validated"],
+            assumptions=attr["assumptions"], unverified_authorities=unverified,
+            overridden_outputs=attr["overridden_outputs"])
+        conclusions.append(Conclusion(t, attr["value"], level, reasons, conditions, attr["authorities"], attr["rules_applied"]))
     overall = worst(c.classification for c in conclusions) if conclusions else "uncertain"
     if guards or result.unknown_facts or result.overridden_outputs or invalidated_authorities:
         overall = worst([overall, "uncertain"])
@@ -583,6 +864,21 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                 row = {"name": n, "description": reg.inputs[n].description if n in reg.inputs else "", "needed_for": []}
                 missing.append(row)
             row["needed_for"] = sorted(set(row["needed_for"]) | {f"ruling out {g['provision']}"})
+    missing_fact_specs = []
+    for m in missing:
+        spec = reg.inputs.get(m["name"])
+        spec_row: dict[str, Any] = {
+            "name": m["name"],
+            "type": spec.type if spec is not None else "unknown",
+            "description": m["description"],
+            "needed_for": m["needed_for"],
+        }
+        if spec is not None:
+            if spec.values:
+                spec_row["values"] = list(spec.values)
+            if spec.election:
+                spec_row["election"] = True
+        missing_fact_specs.append(spec_row)
     unsupported = ([{"kind": "provision may apply", **g} for g in result.guards_fired]
                    + [{"kind": "provision cannot be ruled out", **g} for g in result.guards_undetermined]
                    + [{"kind": "abstained", "name": k, "reason": v} for k, v in result.abstained.items()]
@@ -605,10 +901,14 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
             summary[k] = result.values[name]
         elif return_type in ("1065", "1120S") and name not in result.unresolved and name not in result.abstained:
             summary[k] = Decimal(0)
+        else:
+            summary[k] = None
     policy_actions = apply_policies(kb.policies, summary)
     escalations = _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
                                jurisdiction_errors=jurisdiction_errors,
-                               invalidated_authorities=invalidated_authorities)
+                               jurisdiction_notes=jurisdiction_notes,
+                               invalidated_authorities=invalidated_authorities,
+                               unknown_fact_suggestions=unknown_fact_suggestions)
     escalations += (partners or {}).get("flags", [])
     niit = next((t.result for t in reversed(result.trace) if t.step == "niit"), None)
     for r in (partners or {}).get("s_corporations", []):
@@ -628,6 +928,7 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
                                           f"the return {'itemizes' if used else 'takes the standard deduction'}: "
                                           "restate itemizes_deductions (and the excess interest and taxes)."})
 
+    assumptions_summary = _summarize_assumptions(result.assumptions)
     return WorkProduct(
         meta={"irontax_version": __version__, "knowledge_sha256": kb.fingerprint(), "tax_year": year,
               "jurisdiction": jurisdiction, "question": case.get("question", ""),
@@ -662,7 +963,11 @@ def resolve(case: dict, kb: KnowledgeBase | None = None, assistant: Any = None) 
         form_720_claims=fuel_claims.get("rows", []),
         form_4684={"events": casualties["rows"], **casualties["summary"], "schedule_d": casualties["schedule_d"],
                    **({"section_b": casualties["section_b"]} if casualties.get("section_b") else {})} if casualties else {},
-        facts_raw={k: v for k, v in facts.items() if k not in model_facts})
+        assumptions_summary=assumptions_summary,
+        missing_fact_specs=missing_fact_specs,
+        unknown_fact_suggestions=unknown_fact_suggestions,
+        facts_raw={k: v for k, v in facts.items() if k not in model_facts},
+        _eval=full)
 
 
 # ---------------------------------------------------------------------------- stages
@@ -682,7 +987,7 @@ def _alternatives(kb, year, facts, issues, base: Result, return_type: str = "104
                         and alt_facts["nol_taxable_income_without_nol"].source == "computed"):
                     alt_facts.pop("nol_taxable_income_without_nol")
                     _nol_first_pass(year, kb, alt_facts)
-                r = Evaluation(kb.registry, year, alt_facts).run(_unique(issue.targets + keys), guards=False)
+                r = Evaluation(kb.registry, year, alt_facts, trace=False).run(_unique(issue.targets + keys), guards=False)
                 row = {"issue": issue.id, "election": alt["input"], "value": value,
                        "values": {k: r.values.get(k) for k in _unique(issue.targets + keys)},
                        "note": "an election available to the client; shown for an informed decision, not as a recommendation"}
@@ -695,13 +1000,21 @@ def _alternatives(kb, year, facts, issues, base: Result, return_type: str = "104
 OTHER_RATE_METHODS = ("Form 8615", "Foreign Earned Income Tax Worksheet")
 
 
-def _challenges(kb, year, facts, result: Result) -> list[dict]:
+def _challenges(kb, year, facts, result: Result, *, full: Evaluation | None = None) -> list[dict]:
     v = dict(result.values)
     out = []
     if "regular_tax" in v and "taxable_income" in v:
         # Strip caller-overridden producer outputs so overrides cannot bypass independent checks.
         clean_facts = {k: f for k, f in facts.items() if k not in kb.registry.producers}
-        chk = Evaluation(kb.registry, year, clean_facts).run(
+        chk_ev = Evaluation(kb.registry, year, clean_facts, trace=False)
+        # Seed from Stage 6 caches ONLY when no producer outputs were overridden (clean_facts == facts).
+        if full is not None and not result.overridden_outputs and len(clean_facts) == len(facts):
+            chk_ev._values = dict(full._values)
+            chk_ev._failed = dict(full._failed)
+            chk_ev._steps = dict(full._steps)
+            chk_ev._step_failed = dict(full._step_failed)
+            chk_ev._applies = dict(full._applies)
+        chk = chk_ev.run(
             ["regular_tax_check", "check_method", "tax_on_taxable_income", "uses_tax_table", "tax_method",
              "tax_before_credits"], guards=False)
         for k in ("tax_on_taxable_income", "uses_tax_table", "tax_method", "tax_before_credits"):
@@ -739,7 +1052,8 @@ def _challenges(kb, year, facts, result: Result) -> list[dict]:
     return out
 
 
-def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
+def _validate(kb, year, result: Result, auth_ids: list[str], *,
+              unknown_fact_suggestions: dict[str, list[str]] | None = None) -> list[dict]:
     out = []
     for a in auth_ids:
         if a not in kb.store.authorities:
@@ -759,17 +1073,22 @@ def _validate(kb, year, result: Result, auth_ids: list[str]) -> list[dict]:
         out.append({"check": f"rule {r} v{rule.version} validated and effective for {year}",
                     "ok": rule.status == "validated" and rule.covers(year), "detail": rule.status})
     if result.unknown_facts:
+        detail = _format_unknown_facts(result.unknown_facts, unknown_fact_suggestions or {})
         out.append({"check": "all supplied facts recognized", "ok": False,
-                    "detail": "unrecognized (ignored): " + ", ".join(result.unknown_facts)})
+                    "detail": "unrecognized (ignored): " + detail})
     return out
 
 
 def _escalations(missing, result, failed, conflicts, conclusions, authorities, policy_actions,
                  *, jurisdiction_errors: list[str] | None = None,
-                 invalidated_authorities: list[dict] | None = None) -> list[dict]:
+                 jurisdiction_notes: list[str] | None = None,
+                 invalidated_authorities: list[dict] | None = None,
+                 unknown_fact_suggestions: dict[str, list[str]] | None = None) -> list[dict]:
     out = []
     for err in jurisdiction_errors or ():
         out.append({"level": "required", "kind": "unsupported jurisdiction", "action": err})
+    for note in jurisdiction_notes or ():
+        out.append({"level": "recommended", "kind": "jurisdiction scope", "action": note})
     for inv in invalidated_authorities or ():
         out.append({"level": "required", "kind": "invalidated authority",
                     "action": f"{inv['check']}: {inv['detail']}"})
@@ -779,13 +1098,15 @@ def _escalations(missing, result, failed, conflicts, conclusions, authorities, p
     for m in missing:
         out.append({"level": "required", "kind": "missing fact", "action": f"Obtain {m['name']}: {m['description']}"})
     for g in result.guards_fired:
+        todo_tag = f" (IronTax TODO {g['todo']})" if g.get("todo") else ""
         out.append({"level": "required", "kind": "unsupported provision",
-                    "action": f"A preparer must evaluate {g['provision']} (IronTax TODO {g['todo']}): {g['message']}"})
+                    "action": f"A preparer must evaluate {g['provision']}{todo_tag}: {g['message']}"})
     for g in result.guards_undetermined:
         why = ("facts needed to decide are missing: " + ", ".join(g["missing"])) if g["missing"] else g.get("reason", "")
+        todo_tag = f" (IronTax TODO {g['todo']})" if g.get("todo") else ""
         out.append({"level": "required", "kind": "unsupported provision",
-                    "action": f"IronTax cannot rule out {g['provision']} ({why}); a preparer must evaluate it "
-                              f"(IronTax TODO {g['todo']}): {g['message']}"})
+                    "action": f"IronTax cannot rule out {g['provision']} ({why}); a preparer must evaluate it"
+                              f"{todo_tag}: {g['message']}"})
     for k, why in result.abstained.items():
         out.append({"level": "required", "kind": "abstention", "action": f"{k}: {why}"})
     for c in failed:
@@ -797,9 +1118,10 @@ def _escalations(missing, result, failed, conflicts, conclusions, authorities, p
                     "action": f"Rule output {o['name']} was overridden by a caller fact ({o['rule']} was not computed); "
                               "verify independently before release."})
     if result.unknown_facts:
+        detail = _format_unknown_facts(result.unknown_facts, unknown_fact_suggestions or {})
         out.append({"level": "required", "kind": "unrecognized fact",
                     "action": "Unrecognized facts were ignored and must be mapped to supported inputs or evaluated by "
-                              "a preparer: " + ", ".join(result.unknown_facts)})
+                              "a preparer: " + detail})
     conds = _unique(x for c in conclusions for x in c.conditions)
     if conds:
         out.append({"level": "recommended", "kind": "confirm conditions",
@@ -853,7 +1175,7 @@ def _prepare_form_4562(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
             facts[name] = Fact(D(stated) + gain, "computed",
                                "the personal-use part of assets sold (Pub. 544) plus any stated or figured amount")
     if opts.get("profit_before_depreciation") is not None:
-        r = Evaluation(kb.registry, year, facts).run(["form_4562_line22"], guards=False)
+        r = Evaluation(kb.registry, year, facts, trace=False).run(["form_4562_line22"], guards=False)
         if "form_4562_line22" in r.values:
             net = profit - r.values["form_4562_line22"] - prepared["amortization"]
             if "schedule_c_net_profit" in facts:
@@ -1053,7 +1375,7 @@ def _prepare_k1s(case: dict, year: int, facts: dict, conflicts: list, s_corps: d
                              "property or carryover is not supported: Form 4562 line 12 would be divided among them "
                              "(TODO 13.16)")
         facts["f4562_line8"] = Fact(prepared["section_179"], "computed", f"{ref}: the section 179 deduction, Form 4562 line 6")
-        r = Evaluation(kb.registry, year, facts).run(["form_4562_line12"], guards=False) if kb else None
+        r = Evaluation(kb.registry, year, facts, trace=False).run(["form_4562_line12"], guards=False) if kb else None
         if r is not None and "form_4562_line12" in r.values and r.values["form_4562_line12"] < prepared["section_179"]:
             raise ValueError(f"Form 4562 line 12 allows {r.values['form_4562_line12']} of the {prepared['section_179']} "
                              f"section 179 deduction from the K-1s (partnership box 12, S corporation box 11): the "
@@ -1149,7 +1471,7 @@ def _passive_farm(year: int, kb: KnowledgeBase, facts: dict) -> list:
     for name in ("schedule_f_passive_line34", "schedule_f_passive_unallowed"):
         if name in facts:
             raise ValueError(f"{name} is figured from Form 8582: give schedule_f_net_profit and schedule_f_prior_unallowed")
-    v = Evaluation(kb.registry, year, facts).run(["farm_at_risk_line34"], guards=False).values
+    v = Evaluation(kb.registry, year, facts, trace=False).run(["farm_at_risk_line34"], guards=False).values
     if "farm_at_risk_line34" not in v:
         return []
     amount = D(v["farm_at_risk_line34"])
@@ -1175,7 +1497,7 @@ def _form_8582(partners: dict, rentals: dict, year: int, kb: KnowledgeBase, fact
     ... any income (or loss) included in your earned income")."""
     farm = farm or []
     names = ["f8582_line3", "f8582_line9", "f8582_line10", "f8582_line11"]
-    v = Evaluation(kb.registry, year, facts).run(names, guards=False).values
+    v = Evaluation(kb.registry, year, facts, trace=False).run(names, guards=False).values
     if not all(n in v for n in names):
         return  # a fact Form 8582 needs is missing: the main evaluation asks for it
     activities = schedule_k1.allocate_8582((partners.get("passive") or []) + (rentals.get("passive") or []) + farm,
@@ -1269,7 +1591,7 @@ def _nol_first_pass(year: int, kb: KnowledgeBase, facts: dict) -> None:
     if all(D(facts[n].value) <= 0 for n in ("nol_carryover", "nol_carryover_pre2018") if n in facts):
         return
     trial = {**facts, "nol_deduction": Fact(Decimal(0), "computed", "first pass without the NOL deduction")}
-    v = Evaluation(kb.registry, year, trial, allow_overrides=True).run(
+    v = Evaluation(kb.registry, year, trial, allow_overrides=True, trace=False).run(
         ["taxable_income_before_floor", "qbi_deduction_line"], guards=False).values
     if "taxable_income_before_floor" not in v or "qbi_deduction_line" not in v:
         return   # the work product names what is missing
@@ -1300,7 +1622,7 @@ def _form_5452(case: dict, year: int, kb: KnowledgeBase, facts: dict) -> dict:
     for name in ("corp_distributions_total", "corp_dividends_from_accumulated"):
         if name in facts:
             raise ValueError(f"state the distributions list or {name}, not both")
-    v = Evaluation(kb.registry, year, facts).run(["corp_current_ep", "corp_accumulated_ep_begin"], guards=False).values
+    v = Evaluation(kb.registry, year, facts, trace=False).run(["corp_current_ep", "corp_accumulated_ep_begin"], guards=False).values
     known = v.get("corp_current_ep", 0)   # checked below; the list is validated either way
     out = form5452.allocate(case["distributions"], known, v.get("corp_accumulated_ep_begin", 0), year)
     ref = f"Form 5452 from {len(out['rows'])} distributions (Pub. 542)"
@@ -1353,8 +1675,8 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
                 v = Evaluation(kb.registry, year, {"s453a_gain_ordinary": Fact.of(a["gain_ordinary"]),
                                                    "s453a_gain_capital": Fact.of(a["gain_capital"]),
                                                    "s453a_gain_unrecaptured_1250": Fact.of(a["gain_unrecaptured_1250"]),
-                                                   "s453a_applicable_pct": Fact.of(a["applicable_pct"])}
-                               ).run(["s453a_deferred_tax", "s453a_interest"], guards=False).values
+                                                   "s453a_applicable_pct": Fact.of(a["applicable_pct"])},
+                               trace=False).run(["s453a_deferred_tax", "s453a_interest"], guards=False).values
                 a["deferred_tax"], a["interest"] = v["s453a_deferred_tax"], v["s453a_interest"]
                 interest += v["s453a_interest"]
         prepared["installments"]["section_453a_interest"] = interest
@@ -1367,7 +1689,7 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
             _computed(facts, conflicts, name, value, ref, "property-sales-and-form-4797-lines")
     outs = {"forms_schedule_d_line11": "schedule_d_line11", "forms_schedule_d_line4": "schedule_d_line4",
             "form_4797_ordinary_gain": "form_4797_other_gains", "form_4797_unrecaptured_1250": "unrecaptured_1250_form_4797"}
-    r = Evaluation(kb.registry, year, facts).run(list(outs) + ["form_4797_capital_gain"], guards=False)
+    r = Evaluation(kb.registry, year, facts, trace=False).run(list(outs) + ["form_4797_capital_gain"], guards=False)
     v = r.values
     for out, fact in outs.items():
         if out in v and (v[out] or fact in facts):
@@ -1384,12 +1706,7 @@ def _prepare_form_4797(case: dict, year: int, kb: KnowledgeBase, facts: dict, co
 
 
 def _unique(items) -> list:
-    seen, out = set(), []
-    for i in items:
-        if i not in seen:
-            seen.add(i)
-            out.append(i)
-    return out
+    return list(dict.fromkeys(items))
 
 
 # ---------------------------------------------------------------------------- markdown
@@ -1399,15 +1716,36 @@ def _fmt(v: Any) -> str:
     return str(v)
 
 
-def render_markdown(wp: WorkProduct) -> str:
+def _format_alternative_summary(a: dict, return_type: str) -> str:
+    vals = a.get("values") or {}
+    if return_type == "1040" or "total_tax" in vals:
+        change = a.get("total_tax_change")
+        return (f"total tax {_fmt(vals.get('total_tax'))}"
+                + (f" (change {_fmt(change)})" if change is not None else ""))
+    summary_keys = [k for k in RETURN_SUMMARY_LINES.get(return_type, ()) if k and k in vals and vals[k] is not None]
+    if summary_keys:
+        parts = [f"{k} {_fmt(vals[k])}" for k in summary_keys]
+    else:
+        parts = [f"{k} {_fmt(v)}" for k, v in vals.items() if v is not None]
+    return ", ".join(parts) if parts else "no summary lines resolved"
+
+
+def render_markdown(wp: WorkProduct, compact: bool = False) -> str:
     m = wp.meta
-    form = f" (Form {m['return']})" if m.get("return", "1040") != "1040" else ""
+    ret = m.get("return", "1040")
+    form = f" (Form {ret})" if ret != "1040" else ""
     lines = [f"# IronTax work product — tax year {m['tax_year']}{form}", ""]
     if m.get("question"):
         lines += [f"**Question:** {m['question']}", ""]
     lines += [f"**Overall:** {LABELS[wp.classification]}  ",
               f"**Releasable to client:** {'yes' if wp.releasable else 'no (blocked by firm policy)'}  ",
               f"IronTax {m['irontax_version']} · generated {m['generated_at']}", ""]
+    drafts = m.get("draft_authorities") or []
+    if drafts:
+        preview = ", ".join(drafts[:5]) + (f" (+{len(drafts) - 5} more)" if len(drafts) > 5 else "")
+        lines += [f"> **Warning — draft IRS authorities:** This work product relies on {len(drafts)} "
+                  f"early-release draft authority record(s) (not for filing; confirm against the final IRS release): "
+                  f"{preview}.", ""]
     lines += ["## Conclusions", "", "| Item | Result | Classification |", "|---|---|---|"]
     for c in wp.conclusions:
         lines.append(f"| {c.name} | {_fmt(c.value) if c.value is not None else '—'} | {LABELS[c.classification]} |")
@@ -1415,22 +1753,53 @@ def render_markdown(wp: WorkProduct) -> str:
     for c in wp.conclusions:
         if c.reasons:
             lines.append(f"- **{c.name}**: " + "; ".join(c.reasons))
+    if wp.missing_facts:
+        lines += ["", "## Missing facts", ""]
+        spec_by_name = {s["name"]: s for s in wp.missing_fact_specs}
+        for mf in wp.missing_facts:
+            sp = spec_by_name.get(mf["name"], {})
+            t_tag = f" ({sp['type']})" if sp.get("type") else ""
+            needed = f" [needed for: {', '.join(mf['needed_for'])}]" if mf.get("needed_for") else ""
+            lines.append(f"- `{mf['name']}`{t_tag}: {mf['description']}{needed}")
+    if wp.conflicts:
+        lines += ["", "## Conflicts", ""]
+        for c in wp.conflicts:
+            lines.append(f"- **{c['id']}** ({', '.join(c.get('facts', []))}): {c['message']}")
+    unknown_facts = wp.facts.get("unknown") or []
+    if unknown_facts:
+        lines += ["", "## Unrecognized facts", ""]
+        for u in unknown_facts:
+            sugg = wp.unknown_fact_suggestions.get(u)
+            hint = f" (did you mean: {', '.join(sugg)}?)" if sugg else ""
+            lines.append(f"- `{u}`{hint}")
     if wp.escalations:
         lines += ["", "## Escalations", ""]
         lines += [f"- [{e['level']}] {e['kind']}: {e['action']}" for e in wp.escalations]
     if wp.unsupported:
         lines += ["", "## Not supported by IronTax in this case", ""]
         for u in wp.unsupported:
-            lines.append(f"- {u.get('provision') or u.get('name')}: {u.get('message') or u.get('reason')}")
+            lines.append(f"- {u.get('provision') or u.get('name') or u.get('jurisdiction')}: {u.get('message') or u.get('reason')}")
     conds = _unique(x for c in wp.conclusions for x in c.conditions)
     if conds:
-        lines += ["", "## Conditions (assumed unless the client says otherwise)", ""] + [f"- {x}" for x in conds]
+        zero_notes = {
+            a["note"] for a in wp.calculation.get("assumptions", [])
+            if _is_default_zero_assumption(a)
+        }
+        active_conds = [x for x in conds if x not in zero_notes]
+        zero_conds = [x for x in conds if x in zero_notes]
+        lines += ["", "## Conditions (assumed unless the client says otherwise)", ""]
+        lines += [f"- {x}" for x in active_conds]
+        if zero_conds:
+            if compact:
+                lines.append(f"- {len(zero_conds)} default-zero/false conditions assumed (omitted in compact mode).")
+            else:
+                lines += [f"<details><summary>{len(zero_conds)} default-zero/false conditions assumed</summary>", ""]
+                lines += [f"- {x}" for x in zero_conds]
+                lines += ["", "</details>"]
     if wp.alternatives:
         lines += ["", "## Alternatives (client elections)", ""]
         for a in wp.alternatives:
-            change = a.get("total_tax_change")
-            lines.append(f"- {a['election']} = {a['value']}: total tax "
-                         f"{_fmt(a['values'].get('total_tax'))}" + (f" (change {_fmt(change)})" if change is not None else ""))
+            lines.append(f"- {a['election']} = {a['value']}: {_format_alternative_summary(a, ret)}")
     if wp.form_8949:
         lines += ["", "## Form 8949 (totals by check box)", "",
                   "| Box | Part | Schedule D line | Sales | Proceeds | Cost | Adjustments | Gain or (loss) |",
@@ -1669,9 +2038,13 @@ def render_markdown(wp: WorkProduct) -> str:
                       f"{r['personal_use_days']} of personal use): {r['reason']}."]
     lines += ["", "## Independent challenge", ""]
     lines += [f"- {'PASS' if c['ok'] else 'FAIL'} {c['id']}: {c['detail']}" for c in wp.challenges] or ["- none applicable"]
-    lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]
-    for s in wp.calculation["trace"]:
-        lines.append(f"| {s['rule']} | {s['line']} | {s['step']} | `{s['expr']}` | {s['result']} |")
+    trace = wp.calculation.get("trace", [])
+    if compact:
+        lines += ["", "## Calculation trace", "", f"_{len(trace)} trace steps omitted in compact mode._"]
+    else:
+        lines += ["", "## Calculation trace", "", "| Rule | Line | Step | Expression | Result |", "|---|---|---|---|---|"]
+        for s in trace:
+            lines.append(f"| {s['rule']} | {s['line']} | {s['step']} | `{s['expr']}` | {s['result']} |")
     lines += ["", "## Authorities", ""]
     for a in wp.authorities:
         lines.append(f"- {a['citation']} — {a['title']} ({a['type']}, "

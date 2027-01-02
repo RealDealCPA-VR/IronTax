@@ -77,7 +77,7 @@ CIRCUITS = {"DC", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "Fede
 
 def normalize(text: str) -> str:
     """Collapse whitespace so excerpts match snapshots regardless of PDF line layout."""
-    return re.sub(r"\s+", " ", text).strip()
+    return " ".join(text.split())
 
 
 @dataclass
@@ -117,6 +117,9 @@ class Authority:
     amendments: list[dict] = field(default_factory=list)
     errata: list[dict] = field(default_factory=list)
     notes: str = ""
+    _year_bounds: tuple[str | None, str | None, int, int] | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
 
     @property
     def rank(self) -> int:
@@ -140,9 +143,14 @@ class Authority:
         return self.type in PRECEDENTIAL if self.is_case else None
 
     def applies_to_year(self, tax_year: int) -> bool:
-        start = date.fromisoformat(self.effective_from) if self.effective_from else date.min
-        end = date.fromisoformat(self.effective_to) if self.effective_to else date.max
-        return start <= date(tax_year, 12, 31) and end >= date(tax_year, 1, 1)
+        ef, et = self.effective_from, self.effective_to
+        bounds = self._year_bounds
+        if bounds is None or bounds[0] != ef or bounds[1] != et:
+            sy = date.fromisoformat(ef).year if ef else 1
+            ey = date.fromisoformat(et).year if et else 9999
+            bounds = (ef, et, sy, ey)
+            self._year_bounds = bounds
+        return bounds[2] <= tax_year <= bounds[3]
 
     def to_dict(self) -> dict:
         return {
@@ -165,6 +173,8 @@ class AuthorityStore:
         self._max_cache_size = max(1, max_cache_size)
         self._cache_lock = threading.Lock()
         self._text_cache: OrderedDict[str, str] = OrderedDict()
+        self._norm_cache: OrderedDict[str, str] = OrderedDict()
+        self._norm_digests: dict[str, str] = {}
 
     # ------------------------------------------------------------------ loading
     @classmethod
@@ -211,18 +221,43 @@ class AuthorityStore:
                 self._text_cache.popitem(last=False)
         return text
 
+    def normalized_source_text(self, source_id: str) -> str:
+        """Whitespace-normalized text of a stored source, backed by a bounded LRU cache."""
+        with self._cache_lock:
+            cached = self._norm_cache.get(source_id)
+            if cached is not None:
+                self._norm_cache.move_to_end(source_id)
+                return cached
+        norm = normalize(self.source_text(source_id))
+        with self._cache_lock:
+            self._norm_cache[source_id] = norm
+            self._norm_cache.move_to_end(source_id)
+            s = self.sources.get(source_id)
+            if s is not None:
+                self._norm_digests[source_id] = s.text_sha256
+            while len(self._norm_cache) > self._max_cache_size:
+                evicted, _ = self._norm_cache.popitem(last=False)
+                self._norm_digests.pop(evicted, None)
+        return norm
+
     def clear_text_cache(self, source_id: str | None = None) -> None:
-        """Evict one source (or all sources) from the in-memory text cache."""
+        """Evict one source (or all sources) from the in-memory text and normalized caches."""
         with self._cache_lock:
             if source_id is None:
                 self._text_cache.clear()
+                self._norm_cache.clear()
+                self._norm_digests.clear()
             else:
                 self._text_cache.pop(source_id, None)
+                self._norm_cache.pop(source_id, None)
+                self._norm_digests.pop(source_id, None)
 
     # ------------------------------------------------------------------ verification
     def verify(self) -> list[str]:
         """Return a list of problems; empty means every record checks out against its source."""
         problems: list[str] = []
+        raw_by_id: dict[str, bytes] = {}
+        digest_by_id: dict[str, str] = {}
         for s in self.sources.values():
             if not _SHA256_RE.match(s.original_sha256 or ""):
                 problems.append(f"source {s.id}: invalid original_sha256 format {s.original_sha256!r} "
@@ -234,9 +269,47 @@ class AuthorityStore:
             if not path.exists():
                 problems.append(f"source {s.id}: snapshot file {s.file} is missing")
                 continue
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            raw = path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            raw_by_id[s.id] = raw
+            digest_by_id[s.id] = digest
             if digest != s.text_sha256:
                 problems.append(f"source {s.id}: snapshot text changed (sha256 {digest[:12]}… != recorded)")
+
+        local_norm: dict[str, str] = {}
+
+        def _get_norm(source_id: str) -> str:
+            cached = local_norm.get(source_id)
+            if cached is not None:
+                return cached
+            s = self.sources[source_id]
+            digest = digest_by_id.get(source_id)
+            if digest is not None and digest == s.text_sha256:
+                with self._cache_lock:
+                    if self._norm_digests.get(source_id) == digest:
+                        hit = self._norm_cache.get(source_id)
+                        if hit is not None:
+                            self._norm_cache.move_to_end(source_id)
+                            local_norm[source_id] = hit
+                            return hit
+                text = raw_by_id[source_id].decode("utf-8")
+                norm = normalize(text)
+                with self._cache_lock:
+                    self._norm_cache[source_id] = norm
+                    self._norm_cache.move_to_end(source_id)
+                    self._norm_digests[source_id] = digest
+                    while len(self._norm_cache) > self._max_cache_size:
+                        evicted, _ = self._norm_cache.popitem(last=False)
+                        self._norm_digests.pop(evicted, None)
+                local_norm[source_id] = norm
+                return norm
+            if source_id in raw_by_id:
+                norm = normalize(raw_by_id[source_id].decode("utf-8"))
+            else:
+                norm = normalize(self.source_text(source_id))
+            local_norm[source_id] = norm
+            return norm
+
         for a in self.authorities.values():
             where = f"authority {a.id}"
             if a.type not in AUTHORITY_TYPES:
@@ -250,7 +323,7 @@ class AuthorityStore:
             if a.type == "circuit_court" and a.circuit not in CIRCUITS:
                 problems.append(f"{where}: circuit must be one of {', '.join(sorted(CIRCUITS))}")
             for h in a.subsequent_history:
-                problems += self._check_history(a, h)
+                problems += self._check_history(a, h, _get_norm)
             parsed_dates: dict[str, date] = {}
             for field_name, d in (("effective_from", a.effective_from),
                                   ("effective_to", a.effective_to),
@@ -270,7 +343,7 @@ class AuthorityStore:
                     continue
                 if not a.excerpts:
                     problems.append(f"{where}: verified but has no excerpt")
-                text = normalize(self.source_text(a.source_id))
+                text = _get_norm(a.source_id)
                 for ex in a.excerpts:
                     if normalize(ex) not in text:
                         problems.append(f"{where}: excerpt not found in source {a.source_id}: {ex[:70]!r}")
@@ -283,7 +356,7 @@ class AuthorityStore:
                 problems.append(f"{where}: verification must be 'verified' or 'unverified'")
         return problems
 
-    def _check_history(self, a: Authority, h: dict) -> list[str]:
+    def _check_history(self, a: Authority, h: dict, get_norm=None) -> list[str]:
         where = f"authority {a.id} subsequent_history"
         unknown = set(h) - {"relation", "by", "excerpt", "scope"}
         if unknown:
@@ -296,8 +369,10 @@ class AuthorityStore:
         out = []
         if not h.get("excerpt"):
             out.append(f"{where}: quote the words of {b.id} that {h['relation'].replace('_', ' ')} it")
-        elif normalize(h["excerpt"]) not in normalize(self.source_text(b.source_id)):
-            out.append(f"{where}: excerpt not found in source {b.source_id}: {h['excerpt'][:70]!r}")
+        else:
+            norm_src = get_norm(b.source_id) if get_norm is not None else self.normalized_source_text(b.source_id)
+            if normalize(h["excerpt"]) not in norm_src:
+                out.append(f"{where}: excerpt not found in source {b.source_id}: {h['excerpt'][:70]!r}")
         if a.decided and b.decided and b.decided < a.decided:
             out.append(f"{where}: {b.id} was decided before {a.id}")
         return out

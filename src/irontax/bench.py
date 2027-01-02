@@ -65,7 +65,8 @@ def tax_table_benchmark(kb: KnowledgeBase, year: int = 2024) -> dict:
     for lo, (hi, taxes) in sorted(rows.items()):
         ti = Decimal(lo) + Decimal(hi - lo) / 2
         for status, expected in zip(TABLE_STATUSES, taxes):
-            r = evaluate(kb.registry, year, {"filing_status": status, "wages": ti + std[status]}, ["regular_tax"])
+            r = evaluate(kb.registry, year, {"filing_status": status, "wages": ti + std[status]}, ["regular_tax"],
+                         guards=False, trace=False)
             got = r.values.get("regular_tax")
             if got != expected:
                 mismatches.append({"row": f"{lo}-{hi}", "status": status, "expected": expected, "got": to_jsonable(got)})
@@ -109,7 +110,7 @@ def ca_tax_table_benchmark(kb: KnowledgeBase, year: int) -> dict:
         for status, expected in zip(CA_TABLE_STATUSES, taxes):
             facts = {"filing_status": status, "wages": ti + std[status], "ca_other_subtractions": 0,
                      "ca_line16_additions": 0}
-            got = evaluate(kb.registry, year, facts, ["ca_line31"]).values.get("ca_line31")
+            got = evaluate(kb.registry, year, facts, ["ca_line31"], guards=False, trace=False).values.get("ca_line31")
             if got != expected:
                 mismatches.append({"row": f"{lo}-{hi}", "status": status, "expected": expected, "got": to_jsonable(got)})
     total = len(rows) * len(CA_TABLE_STATUSES)
@@ -163,7 +164,8 @@ def eic_table_benchmark(kb: KnowledgeBase, year: int = 2024) -> dict:
 
     def credit(status: str, kids: int, amount: Decimal):
         facts = {"filing_status": status, "wages": amount, "eic_qualifying_children": kids, **EIC_ELIGIBLE}
-        return evaluate(kb.registry, year, facts, ["earned_income_credit"]).values.get("earned_income_credit")
+        return evaluate(kb.registry, year, facts, ["earned_income_credit"],
+                        guards=False, trace=False).values.get("earned_income_credit")
 
     points, mismatches = 0, []
     for lo, (hi, cells) in sorted(rows.items()):
@@ -204,7 +206,7 @@ def check_evidence(case: dict, kb: KnowledgeBase) -> tuple[str, str]:
         if sid not in kb.store.sources:
             return "source", f"unknown source {sid!r}"
         quotes = ev["quote"] if isinstance(ev.get("quote"), list) else [ev.get("quote", "")]
-        text = normalize(kb.store.source_text(sid))
+        text = kb.store.normalized_source_text(sid)
         for q in quotes:
             if not q or normalize(q) not in text:
                 return "source", f"quote not found in {sid}: {q!r}"

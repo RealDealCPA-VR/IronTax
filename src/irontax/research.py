@@ -12,16 +12,20 @@ A synthesis is research, not a conclusion of the engine: it is never certified, 
 from __future__ import annotations
 
 import hashlib
+import heapq
 import math
 import re
 import threading
-from collections import Counter, OrderedDict
+from array import array
+from collections import Counter, OrderedDict, defaultdict
 
 from .authority import normalize
 
 WORD = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
 TOKEN = re.compile(r"[a-z0-9]+(?:[.-][a-z0-9]+)*")
-STOP = set("""a an and are as at be by can do does for from has have how i if in is it its may my of on or our
+_PARA_RE = re.compile(r"\n\s*\n")
+_SUBTOKEN_RE = re.compile(r"[.-]")
+STOP = frozenset("""a an and are as at be by can do does for from has have how i if in is it its may my of on or our
 should that the their there these this to was what when where which who will with would you your""".split())
 CHUNK = 900            # characters per passage, about
 K1, B = 1.2, 0.75
@@ -41,7 +45,7 @@ def terms(text: str) -> list[str]:
 def _chunks(text: str) -> list[str]:
     """Paragraphs merged up to about ``CHUNK`` characters (a long paragraph is cut at line ends)."""
     out, cur = [], ""
-    for para in re.split(r"\n\s*\n", text):
+    for para in _PARA_RE.split(text):
         para = para.strip()
         if not para:
             continue
@@ -60,8 +64,8 @@ class _CorpusIndex:
     """In-memory inverted index over chunked source snapshots for fast repeated queries."""
 
     def __init__(self, kb):
-        self.chunks: list[tuple[str, str, int, str]] = []   # (source_id, raw_chunk, length, flat_words)
-        self.postings: dict[str, list[tuple[int, int]]] = {}  # term -> [(chunk_idx, tf), ...]
+        self.chunks: list[tuple[str, str, int]] = []          # (source_id, raw_chunk, length)
+        postings: defaultdict[str, tuple[array, array]] = defaultdict(lambda: (array("I"), array("I")))
         self.quoted: dict[str, list[str]] = {}
         self.source_jurisdictions: dict[str, set[str]] = {}
         self.source_authorities: dict[str, list] = {}
@@ -74,27 +78,39 @@ class _CorpusIndex:
         for sid in self.quoted:
             self.quoted[sid].sort()
 
+        chunks_append = self.chunks.append
+        word_findall = WORD.findall
+        subtoken_split = _SUBTOKEN_RE.split
+        stop = STOP
+
         for s in kb.store.sources.values():
-            if s.id not in self.source_jurisdictions:
-                if s.id.startswith(("ftb-", "ota-", "ca-", "ccr-")) or "ftb.ca.gov" in s.url or "ota.ca.gov" in s.url:
-                    self.source_jurisdictions[s.id] = {"US-CA"}
+            sid = s.id
+            if sid not in self.source_jurisdictions:
+                if sid.startswith(("ftb-", "ota-", "ca-", "ccr-")) or "ftb.ca.gov" in s.url or "ota.ca.gov" in s.url:
+                    self.source_jurisdictions[sid] = {"US-CA"}
                 else:
-                    self.source_jurisdictions[s.id] = {"US"}
-            text = kb.store.source_text(s.id)
+                    self.source_jurisdictions[sid] = {"US"}
+            text = kb.store.source_text(sid)
             for ch in _chunks(text):
                 idx = len(self.chunks)
-                toks = WORD.findall(ch.lower())
-                flat = " ".join(toks)
-                self.chunks.append((s.id, ch, len(ch), flat))
+                chunks_append((sid, ch, len(ch)))
+                toks = word_findall(ch.lower())
                 # Index individual tokens AND hyphen/dot sub-tokens so e.g. '990-t' or '1.170a' matches cleanly
-                tf: Counter[str] = Counter(toks)
-                for tok in toks:
+                tf = Counter(toks)
+                extra: dict[str, int] = {}
+                for tok, cnt in tf.items():
                     if "-" in tok or "." in tok:
-                        for sub in re.split(r"[.-]", tok):
+                        for sub in subtoken_split(tok):
                             if sub and sub != tok:
-                                tf[sub] += 1
+                                extra[sub] = extra.get(sub, 0) + cnt
+                if extra:
+                    tf.update(extra)
                 for t, c in tf.items():
-                    self.postings.setdefault(t, []).append((idx, c))
+                    if len(t) > 1 and t not in stop:
+                        idxs, tfs = postings[t]
+                        idxs.append(idx)
+                        tfs.append(c)
+        self.postings: dict[str, tuple[array, array]] = dict(postings)
 
 
 def _store_key(kb) -> str:
@@ -165,7 +181,7 @@ def search(kb, question: str, top: int = 8, sources: list[str] | None = None,
     q = list(dict.fromkeys(words))
     if not q:
         return []
-    pairs = list(dict.fromkeys(f"{a} {b}" for a, b in zip(words, words[1:])))
+    pairs = [(a, b, f"{a} {b}") for a, b in dict.fromkeys(zip(words, words[1:]))]
     index = _get_index(kb)
 
     allowed: set[str] | None = set(sources) if sources else None
@@ -180,34 +196,123 @@ def search(kb, question: str, top: int = 8, sources: list[str] | None = None,
     if allowed is not None and not allowed:
         return []
 
+    chunks = index.chunks
+    postings = index.postings
     chunk_counts: dict[int, dict[str, int]] = {}
-    for t in q:
-        for idx, c in index.postings.get(t, ()):
-            if allowed is not None and index.chunks[idx][0] not in allowed:
+    df: dict[str, int] = {}
+    if allowed is None:
+        for t in q:
+            posting = postings.get(t)
+            if posting is None:
                 continue
-            chunk_counts.setdefault(idx, {})[t] = c
+            idxs, tfs = posting
+            df[t] = len(idxs)
+            for idx, c in zip(idxs, tfs):
+                d = chunk_counts.get(idx)
+                if d is None:
+                    chunk_counts[idx] = {t: c}
+                else:
+                    d[t] = c
+    else:
+        for t in q:
+            posting = postings.get(t)
+            if posting is None:
+                continue
+            idxs, tfs = posting
+            cnt = 0
+            for idx, c in zip(idxs, tfs):
+                if chunks[idx][0] not in allowed:
+                    continue
+                cnt += 1
+                d = chunk_counts.get(idx)
+                if d is None:
+                    chunk_counts[idx] = {t: c}
+                else:
+                    d[t] = c
+            if cnt:
+                df[t] = cnt
     if not chunk_counts:
         return []
 
     n = len(chunk_counts)
-    df: Counter[str] = Counter()
     total_len = 0
-    for idx, counts in chunk_counts.items():
-        total_len += index.chunks[idx][2]
-        for t in counts:
-            df[t] += 1
+    for idx in chunk_counts:
+        total_len += chunks[idx][2]
     avg = total_len / n
 
-    scored = []
-    for idx, counts in chunk_counts.items():
-        sid, ch, ch_len, flat = index.chunks[idx]
-        score = sum(math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5)) * c * (K1 + 1) /
-                    (c + K1 * (1 - B + B * ch_len / avg)) for t, c in counts.items())
-        score += PHRASE * sum(1 for pr in pairs if pr in flat)
-        scored.append((score * len(counts) / len(q), sid, ch))
-    scored.sort(key=lambda x: -x[0])
+    k1_plus_1 = K1 + 1.0
+    k1_base = K1 * (1.0 - B)
+    k1_b_avg = K1 * B / avg
+    inv_q = 1.0 / len(q)
+    idf = {t: math.log(1.0 + (n - d + 0.5) / (d + 0.5)) * k1_plus_1 for t, d in df.items()}
+    word_findall = WORD.findall
+
+    # Exact two-stage scoring with branch-and-bound pruning on lazy phrase verification:
+    # BM25 base score is a lower bound; base + PHRASE * n_cand_pairs * scale is an exact upper bound.
+    # Only chunks whose upper bound can reach the top-K ever tokenize ch.lower() for phrase checks.
+    if not pairs:
+        scored_simple: list[tuple[float, int, str, str]] = []
+        s_append = scored_simple.append
+        for idx, counts in chunk_counts.items():
+            sid, ch, ch_len = chunks[idx]
+            denom_base = k1_base + k1_b_avg * ch_len
+            score = 0.0
+            for t, c in counts.items():
+                score += idf[t] * c / (c + denom_base)
+            s_append((score * len(counts) * inv_q, idx, sid, ch))
+        best_rows = [(s, i, sid, ch) for s, i, sid, ch in heapq.nsmallest(top, scored_simple, key=lambda x: (-x[0], x[1]))]
+    else:
+        base_heap: list[float] = []
+        cands: list[tuple[float, int, float, int, float]] = []
+        c_append = cands.append
+        for idx, counts in chunk_counts.items():
+            _sid, _ch, ch_len = chunks[idx]
+            denom_base = k1_base + k1_b_avg * ch_len
+            score = 0.0
+            for t, c in counts.items():
+                score += idf[t] * c / (c + denom_base)
+            scale = len(counts) * inv_q
+            base = score * scale
+            if len(base_heap) < top:
+                heapq.heappush(base_heap, base)
+            elif base > base_heap[0]:
+                heapq.heapreplace(base_heap, base)
+            n_cand = 0
+            if len(counts) > 1:
+                for a, b, _pr in pairs:
+                    if a in counts and b in counts:
+                        n_cand += 1
+            upper = base + PHRASE * n_cand * scale if n_cand else base
+            c_append((upper, idx, base, n_cand, scale))
+
+        min_thresh = base_heap[0] if len(base_heap) >= top else -1.0
+        survivors = [row for row in cands if row[0] >= min_thresh]
+        survivors.sort(key=lambda x: (-x[0], x[1]))
+
+        # Min-heap of (exact_score, -idx, sid, ch) keeping best `top` items (higher score, smaller idx win).
+        top_heap: list[tuple[float, int, str, str]] = []
+        for upper, idx, base, n_cand, scale in survivors:
+            if len(top_heap) == top and (upper < top_heap[0][0] or (upper == top_heap[0][0] and -idx <= top_heap[0][1])):
+                break
+            sid, ch, _ch_len = chunks[idx]
+            exact = base
+            if n_cand:
+                counts = chunk_counts[idx]
+                flat = " ".join(word_findall(ch.lower()))
+                for a, b, pr in pairs:
+                    if a in counts and b in counts and pr in flat:
+                        exact += PHRASE * scale
+            item = (exact, -idx, sid, ch)
+            if len(top_heap) < top:
+                heapq.heappush(top_heap, item)
+            elif item > top_heap[0]:
+                heapq.heapreplace(top_heap, item)
+
+        top_heap.sort(key=lambda x: (-x[0], -x[1]))
+        best_rows = [(s, -neg_i, sid, ch) for s, neg_i, sid, ch in top_heap]
+
     out = []
-    for score, sid, ch in scored[:top]:
+    for score, _idx, sid, ch in best_rows:
         s = kb.store.sources[sid]
         out.append({"n": len(out) + 1, "source": sid, "title": s.title, "url": s.url, "retrieved": s.retrieved,
                     "authorities": list(index.quoted.get(sid, [])), "score": round(score, 3), "text": ch.strip()})

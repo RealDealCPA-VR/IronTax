@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from .engine import Evaluation, Fact, coerce
-from .errors import ExprError, Missing
+from .errors import Abstain, ExprError, Missing
 from .expr import Compiled, compile_expr
 from .knowledge import KnowledgeBase, load_knowledge
 from .money import D, to_jsonable
@@ -266,7 +266,7 @@ OBJECTIVES = {
 TARGETS = ["total_tax", "refund", "amount_owed"]
 
 
-def _resolver(kb, facts, year: int | None = None):
+def _resolver(kb, facts, year: int | None = None, *, base_ev: Evaluation | None = None):
     """Facts, then input defaults, then (with ``year``) a rule output computed from the facts, so an action can
     propose an amount a worksheet figures, such as the IRA deduction limit."""
     def resolve(name):
@@ -276,7 +276,14 @@ def _resolver(kb, facts, year: int | None = None):
         if spec is not None and spec.has_default:
             return spec.default
         if year is not None and name in kb.registry.producers:
-            r = Evaluation(kb.registry, year, facts).run([name], guards=False)
+            if base_ev is not None:
+                try:
+                    return base_ev.get(name)
+                except Missing as m:
+                    raise Missing(set(m.names) or {name}) from None
+                except Abstain:
+                    raise Missing({name}) from None
+            r = Evaluation(kb.registry, year, facts, trace=False).run([name], guards=False)
             if name in r.values:
                 return r.values[name]
             raise Missing(set(r.missing) or {name})
@@ -339,7 +346,7 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
     if objective not in OBJECTIVES:
         raise ValueError(f"unknown objective {objective!r}; choose from {sorted(OBJECTIVES)}")
     facts = {k: Fact.of(v) for k, v in raw_facts.items()}
-    actions, pending = load_actions(actions_dir or kb.root / "planning")
+    actions, pending = kb.actions() if actions_dir is None else load_actions(actions_dir)
     score = OBJECTIVES[objective]
     calendar = dict(case.get("calendar") or {})
     as_of = case.get("as_of")
@@ -348,14 +355,14 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
     skip = _skip_guards("1040")
     obj_targets = ["total_tax"] if objective == "minimize_total_tax" else list(TARGETS)
 
-    base_ev = Evaluation(kb.registry, year, facts)
+    base_ev = Evaluation(kb.registry, year, facts, trace=False)
     base = base_ev.run(TARGETS, skip_guards=skip)
     if not base.complete:
         return PlanResult(objective, year, _summ(base), [], [{"actions": ["baseline"], "reason":
                           "baseline cannot be computed: " + _why(base)}], pending)
     base_guard_rules = {g["rule"] for g in base.guards_fired}
 
-    resolve = _resolver(kb, facts, year)
+    resolve = _resolver(kb, facts, year, base_ev=base_ev)
     applicable, rejected = [], []
     for a in actions:
         if not (a.years[0] <= year <= a.years[1]):
@@ -444,21 +451,21 @@ def plan(case: dict, kb: KnowledgeBase | None = None, objective: str = "minimize
             if eval_err:
                 rejected.append({"actions": sorted(ids), "reason": eval_err})
                 continue
-            ev = Evaluation(kb.registry, year, new_facts)
+            ev = Evaluation(kb.registry, year, new_facts, trace=False, track_deps=(obj_targets != TARGETS))
             r = ev.run(TARGETS, skip_guards=skip)
             if not r.complete:
                 rejected.append({"actions": sorted(ids), "reason": "not evaluable: " + _why(r)})
                 continue
             # Reject plans where an unsupported provision is undetermined, newly triggered, or affects the objective.
-            obj_ev = Evaluation(kb.registry, year, new_facts)
-            obj_ev.run(obj_targets, guards=False)
-            obj_touched = obj_ev.touched() | set(obj_targets)
-            blocking_guards = [
-                x["provision"] for x in r.guards_fired
-                if (set(x["affects"]) & obj_touched) or x["rule"] not in base_guard_rules
-            ] + [
-                f"{x['provision']} (cannot be ruled out)" for x in r.guards_undetermined
-            ]
+            blocking_guards: list[str] = []
+            if r.guards_fired:
+                obj_touched = (ev.touched() | set(obj_targets)) if obj_targets == TARGETS else ev.touched_for(obj_targets)
+                blocking_guards = [
+                    x["provision"] for x in r.guards_fired
+                    if (set(x["affects"]) & obj_touched) or x["rule"] not in base_guard_rules
+                ]
+            if r.guards_undetermined:
+                blocking_guards += [f"{x['provision']} (cannot be ruled out)" for x in r.guards_undetermined]
             if blocking_guards:
                 rejected.append({"actions": sorted(ids),
                                  "reason": "guarded: unsupported provision may apply or cannot be ruled out: "

@@ -43,7 +43,7 @@ class InputSpec:
     values: list[str] = field(default_factory=list)
 
     def signature(self) -> tuple:
-        return (self.type, tuple(self.values), self.has_default, str(self.default))
+        return (self.type, tuple(self.values), self.has_default, str(self.default), self.election)
 
 
 @dataclass
@@ -101,6 +101,19 @@ class Rule:
     affects: list[str] = field(default_factory=list)
     notes: str = ""
     path: str = ""
+    _output_set: frozenset[str] = field(default=frozenset(), init=False, repr=False, compare=False)
+    _affects_set: frozenset[str] = field(default=frozenset(), init=False, repr=False, compare=False)
+    _prefix: str | None = field(default=None, init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        self._output_set = frozenset(self.outputs)
+        self._affects_set = frozenset(self.affects)
+        rid = self.id
+        if rid.startswith(("fed.", "ca.")) and rid.count(".") >= 2:
+            parts = rid.split(".", 2)
+            self._prefix = f"{parts[0]}.{parts[1]}."
+        else:
+            self._prefix = None
 
     def covers(self, tax_year: int) -> bool:
         return self.years[0] <= tax_year <= self.years[1]
@@ -133,7 +146,16 @@ def _expr(raw: Any, where: str) -> Compiled:
 
 def _value(raw: Any) -> Any:
     """Convert parameter/default JSON into engine values (numbers -> Decimal, recursively)."""
-    if isinstance(raw, bool) or raw is None or isinstance(raw, str):
+    t = type(raw)
+    if t is str or t is bool or raw is None:
+        return raw
+    if t is Decimal or t is int or t is float:
+        return D(raw)
+    if t is list:
+        return [_value(x) for x in raw]
+    if t is dict:
+        return {k: _value(v) for k, v in raw.items()}
+    if isinstance(raw, bool) or isinstance(raw, str):
         return raw
     if isinstance(raw, (int, float, Decimal)):
         return D(raw)
@@ -231,27 +253,45 @@ class Registry:
                 self._input_owner.setdefault(name, r.id)
         if problems:
             raise RuleError("; ".join(problems))
+        self._for_year_cache: dict[tuple[tuple[str, ...], int], tuple[str, ...]] = {}
+        self._guards: tuple[Rule, ...] = tuple(r for r in self.rules.values() if r.kind == "guard")
 
     @classmethod
     def load(cls, rules_dir: Path) -> "Registry":
         rules = []
         for path in sorted(rules_dir.rglob("*.json")):
+            rel = str(path.relative_to(rules_dir))
             data = json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
             for raw in data if isinstance(data, list) else [data]:
-                rules.append(parse_rule(raw, str(path.relative_to(rules_dir))))
+                rules.append(parse_rule(raw, rel))
         return cls(rules)
 
     def bind_authorities(self, authorities: dict) -> None:
         """Know which tax years each authority speaks to (``Authority.applies_to_year``)."""
         self.authority_years = {aid: a.applies_to_year for aid, a in authorities.items()}
+        self._for_year_cache.clear()
+
+    def _for_year_tuple(self, ids: list[str] | tuple[str, ...], tax_year: int) -> tuple[str, ...]:
+        if not ids:
+            return ()
+        ay = self.authority_years
+        if not ay:
+            return tuple(ids)
+        key = (tuple(ids), tax_year)
+        cached = self._for_year_cache.get(key)
+        if cached is not None:
+            return cached
+        res = tuple(a for a in ids if a not in ay or ay[a](tax_year))
+        self._for_year_cache[key] = res
+        return res
 
     def for_year(self, ids: list[str], tax_year: int) -> list[str]:
         """The cited authorities that are effective for the tax year (a 2024 form is not cited
         for 2025). Authorities the registry does not know are kept, so validation reports them."""
-        return [a for a in ids if a not in self.authority_years or self.authority_years[a](tax_year)]
+        return list(self._for_year_tuple(ids, tax_year))
 
     def guards(self) -> list[Rule]:
-        return [r for r in self.rules.values() if r.kind == "guard"]
+        return list(self._guards)
 
     def validate(self, authority_ids: set[str] | None = None) -> list[str]:
         """Static checks. Returns a list of problems (empty = valid)."""
@@ -339,7 +379,8 @@ class Registry:
 
     def dependencies(self, rule: Rule) -> set[str]:
         """Ids of other rules whose outputs this rule reads."""
-        names = set().union(*(c.names for c in rule.expressions())) if rule.expressions() else set()
+        exprs = rule.expressions()
+        names = set().union(*(c.names for c in exprs)) if exprs else set()
         local = set(rule.steps) | set(rule.params)
         return {self.producers[n].id for n in names - local if n in self.producers
                 and self.producers[n].id != rule.id}

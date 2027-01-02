@@ -17,8 +17,12 @@ from . import __version__
 from .money import to_jsonable
 
 
+def _as_dict(wp) -> dict:
+    return wp.to_dict() if hasattr(wp, "to_dict") else wp
+
+
 def to_irontrace(wp, ts: float | None = None) -> str:
-    d = wp.to_dict()
+    d = _as_dict(wp)
     calc = d["calculation"]
     facts = to_jsonable(d["facts"])
     run_id = "irontax-" + hashlib.sha256(json.dumps([d["meta"], facts], sort_keys=True, default=str)
@@ -30,9 +34,13 @@ def to_irontrace(wp, ts: float | None = None) -> str:
         events.append({"v": 1, "run_id": run_id, "seq": len(events), "ts": round(base + len(events) / 1000, 3),
                        "type": type_, **extra, "data": data})
 
-    question = d["meta"].get("question") or f"Resolve tax year {calc['tax_year']} case"
+    meta = d.get("meta") or {}
+    question = meta.get("question") or f"Resolve tax year {calc['tax_year']} case"
     emit("run_start", {"goal": question, "agent": "irontax", "inputs": {"tax_year": calc["tax_year"], "facts": facts},
-                       "env": {"irontax_version": __version__}})
+                       "env": {"irontax_version": __version__,
+                               "knowledge_sha256": meta.get("knowledge_sha256", ""),
+                               "return": meta.get("return", "1040"),
+                               "jurisdiction": meta.get("jurisdiction", "US")}})
     for st in d["stages"]:
         emit("observation", {"source": f"irontax.stage.{st['stage']}", "content": st["detail"]})
     for i, step in enumerate(calc["trace"], 1):
@@ -50,7 +58,8 @@ def to_irontrace(wp, ts: float | None = None) -> str:
               else "blocked")
     emit("run_end", {"status": status, "summary": f"{d['classification_label']}; releasable={d['releasable']}",
                      "outcome": {"classification": d["classification"], "releasable": d["releasable"],
-                                 "values": calc["values"], "inference": d["inference"]}})
+                                 "values": calc["values"], "missing_facts": d.get("missing_facts", []),
+                                 "inference": d["inference"]}})
     return "".join(json.dumps(e, default=str) + "\n" for e in events)
 
 
@@ -69,7 +78,7 @@ def _csv_safe(value):
 
 
 def to_workpaper_csv(wp) -> str:
-    calc = wp.to_dict()["calculation"]
+    calc = _as_dict(wp)["calculation"]
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(WORKPAPER_COLUMNS)

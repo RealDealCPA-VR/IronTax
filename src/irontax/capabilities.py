@@ -53,12 +53,26 @@ def coverage(kb: KnowledgeBase) -> list[dict]:
     return out
 
 
+def _rule_authorities(r) -> set[str]:
+    cited = set(r.authorities)
+    for s in r.steps.values():
+        cited.update(s.authority)
+    for p in r.params.values():
+        cited.update(p.authority)
+
+    def walk(excs):
+        for e in excs:
+            cited.update(e.authority)
+            walk(e.unless)
+    walk(r.exceptions)
+    return cited
+
+
 def capabilities(kb: KnowledgeBase) -> dict:
     store, reg = kb.store, kb.registry
     rules = []
     for r in sorted(reg.rules.values(), key=lambda r: r.id):
-        cited = set(r.authorities) | {a for s in r.steps.values() for a in s.authority} | \
-                {a for p in r.params.values() for a in p.authority}
+        cited = _rule_authorities(r)
         rules.append({**r.summary(), "verified_authorities": sorted(a for a in cited if store.get(a).verified),
                       "unverified_authorities": sorted(a for a in cited if not store.get(a).verified),
                       "notes": r.notes, "todo": r.todo})
@@ -106,12 +120,86 @@ def capabilities_markdown(kb: KnowledgeBase) -> str:
     return "\n".join(out) + "\n"
 
 
-def fact_schema(kb: KnowledgeBase) -> dict:
+def fact_schema(
+    kb: KnowledgeBase,
+    *,
+    return_type: str | None = None,
+    jurisdiction: str | None = None,
+    search: str | None = None,
+    prefix: str | None = None,
+    names: list[str] | tuple[str, ...] | set[str] | None = None,
+    elections_only: bool = False,
+    required_only: bool = False,
+    limit: int | None = None,
+    offset: int = 0,
+) -> dict:
     """Every input fact the rules can use: type, description, default, and whether it is an election.
-    LLM clients use this to know which facts exist and what to ask for."""
+
+    Supports optional filtering by ``return_type``, ``jurisdiction``, ``prefix``, ``search`` (case-insensitive
+    match on name/description/values), explicit ``names``, ``elections_only``, ``required_only``, and pagination
+    via ``limit``/``offset``. Returns a plain ``{name: spec}`` dict when ``limit`` is None (backward-compatible),
+    or ``{"facts": {...}, "total": N, "offset": O, "limit": L, "has_more": bool}`` when ``limit`` is set.
+    """
     from .money import to_jsonable
-    out = {}
+    from .pipeline import RETURNS
+
+    allowed_names: set[str] | None = None
+    if return_type is not None and str(return_type).strip():
+        rt_raw = str(return_type).strip()
+        rt_up = rt_raw.upper()
+        if rt_up != "ALL":
+            by_upper = {k.upper(): v for k, v in RETURNS.items()}
+            if rt_up in ("CA", "540", "540NR", "US-CA"):
+                prefixes: tuple[str, ...] = ("ca.ind.",)
+            elif rt_up in by_upper:
+                base_prefix = by_upper[rt_up]
+                if rt_up == "1040":
+                    j_up = (jurisdiction or "").strip().upper()
+                    prefixes = ("fed.ind.",) if j_up == "US" else ("fed.ind.", "ca.ind.")
+                else:
+                    prefixes = (base_prefix,)
+            else:
+                raise ValueError(
+                    f"unknown return_type {return_type!r}; choose from {', '.join(sorted(RETURNS))}, CA, or all"
+                )
+            allowed_names = {
+                n
+                for r in kb.registry.rules.values()
+                if r.id.startswith(prefixes)
+                for n in r.inputs
+            }
+    elif jurisdiction is not None and str(jurisdiction).strip():
+        j_up = str(jurisdiction).strip().upper()
+        if j_up == "US-CA":
+            allowed_names = {
+                n
+                for r in kb.registry.rules.values()
+                if r.id.startswith(("fed.ind.", "ca.ind."))
+                for n in r.inputs
+            }
+
+    if names is not None:
+        wanted_names = set(names)
+        allowed_names = wanted_names if allowed_names is None else (allowed_names & wanted_names)
+
+    pref_low = prefix.strip().lower() if prefix else ""
+    q = search.strip().lower() if search else ""
+    q_tokens = q.split() if q else []
+
+    matched: list[tuple[str, dict]] = []
     for name, s in sorted(kb.registry.inputs.items()):
+        if allowed_names is not None and name not in allowed_names:
+            continue
+        if pref_low and not name.lower().startswith(pref_low):
+            continue
+        if elections_only and not s.election:
+            continue
+        if required_only and s.has_default:
+            continue
+        if q:
+            hay = " ".join((name, s.description, " ".join(s.values), s.assumption)).lower()
+            if q not in hay and not all(tok in hay for tok in q_tokens):
+                continue
         row = {"type": s.type, "description": s.description}
         if s.values:
             row["values"] = s.values
@@ -123,5 +211,18 @@ def fact_schema(kb: KnowledgeBase) -> dict:
             row["required_when_relevant"] = True
         if s.election:
             row["election"] = True
-        out[name] = row
-    return out
+        matched.append((name, row))
+
+    off = max(0, int(offset))
+    if limit is None:
+        return dict(matched[off:]) if off else dict(matched)
+    lim = max(0, int(limit))
+    total = len(matched)
+    page = matched[off:off + lim]
+    return {
+        "facts": dict(page),
+        "total": total,
+        "offset": off,
+        "limit": lim,
+        "has_more": (off + len(page)) < total,
+    }

@@ -120,22 +120,41 @@ def load_policies(policy_dir: Path) -> list[Policy]:
     return out
 
 
+class _UnresolvedSummaryOutput(Exception):
+    def __init__(self, name: str):
+        self.name = name
+
+
 def apply_policies(policies: list[Policy], summary: dict[str, Any]) -> list[dict]:
     """Evaluate each policy against the work-product summary. A policy that names a value
-    the summary does not have is reported as not evaluable (never silently skipped)."""
+    the summary does not have is reported as not evaluable (never silently skipped).
+    When a computed summary output (such as ``refund`` or ``amount_owed``) is explicitly
+    ``None`` because the return is already uncertain or unsupported, threshold policies
+    reading that unresolved output are skipped cleanly rather than blaming the user for a
+    missing fact."""
     out = []
+    already_blocked = bool(summary.get("uncertain_count") or summary.get("unsupported_count"))
     for p in policies:
         def resolve(n):
             if n not in summary:
                 raise Missing({n})
-            return summary[n]
+            val = summary[n]
+            if val is None:
+                raise _UnresolvedSummaryOutput(n)
+            return val
         try:
             if p.when.evaluate(resolve):
                 out.append({"policy": p.id, "action": p.action, "reason": p.reason,
                             **({"authorities": p.authorities} if p.authorities else {})})
+        except _UnresolvedSummaryOutput as exc:
+            if not already_blocked:
+                out.append({"policy": p.id, "action": "require_review",
+                            "reason": f"policy could not be evaluated (computed output {exc.name} was not resolved); review required",
+                            **({"authorities": p.authorities} if p.authorities else {})})
         except (Missing, ExprError) as exc:
             out.append({"policy": p.id, "action": "require_review",
-                        "reason": f"policy could not be evaluated ({exc}); review required"})
+                        "reason": f"policy could not be evaluated ({exc}); review required",
+                        **({"authorities": p.authorities} if p.authorities else {})})
     return out
 
 

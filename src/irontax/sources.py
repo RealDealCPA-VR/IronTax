@@ -490,7 +490,6 @@ def impact(source_id: str, kb: KnowledgeBase, new_text: str | None = None,
            *, cases_dir: Path | None = None) -> dict:
     """Everything that depends on a source. With ``new_text``, also which excerpts it would break."""
     from .assets import list_assets
-    from .planner import load_actions
     auths = sorted(a.id for a in kb.store.authorities.values() if a.source_id == source_id)
     aset = set(auths)
 
@@ -506,7 +505,7 @@ def impact(source_id: str, kb: KnowledgeBase, new_text: str | None = None,
         return bool(cited & aset)
 
     rules = sorted(r.id for r in kb.registry.rules.values() if cites(r))
-    actions, _ = load_actions(kb.root / "planning")
+    actions, _ = kb.actions()
     out = {"source": source_id, "authorities": auths, "rules": rules,
            "planning_actions": sorted(a.id for a in actions if set(a.authority) & aset),
            "policies": _affected_policies(aset, kb),
@@ -528,7 +527,9 @@ def check(kb: KnowledgeBase) -> list[dict]:
         path = kb.store.source_dir / s.file
         if not path.exists():
             changed.append({"source": s.id, "problem": "snapshot missing", "impact": impact(s.id, kb)})
-        elif _sha(path.read_bytes()) != s.text_sha256:
+            continue
+        raw = path.read_bytes()
+        if _sha(raw) != s.text_sha256:
             changed.append({"source": s.id, "problem": "snapshot text changed",
-                            "impact": impact(s.id, kb, new_text=path.read_text(encoding="utf-8"))})
+                            "impact": impact(s.id, kb, new_text=raw.decode("utf-8"))})
     return changed

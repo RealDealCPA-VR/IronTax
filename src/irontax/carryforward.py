@@ -288,8 +288,18 @@ def roll_forward(case: dict, kb: KnowledgeBase | None = None) -> dict[str, Any]:
     names = _carry_names(return_type)
     eval_names = [n for n in names if (n in kb.registry.inputs
                                        or (n in kb.registry.producers and kb.registry.producers[n].covers(year)))]
-    result = Evaluation(kb.registry, year, facts).run(
-        eval_names, guards=False, skip_guards=_skip_guards(return_type)) if eval_names else None
+    if eval_names:
+        cf_ev = Evaluation(kb.registry, year, facts, trace=False)
+        src_ev = getattr(wp, "_eval", None)
+        if src_ev is not None and not wp.facts.get("model_proposed") and src_ev.tax_year == year:
+            cf_ev._values = dict(src_ev._values)
+            cf_ev._failed = dict(src_ev._failed)
+            cf_ev._steps = dict(src_ev._steps)
+            cf_ev._step_failed = dict(src_ev._step_failed)
+            cf_ev._applies = dict(src_ev._applies)
+        result = cf_ev.run(eval_names, guards=False, skip_guards=_skip_guards(return_type))
+    else:
+        result = None
     values = {n: round_half_up(D(v), 2) for n, v in (result.values if result else {}).items() if n in eval_names}
     if return_type == "1120":
         values = _corporate(values)

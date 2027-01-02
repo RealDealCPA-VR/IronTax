@@ -34,9 +34,32 @@ Closure = Callable[[Resolver], Any]
 MAX_AST_DEPTH = 64
 MAX_AST_NODES = 2000
 
+_D2 = Decimal(2)
+_D5 = Decimal(5)
+_D10 = Decimal(10)
+_D12_5 = Decimal("12.5")
+_D15 = Decimal(15)
+_D20 = Decimal(20)
+_D25 = Decimal(25)
+_D50 = Decimal(50)
+_D100 = Decimal(100)
+_D3000 = Decimal(3000)
+_D99950 = Decimal(99950)
+_D99975 = Decimal(99975)
+_D100000 = Decimal(100000)
+_NO_CONST = object()
+
+
+def _dec(v: Any) -> Decimal:
+    return v if type(v) is Decimal else Decimal(v)
+
 
 # ----------------------------------------------------------------- whitelisted functions
 def _num(x: Any, fn: str) -> Decimal:
+    if type(x) is Decimal:
+        if x.is_finite():
+            return x
+        raise ExprError(f"{fn}() expects a finite number, got {x!r}")
     if isinstance(x, bool) or not isinstance(x, Decimal):
         raise ExprError(f"{fn}() expects a number, got {x!r}")
     if not x.is_finite():
@@ -50,12 +73,17 @@ def bracket_tax(amount: Decimal, schedule: list[dict]) -> Decimal:
     if amount <= 0:
         return ZERO
     tax = ZERO
-    for i, row in enumerate(schedule):
+    n = len(schedule)
+    for i in range(n):
+        row = schedule[i]
         lower = row["over"]
-        upper = schedule[i + 1]["over"] if i + 1 < len(schedule) else None
         if amount <= lower:
             break
-        top = amount if upper is None else min(amount, upper)
+        if i + 1 < n:
+            upper = schedule[i + 1]["over"]
+            top = amount if amount <= upper else upper
+        else:
+            top = amount
         tax += (top - lower) * row["rate"]
     return tax
 
@@ -68,18 +96,18 @@ def tax_table(amount: Decimal, schedule: list[dict]) -> Decimal:
     verified against rows read from the published table (see benchmarks/), not assumed.
     """
     amount = _num(amount, "tax_table")
-    if amount >= 100000:
+    if amount >= _D100000:
         raise ExprError("tax_table() applies only to taxable income under $100,000")
-    if amount < 5:
+    if amount < _D5:
         return ZERO
-    if amount < 15:
-        mid = Decimal(10)
-    elif amount < 25:
-        mid = Decimal(20)
-    elif amount < 3000:
-        mid = (amount // 25) * 25 + Decimal("12.5")
+    if amount < _D15:
+        mid = _D10
+    elif amount < _D25:
+        mid = _D20
+    elif amount < _D3000:
+        mid = (amount // _D25) * _D25 + _D12_5
     else:
-        mid = (amount // 50) * 50 + 25
+        mid = (amount // _D50) * _D50 + _D25
     return round_half_up(bracket_tax(mid, schedule))
 
 
@@ -117,11 +145,11 @@ def ca_tax(amount: Decimal, rows: list[dict]) -> Decimal:
     schedule amount is rounded to cents. ``rows`` are the printed schedule rows (over, rate, base).
     """
     amount = _num(amount, "ca_tax")
-    if amount <= 50:
+    if amount <= _D50:
         return ZERO
-    if amount > 100000:
+    if amount > _D100000:
         return round_half_up(base_tax(amount, rows), 2)
-    point = Decimal(99975) if amount > 99950 else ceil_to_multiple(amount - 50, Decimal(100))
+    point = _D99975 if amount > _D99950 else ceil_to_multiple(amount - _D50, _D100)
     return round_half_up(round_half_up(base_tax(point, rows), 2), 0)
 
 
@@ -133,8 +161,8 @@ def ca_eitc_table(amount: Decimal, column: list) -> Decimal:
     amount = _num(amount, "ca_eitc_table")
     if amount < 1:
         return ZERO
-    index = int(ceil_to_multiple(amount, Decimal(50)) / 50) - 1
-    return Decimal(str(column[index])) if index < len(column) else ZERO
+    index = int(ceil_to_multiple(amount, _D50) / _D50) - 1
+    return _dec(column[index]) if index < len(column) else ZERO
 
 
 def eic_table(amount: Decimal, rates: dict, amounts: dict, limits: dict) -> Decimal:
@@ -151,24 +179,37 @@ def eic_table(amount: Decimal, rates: dict, amounts: dict, limits: dict) -> Deci
     Checked against every printed cell of the 2024 and 2025 tables (benchmarks/).
     """
     amount = _num(amount, "eic_table")
-    completed = Decimal(limits["completed"])
+    completed = _dec(limits["completed"])
     if amount < 1 or amount >= completed:
         return ZERO
-    lo = (amount // 50) * 50
-    hi = min(lo + 50, completed)
-    mid = (lo + hi) / 2
-    maximum = Decimal(amounts["maximum_credit"])
-    if any(lo < Decimal(k) < hi for k in (amounts["earned_income_amount"], limits["threshold"])):
+    lo = (amount // _D50) * _D50
+    hi = lo + _D50
+    if completed < hi:
+        hi = completed
+    mid = (lo + hi) / _D2
+    maximum = _dec(amounts["maximum_credit"])
+    earned_inc = _dec(amounts["earned_income_amount"])
+    thresh = _dec(limits["threshold"])
+    if (lo < earned_inc < hi) or (lo < thresh < hi):
         return maximum
-    phase_in = maximum if mid >= amounts["earned_income_amount"] else min(Decimal(rates["credit"]) * mid, maximum)
-    credit = phase_in - Decimal(rates["phaseout"]) * max(ZERO, mid - Decimal(limits["threshold"]))
-    return max(ZERO, round_half_up(credit))
+    if mid >= earned_inc:
+        phase_in = maximum
+    else:
+        p = _dec(rates["credit"]) * mid
+        phase_in = p if p < maximum else maximum
+    excess = mid - thresh
+    credit = phase_in - _dec(rates["phaseout"]) * (excess if excess > ZERO else ZERO)
+    rounded = round_half_up(credit)
+    return rounded if rounded > ZERO else ZERO
 
 
 def every(*tests) -> bool:
     """True when every test holds. Unlike ``and``, all tests are evaluated first, so every missing
     fact is reported in one round of questions instead of one at a time."""
-    return all(_truth(t) for t in tests)
+    for t in tests:
+        if not _truth(t):
+            return False
+    return True
 
 
 def unsupported(message: str):
@@ -177,15 +218,35 @@ def unsupported(message: str):
 
 
 def _min(*xs):
-    if not xs:
+    n = len(xs)
+    if n == 2:
+        a = _num(xs[0], "min")
+        b = _num(xs[1], "min")
+        return a if a <= b else b
+    if not n:
         raise ExprError("min() expects at least one argument")
-    return min(_num(x, "min") for x in xs)
+    best = _num(xs[0], "min")
+    for x in xs[1:]:
+        v = _num(x, "min")
+        if v < best:
+            best = v
+    return best
 
 
 def _max(*xs):
-    if not xs:
+    n = len(xs)
+    if n == 2:
+        a = _num(xs[0], "max")
+        b = _num(xs[1], "max")
+        return a if a >= b else b
+    if not n:
         raise ExprError("max() expects at least one argument")
-    return max(_num(x, "max") for x in xs)
+    best = _num(xs[0], "max")
+    for x in xs[1:]:
+        v = _num(x, "max")
+        if v > best:
+            best = v
+    return best
 
 
 FUNCTIONS: dict[str, Callable[..., Any]] = {
@@ -223,6 +284,8 @@ _CMPOPS = {
 class Compiled:
     """A compiled expression: ``source``, the free ``names`` it reads, and ``evaluate(resolve)``."""
 
+    __slots__ = ("source", "_fn", "names")
+
     def __init__(self, source: str, fn: Closure, names: frozenset[str]):
         self.source = source
         self._fn = fn
@@ -247,74 +310,111 @@ def compile_expr(source: str) -> Compiled:
         raise ExprError(f"expression exceeds maximum nesting depth ({MAX_AST_DEPTH})") from None
     names: set[str] = set()
     counter = [0]
-    fn = _compile(tree.body, src, names, 1, counter)
+    fn, _const = _compile(tree.body, src, src.isascii(), names, 1, counter)
     return Compiled(src, fn, frozenset(names))
 
 
-def _all(closures: list[Closure], resolve: Resolver) -> list[Any]:
+def _all(closures: tuple[Closure, ...] | list[Closure], resolve: Resolver) -> list[Any]:
     """Evaluate every closure; if any are missing facts, raise one Missing with all of them."""
-    values, missing = [], set()
+    values: list[Any] = []
+    missing: set[str] | None = None
     for c in closures:
         try:
             values.append(c(resolve))
         except Missing as m:
-            missing |= m.names
-    if missing:
+            if missing is None:
+                missing = set(m.names)
+            else:
+                missing |= m.names
+    if missing is not None:
         raise Missing(missing)
     return values
 
 
-def _compile(node: ast.AST, src: str, names: set[str], depth: int, counter: list[int]) -> Closure:
+def _compile(node: ast.AST, src: str, is_ascii: bool, names: set[str], depth: int,
+             counter: list[int]) -> tuple[Closure, Any]:
     if depth > MAX_AST_DEPTH:
         raise ExprError(f"expression exceeds maximum nesting depth ({MAX_AST_DEPTH})")
     counter[0] += 1
     if counter[0] > MAX_AST_NODES:
         raise ExprError(f"expression exceeds maximum node count ({MAX_AST_NODES})")
 
-    if isinstance(node, ast.Constant):
+    t = type(node)
+
+    if t is ast.Constant:
         v = node.value
-        if isinstance(v, bool) or v is None or isinstance(v, str):
-            return lambda r, v=v: v
-        if isinstance(v, (int, float)):
-            text = ast.get_source_segment(src, node) or repr(v)
+        vt = type(v)
+        if vt is bool or v is None or vt is str:
+            return (lambda r, v=v: v), v
+        if vt is int or vt is float:
+            if is_ascii and node.lineno == node.end_lineno and node.col_offset is not None and node.end_col_offset is not None:
+                text = src[node.col_offset:node.end_col_offset]
+            else:
+                text = ast.get_source_segment(src, node) or repr(v)
             try:
                 d = D(Decimal(text.replace("_", "")))
             except (InvalidOperation, ValueError):
                 raise ExprError(f"unsupported numeric literal {text!r} in {src!r}") from None
-            return lambda r, d=d: d
+            return (lambda r, d=d: d), d
         raise ExprError(f"unsupported literal {v!r}")
 
-    if isinstance(node, ast.Name):
-        if node.id in ("true", "false"):
-            b = node.id == "true"
-            return lambda r, b=b: b
-        names.add(node.id)
-        return lambda r, n=node.id: r(n)
+    if t is ast.Name:
+        nid = node.id
+        if nid == "true":
+            return (lambda r: True), True
+        if nid == "false":
+            return (lambda r: False), False
+        names.add(nid)
+        return (lambda r, n=nid: r(n)), _NO_CONST
 
-    if isinstance(node, (ast.List, ast.Tuple)):
-        items = [_compile(e, src, names, depth + 1, counter) for e in node.elts]
-        return lambda r: tuple(_all(items, r))
-
-    if isinstance(node, ast.UnaryOp):
-        operand = _compile(node.operand, src, names, depth + 1, counter)
-        if isinstance(node.op, ast.USub):
-            return lambda r: -_num(operand(r), "-")
-        if isinstance(node.op, ast.UAdd):
-            return lambda r: _num(operand(r), "+")
-        if isinstance(node.op, ast.Not):
-            return lambda r: not _truth(operand(r))
-        raise ExprError(f"unsupported unary operator in {src!r}")
-
-    if isinstance(node, ast.BinOp):
+    if t is ast.BinOp:
         op = _BINOPS.get(type(node.op))
         if op is None:
             raise ExprError(f"unsupported operator {type(node.op).__name__} in {src!r}")
-        left = _compile(node.left, src, names, depth + 1, counter)
-        right = _compile(node.right, src, names, depth + 1, counter)
+        left, lc = _compile(node.left, src, is_ascii, names, depth + 1, counter)
+        right, rc = _compile(node.right, src, is_ascii, names, depth + 1, counter)
+        lc_dec = type(lc) is Decimal
+        rc_dec = type(rc) is Decimal
+
+        if rc_dec and not lc_dec:
+            def binop_rc(r, op=op, left=left, c=rc):
+                a = _num(left(r), "arithmetic")
+                try:
+                    res = op(a, c)
+                except (DivisionByZero, ZeroDivisionError):
+                    raise ExprError(f"division by zero in {src!r}") from None
+                except (InvalidOperation, OverflowError, ValueError) as exc:
+                    raise ExprError(f"arithmetic error in {src!r}: {exc}") from None
+                if type(res) is Decimal and not res.is_finite():
+                    raise ExprError(f"non-finite arithmetic result in {src!r}")
+                return res
+            return binop_rc, _NO_CONST
+
+        if lc_dec and not rc_dec:
+            def binop_lc(r, op=op, c=lc, right=right):
+                b = _num(right(r), "arithmetic")
+                try:
+                    res = op(c, b)
+                except (DivisionByZero, ZeroDivisionError):
+                    raise ExprError(f"division by zero in {src!r}") from None
+                except (InvalidOperation, OverflowError, ValueError) as exc:
+                    raise ExprError(f"arithmetic error in {src!r}: {exc}") from None
+                if type(res) is Decimal and not res.is_finite():
+                    raise ExprError(f"non-finite arithmetic result in {src!r}")
+                return res
+            return binop_lc, _NO_CONST
 
         def binop(r, op=op, left=left, right=right):
-            a, b = _all([left, right], r)
-            if op is operator.add and isinstance(a, str) and isinstance(b, str):
+            try:
+                a = left(r)
+            except Missing as m1:
+                try:
+                    right(r)
+                except Missing as m2:
+                    raise Missing(m1.names | m2.names) from None
+                raise
+            b = right(r)
+            if op is operator.add and type(a) is str and type(b) is str:
                 return a + b            # joining text, for a refusal message that names a value
             try:
                 res = op(_num(a, "arithmetic"), _num(b, "arithmetic"))
@@ -322,56 +422,228 @@ def _compile(node: ast.AST, src: str, names: set[str], depth: int, counter: list
                 raise ExprError(f"division by zero in {src!r}") from None
             except (InvalidOperation, OverflowError, ValueError) as exc:
                 raise ExprError(f"arithmetic error in {src!r}: {exc}") from None
-            if isinstance(res, Decimal) and not res.is_finite():
+            if type(res) is Decimal and not res.is_finite():
                 raise ExprError(f"non-finite arithmetic result in {src!r}")
             return res
-        return binop
+        return binop, _NO_CONST
 
-    if isinstance(node, ast.BoolOp):
-        parts = [_compile(v, src, names, depth + 1, counter) for v in node.values]
-        if isinstance(node.op, ast.And):
+    if t is ast.Compare:
+        first, fc = _compile(node.left, src, is_ascii, names, depth + 1, counter)
+        rest_info = [_compile(c, src, is_ascii, names, depth + 1, counter) for c in node.comparators]
+        ops = []
+        for o in node.ops:
+            cmp_fn = _CMPOPS.get(type(o))
+            if cmp_fn is None:
+                raise ExprError(f"unsupported comparison in {src!r}")
+            ops.append(cmp_fn)
+
+        if len(ops) == 1:
+            op0 = ops[0]
+            second, sc = rest_info[0]
+            if sc is not _NO_CONST and fc is _NO_CONST:
+                def cmp1_rc(r, op0=op0, first=first, c=sc):
+                    a = first(r)
+                    try:
+                        return op0(a, c)
+                    except (TypeError, InvalidOperation, ValueError) as exc:
+                        raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
+                return cmp1_rc, _NO_CONST
+
+            if fc is not _NO_CONST and sc is _NO_CONST:
+                def cmp1_lc(r, op0=op0, c=fc, second=second):
+                    b = second(r)
+                    try:
+                        return op0(c, b)
+                    except (TypeError, InvalidOperation, ValueError) as exc:
+                        raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
+                return cmp1_lc, _NO_CONST
+
+            def cmp1(r, op0=op0, first=first, second=second):
+                try:
+                    a = first(r)
+                except Missing as m1:
+                    try:
+                        second(r)
+                    except Missing as m2:
+                        raise Missing(m1.names | m2.names) from None
+                    raise
+                b = second(r)
+                try:
+                    return op0(a, b)
+                except (TypeError, InvalidOperation, ValueError) as exc:
+                    raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
+            return cmp1, _NO_CONST
+
+        all_nodes = (first, *(fn for fn, _ in rest_info))
+        ops_t = tuple(ops)
+
+        def compare(r, all_nodes=all_nodes, ops_t=ops_t):
+            vals = _all(all_nodes, r)
+            try:
+                for i, op in enumerate(ops_t):
+                    if not op(vals[i], vals[i + 1]):
+                        return False
+                return True
+            except (TypeError, InvalidOperation, ValueError) as exc:
+                raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
+        return compare, _NO_CONST
+
+    if t is ast.BoolOp:
+        parts = tuple(_compile(v, src, is_ascii, names, depth + 1, counter)[0] for v in node.values)
+        if type(node.op) is ast.And:
+            if len(parts) == 2:
+                p0, p1 = parts
+                return (lambda r, p0=p0, p1=p1: _truth(p0(r)) and _truth(p1(r))), _NO_CONST
+
             def and_(r, parts=parts):
                 for p in parts:
                     if not _truth(p(r)):
                         return False
                 return True
-            return and_
+            return and_, _NO_CONST
+
+        if len(parts) == 2:
+            p0, p1 = parts
+            return (lambda r, p0=p0, p1=p1: _truth(p0(r)) or _truth(p1(r))), _NO_CONST
 
         def or_(r, parts=parts):
             for p in parts:
                 if _truth(p(r)):
                     return True
             return False
-        return or_
+        return or_, _NO_CONST
 
-    if isinstance(node, ast.Compare):
-        first = _compile(node.left, src, names, depth + 1, counter)
-        rest = [_compile(c, src, names, depth + 1, counter) for c in node.comparators]
-        ops = []
-        for o in node.ops:
-            if type(o) not in _CMPOPS:
-                raise ExprError(f"unsupported comparison in {src!r}")
-            ops.append(_CMPOPS[type(o)])
+    if t is ast.IfExp:
+        test = _compile(node.test, src, is_ascii, names, depth + 1, counter)[0]
+        body = _compile(node.body, src, is_ascii, names, depth + 1, counter)[0]
+        orelse = _compile(node.orelse, src, is_ascii, names, depth + 1, counter)[0]
+        return (lambda r, test=test, body=body, orelse=orelse: body(r) if _truth(test(r)) else orelse(r)), _NO_CONST
 
-        def compare(r, first=first, rest=rest, ops=ops):
-            vals = _all([first, *rest], r)
+    if t is ast.Call:
+        if type(node.func) is ast.Name and node.func.id == "supplied":
+            if node.keywords or not node.args or not all(type(a) is ast.Name for a in node.args):
+                raise ExprError(f"supplied() takes one or more bare input names in {src!r}")
+            ids = [a.id for a in node.args]
+            names.update(ids)
+            return (lambda r, key=SUPPLIED + ",".join(ids): r(key)), _NO_CONST
+        if type(node.func) is not ast.Name or node.func.id not in FUNCTIONS:
+            fname = getattr(node.func, "id", "?")
+            raise ExprError(f"function {fname!r} is not allowed in {src!r}")
+        if node.keywords:
+            raise ExprError(f"keyword arguments are not allowed in {src!r}")
+        fname = node.func.id
+        f = FUNCTIONS[fname]
+        arg_info = [_compile(a, src, is_ascii, names, depth + 1, counter) for a in node.args]
+        nargs = len(arg_info)
+
+        if nargs == 1:
+            a0, c0 = arg_info[0]
+            if c0 is not _NO_CONST:
+                def call1_c(r, f=f, c0=c0, fname=fname):
+                    try:
+                        return f(c0)
+                    except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                        raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+                return call1_c, _NO_CONST
+
+            def call1(r, f=f, a0=a0, fname=fname):
+                v0 = a0(r)
+                try:
+                    return f(v0)
+                except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                    raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+            return call1, _NO_CONST
+
+        if nargs == 2:
+            (a0, c0), (a1, c1) = arg_info
+            if c0 is not _NO_CONST and c1 is _NO_CONST:
+                def call2_lc(r, f=f, c0=c0, a1=a1, fname=fname):
+                    v1 = a1(r)
+                    try:
+                        return f(c0, v1)
+                    except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                        raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+                return call2_lc, _NO_CONST
+
+            if c1 is not _NO_CONST and c0 is _NO_CONST:
+                def call2_rc(r, f=f, a0=a0, c1=c1, fname=fname):
+                    v0 = a0(r)
+                    try:
+                        return f(v0, c1)
+                    except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                        raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+                return call2_rc, _NO_CONST
+
+            def call2(r, f=f, a0=a0, a1=a1, fname=fname):
+                try:
+                    v0 = a0(r)
+                except Missing as m1:
+                    try:
+                        a1(r)
+                    except Missing as m2:
+                        raise Missing(m1.names | m2.names) from None
+                    raise
+                v1 = a1(r)
+                try:
+                    return f(v0, v1)
+                except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                    raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+            return call2, _NO_CONST
+
+        args = tuple(fn for fn, _ in arg_info)
+
+        def call(r, f=f, args=args, fname=fname):
+            vals = _all(args, r)
             try:
-                return all(op(vals[i], vals[i + 1]) for i, op in enumerate(ops))
-            except (TypeError, InvalidOperation, ValueError) as exc:
-                raise ExprError(f"invalid comparison in {src!r}: {exc}") from None
-        return compare
+                return f(*vals)
+            except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
+                raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
+        return call, _NO_CONST
 
-    if isinstance(node, ast.IfExp):
-        test, body, orelse = (_compile(x, src, names, depth + 1, counter) for x in (node.test, node.body, node.orelse))
-        return lambda r: body(r) if _truth(test(r)) else orelse(r)
+    if t is ast.UnaryOp:
+        operand, oc = _compile(node.operand, src, is_ascii, names, depth + 1, counter)
+        op_t = type(node.op)
+        if op_t is ast.USub:
+            if type(oc) is Decimal:
+                d = -oc
+                return (lambda r, d=d: d), d
+            return (lambda r, operand=operand: -_num(operand(r), "-")), _NO_CONST
+        if op_t is ast.UAdd:
+            if type(oc) is Decimal:
+                return (lambda r, d=oc: d), oc
+            return (lambda r, operand=operand: _num(operand(r), "+")), _NO_CONST
+        if op_t is ast.Not:
+            return (lambda r, operand=operand: not _truth(operand(r))), _NO_CONST
+        raise ExprError(f"unsupported unary operator in {src!r}")
 
-    if isinstance(node, ast.Subscript):
-        value = _compile(node.value, src, names, depth + 1, counter)
-        key = _compile(node.slice, src, names, depth + 1, counter)
+    if t is ast.Subscript:
+        value, _ = _compile(node.value, src, is_ascii, names, depth + 1, counter)
+        key, kc = _compile(node.slice, src, is_ascii, names, depth + 1, counter)
+        if kc is not _NO_CONST:
+            def subscript_kc(r, value=value, k=kc):
+                container = value(r)
+                if type(container) is dict or isinstance(container, dict):
+                    try:
+                        present = k in container
+                    except TypeError as exc:
+                        raise ExprError(f"invalid key {k!r} in {src!r}: {exc}") from None
+                    if not present:
+                        raise ExprError(f"no entry {k!r} in table used by {src!r}")
+                    return container[k]
+                raise ExprError(f"cannot index {type(container).__name__} in {src!r}")
+            return subscript_kc, _NO_CONST
 
         def subscript(r, value=value, key=key):
-            container, k = _all([value, key], r)
-            if isinstance(container, dict):
+            try:
+                container = value(r)
+            except Missing as m1:
+                try:
+                    key(r)
+                except Missing as m2:
+                    raise Missing(m1.names | m2.names) from None
+                raise
+            k = key(r)
+            if type(container) is dict or isinstance(container, dict):
                 try:
                     present = k in container
                 except TypeError as exc:
@@ -380,37 +652,25 @@ def _compile(node: ast.AST, src: str, names: set[str], depth: int, counter: list
                     raise ExprError(f"no entry {k!r} in table used by {src!r}")
                 return container[k]
             raise ExprError(f"cannot index {type(container).__name__} in {src!r}")
-        return subscript
+        return subscript, _NO_CONST
 
-    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "supplied":
-        if node.keywords or not node.args or not all(isinstance(a, ast.Name) for a in node.args):
-            raise ExprError(f"supplied() takes one or more bare input names in {src!r}")
-        ids = [a.id for a in node.args]
-        names.update(ids)
-        return lambda r, key=SUPPLIED + ",".join(ids): r(key)
+    if t is ast.List or t is ast.Tuple:
+        elt_info = [_compile(e, src, is_ascii, names, depth + 1, counter) for e in node.elts]
+        if all(c is not _NO_CONST for _, c in elt_info):
+            tup = tuple(c for _, c in elt_info)
+            return (lambda r, tup=tup: tup), tup
+        items = tuple(fn for fn, _ in elt_info)
+        return (lambda r, items=items: tuple(_all(items, r))), _NO_CONST
 
-    if isinstance(node, ast.Call):
-        if not isinstance(node.func, ast.Name) or node.func.id not in FUNCTIONS:
-            fname = getattr(node.func, "id", "?")
-            raise ExprError(f"function {fname!r} is not allowed in {src!r}")
-        if node.keywords:
-            raise ExprError(f"keyword arguments are not allowed in {src!r}")
-        fname = node.func.id
-        f = FUNCTIONS[fname]
-        args = [_compile(a, src, names, depth + 1, counter) for a in node.args]
-
-        def call(r, f=f, args=args, fname=fname):
-            vals = _all(args, r)
-            try:
-                return f(*vals)
-            except (TypeError, ValueError, InvalidOperation, ZeroDivisionError, OverflowError) as exc:
-                raise ExprError(f"error calling {fname}() in {src!r}: {exc}") from None
-        return call
-
-    raise ExprError(f"unsupported syntax {type(node).__name__} in {src!r}")
+    raise ExprError(f"unsupported syntax {t.__name__} in {src!r}")
 
 
 def _truth(v: Any) -> bool:
+    t = type(v)
+    if t is bool:
+        return v
+    if t is Decimal:
+        return v != 0
     if isinstance(v, bool):
         return v
     if isinstance(v, Decimal):

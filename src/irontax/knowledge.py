@@ -22,6 +22,7 @@ class KnowledgeBase:
     policies: list[Policy]
     root: Path
     _fingerprint: str = field(default="", init=False, repr=False, compare=False)
+    _actions_cache: tuple[list, list] | None = field(default=None, init=False, repr=False, compare=False)
 
     @classmethod
     def load(cls, root: Path | None = None) -> "KnowledgeBase":
@@ -29,6 +30,13 @@ class KnowledgeBase:
         store, registry = AuthorityStore.load(root), Registry.load(root / "rules")
         registry.bind_authorities(store.authorities)
         return cls(store, registry, IssueCatalog.load(root / "issues"), load_policies(root / "policies"), root)
+
+    def actions(self) -> tuple[list, list]:
+        """Cached planning actions and not_yet_modeled entries from ``self.root / 'planning'``."""
+        if self._actions_cache is None:
+            from .planner import load_actions
+            self._actions_cache = load_actions(self.root / "planning")
+        return self._actions_cache
 
     def fingerprint(self) -> str:
         """Deterministic SHA-256 over loaded knowledge JSONs, sources/index.json, and rule versions."""
@@ -56,8 +64,8 @@ class KnowledgeBase:
     def validate(self) -> list[str]:
         """Authority verification + rule validation + issue catalog + planning action + coverage map checks."""
         from .capabilities import validate_coverage
-        from .planner import load_actions, validate_actions
-        actions, _ = load_actions(self.root / "planning")
+        from .planner import validate_actions
+        actions, _ = self.actions()
         return (self.store.verify() + self.registry.validate(set(self.store.authorities))
                 + self.issues.validate(self.registry) + validate_actions(actions, self) + validate_coverage(self))
 
