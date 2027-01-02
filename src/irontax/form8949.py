@@ -29,7 +29,7 @@ LONG_LINES = {"D": "8b", "J": "8b", "E": "9", "K": "9", "F": "10", "L": "10"}
 FIRST_1099_DA_YEAR = 2025      # Form 8949 boxes G-L and Form 1099-DA begin with tax year 2025 (f8949-2025-boxes)
 SUPPORTED_YEARS = (2024, 2026)
 SALE_KEYS = {"description", "date_acquired", "date_sold", "proceeds", "cost", "adjustment", "code", "reported_on",
-             "basis_reported", "digital_asset", "term", "collectible"}
+             "basis_reported", "digital_asset", "term", "collectible", "source"}
 
 
 def authorities(tax_year: int) -> list[str]:

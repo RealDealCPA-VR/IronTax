@@ -128,3 +128,19 @@ def test_mcp_research_and_newlaw_expose_merged_filters_and_feeds(monkeypatch):
         "include_extra_feeds": True,
     })
     assert {"irb", "public_laws", "federal_register", "irs_newsroom", "tax_court"} <= set(nl_all["feeds"])
+
+
+def test_form8949_accepts_1099b_source_provenance_key():
+    from irontax.form8949 import prepare
+    import pytest
+    p = prepare([{
+        "description": "100 sh. XYZ Co.", "date_acquired": "2024-03-15", "date_sold": "2025-06-20",
+        "proceeds": 10000, "cost": 6000, "reported_on": "1099-B", "basis_reported": True,
+        "source": "1099-B boxes 1a-1g, f1099b.pdf", "term": "long",
+    }], 2025)
+    assert p["facts"]["schedule_d_long_term_transactions"] == 4000
+    with pytest.raises(ValueError, match="unknown keys"):
+        prepare([{
+            "description": "Typo", "date_acquired": "2024-03-15", "date_sold": "2025-06-20",
+            "proceeds": 1000, "cost": 500, "bogus_typo_key": 1,
+        }], 2025)
