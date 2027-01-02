@@ -121,7 +121,7 @@
       "ca_spouse_itemizes": {
         "type": "bool",
         "default": false,
-        "assumption": "The spouse/RDP takes the standard deduction",
+        "assumption": "The spouse/RDP filing separately does not itemize on a separate California return",
         "description": "Married/RDP filing separately: the spouse/RDP itemizes on a separate California return"
       },
       "ca_dependents": {
@@ -7713,8 +7713,8 @@
       {
         "name": "ca_line18",
         "line": "Form 540 line 18",
-        "expr": "(ca_itemized if ca_spouse_itemizes else (ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)) if filing_status == 'mfs' else max(ca_itemized, ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)",
-        "note": "Married/RDP filing separately: both spouses itemize or both take the standard deduction."
+        "expr": "ca_itemized if filing_status == 'mfs' and ca_spouse_itemizes else max(ca_itemized, ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)",
+        "note": "Schedule CA (540) Part II line 30: the larger of line 29 or the California standard deduction; if married/RDP filing separately and the spouse/RDP itemizes, line 29 even if smaller."
       },
       {
         "name": "ca_line19",
@@ -7932,7 +7932,7 @@
       {
         "name": "ca_itemizing",
         "line": "Form 540 line 18 (itemized or standard)",
-        "expr": "ca_spouse_itemizes if filing_status == 'mfs' else ca_itemized > (ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)"
+        "expr": "(filing_status == 'mfs' and ca_spouse_itemizes) or ca_itemized > (ca_dependent_standard if can_be_claimed_as_dependent else ca_standard_deduction)"
       },
       {
         "name": "ca_p_line14",

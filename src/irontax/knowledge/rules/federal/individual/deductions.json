@@ -392,8 +392,8 @@
     "steps": [
       {
         "name": "schedule_a_from_lines",
-        "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, f4952_line1, f4952_line2, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org, gambling_losses)",
-        "note": "True when any Schedule A line fact was stated; Schedule A is then computed from its lines"
+        "expr": "supplied(medical_dental_expenses, salt_income_or_sales_taxes, salt_real_estate_taxes, salt_personal_property_taxes, other_deductible_taxes, mortgage_interest_form_1098, mortgage_interest_not_on_1098, points_not_on_1098, mortgage_insurance_premiums, investment_interest, f4952_line1, f4952_line2, gifts_by_cash_or_check, gifts_other_than_cash, charitable_carryover, casualty_theft_losses, f4684_line14, other_itemized_deductions, mortgage_grandfathered_debt_average, mortgage_pre_2018_debt_average, mortgage_post_2017_debt_average, charity_qcc_farmer_100pct, charity_qcc_other, charity_cg_property_for_use_of, charity_other_for_use_of, charity_cg_property_non_50pct_org, charity_other_non_50pct_org, charity_cg_property_50pct_org_fmv, charity_noncash_50pct_org, charity_cash_50pct_org, gambling_losses) or (f7206_to_schedule_a > 0 and not supplied(itemized_deductions))",
+        "note": "True when any Schedule A line fact was stated, or Form 7206 carries excess self-employed health insurance premiums to Schedule A line 1 without a stated itemized total; Schedule A is then computed from its lines"
       }
     ],
     "outputs": [
@@ -2812,7 +2812,7 @@
       },
       {
         "name": "gifts_deduction",
-        "expr": "max(0, gifts_total - agi * charitable_floor_rate)",
+        "expr": "min(gifts_total, max(0, gifts_total - max(0, agi) * charitable_floor_rate))",
         "line": "Schedule A, line 14 (2026: line 15)",
         "authority": [
           "f1040sa-2024",
@@ -3204,8 +3204,8 @@
       },
       {
         "name": "salt_magi",
-        "expr": "agi + excluded_territory_income",
-        "line": "Worksheet, lines 2-4"
+        "expr": "agi + form_2555_exclusions + ((unsupported('state either magi_additions or excluded_territory_income, not two different amounts for Puerto Rico and Form 4563 excluded income') if supplied(excluded_territory_income) and magi_additions != excluded_territory_income else magi_additions) if supplied(magi_additions) else excluded_territory_income)",
+        "line": "Worksheet, lines 2-4 (AGI plus Puerto Rico excluded income, Form 2555 lines 45 and 50, and Form 4563 line 15)"
       },
       {
         "name": "salt_reduced_limit",

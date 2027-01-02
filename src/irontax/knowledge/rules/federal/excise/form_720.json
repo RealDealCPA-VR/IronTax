@@ -1661,7 +1661,7 @@
     "steps": [
       {
         "name": "sc_rate",
-        "expr": "sc_bus_rates[sc_line] if sc_bus else sc_rates[sc_line]",
+        "expr": "(sc_bus_rates[sc_line] if sc_line in sc_bus_rates else unsupported('Form 720 Schedule C type of use 5 (sc_bus) applies only to line 6 (6a-6h)')) if sc_bus else sc_rates[sc_line]",
         "line": "Schedule C rate column: the rate printed on the line (line 6 with type of use 5: the instructions' type of use 5 rate)",
         "authority": [
           "f720-2024-schc",

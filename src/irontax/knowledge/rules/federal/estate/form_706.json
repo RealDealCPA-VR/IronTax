@@ -1062,7 +1062,7 @@
       },
       {
         "name": "estate_line3c",
-        "expr": "estate_line1 - estate_line2 - estate_state_death_tax",
+        "expr": "max(0, estate_line1 - estate_line2 - estate_state_death_tax)",
         "line": "Part II lines 3a-3c (taxable estate)",
         "authority": [
           "f706-2024",

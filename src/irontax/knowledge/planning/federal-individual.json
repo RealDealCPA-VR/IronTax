@@ -6,9 +6,9 @@
    "kind": "election",
    "years": [
     2024,
-    2024
+    2026
    ],
-   "precondition": "itemized_deductions > 0",
+   "precondition": "itemized_deductions > 0 or (schedule_a_from_lines and schedule_a_total > 0)",
    "set": {
     "deduction_method": "'itemize'"
    },
@@ -16,7 +16,9 @@
     "elect-standard"
    ],
    "authority": [
-    "f1040-2024"
+    "f1040-2024",
+    "f1040-2025",
+    "f1040-2026"
    ],
    "deadline": "Made on the timely filed return (including extensions)",
    "complexity": 1,
@@ -33,7 +35,7 @@
    "kind": "election",
    "years": [
     2024,
-    2024
+    2026
    ],
    "precondition": "true",
    "set": {
@@ -43,7 +45,9 @@
     "elect-itemize"
    ],
    "authority": [
-    "f1040-2024"
+    "f1040-2024",
+    "f1040-2025",
+    "f1040-2026"
    ],
    "deadline": "Made on the timely filed return (including extensions)",
    "complexity": 0,
@@ -57,14 +61,16 @@
    "kind": "election",
    "years": [
     2024,
-    2024
+    2026
    ],
    "precondition": "qualifying_children_under_17 > 0",
    "set": {
     "decline_actc": "true"
    },
    "authority": [
-    "f1040s8-2024"
+    "f1040s8-2024",
+    "f1040s8-2025",
+    "f1040s8-2026"
    ],
    "deadline": "Made on the return (Schedule 8812 line 15)",
    "complexity": 0,
@@ -77,7 +83,7 @@
    "kind": "election",
    "years": [
     2024,
-    2024
+    2026
    ],
    "precondition": "filing_status == 'mfj'",
    "set": {
@@ -87,7 +93,9 @@
     "spouse_separate_income"
    ],
    "authority": [
-    "f1040-2024"
+    "f1040-2024",
+    "f1040-2025",
+    "f1040-2026"
    ],
    "deadline": "Made on the timely filed return",
    "complexity": 2,
@@ -101,14 +109,16 @@
    "kind": "election",
    "years": [
     2024,
-    2024
+    2026
    ],
    "precondition": "nontaxable_combat_pay > 0",
    "set": {
     "eic_include_combat_pay": "true"
    },
    "authority": [
-    "i1040gi-2024-eic"
+    "i1040gi-2024-eic",
+    "i1040gi-2025-eic",
+    "p596-2026-eic"
    ],
    "deadline": "Made on the return (Form 1040 line 1i)",
    "complexity": 0,
@@ -123,9 +133,9 @@
     2024,
     2026
    ],
-   "precondition": "min(ira_line7a, ira_line10) > ira_contributions_you",
+   "precondition": "min(max(0, ira_line7a - (ira_roth_you if ira_roth_contributions_too else 0)), max(0, ira_line10 - (ira_contributions_spouse if filing_status == 'mfj' else 0) - ((ira_roth_you + (ira_roth_spouse if filing_status == 'mfj' else 0)) if ira_roth_contributions_too else 0))) > ira_contributions_you",
    "set": {
-    "ira_contributions_you": "min(ira_line7a, ira_line10)"
+    "ira_contributions_you": "min(max(0, ira_line7a - (ira_roth_you if ira_roth_contributions_too else 0)), max(0, ira_line10 - (ira_contributions_spouse if filing_status == 'mfj' else 0) - ((ira_roth_you + (ira_roth_spouse if filing_status == 'mfj' else 0)) if ira_roth_contributions_too else 0)))"
    },
    "authority": [
     "irc-219-f-3"
@@ -138,7 +148,7 @@
    "documentation": [
     "The IRA trustee's statement (Form 5498) showing the contribution designated for the tax year"
    ],
-   "notes": "The amount is the IRA Deduction Worksheet line 7a limit or line 10 compensation, whichever is smaller; it is cash the client sets aside, and ranking here is by tax only."
+   "notes": "The amount is the IRA Deduction Worksheet line 7a limit or remaining combined compensation on line 10 (after the spouse's traditional IRA contribution and any Roth IRA contributions), whichever is smaller; it is cash the client sets aside, and ranking here is by tax only."
   },
   {
    "id": "contribute-spousal-ira",
@@ -148,9 +158,9 @@
     2024,
     2026
    ],
-   "precondition": "filing_status == 'mfj' and min(ira_line7b, ira_line10) > ira_contributions_spouse",
+   "precondition": "filing_status == 'mfj' and min(max(0, ira_line7b - (ira_roth_spouse if ira_roth_contributions_too else 0)), max(0, ira_line10 - ira_contributions_you - ((ira_roth_you + ira_roth_spouse) if ira_roth_contributions_too else 0))) > ira_contributions_spouse",
    "set": {
-    "ira_contributions_spouse": "min(ira_line7b, ira_line10)"
+    "ira_contributions_spouse": "min(max(0, ira_line7b - (ira_roth_spouse if ira_roth_contributions_too else 0)), max(0, ira_line10 - ira_contributions_you - ((ira_roth_you + ira_roth_spouse) if ira_roth_contributions_too else 0)))"
    },
    "authority": [
     "irc-219-f-3"
@@ -163,7 +173,7 @@
    "documentation": [
     "The IRA trustee's statement (Form 5498) showing the contribution designated for the tax year"
    ],
-   "notes": "The IRA Deduction Worksheet line 7b limit or line 10 compensation, whichever is smaller."
+   "notes": "The IRA Deduction Worksheet line 7b limit or remaining combined compensation on line 10 (after your traditional IRA contribution and any Roth IRA contributions), whichever is smaller."
   },
   {
    "id": "contribute-sep-ira",

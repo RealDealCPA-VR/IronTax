@@ -2488,7 +2488,7 @@
     "steps": [
       {
         "name": "hv_category_ok",
-        "expr": "True if hv_suspended else (True if hv_weight >= category_weights[hv_category]['from'] and (category_weights[hv_category]['to'] == 0 or hv_weight <= category_weights[hv_category]['to']) else unsupported('the category does not match the taxable gross weight'))",
+        "expr": "True if hv_suspended else (unsupported('category W is only for suspended vehicles (set hv_suspended true, or use weight category A-V)') if hv_category == 'W' else (True if hv_weight >= category_weights[hv_category]['from'] and (category_weights[hv_category]['to'] == 0 or hv_weight <= category_weights[hv_category]['to']) else unsupported('the category does not match the taxable gross weight')))",
         "line": "Tax Computation: category A-V by taxable gross weight in pounds",
         "authority": [
           "f2290-2024",

@@ -233,9 +233,9 @@
         "description": "Withholding and estimated tax payments covered each required installment by its due date (Form 2210)"
       }
     },
-    "condition": "not supplied(prior_year_tax_2210) and ((estimated_payments > 0 and not estimated_tax_installments_sufficient) or amount_owed >= 1000)",
+    "condition": "not supplied(prior_year_tax_2210) and ((estimated_payments > 0 and not estimated_tax_installments_sufficient) or (amount_owed >= 1000 and federal_withholding + additional_medicare_withholding < 0.90 * total_tax))",
     "provision": "Estimated tax penalty (Form 2210, Form 1040 line 38)",
-    "message": "The balance due is at least $1,000, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 needs the prior-year tax: state prior_year_tax_2210 (and the estimated payments by due date) to compute the required annual payment, the underpayments and the line 38 penalty.",
+    "message": "The balance due is at least $1,000 and withholding is less than 90% of the tax shown on the return, or estimated tax was not paid in full by a due date (which can apply even with a refund). Form 2210 needs the prior-year tax: state prior_year_tax_2210 (and the estimated payments by due date) to compute the required annual payment, the underpayments and the line 38 penalty.",
     "todo": "12.13",
     "affects": [
       "refund",
@@ -280,11 +280,34 @@
     "title": "QBI deduction with a stated Schedule A total when the 2026 overall limitation may apply",
     "authorities": [
       "i8995-2026",
-      "i1040sca-2026-overall"
+      "i1040sca-2026-overall",
+      "rp-2025-32-4.01-t1",
+      "rp-2025-32-4.01-t2",
+      "rp-2025-32-4.01-t3",
+      "rp-2025-32-4.01-t4"
     ],
-    "condition": "qbi_deduction_line > 0 and itemizes_before_overall_limit and not schedule_a_from_lines and agi - schedule_1a_deduction_line > 384350",
+    "params": {
+      "top_bracket_start": {
+        "authority": [
+          "rp-2025-32-4.01-t1",
+          "rp-2025-32-4.01-t2",
+          "rp-2025-32-4.01-t3",
+          "rp-2025-32-4.01-t4"
+        ],
+        "by_year": {
+          "2026": {
+            "mfj": 768700,
+            "qss": 768700,
+            "hoh": 640600,
+            "single": 640600,
+            "mfs": 384350
+          }
+        }
+      }
+    },
+    "condition": "qbi_deduction_line > 0 and itemizes_before_overall_limit and not schedule_a_from_lines and agi - schedule_1a_deduction_line > top_bracket_start[filing_status]",
     "provision": "Form 8995 line 11 (2026) uses Schedule A before the overall limitation on itemized deductions",
-    "message": "Itemized deductions were given as one total (the amount after the 2026 overall limitation), and income is above the lowest overall-limitation threshold ($384,350, married filing separately), used as a screen. Form 8995 line 11 subtracts Schedule A lines 4 through 17z, before that limitation, so the QBI deduction may be overstated. Give the Schedule A lines instead of the total.",
+    "message": "Itemized deductions were given as one total (the amount after the 2026 overall limitation), and income is above the start of the 37% bracket for the filing status, used as a screen. Form 8995 line 11 subtracts Schedule A lines 4 through 17z, before that limitation, so the QBI deduction may be overstated. Give the Schedule A lines instead of the total.",
     "affects": [
       "qbi_deduction_line",
       "taxable_income"
@@ -446,7 +469,37 @@
     "message": "The excess business loss is added to the regular NOL carried to next year (nol_carryover_next_year). The alternative tax NOL carryover reported (amt_atnol_carryover_next_year) does not include any excess business loss: figure that part for the AMT yourself.",
     "todo": "13.16",
     "affects": [
-      "amt_atnol_carryover_next_year"
+      "amt_atnol_carryover_next_year",
+      "nol_carryover_next_year",
+      "amt",
+      "total_tax"
+    ]
+  },
+  {
+    "id": "fed.ind.guard.qbi_qualified_tips",
+    "version": "1.0.0",
+    "status": "validated",
+    "kind": "guard",
+    "jurisdiction": "US",
+    "years": [
+      2025,
+      2026
+    ],
+    "title": "Qualified business income with a Schedule 1-A qualified tips deduction",
+    "authorities": [
+      "i8995-2025",
+      "i8995-2026",
+      "f1040s1a-2025",
+      "f1040s1a-2026",
+      "pl-119-21-70201"
+    ],
+    "condition": "qualified_tips > 0 and tips_deduction > 0 and (schedule_c_net_profit > 0 or farm_profit > 0 or k1_qbi > 0) and not supplied(qbi_other_business_deductions) and not supplied(qbi_deduction)",
+    "provision": "Qualified tips excluded from qualified business income (IRC §199A(c)(4)(D), §224(a))",
+    "message": "The return claims both a Schedule 1-A qualified tips deduction (IRC §224(a)) and qualified business income from a trade or business. Any amount for which a qualified tips deduction is allowable under section 224(a) is excluded from QBI (Form 8995 instructions, Determining Your Qualified Business Income). State qbi_other_business_deductions (enter the deductible business tips amount, or 0 if all qualified tips were employee tips).",
+    "affects": [
+      "qualified_business_income",
+      "qbi_deduction_line",
+      "taxable_income"
     ]
   }
 ]

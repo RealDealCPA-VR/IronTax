@@ -1357,8 +1357,8 @@
       },
       {
         "name": "corp_nol_post2017_used",
-        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_carryover_pre2018) * 0.80, corp_s382_limitation - corp_s382_rbil_allowed - corp_nol_pre2018_used + corp_s382_post_change_nol if corp_section_382_ownership_change else corp_nol_carryover_post2017, corp_s384_cap - corp_nol_pre2018_used if corp_section_384_acquisition else corp_nol_carryover_post2017)",
-        "line": "Line 29a: post-2017 NOLs (80% limit); after an ownership change, no more than the section 382 limitation left; after a section 384 acquisition, not against recognized built-in gains",
+        "expr": "min(corp_nol_carryover_post2017, max(0, corp_ti_after_special - corp_nol_pre2018_used), max(0, corp_ti_after_special + corp_sch_c_line22c - corp_nol_pre2018_used) * 0.80, max(0, corp_s382_limitation - corp_s382_rbil_allowed - corp_nol_pre2018_used + corp_s382_post_change_nol) if corp_section_382_ownership_change else corp_nol_carryover_post2017, max(0, corp_s384_cap - corp_nol_pre2018_used) if corp_section_384_acquisition else corp_nol_carryover_post2017)",
+        "line": "Line 29a: post-2017 NOLs (80% limit, capped at taxable income after special deductions less pre-2018 NOLs); after an ownership change, no more than the section 382 limitation left; after a section 384 acquisition, not against recognized built-in gains",
         "authority": [
           "i1120-2024",
           "i1120-2025",

@@ -193,6 +193,12 @@
           ]
         },
         {
+          "form": "Qualified business income with a Schedule 1-A qualified tips deduction (IRC §199A(c)(4)(D), §224(a))",
+          "guards": [
+            "fed.ind.guard.qbi_qualified_tips"
+          ]
+        },
+        {
           "form": "Schedule A limits given as stated totals: charitable percentage limits, mortgage interest limits",
           "guards": [
             "fed.ind.guard.schedule_a_charitable_limits",

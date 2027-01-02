@@ -976,7 +976,7 @@
       },
       {
         "name": "gift_a_line9",
-        "expr": "gift_a_line3 - ((gift_marital_gifts - gift_marital_exclusions) + gift_charitable)",
+        "expr": "max(0, gift_a_line3 - ((gift_marital_gifts - gift_marital_exclusions) + gift_charitable))",
         "line": "Schedule A Part 4 lines 4-9",
         "authority": [
           "f709-2024",

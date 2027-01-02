@@ -51,8 +51,10 @@ def test_blind_and_senior_credits_count_the_spouse_on_a_joint_return():
 def test_married_filing_separately_follows_the_spouse_choice():
     _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=3000, ca_spouse_itemizes=True)
     assert v["ca_line18"] == 3000
-    _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=9000)
+    _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=3000, ca_spouse_itemizes=False)
     assert v["ca_line18"] == 5706
+    _, v, _ = _run(2025, filing_status="mfs", wages=60000, ca_itemized_deductions=9000)
+    assert v["ca_line18"] == 9000
     _, v, _ = _run(2025, filing_status="single", wages=60000, ca_itemized_deductions=9000)
     assert v["ca_line18"] == 9000
 

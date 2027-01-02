@@ -202,7 +202,7 @@
     "steps": [
       {
         "name": "s1_rate",
-        "expr": "s1_bus_rates[s1_line] if s1_bus else s1_rates[s1_line]",
+        "expr": "(s1_bus_rates[s1_line] if s1_line in s1_bus_rates else unsupported('Form 8849 Schedule 1 type of use 5 (s1_bus) applies only to lines 6a-6h and 7a')) if s1_bus else s1_rates[s1_line]",
         "line": "Schedule 1 column (b): the rate printed on the line (line 6 or 7a with type of use 5: the instructions' type of use 5 rate)",
         "authority": [
           "f8849s1-2024",

@@ -2515,7 +2515,7 @@
       },
       {
         "name": "eic_ws1_line4",
-        "expr": "0 if not files_form_8814 else (form_8814_line12 if child_alaska_pfd_8814 <= 0 else form_8814_line12 - round_cents(form_8814_line12 * round_to(child_alaska_pfd_8814 / (child_ordinary_dividends_8814 - child_qualified_dividends_8814 + child_taxable_interest_8814), 3)))",
+        "expr": "0 if not files_form_8814 else (form_8814_line12 if child_alaska_pfd_8814 <= 0 else (unsupported('Pub. 596 Worksheet 2: line 5 (Form 8814 ordinary dividends less qualified dividends plus taxable interest) must be positive and at least child_alaska_pfd_8814') if child_ordinary_dividends_8814 - child_qualified_dividends_8814 + child_taxable_interest_8814 <= 0 or child_alaska_pfd_8814 > child_ordinary_dividends_8814 - child_qualified_dividends_8814 + child_taxable_interest_8814 else form_8814_line12 - round_cents(form_8814_line12 * round_to(child_alaska_pfd_8814 / (child_ordinary_dividends_8814 - child_qualified_dividends_8814 + child_taxable_interest_8814), 3))))",
         "line": "Pub. 596 Worksheet 1, line 4 (Worksheet 2 for an Alaska Permanent Fund dividend)",
         "authority": [
           "p596-2024-ws1",

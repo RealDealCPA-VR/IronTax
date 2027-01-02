@@ -471,7 +471,7 @@
         "type": "bool",
         "default": false,
         "assumption": "Not a wholly grantor type trust",
-        "description": "The entire trust is a grantor type trust (sections 671-678): Form 1041 carries the entity information only and every amount goes on an attachment for the grantor (or other owner), who reports it on their own return; the trust has no taxable income or tax. A trust only partly grantor type is fid_special_entity"
+        "description": "The entire trust is a grantor type trust (sections 671-678): Form 1041 carries the entity information only and every amount goes on an attachment for the grantor (or other owner), who reports it on their own return; the trust has no taxable income or tax. A trust only partly grantor type is fid_partly_grantor_trust"
       }
     },
     "params": {
@@ -566,7 +566,7 @@
       "Form 1041 lines 24-29",
       "Schedule I (Form 1041) lines 50-83"
     ],
-    "notes": "Line 1a uses Schedule D Part V (the Qualified Dividends Tax Worksheet is the same computation without capital gains) and is refused when the Schedule D Tax Worksheet is required (28% rate or unrecaptured section 1250 gain in column (2), or both line 2b(1) and Form 4952 line 4g). The 2026 rate schedule is Rev. Proc. 2025-32 Table 5. The net investment income tax is zero when total income less the distribution deduction and exemption (an upper bound on adjusted gross income) is no more than the start of the top bracket; otherwise Form 8960 lines 18a, 18b and 19a are needed. Alternative minimum tax (Schedule I), credits and other Schedule G amounts are stated. Lines 25b and 18c (section 1062) begin with 2025.",
+    "notes": "Line 1a uses Schedule D Part V (the Qualified Dividends Tax Worksheet is the same computation without capital gains) and is refused when the Schedule D Tax Worksheet is required (28% rate or unrecaptured section 1250 gain in column (2), or both line 2b(1) and Form 4952 line 4g). The 2026 rate schedule is Rev. Proc. 2025-32 Table 5. The net investment income tax is zero when total income less section 67(e) fiduciary and professional fees, the net operating loss deduction, the distribution deduction and the exemption (an upper bound on adjusted gross income) is no more than the start of the top bracket; otherwise Form 8960 lines 18a, 18b and 19a are needed. Alternative minimum tax (Schedule I), credits and other Schedule G amounts are stated. Lines 25b and 18c (section 1062) begin with 2025.",
     "inputs": {
       "fid_sch_d_line18a_col2": {
         "type": "money",
@@ -1292,7 +1292,7 @@
       },
       {
         "name": "fid_niit",
-        "expr": "0 if fid_line9 - fid_sch_b_line15 - fid_line21 + (esbt_s_agi if fid_esbt else 0) <= niit_threshold else round_cents(min(max(0, fid_nii + (esbt_s_undistributed_nii if fid_esbt else 0) - fid_nii_deductions), max(0, fid_agi + (esbt_s_agi if fid_esbt else 0) - niit_threshold)) * 0.038)",
+        "expr": "0 if fid_line9 - fid_fiduciary_fees - fid_professional_fees - fid_nol_deduction - fid_sch_b_line15 - fid_line21 + (esbt_s_agi if fid_esbt else 0) <= niit_threshold else round_cents(min(max(0, fid_nii + (esbt_s_undistributed_nii if fid_esbt else 0) - fid_nii_deductions), max(0, fid_agi + (esbt_s_agi if fid_esbt else 0) - niit_threshold)) * 0.038)",
         "line": "Form 8960 lines 18a-21 (an ESBT adds the S portion's undistributed NII on line 7 and its net income on line 19a); Schedule G line 5",
         "authority": [
           "f8960-2024-estates",
@@ -1395,7 +1395,7 @@
       }
     },
     "condition": "fid_special_entity",
-    "provision": "Grantor trusts, QSSTs, pooled income funds, charitable and funeral trusts, bankruptcy estates and foreign trusts",
+    "provision": "ESBTs with a grantor portion, pooled income funds, charitable and funeral trusts, bankruptcy estates, section 645 electing trusts and foreign trusts",
     "message": "These filers' special computations are not implemented.",
     "todo": "13.18",
     "affects": [
@@ -1913,8 +1913,8 @@
       },
       {
         "name": "fid_si_line39",
-        "expr": "fid_si_line29 if fid_si_line35 <= fid_si_line38 else fid_si_line29 * fid_si_line38 / fid_si_line35",
-        "line": "Schedule I line 39: tax-exempt income included on line 38 (all of line 29 when DNAMTI is not more than the distributions, else in proportion)",
+        "expr": "0 if fid_si_line38 <= 0 else min(fid_si_line38, max(0, fid_si_line29) if fid_si_line35 <= fid_si_line38 else max(0, fid_si_line29) * fid_si_line38 / fid_si_line35)",
+        "line": "Schedule I line 39: tax-exempt income included on line 38 (zero when line 38 is zero; otherwise all of line 29 when DNAMTI is not more than the distributions, else in proportion, never more than line 38)",
         "authority": [
           "i1041si-2024",
           "i1041si-2025",
@@ -1923,7 +1923,7 @@
       },
       {
         "name": "fid_si_line42",
-        "expr": "min(fid_si_line38 - fid_si_line39, max(0, fid_si_line35 - fid_si_line29))",
+        "expr": "min(max(0, fid_si_line38 - fid_si_line39), max(0, fid_si_line35 - fid_si_line29))",
         "line": "Schedule I lines 40-42: income distribution deduction on a minimum tax basis",
         "authority": [
           "f1041si-2024",

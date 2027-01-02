@@ -885,6 +885,10 @@
     {
       "id": "fed.ind.form_4562",
       "title": "Depreciation and amortization (Form 4562): section 179, the special allowance, MACRS, listed property and section 197 amortization",
+      "years": [
+        2024,
+        2025
+      ],
       "trigger": [
         "f4562_line8 > 0",
         "f4562_line10 > 0",
